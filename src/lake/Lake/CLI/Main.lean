@@ -1177,6 +1177,16 @@ protected def challenge : CliM PUnit := do
   exit <| ← Check.runChallenge opts.challengeConfig? leanInstall lakeInstall ws.root.dir
     ws.augmentedLeanPath.toString
 
+/-- The `lake check` command: check this project against the kernel. -/
+protected def check : CliM PUnit := do
+  processOptions lakeOption
+  let opts ← getThe LakeOptions
+  noArgsRem do
+  let (leanInstall, lakeInstall) ← opts.getInstall
+  let ws ← loadWorkspace (← mkLoadConfig opts)
+  exit <| ← Check.runCheck ws.defaultTargetRoots leanInstall lakeInstall ws.root.dir
+    ws.augmentedLeanPath.toString
+
 protected def script : CliM PUnit := do
   if let some cmd ← takeArg? then
     processLeadingOptions lakeOption -- between `lake script <cmd>` and args
@@ -1333,6 +1343,7 @@ def lakeCli : (cmd : String) → CliM PUnit
 | "clean"               => lake.clean
 | "shake"               => lake.shake
 | "challenge"           => lake.challenge
+| "check"               => lake.check
 | "script"              => lake.script
 | "scripts"             => lake.script.list
 | "run"                 => lake.script.run

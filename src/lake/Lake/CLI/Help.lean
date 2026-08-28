@@ -31,6 +31,7 @@ COMMANDS:
   clean                 remove build outputs
   shake                 minimize imports in source files
   challenge             judge a solution against a challenge
+  check                 check this project against the kernel
   env <cmd> <args>...   execute a command in Lake's environment
   lean <file>           elaborate a Lean file in Lake's context
   update                update dependencies and save them to the manifest
@@ -463,6 +464,38 @@ HARDENING:
     systemd-run --user --pty --property=RestrictAddressFamilies=~AF_UNIX \\
       lake challenge --config challenge.json"
 
+def helpCheck :=
+"Check this project against the kernel
+
+USAGE:
+  lake check
+
+Builds the default build targets, exports them, and replays the result through
+the kernel. There is no challenge to compare against and no permitted-axiom
+list to enforce: this answers only whether the kernel accepts what the project
+declares.
+
+The project is built and exported inside a `landrun` sandbox. Its configuration
+is not: unlike `lake challenge`, this command evaluates the lakefile in Lake's
+own process, because the modules to check are the default build targets and
+only the configuration names them. Point it at a project you would be willing
+to `lake build`. `landrun` is required; there is no unsandboxed mode, so this
+command is available on Linux only.
+
+The export covers everything in scope rather than only what the project
+declares, so a check costs roughly the same whatever the project's size.
+
+EXIT CODES:
+  0                     the kernel accepts the project
+  1                     the kernel rejects it, or a build did not succeed
+  2                     could not start: `landrun` is missing, or the project
+                        has no default build targets
+
+ENVIRONMENT:
+  COMPARATOR_LANDRUN    sandbox executable (default: `landrun` on PATH)
+
+See `lake help challenge` to judge a solution against a challenge instead."
+
 def helpCacheCli :=
 "Manage the Lake cache
 
@@ -848,6 +881,7 @@ public def help : (cmd : String) → String
 | "clean"               => helpClean
 | "shake"               => helpShake
 | "challenge"           => helpChallenge
+| "check"               => helpCheck
 | "script"              => helpScriptCli
 | "scripts"             => helpScriptList
 | "run"                 => helpScriptRun

@@ -405,6 +405,37 @@ def resolveExternalKernels (cfg : Config) : IO (Except ExitCode (Std.TreeMap Str
       return .error (← cannotRun s!"`{kernelName}` kernel `{kernelCommand[0]!}` was not found")
   return .ok externalKernels
 
+/-- Exports everything in scope in `module`. Used by `lake check`, which has no target list. -/
+def checkExport (module : Lean.Name) : M String := do
+  IO.println s!"Exporting the declarations of {module}"
+  let leanPrefix ← getLeanPrefix
+  let projectDir ← getProjectDir
+  let dotLakeDir := projectDir / ".lake"
+  let whichLean4Export := (← read).whichLean4Export
+  runSandBoxedWithStdout {
+    cmd := whichLean4Export.toString
+    args := #[module.toString],
+    envPass := #["PATH", "HOME", "LEAN_PATH", "LEAN_ABORT_ON_PANIC"]
+    envOverride := #[("LEAN_ABORT_ON_PANIC", some "1"), ("LEAN_PATH", some (← read).leanPath)]
+    readablePaths := #[projectDir, dotLakeDir]
+    writablePaths := #[]
+    executablePaths := #[leanPrefix, whichLean4Export]
+  }
+
+/--
+Checks a project against the kernel with no challenge to compare it to.
+
+The export covers everything in scope, not just what the module declares, so it cannot say which
+axioms the module actually rests on; without a configuration there is also no whitelist to enforce.
+The kernel check is therefore all this mode reports.
+-/
+def checkIt (modules : Array Lean.Name) : M Unit := do
+  for module in modules do
+    safeLakeBuild module
+    let exported ← LeanExport.parseStream (← stringStream (← checkExport module))
+    if let some error ← runBuiltinKernel exported then
+      throw <| .userError error
+
 /--
 Runs `lake challenge`: builds and exports the challenge and the solution in a sandbox, then judges
 the solution against the challenge.
@@ -444,6 +475,25 @@ public def runChallenge (configFile? : Option System.FilePath) (lean : LeanInsta
       legalAxioms := cfg.permitted_axioms.map String.toName,
       externalKernels
     }
+    return 0
+  catch e =>
+    IO.eprintln s!"error: {e}"
+    return 1
+
+/--
+Runs `lake check`: builds and exports the project's default targets in the sandbox and checks them
+with the kernel, with no challenge to compare them against.
+-/
+public def runCheck (targets : Array Lean.Name) (lean : LeanInstall) (lake : LakeInstall)
+    (projectDir : System.FilePath) (leanPath : String) : IO ExitCode := do
+  if targets.isEmpty then
+    return ← cannotRun "nothing to check: this project has no default build targets"
+  let base ←
+    match ← mkContext "check" lean lake projectDir leanPath with
+    | .error rc => return rc
+    | .ok ctx => pure ctx
+  try
+    ReaderT.run (checkIt targets) base
     return 0
   catch e =>
     IO.eprintln s!"error: {e}"
