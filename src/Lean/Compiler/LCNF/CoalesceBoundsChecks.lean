@@ -9,6 +9,7 @@ prelude
 public import Lean.Compiler.LCNF.PassManager
 import Lean.Compiler.LCNF.InferType
 import Lean.Compiler.LCNF.Internalize
+import Lean.Compiler.LCNF.ElimDead
 
 public section
 
@@ -28,6 +29,11 @@ else <region>
 where `K` is the largest offset in the group. The original region is kept for the out-of-bounds case,
 so panics happen exactly as before. In the fast copy the indices are only used by the accesses
 themselves, so `narrowArrayIndex` can turn them into `USize` arithmetic.
+
+If the region is the body of the declaration after some declarations, the out-of-bounds case instead calls
+a `[noinline]` copy `f._cold` of the original declaration. If `f` is then small, it is marked
+`[inline]`, so that callers can combine its bounds check with their own knowledge of the index, e.g.
+in `narrowLoopCounters`.
 -/
 namespace CoalesceBoundsChecks
 
@@ -39,6 +45,12 @@ def maxVersions : Nat := 4
 
 /-- Declarations larger than this are skipped, as finding regions is quadratic in their size. -/
 def maxDeclSize : Nat := 4096
+
+/--
+Upper bound on the size of a declaration whose out-of-bounds case was moved to `f._cold` for it to
+be marked `[inline]`.
+-/
+def maxInlineSize : Nat := 96
 
 inductive Kind where
   | byteArray | array
@@ -102,6 +114,10 @@ where
 structure State where
   /-- Accesses in the out-of-bounds copies of versioned regions, which are not versioned again. -/
   frozen : FVarIdHashSet := {}
+  /-- The original declaration, if no region has been versioned yet. -/
+  original? : Option (Decl .pure) := none
+  /-- The `[noinline]` copy of the original declaration, if it is used. -/
+  cold? : Option (Decl .pure) := none
 
 abbrev M := StateRefT State CompilerM
 
@@ -158,10 +174,23 @@ partial def freezeAccesses (code : Code .pure) : M Unit := do
   | .jmp .. | .return .. | .unreach .. => pure ()
 
 /-- Wrap `region` in a check that all accesses with key `key` and offset at most `bound` are in bounds. -/
-def version (key : Key) (bound : Nat) (region : Code .pure) : M (Code .pure) := do
+def version (key : Key) (bound : Nat) (atTop : Bool) (region : Code .pure) : M (Code .pure) := do
   let resultType ← region.inferType
-  let slow ← region.internalize
-  freezeAccesses slow
+  let slow ← match (← get).original?, atTop with
+    | some original, true =>
+      let cold ← original.internalize
+      let cold := { cold with name := original.name ++ `_cold, inlineAttr? := some .noinline }
+      modify fun s => { s with cold? := some cold }
+      let call := .const cold.name (original.levelParams.map mkLevelParam)
+        (original.params.map (.fvar ·.fvarId))
+      -- The copy is not saved yet, so its type cannot be inferred.
+      let decl ← mkLetDecl (← mkFreshBinderName `_x) resultType call
+      pure (.let decl (.return decl.fvarId))
+    | _, _ =>
+      let slow ← region.internalize
+      freezeAccesses slow
+      pure slow
+  modify fun s => { s with original? := none }
   let fast ← replace key bound region
   let mut decls := #[]
   let mut idx := key.base
@@ -180,24 +209,28 @@ def version (key : Key) (bound : Nat) (region : Code .pure) : M (Code .pure) := 
     #[.alt ``Bool.false #[] slow, .alt ``Bool.true #[] fast]⟩
   return attachCodeDecls decls (.cases cases)
 
-/-- Version the smallest region of `code` that contains all `total` accesses with key `key`. -/
-partial def versionRegion (key : Key) (total : Nat) (code : Code .pure) : M (Option (Code .pure)) := do
+/--
+Version the smallest region of `code` that contains all `total` accesses with key `key`.
+`atTop` holds if only `let`s and local function declarations precede `code` in the declaration's body.
+-/
+partial def versionRegion (key : Key) (total : Nat) (atTop : Bool) (code : Code .pure) :
+    M (Option (Code .pure)) := do
   let here : M (Option (Code .pure)) := do
     unless code.sizeLe maxRegionSize do return none
-    return some (← version key ((← offsetsOf key code).foldl max 0) code)
+    return some (← version key ((← offsetsOf key code).foldl max 0) atTop code)
   match code with
   | .let decl k =>
     if !(← get).frozen.contains decl.fvarId && (← classify? decl.value).any (·.1 == key) then
       here
     else
-      let some k ← versionRegion key total k | return none
+      let some k ← versionRegion key total atTop k | return none
       return some (code.updateCont! k)
   | .fun decl k _ | .jp decl k =>
     if (← count key decl.value) == total then
-      let some value ← versionRegion key total decl.value | return none
+      let some value ← versionRegion key total false decl.value | return none
       return some (code.updateFun! (← decl.update' decl.type value) k)
     else if (← count key k) == total then
-      let some k ← versionRegion key total k | return none
+      let some k ← versionRegion key total atTop k | return none
       return some (code.updateFun! decl k)
     else
       here
@@ -205,18 +238,35 @@ partial def versionRegion (key : Key) (total : Nat) (code : Code .pure) : M (Opt
     for h : i in *...c.alts.size do
       let alt := c.alts[i]
       if (← count key alt.getCode) == total then
-        let some altCode ← versionRegion key total alt.getCode | return none
+        let some altCode ← versionRegion key total false alt.getCode | return none
         return some (code.updateAlts! (c.alts.set i (alt.updateCode altCode)))
     here
   | .jmp .. | .return .. | .unreach .. => return none
+
+/-- The size of `code` after the `cases` on checks replaced by `true` are simplified away. -/
+partial def simplifiedSize (code : Code .pure) (trueVars : FVarIdHashSet := {}) : Nat :=
+  match code with
+  | .let decl k =>
+    if let .const ``Bool.true _ _ := decl.value then
+      simplifiedSize k (trueVars.insert decl.fvarId)
+    else
+      simplifiedSize k trueVars + 1
+  | .fun decl k _ | .jp decl k => simplifiedSize decl.value trueVars + simplifiedSize k trueVars + 1
+  | .cases c =>
+    if trueVars.contains c.discr then
+      c.alts.foldl (init := 0) fun n alt =>
+        if alt matches .alt ``Bool.true .. then n + simplifiedSize alt.getCode trueVars else n
+    else
+      c.alts.foldl (init := 1) fun n alt => n + simplifiedSize alt.getCode trueVars
+  | .jmp .. | .return .. | .unreach .. => 1
 
 end CoalesceBoundsChecks
 
 open CoalesceBoundsChecks
 
-def Decl.coalesceBoundsChecks (decl : Decl .pure) : CompilerM (Decl .pure) := do
-  let .code code := decl.value | return decl
-  unless code.sizeLe maxDeclSize do return decl
+def Decl.coalesceBoundsChecks (decl : Decl .pure) : CompilerM (Array (Decl .pure)) := do
+  let .code code := decl.value | return #[decl]
+  unless code.sizeLe maxDeclSize do return #[decl]
   let go : M (Code .pure) := do
     let mut code := code
     let mut tried : Std.HashSet Key := {}
@@ -225,15 +275,30 @@ def Decl.coalesceBoundsChecks (decl : Decl .pure) : CompilerM (Decl .pure) := do
       let some key := groups.keys.find? fun key =>
         (groups.offsets.getD key #[]).size ≥ 2 && !tried.contains key | break
       tried := tried.insert key
-      if let some code' ← versionRegion key (groups.offsets.getD key #[]).size code then
+      if let some code' ← versionRegion key (groups.offsets.getD key #[]).size true code then
         trace[Compiler.coalesceBoundsChecks] "{decl.name}: coalesced {(groups.offsets.getD key #[]).size} bounds checks"
         code := code'
     return code
-  let code ← go.run' {}
-  return { decl with value := .code code }
+  let (code, s) ← go.run { original? := some decl }
+  let mut decl := { decl with value := .code code }
+  if let some cold := s.cold? then
+    cold.saveMono
+    -- The local functions of the original code are now dead.
+    decl ← decl.elimDeadVars
+    let size := match decl.value with
+      | .code c => simplifiedSize c
+      | _ => maxInlineSize + 1
+    if !decl.recursive && decl.inlineAttr?.isNone && size ≤ maxInlineSize then
+      decl := { decl with inlineAttr? := some .inline }
+    return #[decl, cold]
+  return #[decl]
 
-def coalesceBoundsChecks : Pass :=
-  .mkPerDeclaration `coalesceBoundsChecks .mono Decl.coalesceBoundsChecks
+def coalesceBoundsChecks : Pass where
+  phase := .mono
+  phaseOut := .mono
+  name := `coalesceBoundsChecks
+  run := fun decls => do
+    decls.foldlM (init := #[]) fun decls decl => return decls ++ (← decl.coalesceBoundsChecks)
 
 builtin_initialize
   registerTraceClass `Compiler.coalesceBoundsChecks (inherited := true)
