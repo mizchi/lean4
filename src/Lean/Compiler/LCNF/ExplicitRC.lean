@@ -721,9 +721,65 @@ where
       | _ => (items, code)
     | _ => (items, code)
 
+/-- Removes the projections `y := oproj[i] s` from `code`, returning them in order of appearance. -/
+partial def Code.removeProjs (s : FVarId) (code : Code .impure) :
+    StateRefT (Array (LetDecl .impure)) CompilerM (Code .impure) := do
+  match code with
+  | .let decl k =>
+    if let .oproj _ s' := decl.value then
+      if s' == s then
+        modify (·.push decl)
+        return (← k.removeProjs s)
+    return code.updateCont! (← k.removeProjs s)
+  | .jp decl k =>
+    let decl ← decl.updateValue (← decl.value.removeProjs s)
+    return code.updateFun! decl (← k.removeProjs s)
+  | .cases c => return code.updateAlts! (← c.alts.mapMonoM (·.mapCodeM (·.removeProjs s)))
+  | .inc (k := k) .. | .dec (k := k) .. | .del (k := k) .. | .setTag (k := k) .. | .oset (k := k) ..
+  | .uset (k := k) .. | .sset (k := k) .. =>
+    return code.updateCont! (← k.removeProjs s)
+  | .return .. | .jmp .. | .unreach .. => return code
+
+/--
+Moves the projections of a `struct` that is used only by projections to right after its
+definition, one per field. Otherwise the `struct` would stay live until its last projection and keep
+holding references to its object fields, so that e.g. an array field passed on in between is shared
+and copied on update.
+-/
+partial def Code.hoistStructProjs (code : Code .impure) : CompilerM (Code .impure) := do
+  match code with
+  | .let decl k =>
+    unless decl.type.isStruct do return code.updateCont! (← k.hoistStructProjs)
+    let (k', projs) ← k.removeProjs decl.fvarId |>.run #[]
+    if projs.isEmpty || k'.collectUsed.contains decl.fvarId then
+      return code.updateCont! (← k.hoistStructProjs)
+    let mut canon : Array (Option (LetDecl .impure)) := .replicate decl.type.structFields.size none
+    let mut subst : FVarSubst .impure := {}
+    for proj in projs do
+      let .oproj i _ := proj.value | unreachable!
+      if let some c := canon[i]?.join then
+        subst := subst.insert proj.fvarId (.fvar c.fvarId)
+        eraseLetDecl proj
+      else
+        canon := canon.set! i proj
+    let mut k ← if subst.isEmpty then pure k' else replaceFVars k' subst false
+    for proj? in canon.reverse do
+      if let some proj := proj? then
+        k := .let proj k
+    return code.updateCont! (← k.hoistStructProjs)
+  | .jp decl k =>
+    let decl ← decl.updateValue (← decl.value.hoistStructProjs)
+    return code.updateFun! decl (← k.hoistStructProjs)
+  | .cases c => return code.updateAlts! (← c.alts.mapMonoM (·.mapCodeM (·.hoistStructProjs)))
+  | .inc (k := k) .. | .dec (k := k) .. | .del (k := k) .. | .setTag (k := k) .. | .oset (k := k) ..
+  | .uset (k := k) .. | .sset (k := k) .. =>
+    return code.updateCont! (← k.hoistStructProjs)
+  | .return .. | .jmp .. | .unreach .. => return code
+
 def Decl.explicitRc (decl : Decl .impure) :
     CompilerM (Decl .impure) := do
   let value ← decl.value.mapCodeM fun code => do
+    let code ← code.hoistStructProjs
     let code ← go code |>.run { resetTargets := collectResetTargets code } |>.run' {}
     code.elimStructRc
   return { decl with value }
