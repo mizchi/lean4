@@ -28,6 +28,13 @@ def stride (d : ByteArray) (off len : Nat) : UInt64 × Nat := Id.run do
     pos := pos + 4
   return (acc, pos)
 
+def fillBits (d : ByteArray) (pos cnt : Nat) (buf : UInt64) : UInt64 :=
+  if cnt ≤ 56 then
+    if h : pos < d.size then fillBits d (pos + 1) (cnt + 8) (buf ||| (d[pos].toUInt64 <<< cnt.toUInt64))
+    else buf
+  else buf
+termination_by d.size - pos
+
 partial def countTo (i n : Nat) (steps : Nat) : Nat × Nat :=
   if i + 3 ≤ n then countTo (i + 3) n (steps + 1) else (i, steps)
 
@@ -45,3 +52,6 @@ def main (args : List String) : IO Unit := do
   IO.println (countTo (z + maxScalar - 10) maxScalar 0)
   IO.println (countTo (z + maxScalar - 10) (maxScalar + 1) 0)
   IO.println (countTo (z + 2^64 - 10) (2^64 + 2) 0)
+  IO.println (fillBits d z z 0)
+  IO.println (fillBits d (z + 995) (z + 3) 1)
+  IO.println (fillBits d z (z + 2^64) 1)

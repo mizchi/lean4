@@ -37,7 +37,8 @@ Soundness rests on the invariant that, in the worker, every narrowed parameter i
 and a recursive call passes either a narrowed parameter, a literal less than `2^31`, or
 `x + c` with `x` narrowed and `c < 2^31` such that a dominating comparison shows `x + c ≤ b` for
 some `b` that is a narrowed parameter, a small literal or the size of an array (the runtime
-represents sizes as scalars). Hence comparisons between such terms can be computed on `USize`
+represents sizes as scalars). If `b` is a literal, it suffices that a dominating comparison
+`x + c' ≤ b` with `b + c - c' < 2^31` exists. Hence comparisons between such terms can be computed on `USize`
 without overflow.
 -/
 namespace NarrowLoopCounters
@@ -127,8 +128,13 @@ def isValidArg (narrowed : FVarIdHashSet) (facts : List Fact) (arg : Arg .pure) 
   let (base, offset) ← decompose x
   unless narrowed.contains base && offset < maxOffset do return false
   facts.anyM fun f => do
-    if f.base == base && offset ≤ f.offset + (if f.strict then 1 else 0) && f.offset < maxOffset then
+    unless f.base == base && f.offset < maxOffset do return false
+    let slack := if f.strict then 1 else 0
+    if offset ≤ f.offset + slack then
       isBound narrowed f.bound
+    else if let some (.lit (.nat n)) ← findLetValue? (pu := .pure) f.bound then
+      -- `base + offset ≤ n - f.offset - slack + offset`
+      return n + offset < maxOffset + f.offset + slack
     else
       return false
 

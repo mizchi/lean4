@@ -99,8 +99,7 @@ partial def collectUses (code : Code .pure) : UseM Unit := do
     collectUses k
   | .fun decl k | .jp decl k => collectUses decl.value; collectUses k
   | .jmp _ args => args.forM markArg
-  -- Rebuilding a value for `return` costs at most one allocation per call, and `floatLetIn` moves
-  -- the rebuilding code into the returning branch.
+  -- The worker rebuilds a value right before each `return` of it.
   | .return .. | .unreach .. => pure ()
   | .cases c =>
     if let #[.alt _ params _] := c.alts then
@@ -167,6 +166,46 @@ partial def mkCtorValue (shape : Shape) : LeafM (LetValue .pure) := do
   return .const ctorInfo.name [] (.replicate ctorInfo.numParams .erased ++ args)
 end
 
+/--
+Code rebuilding the value of `shape` from `leaves`, the worker parameters of its non-erased leaves
+in order. The state is the index of the next leaf and the declarations built so far.
+-/
+partial def rebuild (shape : Shape) (leaves : Array (Param .pure)) :
+    StateT (Nat × Array (CodeDecl .pure)) CompilerM (Arg .pure) := do
+  match shape with
+  | .leaf _ type =>
+    if type.isErased then return .erased
+    let (i, ds) ← get
+    set (i + 1, ds)
+    return .fvar leaves[i]!.fvarId
+  | .node ctorInfo type fields =>
+    let args ← fields.mapM (rebuild · leaves)
+    let decl ← mkLetDecl `_s type (.const ctorInfo.name [] (.replicate ctorInfo.numParams .erased ++ args))
+    modify fun (i, ds) => (i, ds.push (.let decl))
+    return .fvar decl.fvarId
+
+/--
+Replace each `return x` of a flattened parameter `x` (outside of local functions) by a return of a
+fresh copy of `x`, so that only the returning path allocates. `rebuilds` maps `x` to its shape and
+leaf parameters.
+-/
+partial def rebuildReturns (rebuilds : Std.HashMap FVarId (Shape × Array (Param .pure))) :
+    Code .pure → CompilerM (Code .pure)
+  | .return fvarId => do
+    let some (shape, leaves) := rebuilds[fvarId]? | return .return fvarId
+    let (arg, _, ds) ← (rebuild shape leaves).run (0, #[])
+    let .fvar fvarId' := arg | unreachable!
+    return attachCodeDecls ds (.return fvarId')
+  | .let decl k => return .let decl (← rebuildReturns rebuilds k)
+  | .fun decl k => return .fun decl (← rebuildReturns rebuilds k)
+  | .jp decl k => do
+    let decl ← decl.updateValue (← rebuildReturns rebuilds decl.value)
+    return .jp decl (← rebuildReturns rebuilds k)
+  | .cases c => do
+    let alts ← c.alts.mapM fun alt => return alt.updateCode (← rebuildReturns rebuilds alt.getCode)
+    return .cases (c.updateAlts alts)
+  | code@(.jmp ..) | code@(.unreach ..) => return code
+
 /-- Destruct `arg` according to `shape`, passing the non-erased leaves to `k`. -/
 partial def destruct (shape : Shape) (arg : Arg .pure) (resultType : Expr)
     (k : Array (Arg .pure) → CompilerM (Code .pure)) : CompilerM (Code .pure) := do
@@ -217,21 +256,25 @@ def Decl.flattenStructParams (decl : Decl .pure) : CompilerM (Array (Decl .pure)
   unless changed do return #[decl]
   let workerName := decl.name ++ `_flat
   let resultType ← code.inferType
-  -- Worker: the original body, preceded by code rebuilding the flattened parameters.
+  -- Worker: the original body, preceded by code rebuilding the flattened parameters. Once the
+  -- wrapper is inlined into the recursive calls, this code is dead unless a local function uses it.
   let mut params := #[]
   let mut prefixDecls := #[]
+  let mut rebuilds : Std.HashMap FVarId (Shape × Array (Param .pure)) := {}
   for param in decl.params, shape in shapes do
     match shape with
     | .leaf .. => params := params.push param
     | .node _ type _ =>
+      let start := params.size
       let (value, ps, ds) ← (mkCtorValue shape).run (params, prefixDecls)
       params := ps
+      rebuilds := rebuilds.insert param.fvarId (shape, params.extract start params.size)
       -- Bind the original parameter to the rebuilt value, reusing its `FVarId`.
       modifyLCtx (·.eraseParam param)
       let letDecl := { fvarId := param.fvarId, binderName := param.binderName, type, value }
       modifyLCtx (·.addLetDecl letDecl)
       prefixDecls := ds.push (.let letDecl)
-  let workerCode := attachCodeDecls prefixDecls code
+  let workerCode := attachCodeDecls prefixDecls (← rebuildReturns rebuilds code)
   let workerType ← mkForallParams params resultType
   let worker := { decl with name := workerName, levelParams := [], type := workerType, params, value := .code workerCode }
   worker.saveMono

@@ -41,11 +41,22 @@ def stride (d : ByteArray) (off len : Nat) : UInt64 × Nat := Id.run do
     pos := pos + 4
   return (acc, pos)
 
--- The step exceeds what the comparison bounds.
+-- A literal bound also covers larger steps, as long as the result stays below `2^31`.
+/-- trace: [Compiler.narrowLoopCounters.narrowed] fillBits: narrowed [pos, cnt] -/
+#guard_msgs in
+set_option trace.Compiler.narrowLoopCounters.narrowed true in
+def fillBits (d : ByteArray) (pos cnt : Nat) (buf : UInt64) : UInt64 :=
+  if cnt ≤ 56 then
+    if h : pos < d.size then fillBits d (pos + 1) (cnt + 8) (buf ||| (d[pos].toUInt64 <<< cnt.toUInt64))
+    else buf
+  else buf
+termination_by d.size - pos
+
+-- The step can exceed `2^31` beyond the literal bound.
 #guard_msgs in
 set_option trace.Compiler.narrowLoopCounters.narrowed true in
 partial def tooFar (n : Nat) (acc : Nat) : Nat :=
-  if n ≤ 100 then tooFar (n + 1000) (acc + 1) else acc
+  if n ≤ 2147483000 then tooFar (n + 1000) (acc + 1) else acc
 
 -- Multiplication is not bounded.
 #guard_msgs in
