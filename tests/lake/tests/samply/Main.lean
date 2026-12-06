@@ -2,11 +2,13 @@ module
 
 /-! Test executable for `lake samply` recording and argument forwarding (#12545). -/
 
-@[noinline] def work (n : Nat) : Nat := Id.run do
-  let mut acc := 0
-  for i in [:n] do
-    acc := acc + i
-  return acc
+@[noinline] def work (n : Nat) : Nat := go n 0
+where
+  -- The hot loop is a frame of its own whose name starts with `work`, even when the compiler turns
+  -- `work`'s call to it into a tail call.
+  go : Nat → Nat → Nat
+    | 0, acc => acc
+    | k + 1, acc => go k (acc + k)
 
 public def main : IO Unit := do
   let start ← IO.monoMsNow
