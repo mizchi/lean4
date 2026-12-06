@@ -142,6 +142,10 @@ partial def isFromUSize (i : FVarId) : CompilerM Bool := do
 def narrow? (value : LetValue .pure) : M (Option (LetValue .pure)) := do
   let .const fn _ args := value | return none
   let some (_, uName, idxPos) := accessors.find? (·.1 == fn) | return none
+  -- Early in `Init`, the `USize` operations may not be defined yet.
+  let sizeName := if uName.getPrefix == `ByteArray then ``ByteArray.usize else ``Array.usize
+  let env ← getEnv
+  unless [uName, sizeName, ``USize.ofNat, ``USize.add, ``USize.mul].all env.contains do return none
   let some (.fvar i) := args[idxPos]? | return none
   unless (← read).contains i || (← isFromUSize i) do return none
   let iNew ← mkUSizeOfNat i

@@ -193,6 +193,10 @@ open NarrowLoopCounters
 def Decl.narrowLoopCounters (decl : Decl .pure) : CompilerM (Array (Decl .pure)) := do
   let .code code := decl.value | return #[decl]
   if decl.inlineAttr?.isSome || !code.sizeLe maxDeclSize then return #[decl]
+  -- Early in `Init`, the `USize` operations may not be defined yet.
+  let env ← getEnv
+  unless [``USize.ofNat, ``USize.toNat, ``USize.decLe, ``USize.decLt].all env.contains do
+    return #[decl]
   let natIdx := (Array.range decl.params.size).filter fun i =>
     decl.params[i]!.type == .const ``Nat []
   if natIdx.isEmpty then return #[decl]
