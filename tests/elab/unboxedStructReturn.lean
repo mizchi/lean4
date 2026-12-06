@@ -130,3 +130,19 @@ structure Inner where
 /-- info: struct UInt64 obj -/
 #guard_msgs in
 #eval workerType ``passInner
+
+/-!
+A function returning a structure of the same type as a parameter keeps returning it boxed, so that
+it can update the parameter in place.
+-/
+
+structure Ctx where
+  depth : Nat
+  quiet : Bool
+  name : String
+
+@[noinline] def deeper (c : Ctx) : Ctx := { c with depth := c.depth + 1, quiet := true }
+
+/-- info: false -/
+#guard_msgs in
+#eval hasWorker ``deeper
