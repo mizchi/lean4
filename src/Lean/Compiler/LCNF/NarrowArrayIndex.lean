@@ -117,6 +117,8 @@ partial def mkUSizeOfNat (i : FVarId) : M FVarId := do
   -- Larger literals would depend on the target's word size.
   | some (.lit (.nat n)) => if n < 2^32 then return ← emit (.lit (.usize n.toUInt64))
   | some (.const ``USize.toNat _ #[.fvar u]) => return u
+  | some (.const ``ByteArray.size _ #[a]) => return ← emit (.const ``ByteArray.usize [] #[a])
+  | some (.const ``Array.size _ #[α, a]) => return ← emit (.const ``Array.usize [] #[α, a])
   | some (.const fn _ #[.fvar a, .fvar b]) =>
     if isNatArith fn then
       let a ← mkUSizeOfNat a
