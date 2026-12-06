@@ -46,7 +46,8 @@ def toIRType (type : Lean.Expr) : IRType :=
   | LCNF.ImpureType.tobject => .tobject
   | LCNF.ImpureType.tagged => .tagged
   | LCNF.ImpureType.void => .void
-  | _ => unreachable!
+  -- The interpreter represents a `struct` as a constructor object with tag 0 and boxed fields.
+  | type => if type.isAppOf `struct then .object else unreachable!
 
 end IR
 end Lean

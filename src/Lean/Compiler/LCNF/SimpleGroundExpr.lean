@@ -211,6 +211,7 @@ where
       | .str .. => failure
       go k
     | .ctor i objArgs =>
+      guard <| !decl.type.isStruct
       if i.isScalar then
         record decl.fvarId (.arg (.tagged i.cidx))
         go k
