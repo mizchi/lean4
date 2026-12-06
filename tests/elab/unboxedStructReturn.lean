@@ -107,3 +107,26 @@ def hasWorker (declName : Name) : CoreM Bool :=
 /-- info: false -/
 #guard_msgs in
 #eval hasWorker ``pair
+
+/-! Nested structures are flattened into the `struct`, unless their type is a parameter type. -/
+
+open Lean Compiler LCNF in
+def workerType (declName : Name) : MetaM Format := do
+  let some sig ← getImpureSignature? (.str declName "_unboxed") | return "none"
+  PrettyPrinter.ppExpr sig.type
+
+@[noinline] def nested (h : UInt64) (n : Nat) : UInt64 × (UInt32 × Nat) := (h * 3, (h.toUInt32, n + 1))
+
+structure Inner where
+  a : UInt64
+  b : Nat
+
+@[noinline] def passInner (h : UInt64) (i : Inner) : UInt64 × Inner := (h + 1, { i with b := i.b + 1 })
+
+/-- info: struct UInt64 UInt32 tobj -/
+#guard_msgs in
+#eval workerType ``nested
+
+/-- info: struct UInt64 obj -/
+#guard_msgs in
+#eval workerType ``passInner

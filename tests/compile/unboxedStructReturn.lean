@@ -1,7 +1,8 @@
 /-!
 Checks that functions returning structures with scalar fields compute the same results when their
 workers return the structure unboxed: through direct calls, self tail calls, calls whose result
-escapes, partial applications, and structures with irrelevant, `Float` or object fields.
+escapes, partial applications, structures with irrelevant, `Float` or object fields, and nested
+structures that are flattened into the unboxed result.
 -/
 
 def mkBytes (n : Nat) : ByteArray := Id.run do
@@ -63,6 +64,39 @@ def big : Nat := 2 ^ 70
 
 @[noinline] def withBig (h : UInt64) (n : Nat) : UInt64 × Nat := (h + 1, n + big)
 
+@[noinline] def nested (h : UInt64) (n : Nat) : UInt64 × (UInt32 × Nat) :=
+  (h * 3, (h.toUInt32, n + 1))
+
+structure Inner where
+  a : UInt64
+  b : Nat
+
+structure Outer where
+  x : UInt8
+  inner : Inner
+
+@[noinline] def mkOuter (i : Nat) : Outer := ⟨i.toUInt8, ⟨i.toUInt64 * 5, i + 2⟩⟩
+
+@[noinline] def sumInner (i : Inner) : Nat := i.a.toNat + i.b
+
+/-- Returns a nested field projected from a parameter. -/
+@[noinline] def wrapInner (x : UInt8) (p : UInt64 × Inner) : Outer := ⟨x + p.1.toUInt8, p.2⟩
+
+/-- `Inner` is a parameter type, so it is not flattened and can be passed through. -/
+@[noinline] def keepInner (o : Outer) (inner : Inner) : Outer :=
+  if o.x > 3 then ⟨o.x + 1, inner⟩ else o
+
+/-- A loop whose `do` state is a nested tuple. -/
+def stateLoop (n : Nat) : UInt64 × UInt32 × Nat := Id.run do
+  let mut a : UInt64 := 1
+  let mut b : UInt32 := 2
+  let mut c := 0
+  for i in [0:n] do
+    a := a * 3 + b.toUInt64
+    b := b + 1
+    c := c + i
+  return (a, b, c)
+
 def main : IO Unit := do
   let d := mkBytes 1000
   IO.println (decode { data := d, pos := 0, buf := 0, cnt := 0 } 500 0)
@@ -81,3 +115,21 @@ def main : IO Unit := do
   IO.println (withBig 1 big)
   let (h, n) := withBig 2 3
   IO.println (h.toNat + n)
+  let (a, (b, c)) := nested 7 9
+  IO.println (a, b, c)
+  IO.println (nested 7 9)
+  IO.println (nested 1 2).2
+  let o := mkOuter 10
+  IO.println (o.x, sumInner o.inner)
+  let o := mkOuter 11
+  IO.println (o.inner.a, o.inner.b)
+  match mkOuter 3 with
+  | ⟨x, ⟨a, b⟩⟩ => IO.println (x, a, b)
+  let o := wrapInner 4 (6, ⟨7, 8⟩)
+  IO.println (o.x, o.inner.a, o.inner.b)
+  IO.println (sumInner (wrapInner 4 (6, ⟨7, 8⟩)).inner)
+  IO.println (keepInner (mkOuter 5) ⟨1, 2⟩).inner.b
+  IO.println (keepInner (mkOuter 2) ⟨1, 2⟩).inner.b
+  IO.println (stateLoop 100)
+  let (a, b, c) := stateLoop 50
+  IO.println (a.toNat + b.toNat + c)
