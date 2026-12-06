@@ -1,0 +1,265 @@
+/-
+Copyright (c) 2026 mizchi. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: mizchi
+-/
+module
+
+prelude
+public import Lean.Compiler.LCNF.Internalize
+public import Lean.Compiler.LCNF.MonoTypes
+import Lean.Compiler.BorrowedAnnotation
+import Lean.Compiler.ImplementedByAttr
+
+public section
+
+namespace Lean.Compiler.LCNF
+/-!
+# Flattening structure parameters of recursive functions
+
+Loops produced by `do` notation thread their mutable variables through a tuple, e.g.
+```
+def loop (endPos : Nat) (a : Prod UInt64 (Prod UInt64 Nat)) : ... :=
+  cases a | Prod.mk a1 r =>
+  cases r | Prod.mk a2 pos =>
+  ...
+  let r' := Prod.mk ◾ ◾ a2' pos'
+  let a' := Prod.mk ◾ ◾ a1' r'
+  loop endPos a'
+```
+Every iteration allocates the tuple and boxes its scalar fields. This pass splits such a
+parameter into its (nested) fields when the function only ever destructs it:
+```
+def loop._flat (endPos : Nat) (a1 : UInt64) (a2 : UInt64) (pos : Nat) : ... :=
+  let r := Prod.mk ◾ ◾ a2 pos
+  let a := Prod.mk ◾ ◾ a1 r
+  <original body>
+def loop (endPos : Nat) (a : Prod UInt64 (Prod UInt64 Nat)) : ... :=
+  cases a | Prod.mk a1 r =>
+  cases r | Prod.mk a2 pos =>
+  loop._flat endPos a1 a2 pos
+```
+`loop` is marked `[inline]`, so the next `simp` inlines it at every call site, including the
+recursive calls in `loop._flat`, and the `cases` on freshly built constructors cancel out.
+-/
+namespace FlattenStructParams
+
+/-- Upper bound on the number of fields a single parameter may be split into. -/
+def maxLeaves : Nat := 16
+
+/--
+Return the constructor of `type` if it is a structure-like type whose values the compiler
+represents as ordinary constructor objects.
+-/
+def getStructCtor? (type : Expr) : CoreM (Option ConstructorVal) := do
+  let .const typeName _ := type.getAppFn | return none
+  if isRuntimeBuiltinType typeName then return none
+  let env ← getEnv
+  let some (.inductInfo info) := env.find? typeName | return none
+  if info.isRec || info.isUnsafe || info.numIndices != 0 then return none
+  let [ctorName] := info.ctors | return none
+  if (getImplementedBy? env (mkCasesOnName typeName)).isSome then return none
+  if (← hasTrivialStructure? typeName).isSome then return none
+  let some (.ctorInfo ctorInfo) := env.find? ctorName | return none
+  if ctorInfo.numFields == 0 then return none
+  return ctorInfo
+
+/-- Mono types of the fields of `ctorInfo` when it constructs a value of mono type `type`. -/
+def getFieldMonoTypes? (ctorInfo : ConstructorVal) (type : Expr) : CoreM (Option (Array Expr)) := do
+  let args := type.getAppArgs
+  unless args.size == ctorInfo.numParams do return none
+  let ctorType ← instantiateForall (← getOtherDeclBaseType ctorInfo.name []) args
+  let fieldTypes := getParamTypes ctorType
+  unless fieldTypes.size == ctorInfo.numFields do return none
+  return some (← fieldTypes.mapM toMonoType)
+
+structure UseInfo where
+  /-- Variables used other than as a `cases` discriminant, a self-call argument or a return value. -/
+  escaping : FVarIdHashSet := {}
+  /-- For each `cases` discriminant, the field variables bound by each of its single-alternative `cases`. -/
+  fields : Std.HashMap FVarId (Array (Array FVarId)) := {}
+
+abbrev UseM := ReaderT Name (StateM UseInfo)
+
+def markEscaping (fvarId : FVarId) : UseM Unit :=
+  modify fun s => { s with escaping := s.escaping.insert fvarId }
+
+def markArg (arg : Arg .pure) : UseM Unit := do
+  if let .fvar fvarId := arg then markEscaping fvarId
+
+partial def collectUses (code : Code .pure) : UseM Unit := do
+  match code with
+  | .let decl k =>
+    match decl.value with
+    | .const declName _ args =>
+      unless declName == (← read) do args.forM markArg
+    | .fvar fvarId args => markEscaping fvarId; args.forM markArg
+    | .proj _ _ fvarId => markEscaping fvarId
+    | .lit .. | .erased => pure ()
+    collectUses k
+  | .fun decl k | .jp decl k => collectUses decl.value; collectUses k
+  | .jmp _ args => args.forM markArg
+  -- Rebuilding a value for `return` costs at most one allocation per call, and `floatLetIn` moves
+  -- the rebuilding code into the returning branch.
+  | .return .. | .unreach .. => pure ()
+  | .cases c =>
+    if let #[.alt _ params _] := c.alts then
+      let vars := params.map (·.fvarId)
+      modify fun s => { s with fields := s.fields.insert c.discr ((s.fields.getD c.discr #[]).push vars) }
+    else
+      markEscaping c.discr
+    c.alts.forM (collectUses ·.getCode)
+
+/-- How a parameter is passed to the flattened worker. -/
+inductive Shape where
+  /-- Passed as is, with the given name and mono type. -/
+  | leaf (binderName : Name) (type : Expr)
+  /-- Split into its fields. -/
+  | node (ctorInfo : ConstructorVal) (type : Expr) (fields : Array Shape)
+  deriving Inhabited
+
+partial def Shape.numLeaves : Shape → Nat
+  | .leaf _ type => if type.isErased then 0 else 1
+  | .node _ _ fields => fields.foldl (· + ·.numLeaves) 0
+
+/--
+Compute the shape of a value of mono type `type`, which is bound to the variables `vars`
+(a parameter, or the fields bound by `cases` on it).
+-/
+partial def computeShape (uses : UseInfo) (binderName : Name) (type : Expr) (vars : Array FVarId) :
+    CompilerM Shape := do
+  let leaf := Shape.leaf binderName type
+  if vars.any uses.escaping.contains then return leaf
+  let sites := vars.flatMap fun var => uses.fields.getD var #[]
+  if sites.isEmpty then return leaf
+  let some ctorInfo ← getStructCtor? type | return leaf
+  let some fieldTypes ← getFieldMonoTypes? ctorInfo type | return leaf
+  unless sites.all (·.size == fieldTypes.size) do return leaf
+  let mut fields := #[]
+  for h : i in *...fieldTypes.size do
+    let fieldVars := sites.map (·[i]!)
+    let fieldName ← match fieldVars[0]? with
+      | some var => getBinderName var
+      | none => pure binderName
+    fields := fields.push (← computeShape uses fieldName fieldTypes[i] fieldVars)
+  return .node ctorInfo type fields
+
+abbrev LeafM := StateT (Array (Param .pure) × Array (CodeDecl .pure)) CompilerM
+
+mutual
+/-- Create the worker's parameters for `shape` and return the argument standing for the original value. -/
+partial def mkLeafArg (shape : Shape) : LeafM (Arg .pure) := do
+  match shape with
+  | .leaf binderName type =>
+    if type.isErased then return .erased
+    let param ← mkParam binderName type false
+    modify fun (ps, ds) => (ps.push param, ds)
+    return .fvar param.fvarId
+  | .node _ type _ =>
+    let decl ← mkLetDecl `_s type (← mkCtorValue shape)
+    modify fun (ps, ds) => (ps, ds.push (.let decl))
+    return .fvar decl.fvarId
+
+/-- The constructor application rebuilding a `.node` shape from the worker's parameters. -/
+partial def mkCtorValue (shape : Shape) : LeafM (LetValue .pure) := do
+  let .node ctorInfo _ fields := shape | unreachable!
+  let args ← fields.mapM mkLeafArg
+  return .const ctorInfo.name [] (.replicate ctorInfo.numParams .erased ++ args)
+end
+
+/-- Destruct `arg` according to `shape`, passing the non-erased leaves to `k`. -/
+partial def destruct (shape : Shape) (arg : Arg .pure) (resultType : Expr)
+    (k : Array (Arg .pure) → CompilerM (Code .pure)) : CompilerM (Code .pure) := do
+  match shape with
+  | .leaf _ type => if type.isErased then k #[] else k #[arg]
+  | .node ctorInfo type fields =>
+    let .fvar discr := arg | unreachable!
+    let some fieldTypes ← getFieldMonoTypes? ctorInfo type | unreachable!
+    let mut params := #[]
+    for fieldType in fieldTypes do
+      params := params.push (← mkParam `_f fieldType false)
+    let code ← go fields params 0 #[]
+    let some (.inductInfo info) := (← getEnv).find? ctorInfo.induct | unreachable!
+    return .cases ⟨info.name, resultType, discr, #[.alt ctorInfo.name params code]⟩
+where
+  go (fields : Array Shape) (params : Array (Param .pure)) (i : Nat) (acc : Array (Arg .pure)) :
+      CompilerM (Code .pure) := do
+    if h : i < fields.size then
+      destruct fields[i] (.fvar params[i]!.fvarId) resultType fun leaves =>
+        go fields params (i + 1) (acc ++ leaves)
+    else
+      k acc
+
+end FlattenStructParams
+
+open FlattenStructParams Internalize
+
+def Decl.flattenStructParams (decl : Decl .pure) : CompilerM (Array (Decl .pure)) := do
+  let .code code := decl.value | return #[decl]
+  if !decl.recursive || decl.inlineAttr?.isSome then return #[decl]
+  let (_, uses) := collectUses code |>.run decl.name |>.run {}
+  let binderTypes := getParamTypes decl.type
+  let mut shapes := #[]
+  let mut changed := false
+  for param in decl.params, i in *...decl.params.size do
+    let borrowed := param.borrow || isMarkedBorrowed param.type ||
+      binderTypes[i]?.any isMarkedBorrowed
+    let shape ← if borrowed then
+      pure (.leaf param.binderName param.type)
+    else
+      computeShape uses param.binderName param.type #[param.fvarId]
+    if let .node .. := shape then
+      if shape.numLeaves ≤ maxLeaves then
+        changed := true
+        shapes := shapes.push shape
+        continue
+    shapes := shapes.push (.leaf param.binderName param.type)
+  unless changed do return #[decl]
+  let workerName := decl.name ++ `_flat
+  let resultType ← code.inferType
+  -- Worker: the original body, preceded by code rebuilding the flattened parameters.
+  let mut params := #[]
+  let mut prefixDecls := #[]
+  for param in decl.params, shape in shapes do
+    match shape with
+    | .leaf .. => params := params.push param
+    | .node _ type _ =>
+      let (value, ps, ds) ← (mkCtorValue shape).run (params, prefixDecls)
+      params := ps
+      -- Bind the original parameter to the rebuilt value, reusing its `FVarId`.
+      modifyLCtx (·.eraseParam param)
+      let letDecl := { fvarId := param.fvarId, binderName := param.binderName, type, value }
+      modifyLCtx (·.addLetDecl letDecl)
+      prefixDecls := ds.push (.let letDecl)
+  let workerCode := attachCodeDecls prefixDecls code
+  let workerType ← mkForallParams params resultType
+  let worker := { decl with name := workerName, levelParams := [], type := workerType, params, value := .code workerCode }
+  worker.saveMono
+  -- Wrapper: destruct the parameters and call the worker.
+  let wrapperParams ← decl.params.mapM (internalizeParam ·) |>.run' {}
+  let rec mkCall (i : Nat) (acc : Array (Arg .pure)) : CompilerM (Code .pure) := do
+    if h : i < shapes.size then
+      let arg := .fvar wrapperParams[i]!.fvarId
+      if let .leaf .. := shapes[i] then
+        mkCall (i + 1) (acc.push arg)
+      else
+        destruct shapes[i] arg resultType fun leaves => mkCall (i + 1) (acc ++ leaves)
+    else
+      let letDecl ← mkAuxLetDecl (.const workerName [] acc)
+      return .let letDecl (.return letDecl.fvarId)
+  let wrapperCode ← mkCall 0 #[]
+  let wrapper := { decl with params := wrapperParams, value := .code wrapperCode, inlineAttr? := some .inline, recursive := false }
+  wrapper.saveMono
+  return #[worker, wrapper]
+
+def flattenStructParams : Pass where
+  phase := .mono
+  phaseOut := .mono
+  name := `flattenStructParams
+  run := fun decls => do
+    decls.foldlM (init := #[]) fun decls decl => return decls ++ (← decl.flattenStructParams)
+
+builtin_initialize
+  registerTraceClass `Compiler.flattenStructParams (inherited := true)
+
+end Lean.Compiler.LCNF
