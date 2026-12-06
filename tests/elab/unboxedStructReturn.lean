@@ -146,3 +146,54 @@ structure Ctx where
 /-- info: false -/
 #guard_msgs in
 #eval hasWorker ``deeper
+
+/-!
+The fields of a struct result are owned separately right after the call, so an array field passed
+on before another field is used is not shared, and is updated in place.
+-/
+
+structure Ref where
+  gate : Nat
+  invert : Bool
+
+@[noinline] def push1 (a : Array Nat) (x : Nat) : Array Nat × Ref := (a.push x, ⟨a.size, true⟩)
+
+/--
+trace: [Compiler.result] size: 12
+    def pushTwo._unboxed a : struct obj tobj UInt8 :=
+      let _x.1 := 1;
+      let r := push1._unboxed a _x.1;
+      let fst := oproj[0] r;
+      let gate := oproj[1] r;
+      let _x.2 := 2;
+      let r2 := push1._unboxed fst _x.2;
+      let fst := oproj[0] r2;
+      let _f := oproj[1] r2;
+      dec _f;
+      jp _jp.3 _y.4 : struct obj tobj UInt8 :=
+        let _s := ctor_0[Prod.mk] fst gate _y.4;
+        return _s;
+      let _x.5 := 0;
+      goto _jp.3 _x.5
+[Compiler.result] size: 7
+    def pushTwo a : obj :=
+      let _r := pushTwo._unboxed a;
+      let _f := oproj[0] _r;
+      let _f := oproj[1] _r;
+      let _f := oproj[2] _r;
+      let _y := ctor_0.0.1[Ref.mk] _f;
+      sset _y[1, 0] := _f;
+      let _y := ctor_0[Prod.mk] _f _y;
+      return _y
+[Compiler.result] size: 2
+    def pushTwo._unboxed._boxed a : obj :=
+      let res := pushTwo._unboxed a;
+      let r := box res;
+      return r
+-/
+#guard_msgs in
+set_option trace.Compiler.result true in
+def pushTwo (a : Array Nat) : Array Nat × Ref :=
+  let r := push1 a 1
+  let r2 := push1 r.1 2
+  (r2.1, { gate := r.2.gate, invert := !r.2.invert })
