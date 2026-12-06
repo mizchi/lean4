@@ -71,10 +71,11 @@ def structCtorOfType? (type : Expr) : CoreM (Option (Name × Nat × Array Expr))
   catch _ => return none
 
 /--
-Lays out the fields of `type` as leaves after `tys`, flattening fields that are structures not in
-`avoid` if `flatten` is set. Returns `none` if `type` cannot be part of a `struct`.
+Lays out the fields of `type` as leaves after `tys`, flattening fields that are structures whose
+type constructor is not in `avoid` if `flatten` is set. Returns `none` if `type` cannot be part of a
+`struct`.
 -/
-partial def structNodeOfType? (type : Expr) (flatten : Bool) (avoid : Array Expr) (tys : Array Expr)
+partial def structNodeOfType? (type : Expr) (flatten : Bool) (avoid : Array Name) (tys : Array Expr)
     (fuel : Nat := 4) : CoreM (Option (StructRet × Array Expr)) := do
   let some (ctorName, numParams, fieldTypes) ← structCtorOfType? type | return none
   let mut tys := tys
@@ -86,7 +87,7 @@ partial def structNodeOfType? (type : Expr) (flatten : Bool) (avoid : Array Expr
       fieldIdx := fieldIdx.push none
       nested := nested.push none
       continue
-    if flatten && fuel > 0 && !avoid.contains fieldType then
+    if flatten && fuel > 0 && !fieldType.getAppFn.constName?.any avoid.contains then
       if let some (sub, tys') ← structNodeOfType? fieldType flatten avoid tys (fuel - 1) then
         fieldIdx := fieldIdx.push none
         nested := nested.push (some sub)
@@ -102,15 +103,18 @@ partial def StructRet.setType (st : StructRet) (type : Expr) : StructRet :=
 
 /--
 Returns the unboxed representation of the mono type `type` if it is a structure with between two
-and eight relevant leaves, one of which is a scalar. Fields whose type is in `paramTypes`, the
-parameter types of the function returning `type`, are not flattened: such a value is often passed
-through to the next call, and the function can reuse its memory for the result.
+and eight relevant leaves, one of which is a scalar. Structures of the same type constructor as one
+of `paramTypes`, the parameter types of the function returning `type`, are kept boxed: the function
+can reuse the memory of such a parameter for the result, and such a value is often passed through to
+the next call.
 -/
 def structRetOfType? (type : Expr) (paramTypes : Array Expr) : CoreM (Option StructRet) := do
+  let avoid := paramTypes.filterMap (·.getAppFn.constName?)
+  if type.getAppFn.constName?.any avoid.contains then return none
   let ok (tys : Array Expr) := 2 ≤ tys.size && tys.size ≤ 8 && tys.any (·.isScalar)
-  if let some (st, tys) ← structNodeOfType? type (flatten := true) paramTypes #[] then
+  if let some (st, tys) ← structNodeOfType? type (flatten := true) avoid #[] then
     if ok tys then return some (st.setType (ImpureType.struct tys))
-  if let some (st, tys) ← structNodeOfType? type (flatten := false) paramTypes #[] then
+  if let some (st, tys) ← structNodeOfType? type (flatten := false) avoid #[] then
     if ok tys then return some (st.setType (ImpureType.struct tys))
   return none
 
