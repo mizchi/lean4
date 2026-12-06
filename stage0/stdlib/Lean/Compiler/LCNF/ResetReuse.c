@@ -72,6 +72,7 @@ uint8_t lean_nat_dec_eq(lean_object*, lean_object*);
 lean_object* l_Lean_Name_getPrefix(lean_object*);
 uint8_t lean_name_eq(lean_object*, lean_object*);
 lean_object* l___private_Lean_Compiler_LCNF_CompilerM_0__Lean_Compiler_LCNF_updateLetDeclImp___redArg(uint8_t, lean_object*, lean_object*, lean_object*, lean_object*);
+uint8_t l_Lean_Compiler_LCNF_ImpureType_Lean_Expr_isStruct(lean_object*);
 lean_object* l___private_Lean_Compiler_LCNF_CompilerM_0__Lean_Compiler_LCNF_updateFunDeclImp___redArg(uint8_t, lean_object*, lean_object*, lean_object*, lean_object*, lean_object*);
 lean_object* lean_array_uget(lean_object*, size_t);
 lean_object* lean_array_uset(lean_object*, size_t, lean_object*);
@@ -590,7 +591,7 @@ goto v_reusejp_90_;
 }
 v_reusejp_90_:
 {
-lean_object* v___x_92_; lean_object* v___x_93_; uint8_t v___x_94_; lean_object* v___x_95_; lean_object* v___x_96_; lean_object* v___x_97_; lean_object* v___f_98_; lean_object* v___f_99_; lean_object* v___x_3636__overap_100_; lean_object* v___x_101_; 
+lean_object* v___x_92_; lean_object* v___x_93_; uint8_t v___x_94_; lean_object* v___x_95_; lean_object* v___x_96_; lean_object* v___x_97_; lean_object* v___f_98_; lean_object* v___f_99_; lean_object* v___x_3775__overap_100_; lean_object* v___x_101_; 
 v___x_92_ = l_StateRefT_x27_instMonad___redArg(v___x_91_);
 v___x_93_ = lean_obj_once(&l_panic___at___00__private_Lean_Compiler_LCNF_ResetReuse_0__Lean_Compiler_LCNF_S_go_spec__0___closed__0, &l_panic___at___00__private_Lean_Compiler_LCNF_ResetReuse_0__Lean_Compiler_LCNF_S_go_spec__0___closed__0_once, _init_l_panic___at___00__private_Lean_Compiler_LCNF_ResetReuse_0__Lean_Compiler_LCNF_S_go_spec__0___closed__0);
 v___x_94_ = 0;
@@ -603,14 +604,14 @@ v___f_98_ = lean_alloc_closure((void*)(l_instInhabitedReaderT___redArg___lam__0_
 lean_closure_set(v___f_98_, 0, v___x_97_);
 v___f_99_ = lean_alloc_closure((void*)(l_instInhabitedReaderT___redArg___lam__0___boxed), 2, 1);
 lean_closure_set(v___f_99_, 0, v___f_98_);
-v___x_3636__overap_100_ = lean_panic_fn_borrowed(v___f_99_, v_msg_60_);
+v___x_3775__overap_100_ = lean_panic_fn_borrowed(v___f_99_, v_msg_60_);
 lean_dec_ref(v___f_99_);
 lean_inc(v___y_65_);
 lean_inc_ref(v___y_64_);
 lean_inc(v___y_63_);
 lean_inc_ref(v___y_62_);
 lean_inc_ref(v___y_61_);
-v___x_101_ = lean_apply_6(v___x_3636__overap_100_, v___y_61_, v___y_62_, v___y_63_, v___y_64_, v___y_65_, lean_box(0));
+v___x_101_ = lean_apply_6(v___x_3775__overap_100_, v___y_61_, v___y_62_, v___y_63_, v___y_64_, v___y_65_, lean_box(0));
 return v___x_101_;
 }
 }
@@ -697,7 +698,7 @@ _start:
 lean_object* v___x_145_; lean_object* v___x_146_; lean_object* v___x_147_; lean_object* v___x_148_; lean_object* v___x_149_; lean_object* v___x_150_; 
 v___x_145_ = ((lean_object*)(l___private_Lean_Compiler_LCNF_ResetReuse_0__Lean_Compiler_LCNF_S_go___closed__2));
 v___x_146_ = lean_unsigned_to_nat(61u);
-v___x_147_ = lean_unsigned_to_nat(125u);
+v___x_147_ = lean_unsigned_to_nat(127u);
 v___x_148_ = ((lean_object*)(l___private_Lean_Compiler_LCNF_ResetReuse_0__Lean_Compiler_LCNF_S_go___closed__5));
 v___x_149_ = ((lean_object*)(l___private_Lean_Compiler_LCNF_ResetReuse_0__Lean_Compiler_LCNF_S_go___closed__4));
 v___x_150_ = l_mkPanicMessageWithDecl(v___x_149_, v___x_148_, v___x_147_, v___x_146_, v___x_145_);
@@ -816,8 +817,12 @@ lean_object* v_a_407_; uint8_t v___y_409_; uint8_t v___x_430_;
 v_a_407_ = lean_ctor_get(v___x_406_, 0);
 lean_inc(v_a_407_);
 lean_dec_ref_known(v___x_406_, 1);
-v___x_430_ = lean_unbox(v_a_407_);
+v___x_430_ = l_Lean_Compiler_LCNF_ImpureType_Lean_Expr_isStruct(v_type_392_);
 if (v___x_430_ == 0)
+{
+uint8_t v___x_431_; 
+v___x_431_ = lean_unbox(v_a_407_);
+if (v___x_431_ == 0)
 {
 lean_dec(v_a_407_);
 lean_dec_ref(v___x_405_);
@@ -835,26 +840,41 @@ goto v___jp_166_;
 }
 else
 {
-lean_object* v_cidx_431_; lean_object* v_cidx_432_; uint8_t v___x_433_; 
+lean_object* v_cidx_432_; lean_object* v_cidx_433_; uint8_t v___x_434_; 
 lean_inc_ref(v_k_389_);
 lean_dec_ref_known(v_c_153_, 2);
-v_cidx_431_ = lean_ctor_get(v_info_151_, 1);
-v_cidx_432_ = lean_ctor_get(v_i_396_, 1);
-v___x_433_ = lean_nat_dec_eq(v_cidx_431_, v_cidx_432_);
-if (v___x_433_ == 0)
+v_cidx_432_ = lean_ctor_get(v_info_151_, 1);
+v_cidx_433_ = lean_ctor_get(v_i_396_, 1);
+v___x_434_ = lean_nat_dec_eq(v_cidx_432_, v_cidx_433_);
+if (v___x_434_ == 0)
 {
-uint8_t v___x_434_; 
-v___x_434_ = lean_unbox(v_a_407_);
-v___y_409_ = v___x_434_;
+uint8_t v___x_435_; 
+v___x_435_ = lean_unbox(v_a_407_);
+v___y_409_ = v___x_435_;
 goto v___jp_408_;
 }
 else
 {
-uint8_t v___x_435_; 
-v___x_435_ = 0;
-v___y_409_ = v___x_435_;
+v___y_409_ = v___x_430_;
 goto v___jp_408_;
 }
+}
+}
+else
+{
+lean_dec(v_a_407_);
+lean_dec_ref(v___x_405_);
+lean_dec_ref(v_args_397_);
+lean_dec_ref(v_i_396_);
+lean_dec_ref(v_type_392_);
+lean_inc_ref(v_k_389_);
+v_k_167_ = v_k_389_;
+v___y_168_ = v_a_154_;
+v___y_169_ = v_a_155_;
+v___y_170_ = v_a_156_;
+v___y_171_ = v_a_157_;
+v___y_172_ = v_a_158_;
+goto v___jp_166_;
 }
 v___jp_408_:
 {
@@ -4707,7 +4727,7 @@ _start:
 lean_object* v___x_1256_; lean_object* v___x_1257_; lean_object* v___x_1258_; lean_object* v___x_1259_; lean_object* v___x_1260_; lean_object* v___x_1261_; 
 v___x_1256_ = ((lean_object*)(l___private_Lean_Compiler_LCNF_ResetReuse_0__Lean_Compiler_LCNF_S_go___closed__2));
 v___x_1257_ = lean_unsigned_to_nat(61u);
-v___x_1258_ = lean_unsigned_to_nat(247u);
+v___x_1258_ = lean_unsigned_to_nat(249u);
 v___x_1259_ = ((lean_object*)(l___private_Lean_Compiler_LCNF_ResetReuse_0__Lean_Compiler_LCNF_D_go___closed__0));
 v___x_1260_ = ((lean_object*)(l___private_Lean_Compiler_LCNF_ResetReuse_0__Lean_Compiler_LCNF_S_go___closed__4));
 v___x_1261_ = l_mkPanicMessageWithDecl(v___x_1260_, v___x_1259_, v___x_1258_, v___x_1257_, v___x_1256_);
@@ -8555,7 +8575,7 @@ _start:
 lean_object* v___x_2228_; lean_object* v___x_2229_; lean_object* v___x_2230_; lean_object* v___x_2231_; lean_object* v___x_2232_; lean_object* v___x_2233_; 
 v___x_2228_ = ((lean_object*)(l___private_Lean_Compiler_LCNF_ResetReuse_0__Lean_Compiler_LCNF_S_go___closed__2));
 v___x_2229_ = lean_unsigned_to_nat(59u);
-v___x_2230_ = lean_unsigned_to_nat(281u);
+v___x_2230_ = lean_unsigned_to_nat(283u);
 v___x_2231_ = ((lean_object*)(l___private_Lean_Compiler_LCNF_ResetReuse_0__Lean_Compiler_LCNF_Code_insertResetReuse___closed__0));
 v___x_2232_ = ((lean_object*)(l___private_Lean_Compiler_LCNF_ResetReuse_0__Lean_Compiler_LCNF_S_go___closed__4));
 v___x_2233_ = l_mkPanicMessageWithDecl(v___x_2232_, v___x_2231_, v___x_2230_, v___x_2229_, v___x_2228_);
@@ -10169,7 +10189,7 @@ _start:
 lean_object* v___x_2713_; lean_object* v___x_2714_; lean_object* v___x_2715_; lean_object* v___x_2716_; lean_object* v___x_2717_; lean_object* v___x_2718_; 
 v___x_2713_ = ((lean_object*)(l___private_Lean_Compiler_LCNF_ResetReuse_0__Lean_Compiler_LCNF_S_go___closed__2));
 v___x_2714_ = lean_unsigned_to_nat(61u);
-v___x_2715_ = lean_unsigned_to_nat(304u);
+v___x_2715_ = lean_unsigned_to_nat(306u);
 v___x_2716_ = ((lean_object*)(l___private_Lean_Compiler_LCNF_ResetReuse_0__Lean_Compiler_LCNF_Decl_insertResetReuseCore_collectResets___closed__0));
 v___x_2717_ = ((lean_object*)(l___private_Lean_Compiler_LCNF_ResetReuse_0__Lean_Compiler_LCNF_S_go___closed__4));
 v___x_2718_ = l_mkPanicMessageWithDecl(v___x_2717_, v___x_2716_, v___x_2715_, v___x_2714_, v___x_2713_);

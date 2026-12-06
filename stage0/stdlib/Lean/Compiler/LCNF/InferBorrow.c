@@ -933,6 +933,7 @@ v_resetjp_117_:
 lean_object* v___x_120_; lean_object* v_bs_x27_121_; uint8_t v___x_122_; lean_object* v___x_124_; 
 v___x_120_ = lean_unsigned_to_nat(0u);
 v_bs_x27_121_ = lean_array_uset(v_bs_111_, v_i_110_, v___x_120_);
+lean_inc_ref(v_type_116_);
 v___x_122_ = l_Lean_Compiler_LCNF_ImpureType_Lean_Expr_isPossibleRef(v_type_116_);
 if (v_isShared_119_ == 0)
 {
@@ -13963,6 +13964,7 @@ v___x_4401_ = lean_box(0);
 if (v_borrow_4400_ == 0)
 {
 uint8_t v___x_4402_; 
+lean_inc_ref(v_type_4399_);
 v___x_4402_ = l_Lean_Compiler_LCNF_ImpureType_Lean_Expr_isPossibleRef(v_type_4399_);
 if (v___x_4402_ == 0)
 {

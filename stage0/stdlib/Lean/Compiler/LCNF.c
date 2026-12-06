@@ -1,6 +1,6 @@
 // Lean compiler output
 // Module: Lean.Compiler.LCNF
-// Imports: public import Lean.Compiler.LCNF.AlphaEqv public import Lean.Compiler.LCNF.Basic public import Lean.Compiler.LCNF.Bind public import Lean.Compiler.LCNF.Check public import Lean.Compiler.LCNF.CompilerM public import Lean.Compiler.LCNF.CSE public import Lean.Compiler.LCNF.DependsOn public import Lean.Compiler.LCNF.ElimDead public import Lean.Compiler.LCNF.FixedParams public import Lean.Compiler.LCNF.InferType public import Lean.Compiler.LCNF.JoinPoints public import Lean.Compiler.LCNF.LCtx public import Lean.Compiler.LCNF.Level public import Lean.Compiler.LCNF.Main public import Lean.Compiler.LCNF.Passes public import Lean.Compiler.LCNF.PassManager public import Lean.Compiler.LCNF.PhaseExt public import Lean.Compiler.LCNF.PrettyPrinter public import Lean.Compiler.LCNF.PullFunDecls public import Lean.Compiler.LCNF.PullLetDecls public import Lean.Compiler.LCNF.ReduceJpArity public import Lean.Compiler.LCNF.Simp public import Lean.Compiler.LCNF.Specialize public import Lean.Compiler.LCNF.SpecInfo public import Lean.Compiler.LCNF.ToDecl public import Lean.Compiler.LCNF.ToExpr public import Lean.Compiler.LCNF.ToLCNF public import Lean.Compiler.LCNF.Types public import Lean.Compiler.LCNF.Util public import Lean.Compiler.LCNF.ConfigOptions public import Lean.Compiler.LCNF.MonoTypes public import Lean.Compiler.LCNF.ToMono public import Lean.Compiler.LCNF.MonadScope public import Lean.Compiler.LCNF.Closure public import Lean.Compiler.LCNF.LambdaLifting public import Lean.Compiler.LCNF.ReduceArity public import Lean.Compiler.LCNF.Probing public import Lean.Compiler.LCNF.Irrelevant public import Lean.Compiler.LCNF.SplitSCC
+// Imports: public import Lean.Compiler.LCNF.AlphaEqv public import Lean.Compiler.LCNF.Basic public import Lean.Compiler.LCNF.Bind public import Lean.Compiler.LCNF.Check public import Lean.Compiler.LCNF.CompilerM public import Lean.Compiler.LCNF.CSE public import Lean.Compiler.LCNF.DependsOn public import Lean.Compiler.LCNF.ElimDead public import Lean.Compiler.LCNF.FixedParams public import Lean.Compiler.LCNF.InferType public import Lean.Compiler.LCNF.JoinPoints public import Lean.Compiler.LCNF.LCtx public import Lean.Compiler.LCNF.Level public import Lean.Compiler.LCNF.Main public import Lean.Compiler.LCNF.Passes public import Lean.Compiler.LCNF.PassManager public import Lean.Compiler.LCNF.PhaseExt public import Lean.Compiler.LCNF.PrettyPrinter public import Lean.Compiler.LCNF.PullFunDecls public import Lean.Compiler.LCNF.PullLetDecls public import Lean.Compiler.LCNF.ReduceJpArity public import Lean.Compiler.LCNF.Simp public import Lean.Compiler.LCNF.Specialize public import Lean.Compiler.LCNF.SpecInfo public import Lean.Compiler.LCNF.ToDecl public import Lean.Compiler.LCNF.ToExpr public import Lean.Compiler.LCNF.ToLCNF public import Lean.Compiler.LCNF.Types public import Lean.Compiler.LCNF.Util public import Lean.Compiler.LCNF.ConfigOptions public import Lean.Compiler.LCNF.MonoTypes public import Lean.Compiler.LCNF.ToMono public import Lean.Compiler.LCNF.MonadScope public import Lean.Compiler.LCNF.Closure public import Lean.Compiler.LCNF.LambdaLifting public import Lean.Compiler.LCNF.ReduceArity public import Lean.Compiler.LCNF.FlattenStructParams public import Lean.Compiler.LCNF.NarrowArrayIndex public import Lean.Compiler.LCNF.NarrowLoopCounters public import Lean.Compiler.LCNF.CoalesceBoundsChecks public import Lean.Compiler.LCNF.Probing public import Lean.Compiler.LCNF.Irrelevant public import Lean.Compiler.LCNF.SplitSCC
 #include <lean/lean.h>
 #if defined(__clang__)
 #pragma clang diagnostic ignored "-Wunused-parameter"
@@ -49,6 +49,10 @@ lean_object* runtime_initialize_Lean_Compiler_LCNF_MonadScope(uint8_t builtin);
 lean_object* runtime_initialize_Lean_Compiler_LCNF_Closure(uint8_t builtin);
 lean_object* runtime_initialize_Lean_Compiler_LCNF_LambdaLifting(uint8_t builtin);
 lean_object* runtime_initialize_Lean_Compiler_LCNF_ReduceArity(uint8_t builtin);
+lean_object* runtime_initialize_Lean_Compiler_LCNF_FlattenStructParams(uint8_t builtin);
+lean_object* runtime_initialize_Lean_Compiler_LCNF_NarrowArrayIndex(uint8_t builtin);
+lean_object* runtime_initialize_Lean_Compiler_LCNF_NarrowLoopCounters(uint8_t builtin);
+lean_object* runtime_initialize_Lean_Compiler_LCNF_CoalesceBoundsChecks(uint8_t builtin);
 lean_object* runtime_initialize_Lean_Compiler_LCNF_Probing(uint8_t builtin);
 lean_object* runtime_initialize_Lean_Compiler_LCNF_Irrelevant(uint8_t builtin);
 lean_object* runtime_initialize_Lean_Compiler_LCNF_SplitSCC(uint8_t builtin);
@@ -167,6 +171,18 @@ lean_dec_ref(res);
 res = runtime_initialize_Lean_Compiler_LCNF_ReduceArity(builtin);
 if (lean_io_result_is_error(res)) return res;
 lean_dec_ref(res);
+res = runtime_initialize_Lean_Compiler_LCNF_FlattenStructParams(builtin);
+if (lean_io_result_is_error(res)) return res;
+lean_dec_ref(res);
+res = runtime_initialize_Lean_Compiler_LCNF_NarrowArrayIndex(builtin);
+if (lean_io_result_is_error(res)) return res;
+lean_dec_ref(res);
+res = runtime_initialize_Lean_Compiler_LCNF_NarrowLoopCounters(builtin);
+if (lean_io_result_is_error(res)) return res;
+lean_dec_ref(res);
+res = runtime_initialize_Lean_Compiler_LCNF_CoalesceBoundsChecks(builtin);
+if (lean_io_result_is_error(res)) return res;
+lean_dec_ref(res);
 res = runtime_initialize_Lean_Compiler_LCNF_Probing(builtin);
 if (lean_io_result_is_error(res)) return res;
 lean_dec_ref(res);
@@ -221,6 +237,10 @@ lean_object* initialize_Lean_Compiler_LCNF_MonadScope(uint8_t builtin);
 lean_object* initialize_Lean_Compiler_LCNF_Closure(uint8_t builtin);
 lean_object* initialize_Lean_Compiler_LCNF_LambdaLifting(uint8_t builtin);
 lean_object* initialize_Lean_Compiler_LCNF_ReduceArity(uint8_t builtin);
+lean_object* initialize_Lean_Compiler_LCNF_FlattenStructParams(uint8_t builtin);
+lean_object* initialize_Lean_Compiler_LCNF_NarrowArrayIndex(uint8_t builtin);
+lean_object* initialize_Lean_Compiler_LCNF_NarrowLoopCounters(uint8_t builtin);
+lean_object* initialize_Lean_Compiler_LCNF_CoalesceBoundsChecks(uint8_t builtin);
 lean_object* initialize_Lean_Compiler_LCNF_Probing(uint8_t builtin);
 lean_object* initialize_Lean_Compiler_LCNF_Irrelevant(uint8_t builtin);
 lean_object* initialize_Lean_Compiler_LCNF_SplitSCC(uint8_t builtin);
@@ -335,6 +355,18 @@ res = initialize_Lean_Compiler_LCNF_LambdaLifting(builtin);
 if (lean_io_result_is_error(res)) return res;
 lean_dec_ref(res);
 res = initialize_Lean_Compiler_LCNF_ReduceArity(builtin);
+if (lean_io_result_is_error(res)) return res;
+lean_dec_ref(res);
+res = initialize_Lean_Compiler_LCNF_FlattenStructParams(builtin);
+if (lean_io_result_is_error(res)) return res;
+lean_dec_ref(res);
+res = initialize_Lean_Compiler_LCNF_NarrowArrayIndex(builtin);
+if (lean_io_result_is_error(res)) return res;
+lean_dec_ref(res);
+res = initialize_Lean_Compiler_LCNF_NarrowLoopCounters(builtin);
+if (lean_io_result_is_error(res)) return res;
+lean_dec_ref(res);
+res = initialize_Lean_Compiler_LCNF_CoalesceBoundsChecks(builtin);
 if (lean_io_result_is_error(res)) return res;
 lean_dec_ref(res);
 res = initialize_Lean_Compiler_LCNF_Probing(builtin);
