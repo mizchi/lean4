@@ -3961,12 +3961,13 @@ return v_r_1172_;
 LEAN_EXPORT uint8_t l_Std_Tactic_BVDecide_BVExpr_decEq___redArg(lean_object* v_l_1173_, lean_object* v_r_1174_){
 _start:
 {
-size_t v___x_1175_; size_t v___x_1176_; uint8_t v___x_1177_; uint64_t v___y_1179_; uint64_t v___y_1180_; uint64_t v___y_1265_; 
+size_t v___x_1175_; size_t v___x_1176_; uint8_t v___x_1177_; 
 v___x_1175_ = lean_ptr_addr(v_l_1173_);
 v___x_1176_ = lean_ptr_addr(v_r_1174_);
 v___x_1177_ = lean_usize_dec_eq(v___x_1175_, v___x_1176_);
 if (v___x_1177_ == 0)
 {
+uint64_t v___y_1179_; uint64_t v___y_1180_; uint64_t v___y_1265_; 
 switch(lean_obj_tag(v_l_1173_))
 {
 case 0:
@@ -4011,11 +4012,6 @@ v_hashCode_1277_ = lean_ctor_get_uint64(v_l_1173_, sizeof(void*)*4);
 v___y_1265_ = v_hashCode_1277_;
 goto v___jp_1264_;
 }
-}
-}
-else
-{
-return v___x_1177_;
 }
 v___jp_1178_:
 {
@@ -4473,6 +4469,11 @@ v___y_1180_ = v_hashCode_1271_;
 goto v___jp_1178_;
 }
 }
+}
+}
+else
+{
+return v___x_1177_;
 }
 }
 }
@@ -7556,12 +7557,13 @@ return v_r_2301_;
 LEAN_EXPORT uint8_t l_Std_Tactic_BVDecide_BVLogicalExpr_decEq(lean_object* v_l_2302_, lean_object* v_r_2303_){
 _start:
 {
-size_t v___x_2304_; size_t v___x_2305_; uint8_t v___x_2306_; uint64_t v___y_2308_; uint64_t v___y_2309_; uint64_t v___y_2343_; 
+size_t v___x_2304_; size_t v___x_2305_; uint8_t v___x_2306_; 
 v___x_2304_ = lean_ptr_addr(v_l_2302_);
 v___x_2305_ = lean_ptr_addr(v_r_2303_);
 v___x_2306_ = lean_usize_dec_eq(v___x_2304_, v___x_2305_);
 if (v___x_2306_ == 0)
 {
+uint64_t v___y_2308_; uint64_t v___y_2309_; uint64_t v___y_2343_; 
 switch(lean_obj_tag(v_l_2302_))
 {
 case 1:
@@ -7592,11 +7594,6 @@ v_hashCode_2351_ = lean_ctor_get_uint64(v_l_2302_, sizeof(void*)*1);
 v___y_2343_ = v_hashCode_2351_;
 goto v___jp_2342_;
 }
-}
-}
-else
-{
-return v___x_2306_;
 }
 v___jp_2307_:
 {
@@ -7812,6 +7809,11 @@ v___y_2309_ = v_hashCode_2347_;
 goto v___jp_2307_;
 }
 }
+}
+}
+else
+{
+return v___x_2306_;
 }
 }
 }

@@ -30,6 +30,8 @@ LEAN_EXPORT uint8_t l_List_any___at___00Std_Internal_Sat_CNF_Clause_eval_spec__0
 LEAN_EXPORT lean_object* l_List_any___at___00Std_Internal_Sat_CNF_Clause_eval_spec__0___boxed(lean_object*, lean_object*, lean_object*);
 LEAN_EXPORT uint8_t l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Internal_Sat_CNF_eval_spec__0___redArg(lean_object*, lean_object*, size_t, size_t);
 LEAN_EXPORT lean_object* l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Internal_Sat_CNF_eval_spec__0___redArg___boxed(lean_object*, lean_object*, lean_object*, lean_object*);
+LEAN_EXPORT uint8_t l_Std_Internal_Sat_CNF_eval___redArg___cold(lean_object*, lean_object*);
+LEAN_EXPORT lean_object* l_Std_Internal_Sat_CNF_eval___redArg___cold___boxed(lean_object*, lean_object*);
 LEAN_EXPORT uint8_t l_Std_Internal_Sat_CNF_eval___redArg(lean_object*, lean_object*);
 LEAN_EXPORT lean_object* l_Std_Internal_Sat_CNF_eval___redArg___boxed(lean_object*, lean_object*);
 LEAN_EXPORT uint8_t l_Std_Internal_Sat_CNF_eval(lean_object*, lean_object*, lean_object*);
@@ -214,7 +216,7 @@ v_r_65_ = lean_box(v_res_64_);
 return v_r_65_;
 }
 }
-LEAN_EXPORT uint8_t l_Std_Internal_Sat_CNF_eval___redArg(lean_object* v_a_66_, lean_object* v_f_67_){
+LEAN_EXPORT uint8_t l_Std_Internal_Sat_CNF_eval___redArg___cold(lean_object* v_a_66_, lean_object* v_f_67_){
 _start:
 {
 lean_object* v___x_68_; lean_object* v___x_69_; uint8_t v___x_70_; 
@@ -255,54 +257,120 @@ return v___x_75_;
 }
 }
 }
-LEAN_EXPORT lean_object* l_Std_Internal_Sat_CNF_eval___redArg___boxed(lean_object* v_a_76_, lean_object* v_f_77_){
+LEAN_EXPORT lean_object* l_Std_Internal_Sat_CNF_eval___redArg___cold___boxed(lean_object* v_a_76_, lean_object* v_f_77_){
 _start:
 {
 uint8_t v_res_78_; lean_object* v_r_79_; 
-v_res_78_ = l_Std_Internal_Sat_CNF_eval___redArg(v_a_76_, v_f_77_);
+v_res_78_ = l_Std_Internal_Sat_CNF_eval___redArg___cold(v_a_76_, v_f_77_);
 lean_dec_ref(v_f_77_);
 v_r_79_ = lean_box(v_res_78_);
 return v_r_79_;
 }
 }
-LEAN_EXPORT uint8_t l_Std_Internal_Sat_CNF_eval(lean_object* v_00_u03b1_80_, lean_object* v_a_81_, lean_object* v_f_82_){
+LEAN_EXPORT uint8_t l_Std_Internal_Sat_CNF_eval___redArg(lean_object* v_a_80_, lean_object* v_f_81_){
 _start:
 {
-uint8_t v___x_83_; 
-v___x_83_ = l_Std_Internal_Sat_CNF_eval___redArg(v_a_81_, v_f_82_);
-return v___x_83_;
+lean_object* v___x_82_; lean_object* v___x_83_; uint8_t v___x_84_; 
+v___x_82_ = lean_unsigned_to_nat(0u);
+v___x_83_ = lean_array_get_size(v_f_81_);
+v___x_84_ = lean_nat_dec_lt(v___x_82_, v___x_83_);
+if (v___x_84_ == 0)
+{
+uint8_t v___x_85_; 
+v___x_85_ = l_Std_Internal_Sat_CNF_eval___redArg___cold(v_a_80_, v_f_81_);
+return v___x_85_;
+}
+else
+{
+size_t v___x_86_; size_t v___x_87_; uint8_t v___x_88_; 
+v___x_86_ = ((size_t)0ULL);
+v___x_87_ = lean_usize_of_nat(v___x_83_);
+v___x_88_ = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Internal_Sat_CNF_eval_spec__0___redArg(v_a_80_, v_f_81_, v___x_86_, v___x_87_);
+if (v___x_88_ == 0)
+{
+return v___x_84_;
+}
+else
+{
+uint8_t v___x_89_; 
+v___x_89_ = 0;
+return v___x_89_;
 }
 }
-LEAN_EXPORT lean_object* l_Std_Internal_Sat_CNF_eval___boxed(lean_object* v_00_u03b1_84_, lean_object* v_a_85_, lean_object* v_f_86_){
+}
+}
+LEAN_EXPORT lean_object* l_Std_Internal_Sat_CNF_eval___redArg___boxed(lean_object* v_a_90_, lean_object* v_f_91_){
 _start:
 {
-uint8_t v_res_87_; lean_object* v_r_88_; 
-v_res_87_ = l_Std_Internal_Sat_CNF_eval(v_00_u03b1_84_, v_a_85_, v_f_86_);
-lean_dec_ref(v_f_86_);
-v_r_88_ = lean_box(v_res_87_);
-return v_r_88_;
+uint8_t v_res_92_; lean_object* v_r_93_; 
+v_res_92_ = l_Std_Internal_Sat_CNF_eval___redArg(v_a_90_, v_f_91_);
+lean_dec_ref(v_f_91_);
+v_r_93_ = lean_box(v_res_92_);
+return v_r_93_;
 }
 }
-LEAN_EXPORT uint8_t l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Internal_Sat_CNF_eval_spec__0(lean_object* v_00_u03b1_89_, lean_object* v_a_90_, lean_object* v_as_91_, size_t v_i_92_, size_t v_stop_93_){
+LEAN_EXPORT uint8_t l_Std_Internal_Sat_CNF_eval(lean_object* v_00_u03b1_94_, lean_object* v_a_95_, lean_object* v_f_96_){
 _start:
 {
-uint8_t v___x_94_; 
-v___x_94_ = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Internal_Sat_CNF_eval_spec__0___redArg(v_a_90_, v_as_91_, v_i_92_, v_stop_93_);
-return v___x_94_;
+lean_object* v___x_97_; lean_object* v___x_98_; uint8_t v___x_99_; 
+v___x_97_ = lean_unsigned_to_nat(0u);
+v___x_98_ = lean_array_get_size(v_f_96_);
+v___x_99_ = lean_nat_dec_lt(v___x_97_, v___x_98_);
+if (v___x_99_ == 0)
+{
+uint8_t v___x_100_; 
+v___x_100_ = l_Std_Internal_Sat_CNF_eval___redArg___cold(v_a_95_, v_f_96_);
+return v___x_100_;
+}
+else
+{
+size_t v___x_101_; size_t v___x_102_; uint8_t v___x_103_; 
+v___x_101_ = ((size_t)0ULL);
+v___x_102_ = lean_usize_of_nat(v___x_98_);
+v___x_103_ = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Internal_Sat_CNF_eval_spec__0___redArg(v_a_95_, v_f_96_, v___x_101_, v___x_102_);
+if (v___x_103_ == 0)
+{
+return v___x_99_;
+}
+else
+{
+uint8_t v___x_104_; 
+v___x_104_ = 0;
+return v___x_104_;
 }
 }
-LEAN_EXPORT lean_object* l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Internal_Sat_CNF_eval_spec__0___boxed(lean_object* v_00_u03b1_95_, lean_object* v_a_96_, lean_object* v_as_97_, lean_object* v_i_98_, lean_object* v_stop_99_){
+}
+}
+LEAN_EXPORT lean_object* l_Std_Internal_Sat_CNF_eval___boxed(lean_object* v_00_u03b1_105_, lean_object* v_a_106_, lean_object* v_f_107_){
 _start:
 {
-size_t v_i_boxed_100_; size_t v_stop_boxed_101_; uint8_t v_res_102_; lean_object* v_r_103_; 
-v_i_boxed_100_ = lean_unbox_usize(v_i_98_);
-lean_dec(v_i_98_);
-v_stop_boxed_101_ = lean_unbox_usize(v_stop_99_);
-lean_dec(v_stop_99_);
-v_res_102_ = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Internal_Sat_CNF_eval_spec__0(v_00_u03b1_95_, v_a_96_, v_as_97_, v_i_boxed_100_, v_stop_boxed_101_);
-lean_dec_ref(v_as_97_);
-v_r_103_ = lean_box(v_res_102_);
-return v_r_103_;
+uint8_t v_res_108_; lean_object* v_r_109_; 
+v_res_108_ = l_Std_Internal_Sat_CNF_eval(v_00_u03b1_105_, v_a_106_, v_f_107_);
+lean_dec_ref(v_f_107_);
+v_r_109_ = lean_box(v_res_108_);
+return v_r_109_;
+}
+}
+LEAN_EXPORT uint8_t l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Internal_Sat_CNF_eval_spec__0(lean_object* v_00_u03b1_110_, lean_object* v_a_111_, lean_object* v_as_112_, size_t v_i_113_, size_t v_stop_114_){
+_start:
+{
+uint8_t v___x_115_; 
+v___x_115_ = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Internal_Sat_CNF_eval_spec__0___redArg(v_a_111_, v_as_112_, v_i_113_, v_stop_114_);
+return v___x_115_;
+}
+}
+LEAN_EXPORT lean_object* l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Internal_Sat_CNF_eval_spec__0___boxed(lean_object* v_00_u03b1_116_, lean_object* v_a_117_, lean_object* v_as_118_, lean_object* v_i_119_, lean_object* v_stop_120_){
+_start:
+{
+size_t v_i_boxed_121_; size_t v_stop_boxed_122_; uint8_t v_res_123_; lean_object* v_r_124_; 
+v_i_boxed_121_ = lean_unbox_usize(v_i_119_);
+lean_dec(v_i_119_);
+v_stop_boxed_122_ = lean_unbox_usize(v_stop_120_);
+lean_dec(v_stop_120_);
+v_res_123_ = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Internal_Sat_CNF_eval_spec__0(v_00_u03b1_116_, v_a_117_, v_as_118_, v_i_boxed_121_, v_stop_boxed_122_);
+lean_dec_ref(v_as_118_);
+v_r_124_ = lean_box(v_res_123_);
+return v_r_124_;
 }
 }
 lean_object* runtime_initialize_Std_Internal_Sat_CNF_Basic(uint8_t builtin);

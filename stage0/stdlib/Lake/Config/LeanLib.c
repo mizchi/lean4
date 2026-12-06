@@ -475,63 +475,63 @@ return v_r_129_;
 LEAN_EXPORT lean_object* l_Lake_LeanLib_libName(lean_object* v_self_131_){
 _start:
 {
-lean_object* v___y_133_; lean_object* v_config_137_; lean_object* v_pkg_138_; lean_object* v_name_139_; lean_object* v_libName_140_; uint8_t v_libPrefixOnWindows_141_; lean_object* v___y_143_; lean_object* v___x_146_; lean_object* v___x_147_; uint8_t v___x_148_; 
-v_config_137_ = lean_ctor_get(v_self_131_, 2);
-lean_inc(v_config_137_);
-v_pkg_138_ = lean_ctor_get(v_self_131_, 0);
-lean_inc_ref(v_pkg_138_);
-v_name_139_ = lean_ctor_get(v_self_131_, 1);
-lean_inc(v_name_139_);
+lean_object* v_config_132_; lean_object* v_pkg_133_; lean_object* v_name_134_; lean_object* v_libName_135_; uint8_t v_libPrefixOnWindows_136_; lean_object* v___y_138_; lean_object* v___y_143_; lean_object* v___x_146_; lean_object* v___x_147_; uint8_t v___x_148_; 
+v_config_132_ = lean_ctor_get(v_self_131_, 2);
+lean_inc(v_config_132_);
+v_pkg_133_ = lean_ctor_get(v_self_131_, 0);
+lean_inc_ref(v_pkg_133_);
+v_name_134_ = lean_ctor_get(v_self_131_, 1);
+lean_inc(v_name_134_);
 lean_dec_ref(v_self_131_);
-v_libName_140_ = lean_ctor_get(v_config_137_, 4);
-lean_inc_ref(v_libName_140_);
-v_libPrefixOnWindows_141_ = lean_ctor_get_uint8(v_config_137_, sizeof(void*)*9);
-lean_dec(v_config_137_);
-v___x_146_ = lean_string_utf8_byte_size(v_libName_140_);
+v_libName_135_ = lean_ctor_get(v_config_132_, 4);
+lean_inc_ref(v_libName_135_);
+v_libPrefixOnWindows_136_ = lean_ctor_get_uint8(v_config_132_, sizeof(void*)*9);
+lean_dec(v_config_132_);
+v___x_146_ = lean_string_utf8_byte_size(v_libName_135_);
 v___x_147_ = lean_unsigned_to_nat(0u);
 v___x_148_ = lean_nat_dec_eq(v___x_146_, v___x_147_);
 if (v___x_148_ == 0)
 {
-lean_dec(v_name_139_);
-v___y_143_ = v_libName_140_;
+lean_dec(v_name_134_);
+v___y_143_ = v_libName_135_;
 goto v___jp_142_;
 }
 else
 {
 lean_object* v___x_149_; lean_object* v___x_150_; 
-lean_dec_ref(v_libName_140_);
-lean_inc_ref(v_pkg_138_);
-v___x_149_ = l_Lake_Package_id_x3f(v_pkg_138_);
-v___x_150_ = l_Lean_mkModuleInitializationStem(v_name_139_, v___x_149_);
+lean_dec_ref(v_libName_135_);
+lean_inc_ref(v_pkg_133_);
+v___x_149_ = l_Lake_Package_id_x3f(v_pkg_133_);
+v___x_150_ = l_Lean_mkModuleInitializationStem(v_name_134_, v___x_149_);
 lean_dec(v___x_149_);
 v___y_143_ = v___x_150_;
 goto v___jp_142_;
 }
-v___jp_132_:
+v___jp_137_:
 {
-uint8_t v___x_134_; 
-v___x_134_ = l_System_Platform_isWindows;
-if (v___x_134_ == 0)
+uint8_t v___x_139_; 
+v___x_139_ = l_System_Platform_isWindows;
+if (v___x_139_ == 0)
 {
-return v___y_133_;
+return v___y_138_;
 }
 else
 {
-lean_object* v___x_135_; lean_object* v___x_136_; 
-v___x_135_ = ((lean_object*)(l_Lake_LeanLib_libName___closed__0));
-v___x_136_ = lean_string_append(v___x_135_, v___y_133_);
-lean_dec_ref(v___y_133_);
-return v___x_136_;
+lean_object* v___x_140_; lean_object* v___x_141_; 
+v___x_140_ = ((lean_object*)(l_Lake_LeanLib_libName___closed__0));
+v___x_141_ = lean_string_append(v___x_140_, v___y_138_);
+lean_dec_ref(v___y_138_);
+return v___x_141_;
 }
 }
 v___jp_142_:
 {
-if (v_libPrefixOnWindows_141_ == 0)
+if (v_libPrefixOnWindows_136_ == 0)
 {
 lean_object* v_config_144_; uint8_t v_libPrefixOnWindows_145_; 
-v_config_144_ = lean_ctor_get(v_pkg_138_, 6);
+v_config_144_ = lean_ctor_get(v_pkg_133_, 6);
 lean_inc_ref(v_config_144_);
-lean_dec_ref(v_pkg_138_);
+lean_dec_ref(v_pkg_133_);
 v_libPrefixOnWindows_145_ = lean_ctor_get_uint8(v_config_144_, sizeof(void*)*29 + 4);
 lean_dec_ref(v_config_144_);
 if (v_libPrefixOnWindows_145_ == 0)
@@ -540,15 +540,15 @@ return v___y_143_;
 }
 else
 {
-v___y_133_ = v___y_143_;
-goto v___jp_132_;
+v___y_138_ = v___y_143_;
+goto v___jp_137_;
 }
 }
 else
 {
-lean_dec_ref(v_pkg_138_);
-v___y_133_ = v___y_143_;
-goto v___jp_132_;
+lean_dec_ref(v_pkg_133_);
+v___y_138_ = v___y_143_;
+goto v___jp_137_;
 }
 }
 }

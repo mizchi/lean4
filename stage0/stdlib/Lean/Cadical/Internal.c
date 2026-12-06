@@ -54,18 +54,18 @@ static const lean_string_object l_Lean_Cadical_Internal_instReprStatus_repr___cl
 static const lean_object* l_Lean_Cadical_Internal_instReprStatus_repr___closed__0 = (const lean_object*)&l_Lean_Cadical_Internal_instReprStatus_repr___closed__0_value;
 static const lean_ctor_object l_Lean_Cadical_Internal_instReprStatus_repr___closed__1_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Lean_Cadical_Internal_instReprStatus_repr___closed__0_value)}};
 static const lean_object* l_Lean_Cadical_Internal_instReprStatus_repr___closed__1 = (const lean_object*)&l_Lean_Cadical_Internal_instReprStatus_repr___closed__1_value;
-static const lean_string_object l_Lean_Cadical_Internal_instReprStatus_repr___closed__2_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 43, .m_capacity = 43, .m_length = 42, .m_data = "Lean.Cadical.Internal.Status.unsatisfiable"};
-static const lean_object* l_Lean_Cadical_Internal_instReprStatus_repr___closed__2 = (const lean_object*)&l_Lean_Cadical_Internal_instReprStatus_repr___closed__2_value;
-static const lean_ctor_object l_Lean_Cadical_Internal_instReprStatus_repr___closed__3_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Lean_Cadical_Internal_instReprStatus_repr___closed__2_value)}};
-static const lean_object* l_Lean_Cadical_Internal_instReprStatus_repr___closed__3 = (const lean_object*)&l_Lean_Cadical_Internal_instReprStatus_repr___closed__3_value;
-static const lean_string_object l_Lean_Cadical_Internal_instReprStatus_repr___closed__4_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 37, .m_capacity = 37, .m_length = 36, .m_data = "Lean.Cadical.Internal.Status.unknown"};
+static lean_once_cell_t l_Lean_Cadical_Internal_instReprStatus_repr___closed__2_once = LEAN_ONCE_CELL_INITIALIZER;
+static lean_object* l_Lean_Cadical_Internal_instReprStatus_repr___closed__2;
+static lean_once_cell_t l_Lean_Cadical_Internal_instReprStatus_repr___closed__3_once = LEAN_ONCE_CELL_INITIALIZER;
+static lean_object* l_Lean_Cadical_Internal_instReprStatus_repr___closed__3;
+static const lean_string_object l_Lean_Cadical_Internal_instReprStatus_repr___closed__4_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 43, .m_capacity = 43, .m_length = 42, .m_data = "Lean.Cadical.Internal.Status.unsatisfiable"};
 static const lean_object* l_Lean_Cadical_Internal_instReprStatus_repr___closed__4 = (const lean_object*)&l_Lean_Cadical_Internal_instReprStatus_repr___closed__4_value;
 static const lean_ctor_object l_Lean_Cadical_Internal_instReprStatus_repr___closed__5_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Lean_Cadical_Internal_instReprStatus_repr___closed__4_value)}};
 static const lean_object* l_Lean_Cadical_Internal_instReprStatus_repr___closed__5 = (const lean_object*)&l_Lean_Cadical_Internal_instReprStatus_repr___closed__5_value;
-static lean_once_cell_t l_Lean_Cadical_Internal_instReprStatus_repr___closed__6_once = LEAN_ONCE_CELL_INITIALIZER;
-static lean_object* l_Lean_Cadical_Internal_instReprStatus_repr___closed__6;
-static lean_once_cell_t l_Lean_Cadical_Internal_instReprStatus_repr___closed__7_once = LEAN_ONCE_CELL_INITIALIZER;
-static lean_object* l_Lean_Cadical_Internal_instReprStatus_repr___closed__7;
+static const lean_string_object l_Lean_Cadical_Internal_instReprStatus_repr___closed__6_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 37, .m_capacity = 37, .m_length = 36, .m_data = "Lean.Cadical.Internal.Status.unknown"};
+static const lean_object* l_Lean_Cadical_Internal_instReprStatus_repr___closed__6 = (const lean_object*)&l_Lean_Cadical_Internal_instReprStatus_repr___closed__6_value;
+static const lean_ctor_object l_Lean_Cadical_Internal_instReprStatus_repr___closed__7_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Lean_Cadical_Internal_instReprStatus_repr___closed__6_value)}};
+static const lean_object* l_Lean_Cadical_Internal_instReprStatus_repr___closed__7 = (const lean_object*)&l_Lean_Cadical_Internal_instReprStatus_repr___closed__7_value;
 LEAN_EXPORT lean_object* l_Lean_Cadical_Internal_instReprStatus_repr(uint8_t, lean_object*);
 LEAN_EXPORT lean_object* l_Lean_Cadical_Internal_instReprStatus_repr___boxed(lean_object*, lean_object*);
 static const lean_closure_object l_Lean_Cadical_Internal_instReprStatus___closed__0_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_closure_object) + sizeof(void*)*0, .m_other = 0, .m_tag = 245}, .m_fun = (void*)l_Lean_Cadical_Internal_instReprStatus_repr___boxed, .m_arity = 2, .m_num_fixed = 0, .m_objs = {} };
@@ -457,90 +457,47 @@ v_r_95_ = lean_box_uint64(v_res_94_);
 return v_r_95_;
 }
 }
-static lean_object* _init_l_Lean_Cadical_Internal_instReprStatus_repr___closed__6(void){
+static lean_object* _init_l_Lean_Cadical_Internal_instReprStatus_repr___closed__2(void){
 _start:
 {
-lean_object* v___x_107_; lean_object* v___x_108_; 
-v___x_107_ = lean_unsigned_to_nat(2u);
-v___x_108_ = lean_nat_to_int(v___x_107_);
-return v___x_108_;
+lean_object* v___x_101_; lean_object* v___x_102_; 
+v___x_101_ = lean_unsigned_to_nat(2u);
+v___x_102_ = lean_nat_to_int(v___x_101_);
+return v___x_102_;
 }
 }
-static lean_object* _init_l_Lean_Cadical_Internal_instReprStatus_repr___closed__7(void){
+static lean_object* _init_l_Lean_Cadical_Internal_instReprStatus_repr___closed__3(void){
 _start:
 {
-lean_object* v___x_109_; lean_object* v___x_110_; 
-v___x_109_ = lean_unsigned_to_nat(1u);
-v___x_110_ = lean_nat_to_int(v___x_109_);
-return v___x_110_;
+lean_object* v___x_103_; lean_object* v___x_104_; 
+v___x_103_ = lean_unsigned_to_nat(1u);
+v___x_104_ = lean_nat_to_int(v___x_103_);
+return v___x_104_;
 }
 }
 LEAN_EXPORT lean_object* l_Lean_Cadical_Internal_instReprStatus_repr(uint8_t v_x_111_, lean_object* v_prec_112_){
 _start:
 {
-lean_object* v___y_114_; lean_object* v___y_121_; lean_object* v___y_128_; 
 switch(v_x_111_)
 {
 case 0:
 {
-lean_object* v___x_134_; uint8_t v___x_135_; 
-v___x_134_ = lean_unsigned_to_nat(1024u);
-v___x_135_ = lean_nat_dec_le(v___x_134_, v_prec_112_);
-if (v___x_135_ == 0)
+lean_object* v___y_114_; lean_object* v___x_120_; uint8_t v___x_121_; 
+v___x_120_ = lean_unsigned_to_nat(1024u);
+v___x_121_ = lean_nat_dec_le(v___x_120_, v_prec_112_);
+if (v___x_121_ == 0)
 {
-lean_object* v___x_136_; 
-v___x_136_ = lean_obj_once(&l_Lean_Cadical_Internal_instReprStatus_repr___closed__6, &l_Lean_Cadical_Internal_instReprStatus_repr___closed__6_once, _init_l_Lean_Cadical_Internal_instReprStatus_repr___closed__6);
-v___y_114_ = v___x_136_;
+lean_object* v___x_122_; 
+v___x_122_ = lean_obj_once(&l_Lean_Cadical_Internal_instReprStatus_repr___closed__2, &l_Lean_Cadical_Internal_instReprStatus_repr___closed__2_once, _init_l_Lean_Cadical_Internal_instReprStatus_repr___closed__2);
+v___y_114_ = v___x_122_;
 goto v___jp_113_;
 }
 else
 {
-lean_object* v___x_137_; 
-v___x_137_ = lean_obj_once(&l_Lean_Cadical_Internal_instReprStatus_repr___closed__7, &l_Lean_Cadical_Internal_instReprStatus_repr___closed__7_once, _init_l_Lean_Cadical_Internal_instReprStatus_repr___closed__7);
-v___y_114_ = v___x_137_;
+lean_object* v___x_123_; 
+v___x_123_ = lean_obj_once(&l_Lean_Cadical_Internal_instReprStatus_repr___closed__3, &l_Lean_Cadical_Internal_instReprStatus_repr___closed__3_once, _init_l_Lean_Cadical_Internal_instReprStatus_repr___closed__3);
+v___y_114_ = v___x_123_;
 goto v___jp_113_;
-}
-}
-case 1:
-{
-lean_object* v___x_138_; uint8_t v___x_139_; 
-v___x_138_ = lean_unsigned_to_nat(1024u);
-v___x_139_ = lean_nat_dec_le(v___x_138_, v_prec_112_);
-if (v___x_139_ == 0)
-{
-lean_object* v___x_140_; 
-v___x_140_ = lean_obj_once(&l_Lean_Cadical_Internal_instReprStatus_repr___closed__6, &l_Lean_Cadical_Internal_instReprStatus_repr___closed__6_once, _init_l_Lean_Cadical_Internal_instReprStatus_repr___closed__6);
-v___y_121_ = v___x_140_;
-goto v___jp_120_;
-}
-else
-{
-lean_object* v___x_141_; 
-v___x_141_ = lean_obj_once(&l_Lean_Cadical_Internal_instReprStatus_repr___closed__7, &l_Lean_Cadical_Internal_instReprStatus_repr___closed__7_once, _init_l_Lean_Cadical_Internal_instReprStatus_repr___closed__7);
-v___y_121_ = v___x_141_;
-goto v___jp_120_;
-}
-}
-default: 
-{
-lean_object* v___x_142_; uint8_t v___x_143_; 
-v___x_142_ = lean_unsigned_to_nat(1024u);
-v___x_143_ = lean_nat_dec_le(v___x_142_, v_prec_112_);
-if (v___x_143_ == 0)
-{
-lean_object* v___x_144_; 
-v___x_144_ = lean_obj_once(&l_Lean_Cadical_Internal_instReprStatus_repr___closed__6, &l_Lean_Cadical_Internal_instReprStatus_repr___closed__6_once, _init_l_Lean_Cadical_Internal_instReprStatus_repr___closed__6);
-v___y_128_ = v___x_144_;
-goto v___jp_127_;
-}
-else
-{
-lean_object* v___x_145_; 
-v___x_145_ = lean_obj_once(&l_Lean_Cadical_Internal_instReprStatus_repr___closed__7, &l_Lean_Cadical_Internal_instReprStatus_repr___closed__7_once, _init_l_Lean_Cadical_Internal_instReprStatus_repr___closed__7);
-v___y_128_ = v___x_145_;
-goto v___jp_127_;
-}
-}
 }
 v___jp_113_:
 {
@@ -557,35 +514,77 @@ lean_ctor_set_uint8(v___x_118_, sizeof(void*)*1, v___x_117_);
 v___x_119_ = l_Repr_addAppParen(v___x_118_, v_prec_112_);
 return v___x_119_;
 }
-v___jp_120_:
-{
-lean_object* v___x_122_; lean_object* v___x_123_; uint8_t v___x_124_; lean_object* v___x_125_; lean_object* v___x_126_; 
-v___x_122_ = ((lean_object*)(l_Lean_Cadical_Internal_instReprStatus_repr___closed__3));
-lean_inc(v___y_121_);
-v___x_123_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_123_, 0, v___y_121_);
-lean_ctor_set(v___x_123_, 1, v___x_122_);
-v___x_124_ = 0;
-v___x_125_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_125_, 0, v___x_123_);
-lean_ctor_set_uint8(v___x_125_, sizeof(void*)*1, v___x_124_);
-v___x_126_ = l_Repr_addAppParen(v___x_125_, v_prec_112_);
-return v___x_126_;
 }
-v___jp_127_:
+case 1:
 {
-lean_object* v___x_129_; lean_object* v___x_130_; uint8_t v___x_131_; lean_object* v___x_132_; lean_object* v___x_133_; 
-v___x_129_ = ((lean_object*)(l_Lean_Cadical_Internal_instReprStatus_repr___closed__5));
-lean_inc(v___y_128_);
-v___x_130_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_130_, 0, v___y_128_);
-lean_ctor_set(v___x_130_, 1, v___x_129_);
-v___x_131_ = 0;
-v___x_132_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_132_, 0, v___x_130_);
-lean_ctor_set_uint8(v___x_132_, sizeof(void*)*1, v___x_131_);
-v___x_133_ = l_Repr_addAppParen(v___x_132_, v_prec_112_);
-return v___x_133_;
+lean_object* v___y_125_; lean_object* v___x_131_; uint8_t v___x_132_; 
+v___x_131_ = lean_unsigned_to_nat(1024u);
+v___x_132_ = lean_nat_dec_le(v___x_131_, v_prec_112_);
+if (v___x_132_ == 0)
+{
+lean_object* v___x_133_; 
+v___x_133_ = lean_obj_once(&l_Lean_Cadical_Internal_instReprStatus_repr___closed__2, &l_Lean_Cadical_Internal_instReprStatus_repr___closed__2_once, _init_l_Lean_Cadical_Internal_instReprStatus_repr___closed__2);
+v___y_125_ = v___x_133_;
+goto v___jp_124_;
+}
+else
+{
+lean_object* v___x_134_; 
+v___x_134_ = lean_obj_once(&l_Lean_Cadical_Internal_instReprStatus_repr___closed__3, &l_Lean_Cadical_Internal_instReprStatus_repr___closed__3_once, _init_l_Lean_Cadical_Internal_instReprStatus_repr___closed__3);
+v___y_125_ = v___x_134_;
+goto v___jp_124_;
+}
+v___jp_124_:
+{
+lean_object* v___x_126_; lean_object* v___x_127_; uint8_t v___x_128_; lean_object* v___x_129_; lean_object* v___x_130_; 
+v___x_126_ = ((lean_object*)(l_Lean_Cadical_Internal_instReprStatus_repr___closed__5));
+lean_inc(v___y_125_);
+v___x_127_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_127_, 0, v___y_125_);
+lean_ctor_set(v___x_127_, 1, v___x_126_);
+v___x_128_ = 0;
+v___x_129_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_129_, 0, v___x_127_);
+lean_ctor_set_uint8(v___x_129_, sizeof(void*)*1, v___x_128_);
+v___x_130_ = l_Repr_addAppParen(v___x_129_, v_prec_112_);
+return v___x_130_;
+}
+}
+default: 
+{
+lean_object* v___y_136_; lean_object* v___x_142_; uint8_t v___x_143_; 
+v___x_142_ = lean_unsigned_to_nat(1024u);
+v___x_143_ = lean_nat_dec_le(v___x_142_, v_prec_112_);
+if (v___x_143_ == 0)
+{
+lean_object* v___x_144_; 
+v___x_144_ = lean_obj_once(&l_Lean_Cadical_Internal_instReprStatus_repr___closed__2, &l_Lean_Cadical_Internal_instReprStatus_repr___closed__2_once, _init_l_Lean_Cadical_Internal_instReprStatus_repr___closed__2);
+v___y_136_ = v___x_144_;
+goto v___jp_135_;
+}
+else
+{
+lean_object* v___x_145_; 
+v___x_145_ = lean_obj_once(&l_Lean_Cadical_Internal_instReprStatus_repr___closed__3, &l_Lean_Cadical_Internal_instReprStatus_repr___closed__3_once, _init_l_Lean_Cadical_Internal_instReprStatus_repr___closed__3);
+v___y_136_ = v___x_145_;
+goto v___jp_135_;
+}
+v___jp_135_:
+{
+lean_object* v___x_137_; lean_object* v___x_138_; uint8_t v___x_139_; lean_object* v___x_140_; lean_object* v___x_141_; 
+v___x_137_ = ((lean_object*)(l_Lean_Cadical_Internal_instReprStatus_repr___closed__7));
+lean_inc(v___y_136_);
+v___x_138_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_138_, 0, v___y_136_);
+lean_ctor_set(v___x_138_, 1, v___x_137_);
+v___x_139_ = 0;
+v___x_140_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_140_, 0, v___x_138_);
+lean_ctor_set_uint8(v___x_140_, sizeof(void*)*1, v___x_139_);
+v___x_141_ = l_Repr_addAppParen(v___x_140_, v_prec_112_);
+return v___x_141_;
+}
+}
 }
 }
 }

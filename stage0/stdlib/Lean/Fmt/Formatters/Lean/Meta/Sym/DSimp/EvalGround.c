@@ -192,6 +192,7 @@ lean_ctor_set_uint8(v___x_50_, 1, v___x_49_);
 lean_ctor_set_uint8(v___x_50_, 2, v___x_49_);
 lean_ctor_set_uint8(v___x_50_, 3, v___x_49_);
 v___x_51_ = l_Lean_Fmt_Layouts_pseudoApplication(v___x_48_, v___x_50_);
+lean_dec_ref_known(v___x_50_, 0);
 if (v_isShared_43_ == 0)
 {
 lean_ctor_set(v___x_42_, 0, v___x_51_);
@@ -365,6 +366,7 @@ lean_ctor_set_uint8(v___x_116_, 1, v___x_115_);
 lean_ctor_set_uint8(v___x_116_, 2, v___x_115_);
 lean_ctor_set_uint8(v___x_116_, 3, v___x_115_);
 v___x_117_ = l_Lean_Fmt_Layouts_pseudoApplication(v___x_114_, v___x_116_);
+lean_dec_ref_known(v___x_116_, 0);
 if (v_isShared_109_ == 0)
 {
 lean_ctor_set(v___x_108_, 0, v___x_117_);
@@ -538,6 +540,7 @@ lean_ctor_set_uint8(v___x_181_, 1, v___x_180_);
 lean_ctor_set_uint8(v___x_181_, 2, v___x_180_);
 lean_ctor_set_uint8(v___x_181_, 3, v___x_180_);
 v___x_182_ = l_Lean_Fmt_Layouts_pseudoApplication(v___x_179_, v___x_181_);
+lean_dec_ref_known(v___x_181_, 0);
 if (v_isShared_174_ == 0)
 {
 lean_ctor_set(v___x_173_, 0, v___x_182_);

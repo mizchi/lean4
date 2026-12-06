@@ -69,34 +69,34 @@ static const lean_string_object l_Std_Time_instReprWeekday_repr___closed__0_valu
 static const lean_object* l_Std_Time_instReprWeekday_repr___closed__0 = (const lean_object*)&l_Std_Time_instReprWeekday_repr___closed__0_value;
 static const lean_ctor_object l_Std_Time_instReprWeekday_repr___closed__1_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Time_instReprWeekday_repr___closed__0_value)}};
 static const lean_object* l_Std_Time_instReprWeekday_repr___closed__1 = (const lean_object*)&l_Std_Time_instReprWeekday_repr___closed__1_value;
-static const lean_string_object l_Std_Time_instReprWeekday_repr___closed__2_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 25, .m_capacity = 25, .m_length = 24, .m_data = "Std.Time.Weekday.tuesday"};
-static const lean_object* l_Std_Time_instReprWeekday_repr___closed__2 = (const lean_object*)&l_Std_Time_instReprWeekday_repr___closed__2_value;
-static const lean_ctor_object l_Std_Time_instReprWeekday_repr___closed__3_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Time_instReprWeekday_repr___closed__2_value)}};
-static const lean_object* l_Std_Time_instReprWeekday_repr___closed__3 = (const lean_object*)&l_Std_Time_instReprWeekday_repr___closed__3_value;
-static const lean_string_object l_Std_Time_instReprWeekday_repr___closed__4_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 27, .m_capacity = 27, .m_length = 26, .m_data = "Std.Time.Weekday.wednesday"};
+static lean_once_cell_t l_Std_Time_instReprWeekday_repr___closed__2_once = LEAN_ONCE_CELL_INITIALIZER;
+static lean_object* l_Std_Time_instReprWeekday_repr___closed__2;
+static lean_once_cell_t l_Std_Time_instReprWeekday_repr___closed__3_once = LEAN_ONCE_CELL_INITIALIZER;
+static lean_object* l_Std_Time_instReprWeekday_repr___closed__3;
+static const lean_string_object l_Std_Time_instReprWeekday_repr___closed__4_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 25, .m_capacity = 25, .m_length = 24, .m_data = "Std.Time.Weekday.tuesday"};
 static const lean_object* l_Std_Time_instReprWeekday_repr___closed__4 = (const lean_object*)&l_Std_Time_instReprWeekday_repr___closed__4_value;
 static const lean_ctor_object l_Std_Time_instReprWeekday_repr___closed__5_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Time_instReprWeekday_repr___closed__4_value)}};
 static const lean_object* l_Std_Time_instReprWeekday_repr___closed__5 = (const lean_object*)&l_Std_Time_instReprWeekday_repr___closed__5_value;
-static const lean_string_object l_Std_Time_instReprWeekday_repr___closed__6_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 26, .m_capacity = 26, .m_length = 25, .m_data = "Std.Time.Weekday.thursday"};
+static const lean_string_object l_Std_Time_instReprWeekday_repr___closed__6_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 27, .m_capacity = 27, .m_length = 26, .m_data = "Std.Time.Weekday.wednesday"};
 static const lean_object* l_Std_Time_instReprWeekday_repr___closed__6 = (const lean_object*)&l_Std_Time_instReprWeekday_repr___closed__6_value;
 static const lean_ctor_object l_Std_Time_instReprWeekday_repr___closed__7_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Time_instReprWeekday_repr___closed__6_value)}};
 static const lean_object* l_Std_Time_instReprWeekday_repr___closed__7 = (const lean_object*)&l_Std_Time_instReprWeekday_repr___closed__7_value;
-static const lean_string_object l_Std_Time_instReprWeekday_repr___closed__8_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 24, .m_capacity = 24, .m_length = 23, .m_data = "Std.Time.Weekday.friday"};
+static const lean_string_object l_Std_Time_instReprWeekday_repr___closed__8_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 26, .m_capacity = 26, .m_length = 25, .m_data = "Std.Time.Weekday.thursday"};
 static const lean_object* l_Std_Time_instReprWeekday_repr___closed__8 = (const lean_object*)&l_Std_Time_instReprWeekday_repr___closed__8_value;
 static const lean_ctor_object l_Std_Time_instReprWeekday_repr___closed__9_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Time_instReprWeekday_repr___closed__8_value)}};
 static const lean_object* l_Std_Time_instReprWeekday_repr___closed__9 = (const lean_object*)&l_Std_Time_instReprWeekday_repr___closed__9_value;
-static const lean_string_object l_Std_Time_instReprWeekday_repr___closed__10_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 26, .m_capacity = 26, .m_length = 25, .m_data = "Std.Time.Weekday.saturday"};
+static const lean_string_object l_Std_Time_instReprWeekday_repr___closed__10_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 24, .m_capacity = 24, .m_length = 23, .m_data = "Std.Time.Weekday.friday"};
 static const lean_object* l_Std_Time_instReprWeekday_repr___closed__10 = (const lean_object*)&l_Std_Time_instReprWeekday_repr___closed__10_value;
 static const lean_ctor_object l_Std_Time_instReprWeekday_repr___closed__11_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Time_instReprWeekday_repr___closed__10_value)}};
 static const lean_object* l_Std_Time_instReprWeekday_repr___closed__11 = (const lean_object*)&l_Std_Time_instReprWeekday_repr___closed__11_value;
-static const lean_string_object l_Std_Time_instReprWeekday_repr___closed__12_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 24, .m_capacity = 24, .m_length = 23, .m_data = "Std.Time.Weekday.sunday"};
+static const lean_string_object l_Std_Time_instReprWeekday_repr___closed__12_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 26, .m_capacity = 26, .m_length = 25, .m_data = "Std.Time.Weekday.saturday"};
 static const lean_object* l_Std_Time_instReprWeekday_repr___closed__12 = (const lean_object*)&l_Std_Time_instReprWeekday_repr___closed__12_value;
 static const lean_ctor_object l_Std_Time_instReprWeekday_repr___closed__13_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Time_instReprWeekday_repr___closed__12_value)}};
 static const lean_object* l_Std_Time_instReprWeekday_repr___closed__13 = (const lean_object*)&l_Std_Time_instReprWeekday_repr___closed__13_value;
-static lean_once_cell_t l_Std_Time_instReprWeekday_repr___closed__14_once = LEAN_ONCE_CELL_INITIALIZER;
-static lean_object* l_Std_Time_instReprWeekday_repr___closed__14;
-static lean_once_cell_t l_Std_Time_instReprWeekday_repr___closed__15_once = LEAN_ONCE_CELL_INITIALIZER;
-static lean_object* l_Std_Time_instReprWeekday_repr___closed__15;
+static const lean_string_object l_Std_Time_instReprWeekday_repr___closed__14_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 24, .m_capacity = 24, .m_length = 23, .m_data = "Std.Time.Weekday.sunday"};
+static const lean_object* l_Std_Time_instReprWeekday_repr___closed__14 = (const lean_object*)&l_Std_Time_instReprWeekday_repr___closed__14_value;
+static const lean_ctor_object l_Std_Time_instReprWeekday_repr___closed__15_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Time_instReprWeekday_repr___closed__14_value)}};
+static const lean_object* l_Std_Time_instReprWeekday_repr___closed__15 = (const lean_object*)&l_Std_Time_instReprWeekday_repr___closed__15_value;
 LEAN_EXPORT lean_object* l_Std_Time_instReprWeekday_repr(uint8_t, lean_object*);
 LEAN_EXPORT lean_object* l_Std_Time_instReprWeekday_repr___boxed(lean_object*, lean_object*);
 static const lean_closure_object l_Std_Time_instReprWeekday___closed__0_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_closure_object) + sizeof(void*)*0, .m_other = 0, .m_tag = 245}, .m_fun = (void*)l_Std_Time_instReprWeekday_repr___boxed, .m_arity = 2, .m_num_fixed = 0, .m_objs = {} };
@@ -571,170 +571,47 @@ lean_dec(v_sunday_110_);
 return v_res_112_;
 }
 }
-static lean_object* _init_l_Std_Time_instReprWeekday_repr___closed__14(void){
+static lean_object* _init_l_Std_Time_instReprWeekday_repr___closed__2(void){
 _start:
 {
-lean_object* v___x_134_; lean_object* v___x_135_; 
-v___x_134_ = lean_unsigned_to_nat(2u);
-v___x_135_ = lean_nat_to_int(v___x_134_);
-return v___x_135_;
+lean_object* v___x_116_; lean_object* v___x_117_; 
+v___x_116_ = lean_unsigned_to_nat(2u);
+v___x_117_ = lean_nat_to_int(v___x_116_);
+return v___x_117_;
 }
 }
-static lean_object* _init_l_Std_Time_instReprWeekday_repr___closed__15(void){
+static lean_object* _init_l_Std_Time_instReprWeekday_repr___closed__3(void){
 _start:
 {
-lean_object* v___x_136_; lean_object* v___x_137_; 
-v___x_136_ = lean_unsigned_to_nat(1u);
-v___x_137_ = lean_nat_to_int(v___x_136_);
-return v___x_137_;
+lean_object* v___x_118_; lean_object* v___x_119_; 
+v___x_118_ = lean_unsigned_to_nat(1u);
+v___x_119_ = lean_nat_to_int(v___x_118_);
+return v___x_119_;
 }
 }
 LEAN_EXPORT lean_object* l_Std_Time_instReprWeekday_repr(uint8_t v_x_138_, lean_object* v_prec_139_){
 _start:
 {
-lean_object* v___y_141_; lean_object* v___y_148_; lean_object* v___y_155_; lean_object* v___y_162_; lean_object* v___y_169_; lean_object* v___y_176_; lean_object* v___y_183_; 
 switch(v_x_138_)
 {
 case 0:
 {
-lean_object* v___x_189_; uint8_t v___x_190_; 
-v___x_189_ = lean_unsigned_to_nat(1024u);
-v___x_190_ = lean_nat_dec_le(v___x_189_, v_prec_139_);
-if (v___x_190_ == 0)
+lean_object* v___y_141_; lean_object* v___x_147_; uint8_t v___x_148_; 
+v___x_147_ = lean_unsigned_to_nat(1024u);
+v___x_148_ = lean_nat_dec_le(v___x_147_, v_prec_139_);
+if (v___x_148_ == 0)
 {
-lean_object* v___x_191_; 
-v___x_191_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__14, &l_Std_Time_instReprWeekday_repr___closed__14_once, _init_l_Std_Time_instReprWeekday_repr___closed__14);
-v___y_141_ = v___x_191_;
+lean_object* v___x_149_; 
+v___x_149_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__2, &l_Std_Time_instReprWeekday_repr___closed__2_once, _init_l_Std_Time_instReprWeekday_repr___closed__2);
+v___y_141_ = v___x_149_;
 goto v___jp_140_;
 }
 else
 {
-lean_object* v___x_192_; 
-v___x_192_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
-v___y_141_ = v___x_192_;
+lean_object* v___x_150_; 
+v___x_150_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
+v___y_141_ = v___x_150_;
 goto v___jp_140_;
-}
-}
-case 1:
-{
-lean_object* v___x_193_; uint8_t v___x_194_; 
-v___x_193_ = lean_unsigned_to_nat(1024u);
-v___x_194_ = lean_nat_dec_le(v___x_193_, v_prec_139_);
-if (v___x_194_ == 0)
-{
-lean_object* v___x_195_; 
-v___x_195_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__14, &l_Std_Time_instReprWeekday_repr___closed__14_once, _init_l_Std_Time_instReprWeekday_repr___closed__14);
-v___y_148_ = v___x_195_;
-goto v___jp_147_;
-}
-else
-{
-lean_object* v___x_196_; 
-v___x_196_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
-v___y_148_ = v___x_196_;
-goto v___jp_147_;
-}
-}
-case 2:
-{
-lean_object* v___x_197_; uint8_t v___x_198_; 
-v___x_197_ = lean_unsigned_to_nat(1024u);
-v___x_198_ = lean_nat_dec_le(v___x_197_, v_prec_139_);
-if (v___x_198_ == 0)
-{
-lean_object* v___x_199_; 
-v___x_199_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__14, &l_Std_Time_instReprWeekday_repr___closed__14_once, _init_l_Std_Time_instReprWeekday_repr___closed__14);
-v___y_155_ = v___x_199_;
-goto v___jp_154_;
-}
-else
-{
-lean_object* v___x_200_; 
-v___x_200_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
-v___y_155_ = v___x_200_;
-goto v___jp_154_;
-}
-}
-case 3:
-{
-lean_object* v___x_201_; uint8_t v___x_202_; 
-v___x_201_ = lean_unsigned_to_nat(1024u);
-v___x_202_ = lean_nat_dec_le(v___x_201_, v_prec_139_);
-if (v___x_202_ == 0)
-{
-lean_object* v___x_203_; 
-v___x_203_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__14, &l_Std_Time_instReprWeekday_repr___closed__14_once, _init_l_Std_Time_instReprWeekday_repr___closed__14);
-v___y_162_ = v___x_203_;
-goto v___jp_161_;
-}
-else
-{
-lean_object* v___x_204_; 
-v___x_204_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
-v___y_162_ = v___x_204_;
-goto v___jp_161_;
-}
-}
-case 4:
-{
-lean_object* v___x_205_; uint8_t v___x_206_; 
-v___x_205_ = lean_unsigned_to_nat(1024u);
-v___x_206_ = lean_nat_dec_le(v___x_205_, v_prec_139_);
-if (v___x_206_ == 0)
-{
-lean_object* v___x_207_; 
-v___x_207_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__14, &l_Std_Time_instReprWeekday_repr___closed__14_once, _init_l_Std_Time_instReprWeekday_repr___closed__14);
-v___y_169_ = v___x_207_;
-goto v___jp_168_;
-}
-else
-{
-lean_object* v___x_208_; 
-v___x_208_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
-v___y_169_ = v___x_208_;
-goto v___jp_168_;
-}
-}
-case 5:
-{
-lean_object* v___x_209_; uint8_t v___x_210_; 
-v___x_209_ = lean_unsigned_to_nat(1024u);
-v___x_210_ = lean_nat_dec_le(v___x_209_, v_prec_139_);
-if (v___x_210_ == 0)
-{
-lean_object* v___x_211_; 
-v___x_211_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__14, &l_Std_Time_instReprWeekday_repr___closed__14_once, _init_l_Std_Time_instReprWeekday_repr___closed__14);
-v___y_176_ = v___x_211_;
-goto v___jp_175_;
-}
-else
-{
-lean_object* v___x_212_; 
-v___x_212_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
-v___y_176_ = v___x_212_;
-goto v___jp_175_;
-}
-}
-default: 
-{
-lean_object* v___x_213_; uint8_t v___x_214_; 
-v___x_213_ = lean_unsigned_to_nat(1024u);
-v___x_214_ = lean_nat_dec_le(v___x_213_, v_prec_139_);
-if (v___x_214_ == 0)
-{
-lean_object* v___x_215_; 
-v___x_215_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__14, &l_Std_Time_instReprWeekday_repr___closed__14_once, _init_l_Std_Time_instReprWeekday_repr___closed__14);
-v___y_183_ = v___x_215_;
-goto v___jp_182_;
-}
-else
-{
-lean_object* v___x_216_; 
-v___x_216_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
-v___y_183_ = v___x_216_;
-goto v___jp_182_;
-}
-}
 }
 v___jp_140_:
 {
@@ -751,95 +628,217 @@ lean_ctor_set_uint8(v___x_145_, sizeof(void*)*1, v___x_144_);
 v___x_146_ = l_Repr_addAppParen(v___x_145_, v_prec_139_);
 return v___x_146_;
 }
-v___jp_147_:
-{
-lean_object* v___x_149_; lean_object* v___x_150_; uint8_t v___x_151_; lean_object* v___x_152_; lean_object* v___x_153_; 
-v___x_149_ = ((lean_object*)(l_Std_Time_instReprWeekday_repr___closed__3));
-lean_inc(v___y_148_);
-v___x_150_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_150_, 0, v___y_148_);
-lean_ctor_set(v___x_150_, 1, v___x_149_);
-v___x_151_ = 0;
-v___x_152_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_152_, 0, v___x_150_);
-lean_ctor_set_uint8(v___x_152_, sizeof(void*)*1, v___x_151_);
-v___x_153_ = l_Repr_addAppParen(v___x_152_, v_prec_139_);
-return v___x_153_;
 }
-v___jp_154_:
+case 1:
 {
-lean_object* v___x_156_; lean_object* v___x_157_; uint8_t v___x_158_; lean_object* v___x_159_; lean_object* v___x_160_; 
-v___x_156_ = ((lean_object*)(l_Std_Time_instReprWeekday_repr___closed__5));
-lean_inc(v___y_155_);
-v___x_157_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_157_, 0, v___y_155_);
-lean_ctor_set(v___x_157_, 1, v___x_156_);
-v___x_158_ = 0;
-v___x_159_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_159_, 0, v___x_157_);
-lean_ctor_set_uint8(v___x_159_, sizeof(void*)*1, v___x_158_);
-v___x_160_ = l_Repr_addAppParen(v___x_159_, v_prec_139_);
-return v___x_160_;
+lean_object* v___y_152_; lean_object* v___x_158_; uint8_t v___x_159_; 
+v___x_158_ = lean_unsigned_to_nat(1024u);
+v___x_159_ = lean_nat_dec_le(v___x_158_, v_prec_139_);
+if (v___x_159_ == 0)
+{
+lean_object* v___x_160_; 
+v___x_160_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__2, &l_Std_Time_instReprWeekday_repr___closed__2_once, _init_l_Std_Time_instReprWeekday_repr___closed__2);
+v___y_152_ = v___x_160_;
+goto v___jp_151_;
 }
-v___jp_161_:
+else
 {
-lean_object* v___x_163_; lean_object* v___x_164_; uint8_t v___x_165_; lean_object* v___x_166_; lean_object* v___x_167_; 
-v___x_163_ = ((lean_object*)(l_Std_Time_instReprWeekday_repr___closed__7));
-lean_inc(v___y_162_);
-v___x_164_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_164_, 0, v___y_162_);
-lean_ctor_set(v___x_164_, 1, v___x_163_);
-v___x_165_ = 0;
-v___x_166_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_166_, 0, v___x_164_);
-lean_ctor_set_uint8(v___x_166_, sizeof(void*)*1, v___x_165_);
-v___x_167_ = l_Repr_addAppParen(v___x_166_, v_prec_139_);
-return v___x_167_;
+lean_object* v___x_161_; 
+v___x_161_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
+v___y_152_ = v___x_161_;
+goto v___jp_151_;
 }
-v___jp_168_:
+v___jp_151_:
 {
-lean_object* v___x_170_; lean_object* v___x_171_; uint8_t v___x_172_; lean_object* v___x_173_; lean_object* v___x_174_; 
-v___x_170_ = ((lean_object*)(l_Std_Time_instReprWeekday_repr___closed__9));
-lean_inc(v___y_169_);
-v___x_171_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_171_, 0, v___y_169_);
-lean_ctor_set(v___x_171_, 1, v___x_170_);
-v___x_172_ = 0;
-v___x_173_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_173_, 0, v___x_171_);
-lean_ctor_set_uint8(v___x_173_, sizeof(void*)*1, v___x_172_);
-v___x_174_ = l_Repr_addAppParen(v___x_173_, v_prec_139_);
-return v___x_174_;
+lean_object* v___x_153_; lean_object* v___x_154_; uint8_t v___x_155_; lean_object* v___x_156_; lean_object* v___x_157_; 
+v___x_153_ = ((lean_object*)(l_Std_Time_instReprWeekday_repr___closed__5));
+lean_inc(v___y_152_);
+v___x_154_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_154_, 0, v___y_152_);
+lean_ctor_set(v___x_154_, 1, v___x_153_);
+v___x_155_ = 0;
+v___x_156_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_156_, 0, v___x_154_);
+lean_ctor_set_uint8(v___x_156_, sizeof(void*)*1, v___x_155_);
+v___x_157_ = l_Repr_addAppParen(v___x_156_, v_prec_139_);
+return v___x_157_;
 }
-v___jp_175_:
-{
-lean_object* v___x_177_; lean_object* v___x_178_; uint8_t v___x_179_; lean_object* v___x_180_; lean_object* v___x_181_; 
-v___x_177_ = ((lean_object*)(l_Std_Time_instReprWeekday_repr___closed__11));
-lean_inc(v___y_176_);
-v___x_178_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_178_, 0, v___y_176_);
-lean_ctor_set(v___x_178_, 1, v___x_177_);
-v___x_179_ = 0;
-v___x_180_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_180_, 0, v___x_178_);
-lean_ctor_set_uint8(v___x_180_, sizeof(void*)*1, v___x_179_);
-v___x_181_ = l_Repr_addAppParen(v___x_180_, v_prec_139_);
-return v___x_181_;
 }
-v___jp_182_:
+case 2:
 {
-lean_object* v___x_184_; lean_object* v___x_185_; uint8_t v___x_186_; lean_object* v___x_187_; lean_object* v___x_188_; 
-v___x_184_ = ((lean_object*)(l_Std_Time_instReprWeekday_repr___closed__13));
-lean_inc(v___y_183_);
-v___x_185_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_185_, 0, v___y_183_);
-lean_ctor_set(v___x_185_, 1, v___x_184_);
-v___x_186_ = 0;
-v___x_187_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_187_, 0, v___x_185_);
-lean_ctor_set_uint8(v___x_187_, sizeof(void*)*1, v___x_186_);
-v___x_188_ = l_Repr_addAppParen(v___x_187_, v_prec_139_);
-return v___x_188_;
+lean_object* v___y_163_; lean_object* v___x_169_; uint8_t v___x_170_; 
+v___x_169_ = lean_unsigned_to_nat(1024u);
+v___x_170_ = lean_nat_dec_le(v___x_169_, v_prec_139_);
+if (v___x_170_ == 0)
+{
+lean_object* v___x_171_; 
+v___x_171_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__2, &l_Std_Time_instReprWeekday_repr___closed__2_once, _init_l_Std_Time_instReprWeekday_repr___closed__2);
+v___y_163_ = v___x_171_;
+goto v___jp_162_;
+}
+else
+{
+lean_object* v___x_172_; 
+v___x_172_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
+v___y_163_ = v___x_172_;
+goto v___jp_162_;
+}
+v___jp_162_:
+{
+lean_object* v___x_164_; lean_object* v___x_165_; uint8_t v___x_166_; lean_object* v___x_167_; lean_object* v___x_168_; 
+v___x_164_ = ((lean_object*)(l_Std_Time_instReprWeekday_repr___closed__7));
+lean_inc(v___y_163_);
+v___x_165_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_165_, 0, v___y_163_);
+lean_ctor_set(v___x_165_, 1, v___x_164_);
+v___x_166_ = 0;
+v___x_167_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_167_, 0, v___x_165_);
+lean_ctor_set_uint8(v___x_167_, sizeof(void*)*1, v___x_166_);
+v___x_168_ = l_Repr_addAppParen(v___x_167_, v_prec_139_);
+return v___x_168_;
+}
+}
+case 3:
+{
+lean_object* v___y_174_; lean_object* v___x_180_; uint8_t v___x_181_; 
+v___x_180_ = lean_unsigned_to_nat(1024u);
+v___x_181_ = lean_nat_dec_le(v___x_180_, v_prec_139_);
+if (v___x_181_ == 0)
+{
+lean_object* v___x_182_; 
+v___x_182_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__2, &l_Std_Time_instReprWeekday_repr___closed__2_once, _init_l_Std_Time_instReprWeekday_repr___closed__2);
+v___y_174_ = v___x_182_;
+goto v___jp_173_;
+}
+else
+{
+lean_object* v___x_183_; 
+v___x_183_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
+v___y_174_ = v___x_183_;
+goto v___jp_173_;
+}
+v___jp_173_:
+{
+lean_object* v___x_175_; lean_object* v___x_176_; uint8_t v___x_177_; lean_object* v___x_178_; lean_object* v___x_179_; 
+v___x_175_ = ((lean_object*)(l_Std_Time_instReprWeekday_repr___closed__9));
+lean_inc(v___y_174_);
+v___x_176_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_176_, 0, v___y_174_);
+lean_ctor_set(v___x_176_, 1, v___x_175_);
+v___x_177_ = 0;
+v___x_178_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_178_, 0, v___x_176_);
+lean_ctor_set_uint8(v___x_178_, sizeof(void*)*1, v___x_177_);
+v___x_179_ = l_Repr_addAppParen(v___x_178_, v_prec_139_);
+return v___x_179_;
+}
+}
+case 4:
+{
+lean_object* v___y_185_; lean_object* v___x_191_; uint8_t v___x_192_; 
+v___x_191_ = lean_unsigned_to_nat(1024u);
+v___x_192_ = lean_nat_dec_le(v___x_191_, v_prec_139_);
+if (v___x_192_ == 0)
+{
+lean_object* v___x_193_; 
+v___x_193_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__2, &l_Std_Time_instReprWeekday_repr___closed__2_once, _init_l_Std_Time_instReprWeekday_repr___closed__2);
+v___y_185_ = v___x_193_;
+goto v___jp_184_;
+}
+else
+{
+lean_object* v___x_194_; 
+v___x_194_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
+v___y_185_ = v___x_194_;
+goto v___jp_184_;
+}
+v___jp_184_:
+{
+lean_object* v___x_186_; lean_object* v___x_187_; uint8_t v___x_188_; lean_object* v___x_189_; lean_object* v___x_190_; 
+v___x_186_ = ((lean_object*)(l_Std_Time_instReprWeekday_repr___closed__11));
+lean_inc(v___y_185_);
+v___x_187_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_187_, 0, v___y_185_);
+lean_ctor_set(v___x_187_, 1, v___x_186_);
+v___x_188_ = 0;
+v___x_189_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_189_, 0, v___x_187_);
+lean_ctor_set_uint8(v___x_189_, sizeof(void*)*1, v___x_188_);
+v___x_190_ = l_Repr_addAppParen(v___x_189_, v_prec_139_);
+return v___x_190_;
+}
+}
+case 5:
+{
+lean_object* v___y_196_; lean_object* v___x_202_; uint8_t v___x_203_; 
+v___x_202_ = lean_unsigned_to_nat(1024u);
+v___x_203_ = lean_nat_dec_le(v___x_202_, v_prec_139_);
+if (v___x_203_ == 0)
+{
+lean_object* v___x_204_; 
+v___x_204_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__2, &l_Std_Time_instReprWeekday_repr___closed__2_once, _init_l_Std_Time_instReprWeekday_repr___closed__2);
+v___y_196_ = v___x_204_;
+goto v___jp_195_;
+}
+else
+{
+lean_object* v___x_205_; 
+v___x_205_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
+v___y_196_ = v___x_205_;
+goto v___jp_195_;
+}
+v___jp_195_:
+{
+lean_object* v___x_197_; lean_object* v___x_198_; uint8_t v___x_199_; lean_object* v___x_200_; lean_object* v___x_201_; 
+v___x_197_ = ((lean_object*)(l_Std_Time_instReprWeekday_repr___closed__13));
+lean_inc(v___y_196_);
+v___x_198_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_198_, 0, v___y_196_);
+lean_ctor_set(v___x_198_, 1, v___x_197_);
+v___x_199_ = 0;
+v___x_200_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_200_, 0, v___x_198_);
+lean_ctor_set_uint8(v___x_200_, sizeof(void*)*1, v___x_199_);
+v___x_201_ = l_Repr_addAppParen(v___x_200_, v_prec_139_);
+return v___x_201_;
+}
+}
+default: 
+{
+lean_object* v___y_207_; lean_object* v___x_213_; uint8_t v___x_214_; 
+v___x_213_ = lean_unsigned_to_nat(1024u);
+v___x_214_ = lean_nat_dec_le(v___x_213_, v_prec_139_);
+if (v___x_214_ == 0)
+{
+lean_object* v___x_215_; 
+v___x_215_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__2, &l_Std_Time_instReprWeekday_repr___closed__2_once, _init_l_Std_Time_instReprWeekday_repr___closed__2);
+v___y_207_ = v___x_215_;
+goto v___jp_206_;
+}
+else
+{
+lean_object* v___x_216_; 
+v___x_216_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
+v___y_207_ = v___x_216_;
+goto v___jp_206_;
+}
+v___jp_206_:
+{
+lean_object* v___x_208_; lean_object* v___x_209_; uint8_t v___x_210_; lean_object* v___x_211_; lean_object* v___x_212_; 
+v___x_208_ = ((lean_object*)(l_Std_Time_instReprWeekday_repr___closed__15));
+lean_inc(v___y_207_);
+v___x_209_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_209_, 0, v___y_207_);
+lean_ctor_set(v___x_209_, 1, v___x_208_);
+v___x_210_ = 0;
+v___x_211_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_211_, 0, v___x_209_);
+lean_ctor_set_uint8(v___x_211_, sizeof(void*)*1, v___x_210_);
+v___x_212_ = l_Repr_addAppParen(v___x_211_, v_prec_139_);
+return v___x_212_;
+}
+}
 }
 }
 }
@@ -1207,7 +1206,7 @@ _start:
 {
 lean_object* v___x_335_; lean_object* v___x_336_; lean_object* v___x_337_; 
 v___x_335_ = lean_obj_once(&l_Std_Time_Weekday_instOfNatOrdinal___aux__1___closed__0, &l_Std_Time_Weekday_instOfNatOrdinal___aux__1___closed__0_once, _init_l_Std_Time_Weekday_instOfNatOrdinal___aux__1___closed__0);
-v___x_336_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
+v___x_336_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
 v___x_337_ = lean_int_add(v___x_336_, v___x_335_);
 return v___x_337_;
 }
@@ -1216,7 +1215,7 @@ static lean_object* _init_l_Std_Time_Weekday_instOfNatOrdinal___aux__1___closed_
 _start:
 {
 lean_object* v___x_338_; lean_object* v___x_339_; lean_object* v___x_340_; 
-v___x_338_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
+v___x_338_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
 v___x_339_ = lean_obj_once(&l_Std_Time_Weekday_instOfNatOrdinal___aux__1___closed__1, &l_Std_Time_Weekday_instOfNatOrdinal___aux__1___closed__1_once, _init_l_Std_Time_Weekday_instOfNatOrdinal___aux__1___closed__1);
 v___x_340_ = lean_int_sub(v___x_339_, v___x_338_);
 return v___x_340_;
@@ -1226,7 +1225,7 @@ static lean_object* _init_l_Std_Time_Weekday_instOfNatOrdinal___aux__1___closed_
 _start:
 {
 lean_object* v___x_341_; lean_object* v___x_342_; lean_object* v_range_343_; 
-v___x_341_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
+v___x_341_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
 v___x_342_ = lean_obj_once(&l_Std_Time_Weekday_instOfNatOrdinal___aux__1___closed__2, &l_Std_Time_Weekday_instOfNatOrdinal___aux__1___closed__2_once, _init_l_Std_Time_Weekday_instOfNatOrdinal___aux__1___closed__2);
 v_range_343_ = lean_int_add(v___x_342_, v___x_341_);
 return v_range_343_;
@@ -1236,7 +1235,7 @@ LEAN_EXPORT lean_object* l_Std_Time_Weekday_instOfNatOrdinal___aux__1(lean_objec
 _start:
 {
 lean_object* v___x_345_; lean_object* v___x_346_; lean_object* v_range_347_; lean_object* v___x_348_; lean_object* v___x_349_; lean_object* v___x_350_; lean_object* v___x_351_; lean_object* v___x_352_; 
-v___x_345_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
+v___x_345_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
 v___x_346_ = lean_nat_to_int(v_n_344_);
 v_range_347_ = lean_obj_once(&l_Std_Time_Weekday_instOfNatOrdinal___aux__1___closed__3, &l_Std_Time_Weekday_instOfNatOrdinal___aux__1___closed__3_once, _init_l_Std_Time_Weekday_instOfNatOrdinal___aux__1___closed__3);
 v___x_348_ = lean_int_sub(v___x_346_, v___x_345_);
@@ -1256,7 +1255,7 @@ LEAN_EXPORT lean_object* l_Std_Time_Weekday_instOfNatOrdinal(lean_object* v_n_35
 _start:
 {
 lean_object* v___x_354_; lean_object* v___x_355_; lean_object* v_range_356_; lean_object* v___x_357_; lean_object* v___x_358_; lean_object* v___x_359_; lean_object* v___x_360_; lean_object* v___x_361_; 
-v___x_354_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
+v___x_354_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
 v___x_355_ = lean_nat_to_int(v_n_353_);
 v_range_356_ = lean_obj_once(&l_Std_Time_Weekday_instOfNatOrdinal___aux__1___closed__3, &l_Std_Time_Weekday_instOfNatOrdinal___aux__1___closed__3_once, _init_l_Std_Time_Weekday_instOfNatOrdinal___aux__1___closed__3);
 v___x_357_ = lean_int_sub(v___x_355_, v___x_354_);
@@ -1276,7 +1275,7 @@ static lean_object* _init_l_Std_Time_Weekday_instInhabitedOrdinal___closed__0(vo
 _start:
 {
 lean_object* v___x_362_; lean_object* v___x_363_; 
-v___x_362_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
+v___x_362_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
 v___x_363_ = lean_int_sub(v___x_362_, v___x_362_);
 return v___x_363_;
 }
@@ -1315,7 +1314,7 @@ static lean_object* _init_l_Std_Time_Weekday_instInhabitedOrdinal___closed__4(vo
 _start:
 {
 lean_object* v___x_373_; lean_object* v___x_374_; lean_object* v___x_375_; 
-v___x_373_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
+v___x_373_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
 v___x_374_ = lean_obj_once(&l_Std_Time_Weekday_instInhabitedOrdinal___closed__3, &l_Std_Time_Weekday_instInhabitedOrdinal___closed__3_once, _init_l_Std_Time_Weekday_instInhabitedOrdinal___closed__3);
 v___x_375_ = lean_int_add(v___x_374_, v___x_373_);
 return v___x_375_;
@@ -1504,7 +1503,7 @@ _start:
 {
 lean_object* v___x_425_; lean_object* v___x_426_; lean_object* v___x_427_; 
 v___x_425_ = lean_obj_once(&l_Std_Time_Weekday_toOrdinal___closed__0, &l_Std_Time_Weekday_toOrdinal___closed__0_once, _init_l_Std_Time_Weekday_toOrdinal___closed__0);
-v___x_426_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
+v___x_426_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
 v___x_427_ = lean_int_add(v___x_426_, v___x_425_);
 return v___x_427_;
 }
@@ -1513,7 +1512,7 @@ static lean_object* _init_l_Std_Time_Weekday_toOrdinal___closed__2(void){
 _start:
 {
 lean_object* v___x_428_; lean_object* v___x_429_; lean_object* v___x_430_; 
-v___x_428_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
+v___x_428_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
 v___x_429_ = lean_obj_once(&l_Std_Time_Weekday_toOrdinal___closed__1, &l_Std_Time_Weekday_toOrdinal___closed__1_once, _init_l_Std_Time_Weekday_toOrdinal___closed__1);
 v___x_430_ = lean_int_sub(v___x_429_, v___x_428_);
 return v___x_430_;
@@ -1523,7 +1522,7 @@ static lean_object* _init_l_Std_Time_Weekday_toOrdinal___closed__3(void){
 _start:
 {
 lean_object* v___x_431_; lean_object* v___x_432_; lean_object* v_range_433_; 
-v___x_431_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
+v___x_431_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
 v___x_432_ = lean_obj_once(&l_Std_Time_Weekday_toOrdinal___closed__2, &l_Std_Time_Weekday_toOrdinal___closed__2_once, _init_l_Std_Time_Weekday_toOrdinal___closed__2);
 v_range_433_ = lean_int_add(v___x_432_, v___x_431_);
 return v_range_433_;
@@ -1563,7 +1562,7 @@ static lean_object* _init_l_Std_Time_Weekday_toOrdinal___closed__7(void){
 _start:
 {
 lean_object* v___x_443_; lean_object* v___x_444_; lean_object* v___x_445_; 
-v___x_443_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
+v___x_443_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
 v___x_444_ = lean_obj_once(&l_Std_Time_Weekday_toOrdinal___closed__6, &l_Std_Time_Weekday_toOrdinal___closed__6_once, _init_l_Std_Time_Weekday_toOrdinal___closed__6);
 v___x_445_ = lean_int_add(v___x_444_, v___x_443_);
 return v___x_445_;
@@ -1573,8 +1572,8 @@ static lean_object* _init_l_Std_Time_Weekday_toOrdinal___closed__8(void){
 _start:
 {
 lean_object* v___x_446_; lean_object* v___x_447_; lean_object* v___x_448_; 
-v___x_446_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
-v___x_447_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__14, &l_Std_Time_instReprWeekday_repr___closed__14_once, _init_l_Std_Time_instReprWeekday_repr___closed__14);
+v___x_446_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
+v___x_447_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__2, &l_Std_Time_instReprWeekday_repr___closed__2_once, _init_l_Std_Time_instReprWeekday_repr___closed__2);
 v___x_448_ = lean_int_sub(v___x_447_, v___x_446_);
 return v___x_448_;
 }
@@ -1613,7 +1612,7 @@ static lean_object* _init_l_Std_Time_Weekday_toOrdinal___closed__12(void){
 _start:
 {
 lean_object* v___x_458_; lean_object* v___x_459_; lean_object* v___x_460_; 
-v___x_458_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
+v___x_458_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
 v___x_459_ = lean_obj_once(&l_Std_Time_Weekday_toOrdinal___closed__11, &l_Std_Time_Weekday_toOrdinal___closed__11_once, _init_l_Std_Time_Weekday_toOrdinal___closed__11);
 v___x_460_ = lean_int_add(v___x_459_, v___x_458_);
 return v___x_460_;
@@ -1632,7 +1631,7 @@ static lean_object* _init_l_Std_Time_Weekday_toOrdinal___closed__14(void){
 _start:
 {
 lean_object* v___x_463_; lean_object* v___x_464_; lean_object* v___x_465_; 
-v___x_463_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
+v___x_463_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
 v___x_464_ = lean_obj_once(&l_Std_Time_Weekday_toOrdinal___closed__13, &l_Std_Time_Weekday_toOrdinal___closed__13_once, _init_l_Std_Time_Weekday_toOrdinal___closed__13);
 v___x_465_ = lean_int_sub(v___x_464_, v___x_463_);
 return v___x_465_;
@@ -1672,7 +1671,7 @@ static lean_object* _init_l_Std_Time_Weekday_toOrdinal___closed__18(void){
 _start:
 {
 lean_object* v___x_475_; lean_object* v___x_476_; lean_object* v___x_477_; 
-v___x_475_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
+v___x_475_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
 v___x_476_ = lean_obj_once(&l_Std_Time_Weekday_toOrdinal___closed__17, &l_Std_Time_Weekday_toOrdinal___closed__17_once, _init_l_Std_Time_Weekday_toOrdinal___closed__17);
 v___x_477_ = lean_int_add(v___x_476_, v___x_475_);
 return v___x_477_;
@@ -1691,7 +1690,7 @@ static lean_object* _init_l_Std_Time_Weekday_toOrdinal___closed__20(void){
 _start:
 {
 lean_object* v___x_480_; lean_object* v___x_481_; lean_object* v___x_482_; 
-v___x_480_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
+v___x_480_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
 v___x_481_ = lean_obj_once(&l_Std_Time_Weekday_toOrdinal___closed__19, &l_Std_Time_Weekday_toOrdinal___closed__19_once, _init_l_Std_Time_Weekday_toOrdinal___closed__19);
 v___x_482_ = lean_int_sub(v___x_481_, v___x_480_);
 return v___x_482_;
@@ -1731,7 +1730,7 @@ static lean_object* _init_l_Std_Time_Weekday_toOrdinal___closed__24(void){
 _start:
 {
 lean_object* v___x_492_; lean_object* v___x_493_; lean_object* v___x_494_; 
-v___x_492_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
+v___x_492_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
 v___x_493_ = lean_obj_once(&l_Std_Time_Weekday_toOrdinal___closed__23, &l_Std_Time_Weekday_toOrdinal___closed__23_once, _init_l_Std_Time_Weekday_toOrdinal___closed__23);
 v___x_494_ = lean_int_add(v___x_493_, v___x_492_);
 return v___x_494_;
@@ -1750,7 +1749,7 @@ static lean_object* _init_l_Std_Time_Weekday_toOrdinal___closed__26(void){
 _start:
 {
 lean_object* v___x_497_; lean_object* v___x_498_; lean_object* v___x_499_; 
-v___x_497_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
+v___x_497_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
 v___x_498_ = lean_obj_once(&l_Std_Time_Weekday_toOrdinal___closed__25, &l_Std_Time_Weekday_toOrdinal___closed__25_once, _init_l_Std_Time_Weekday_toOrdinal___closed__25);
 v___x_499_ = lean_int_sub(v___x_498_, v___x_497_);
 return v___x_499_;
@@ -1790,7 +1789,7 @@ static lean_object* _init_l_Std_Time_Weekday_toOrdinal___closed__30(void){
 _start:
 {
 lean_object* v___x_509_; lean_object* v___x_510_; lean_object* v___x_511_; 
-v___x_509_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
+v___x_509_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
 v___x_510_ = lean_obj_once(&l_Std_Time_Weekday_toOrdinal___closed__29, &l_Std_Time_Weekday_toOrdinal___closed__29_once, _init_l_Std_Time_Weekday_toOrdinal___closed__29);
 v___x_511_ = lean_int_add(v___x_510_, v___x_509_);
 return v___x_511_;
@@ -1800,7 +1799,7 @@ static lean_object* _init_l_Std_Time_Weekday_toOrdinal___closed__31(void){
 _start:
 {
 lean_object* v___x_512_; lean_object* v___x_513_; lean_object* v___x_514_; 
-v___x_512_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
+v___x_512_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
 v___x_513_ = lean_obj_once(&l_Std_Time_Weekday_toOrdinal___closed__0, &l_Std_Time_Weekday_toOrdinal___closed__0_once, _init_l_Std_Time_Weekday_toOrdinal___closed__0);
 v___x_514_ = lean_int_sub(v___x_513_, v___x_512_);
 return v___x_514_;
@@ -1840,7 +1839,7 @@ static lean_object* _init_l_Std_Time_Weekday_toOrdinal___closed__35(void){
 _start:
 {
 lean_object* v___x_524_; lean_object* v___x_525_; lean_object* v___x_526_; 
-v___x_524_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
+v___x_524_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
 v___x_525_ = lean_obj_once(&l_Std_Time_Weekday_toOrdinal___closed__34, &l_Std_Time_Weekday_toOrdinal___closed__34_once, _init_l_Std_Time_Weekday_toOrdinal___closed__34);
 v___x_526_ = lean_int_add(v___x_525_, v___x_524_);
 return v___x_526_;
@@ -1859,7 +1858,7 @@ static lean_object* _init_l_Std_Time_Weekday_toOrdinal___closed__37(void){
 _start:
 {
 lean_object* v___x_529_; lean_object* v___x_530_; lean_object* v___x_531_; 
-v___x_529_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
+v___x_529_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
 v___x_530_ = lean_obj_once(&l_Std_Time_Weekday_toOrdinal___closed__36, &l_Std_Time_Weekday_toOrdinal___closed__36_once, _init_l_Std_Time_Weekday_toOrdinal___closed__36);
 v___x_531_ = lean_int_sub(v___x_530_, v___x_529_);
 return v___x_531_;
@@ -1899,7 +1898,7 @@ static lean_object* _init_l_Std_Time_Weekday_toOrdinal___closed__41(void){
 _start:
 {
 lean_object* v___x_541_; lean_object* v___x_542_; lean_object* v___x_543_; 
-v___x_541_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__15, &l_Std_Time_instReprWeekday_repr___closed__15_once, _init_l_Std_Time_instReprWeekday_repr___closed__15);
+v___x_541_ = lean_obj_once(&l_Std_Time_instReprWeekday_repr___closed__3, &l_Std_Time_instReprWeekday_repr___closed__3_once, _init_l_Std_Time_instReprWeekday_repr___closed__3);
 v___x_542_ = lean_obj_once(&l_Std_Time_Weekday_toOrdinal___closed__40, &l_Std_Time_Weekday_toOrdinal___closed__40_once, _init_l_Std_Time_Weekday_toOrdinal___closed__40);
 v___x_543_ = lean_int_add(v___x_542_, v___x_541_);
 return v___x_543_;

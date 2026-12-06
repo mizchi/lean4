@@ -14,8 +14,8 @@
 extern "C" {
 #endif
 size_t lean_array_size(lean_object*);
-size_t lean_usize_add(size_t, size_t);
 uint8_t lean_usize_dec_lt(size_t, size_t);
+size_t lean_usize_add(size_t, size_t);
 lean_object* lean_array_uget_borrowed(lean_object*, size_t);
 uint8_t l_Lean_Parser_isTerminalCommand(lean_object*);
 lean_object* l_Lean_Name_mkStr4(lean_object*, lean_object*, lean_object*, lean_object*);
@@ -73,16 +73,16 @@ LEAN_EXPORT lean_object* l_Lean_Fmt_mkModuleSyntax(lean_object*, lean_object*);
 LEAN_EXPORT lean_object* l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Lean_Fmt_findAbnormalTerminalCommand_x3f_spec__0(lean_object* v_as_35_, size_t v_sz_36_, size_t v_i_37_, lean_object* v_b_38_){
 _start:
 {
-lean_object* v_a_40_; uint8_t v___x_44_; 
-v___x_44_ = lean_usize_dec_lt(v_i_37_, v_sz_36_);
-if (v___x_44_ == 0)
+uint8_t v___x_39_; 
+v___x_39_ = lean_usize_dec_lt(v_i_37_, v_sz_36_);
+if (v___x_39_ == 0)
 {
 lean_inc_ref(v_b_38_);
 return v_b_38_;
 }
 else
 {
-lean_object* v___x_45_; lean_object* v___x_46_; lean_object* v_a_47_; uint8_t v___x_48_; 
+lean_object* v_a_41_; lean_object* v___x_45_; lean_object* v___x_46_; lean_object* v_a_47_; uint8_t v___x_48_; 
 v___x_45_ = lean_box(0);
 v___x_46_ = ((lean_object*)(l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00Lean_Fmt_findAbnormalTerminalCommand_x3f_spec__0___closed__0));
 v_a_47_ = lean_array_uget_borrowed(v_as_35_, v_i_37_);
@@ -90,8 +90,8 @@ lean_inc(v_a_47_);
 v___x_48_ = l_Lean_Parser_isTerminalCommand(v_a_47_);
 if (v___x_48_ == 0)
 {
-v_a_40_ = v___x_46_;
-goto v___jp_39_;
+v_a_41_ = v___x_46_;
+goto v___jp_40_;
 }
 else
 {
@@ -114,19 +114,19 @@ return v___x_53_;
 }
 else
 {
-v_a_40_ = v___x_46_;
-goto v___jp_39_;
+v_a_41_ = v___x_46_;
+goto v___jp_40_;
 }
 }
-}
-v___jp_39_:
+v___jp_40_:
 {
-size_t v___x_41_; size_t v___x_42_; 
-v___x_41_ = ((size_t)1ULL);
-v___x_42_ = lean_usize_add(v_i_37_, v___x_41_);
-v_i_37_ = v___x_42_;
-v_b_38_ = v_a_40_;
+size_t v___x_42_; size_t v___x_43_; 
+v___x_42_ = ((size_t)1ULL);
+v___x_43_ = lean_usize_add(v_i_37_, v___x_42_);
+v_i_37_ = v___x_43_;
+v_b_38_ = v_a_41_;
 goto _start;
+}
 }
 }
 }

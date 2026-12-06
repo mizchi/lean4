@@ -13,6 +13,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+typedef struct lean_struct_o_u8 { lean_object* f0; uint8_t f1; } lean_struct_o_u8;
 lean_object* l_Lean_replaceRef(lean_object*, lean_object*);
 lean_object* lean_st_ref_get(lean_object*);
 lean_object* l_Lean_Environment_setRecordingDeps(lean_object*, uint8_t);
@@ -33,7 +34,7 @@ uint8_t lean_nat_dec_lt(lean_object*, lean_object*);
 lean_object* l_Lean_Name_mkStr1(lean_object*);
 lean_object* lean_mk_empty_array_with_capacity(lean_object*);
 lean_object* l_Lean_Name_mkStr3(lean_object*, lean_object*, lean_object*);
-lean_object* l_Lean_Core_instMonadOptionsCoreM_checkedOptions(lean_object*);
+lean_struct_o_u8 l_Lean_Core_instMonadOptionsCoreM_checkedOptions___unboxed(lean_object*);
 lean_object* l_Std_DTreeMap_Internal_Impl_Const_get_x3f___at___00Lean_NameMap_find_x3f_spec__0___redArg(lean_object*, lean_object*);
 lean_object* l_Lean_MessageData_hint_x27(lean_object*);
 extern lean_object* l_Lean_MessageData_nil;
@@ -338,11 +339,9 @@ LEAN_EXPORT lean_object* l___private_Lean_Elab_Tactic_Split_0__Lean_Elab_Tactic_
 LEAN_EXPORT lean_object* l_Lean_getBoolOption___at___00__private_Lean_Elab_Tactic_Split_0__Lean_Elab_Tactic_evalSplit_traceHint_spec__0___redArg(lean_object* v_k_1_, uint8_t v_defValue_2_, lean_object* v___y_3_){
 _start:
 {
-lean_object* v___x_5_; lean_object* v_map_6_; lean_object* v___x_7_; 
-v___x_5_ = l_Lean_Core_instMonadOptionsCoreM_checkedOptions(v___y_3_);
-v_map_6_ = lean_ctor_get(v___x_5_, 0);
-lean_inc(v_map_6_);
-lean_dec_ref(v___x_5_);
+lean_struct_o_u8 v___x_5_; lean_object* v_map_6_; lean_object* v___x_7_; 
+v___x_5_ = l_Lean_Core_instMonadOptionsCoreM_checkedOptions___unboxed(v___y_3_);
+v_map_6_ = v___x_5_.f0;
 v___x_7_ = l_Std_DTreeMap_Internal_Impl_Const_get_x3f___at___00Lean_NameMap_find_x3f_spec__0___redArg(v_map_6_, v_k_1_);
 lean_dec(v_map_6_);
 if (lean_obj_tag(v___x_7_) == 0)

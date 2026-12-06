@@ -762,15 +762,15 @@ _start:
 {
 if (lean_obj_tag(v_e_191_) == 3)
 {
-lean_object* v_declName_201_; lean_object* v___x_202_; lean_object* v_env_203_; uint8_t v___x_204_; lean_object* v___x_205_; 
-v_declName_201_ = lean_ctor_get(v_e_191_, 0);
+lean_object* v_declName_198_; lean_object* v___x_202_; lean_object* v_env_203_; uint8_t v___x_204_; lean_object* v___x_205_; 
+v_declName_198_ = lean_ctor_get(v_e_191_, 0);
 v___x_202_ = lean_st_ref_get(v_a_196_);
 v_env_203_ = lean_ctor_get(v___x_202_, 0);
 lean_inc_ref(v_env_203_);
 lean_dec(v___x_202_);
 v___x_204_ = 0;
-lean_inc(v_declName_201_);
-v___x_205_ = l_Lean_Environment_find_x3f(v_env_203_, v_declName_201_, v___x_204_);
+lean_inc(v_declName_198_);
+v___x_205_ = l_Lean_Environment_find_x3f(v_env_203_, v_declName_198_, v___x_204_);
 if (lean_obj_tag(v___x_205_) == 1)
 {
 lean_object* v_val_206_; 
@@ -941,14 +941,22 @@ else
 {
 lean_dec(v_val_206_);
 lean_dec_ref_known(v_e_191_, 3);
-goto v___jp_198_;
+goto v___jp_199_;
 }
 }
 else
 {
 lean_dec(v___x_205_);
 lean_dec_ref_known(v_e_191_, 3);
-goto v___jp_198_;
+goto v___jp_199_;
+}
+v___jp_199_:
+{
+lean_object* v___x_200_; lean_object* v___x_201_; 
+v___x_200_ = lean_box(0);
+v___x_201_ = lean_alloc_ctor(0, 1, 0);
+lean_ctor_set(v___x_201_, 0, v___x_200_);
+return v___x_201_;
 }
 }
 else
@@ -959,14 +967,6 @@ v___x_240_ = lean_box(0);
 v___x_241_ = lean_alloc_ctor(0, 1, 0);
 lean_ctor_set(v___x_241_, 0, v___x_240_);
 return v___x_241_;
-}
-v___jp_198_:
-{
-lean_object* v___x_199_; lean_object* v___x_200_; 
-v___x_199_ = lean_box(0);
-v___x_200_ = lean_alloc_ctor(0, 1, 0);
-lean_ctor_set(v___x_200_, 0, v___x_199_);
-return v___x_200_;
 }
 }
 }

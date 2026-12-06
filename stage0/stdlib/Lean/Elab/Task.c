@@ -424,56 +424,56 @@ goto v_resetjp_94_;
 }
 v_resetjp_94_:
 {
-lean_object* v___x_97_; lean_object* v___f_98_; lean_object* v___x_99_; lean_object* v___x_100_; lean_object* v_toCold_109_; lean_object* v_cancelTk_x3f_110_; 
+lean_object* v___x_97_; lean_object* v___f_98_; lean_object* v___x_99_; lean_object* v___x_100_; lean_object* v_toCold_101_; lean_object* v_cancelTk_x3f_102_; 
 v___x_97_ = lean_box(0);
 v___f_98_ = lean_alloc_closure((void*)(l_Lean_Core_CoreM_asTask___redArg___lam__2___boxed), 3, 2);
 lean_closure_set(v___f_98_, 0, v_a_93_);
 lean_closure_set(v___f_98_, 1, v___x_97_);
 v___x_99_ = lean_unsigned_to_nat(0u);
 v___x_100_ = lean_io_as_task(v___f_98_, v___x_99_);
-v_toCold_109_ = lean_ctor_get(v_a_85_, 0);
-v_cancelTk_x3f_110_ = lean_ctor_get(v_toCold_109_, 10);
-if (lean_obj_tag(v_cancelTk_x3f_110_) == 1)
+v_toCold_101_ = lean_ctor_get(v_a_85_, 0);
+v_cancelTk_x3f_102_ = lean_ctor_get(v_toCold_101_, 10);
+if (lean_obj_tag(v_cancelTk_x3f_102_) == 1)
 {
 lean_object* v_val_111_; lean_object* v___x_112_; lean_object* v___x_113_; 
-v_val_111_ = lean_ctor_get(v_cancelTk_x3f_110_, 0);
+v_val_111_ = lean_ctor_get(v_cancelTk_x3f_102_, 0);
 lean_inc_ref(v___x_90_);
 v___x_112_ = lean_alloc_closure((void*)(l_IO_CancelToken_set___boxed), 2, 1);
 lean_closure_set(v___x_112_, 0, v___x_90_);
 v___x_113_ = l_IO_CancelToken_onSet(v_val_111_, v___x_112_);
-goto v___jp_101_;
+goto v___jp_103_;
 }
 else
 {
-goto v___jp_101_;
+goto v___jp_103_;
 }
-v___jp_101_:
+v___jp_103_:
 {
-lean_object* v___x_102_; uint8_t v___x_103_; lean_object* v___x_104_; lean_object* v___x_105_; lean_object* v___x_107_; 
-v___x_102_ = lean_alloc_closure((void*)(l_IO_CancelToken_set___boxed), 2, 1);
-lean_closure_set(v___x_102_, 0, v___x_90_);
-v___x_103_ = 1;
-v___x_104_ = lean_task_map(v___f_88_, v___x_100_, v___x_99_, v___x_103_);
-v___x_105_ = lean_alloc_ctor(0, 2, 0);
-lean_ctor_set(v___x_105_, 0, v___x_102_);
-lean_ctor_set(v___x_105_, 1, v___x_104_);
+lean_object* v___x_104_; uint8_t v___x_105_; lean_object* v___x_106_; lean_object* v___x_107_; lean_object* v___x_109_; 
+v___x_104_ = lean_alloc_closure((void*)(l_IO_CancelToken_set___boxed), 2, 1);
+lean_closure_set(v___x_104_, 0, v___x_90_);
+v___x_105_ = 1;
+v___x_106_ = lean_task_map(v___f_88_, v___x_100_, v___x_99_, v___x_105_);
+v___x_107_ = lean_alloc_ctor(0, 2, 0);
+lean_ctor_set(v___x_107_, 0, v___x_104_);
+lean_ctor_set(v___x_107_, 1, v___x_106_);
 if (v_isShared_96_ == 0)
 {
-lean_ctor_set(v___x_95_, 0, v___x_105_);
-v___x_107_ = v___x_95_;
-goto v_reusejp_106_;
+lean_ctor_set(v___x_95_, 0, v___x_107_);
+v___x_109_ = v___x_95_;
+goto v_reusejp_108_;
 }
 else
 {
-lean_object* v_reuseFailAlloc_108_; 
-v_reuseFailAlloc_108_ = lean_alloc_ctor(0, 1, 0);
-lean_ctor_set(v_reuseFailAlloc_108_, 0, v___x_105_);
-v___x_107_ = v_reuseFailAlloc_108_;
-goto v_reusejp_106_;
+lean_object* v_reuseFailAlloc_110_; 
+v_reuseFailAlloc_110_ = lean_alloc_ctor(0, 1, 0);
+lean_ctor_set(v_reuseFailAlloc_110_, 0, v___x_107_);
+v___x_109_ = v_reuseFailAlloc_110_;
+goto v_reusejp_108_;
 }
-v_reusejp_106_:
+v_reusejp_108_:
 {
-return v___x_107_;
+return v___x_109_;
 }
 }
 }

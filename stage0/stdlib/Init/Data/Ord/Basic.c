@@ -53,18 +53,18 @@ static const lean_string_object l_instReprOrdering_repr___closed__0_value = {.m_
 static const lean_object* l_instReprOrdering_repr___closed__0 = (const lean_object*)&l_instReprOrdering_repr___closed__0_value;
 static const lean_ctor_object l_instReprOrdering_repr___closed__1_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_instReprOrdering_repr___closed__0_value)}};
 static const lean_object* l_instReprOrdering_repr___closed__1 = (const lean_object*)&l_instReprOrdering_repr___closed__1_value;
-static const lean_string_object l_instReprOrdering_repr___closed__2_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 12, .m_capacity = 12, .m_length = 11, .m_data = "Ordering.eq"};
-static const lean_object* l_instReprOrdering_repr___closed__2 = (const lean_object*)&l_instReprOrdering_repr___closed__2_value;
-static const lean_ctor_object l_instReprOrdering_repr___closed__3_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_instReprOrdering_repr___closed__2_value)}};
-static const lean_object* l_instReprOrdering_repr___closed__3 = (const lean_object*)&l_instReprOrdering_repr___closed__3_value;
-static const lean_string_object l_instReprOrdering_repr___closed__4_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 12, .m_capacity = 12, .m_length = 11, .m_data = "Ordering.gt"};
+static lean_once_cell_t l_instReprOrdering_repr___closed__2_once = LEAN_ONCE_CELL_INITIALIZER;
+static lean_object* l_instReprOrdering_repr___closed__2;
+static lean_once_cell_t l_instReprOrdering_repr___closed__3_once = LEAN_ONCE_CELL_INITIALIZER;
+static lean_object* l_instReprOrdering_repr___closed__3;
+static const lean_string_object l_instReprOrdering_repr___closed__4_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 12, .m_capacity = 12, .m_length = 11, .m_data = "Ordering.eq"};
 static const lean_object* l_instReprOrdering_repr___closed__4 = (const lean_object*)&l_instReprOrdering_repr___closed__4_value;
 static const lean_ctor_object l_instReprOrdering_repr___closed__5_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_instReprOrdering_repr___closed__4_value)}};
 static const lean_object* l_instReprOrdering_repr___closed__5 = (const lean_object*)&l_instReprOrdering_repr___closed__5_value;
-static lean_once_cell_t l_instReprOrdering_repr___closed__6_once = LEAN_ONCE_CELL_INITIALIZER;
-static lean_object* l_instReprOrdering_repr___closed__6;
-static lean_once_cell_t l_instReprOrdering_repr___closed__7_once = LEAN_ONCE_CELL_INITIALIZER;
-static lean_object* l_instReprOrdering_repr___closed__7;
+static const lean_string_object l_instReprOrdering_repr___closed__6_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 12, .m_capacity = 12, .m_length = 11, .m_data = "Ordering.gt"};
+static const lean_object* l_instReprOrdering_repr___closed__6 = (const lean_object*)&l_instReprOrdering_repr___closed__6_value;
+static const lean_ctor_object l_instReprOrdering_repr___closed__7_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_instReprOrdering_repr___closed__6_value)}};
+static const lean_object* l_instReprOrdering_repr___closed__7 = (const lean_object*)&l_instReprOrdering_repr___closed__7_value;
 LEAN_EXPORT lean_object* l_instReprOrdering_repr(uint8_t, lean_object*);
 LEAN_EXPORT lean_object* l_instReprOrdering_repr___boxed(lean_object*, lean_object*);
 static const lean_closure_object l_instReprOrdering___closed__0_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_closure_object) + sizeof(void*)*0, .m_other = 0, .m_tag = 245}, .m_fun = (void*)l_instReprOrdering_repr___boxed, .m_arity = 2, .m_num_fixed = 0, .m_objs = {} };
@@ -452,90 +452,47 @@ v_r_86_ = lean_box(v_res_85_);
 return v_r_86_;
 }
 }
-static lean_object* _init_l_instReprOrdering_repr___closed__6(void){
+static lean_object* _init_l_instReprOrdering_repr___closed__2(void){
 _start:
 {
-lean_object* v___x_96_; lean_object* v___x_97_; 
-v___x_96_ = lean_unsigned_to_nat(2u);
-v___x_97_ = lean_nat_to_int(v___x_96_);
-return v___x_97_;
+lean_object* v___x_90_; lean_object* v___x_91_; 
+v___x_90_ = lean_unsigned_to_nat(2u);
+v___x_91_ = lean_nat_to_int(v___x_90_);
+return v___x_91_;
 }
 }
-static lean_object* _init_l_instReprOrdering_repr___closed__7(void){
+static lean_object* _init_l_instReprOrdering_repr___closed__3(void){
 _start:
 {
-lean_object* v___x_98_; lean_object* v___x_99_; 
-v___x_98_ = lean_unsigned_to_nat(1u);
-v___x_99_ = lean_nat_to_int(v___x_98_);
-return v___x_99_;
+lean_object* v___x_92_; lean_object* v___x_93_; 
+v___x_92_ = lean_unsigned_to_nat(1u);
+v___x_93_ = lean_nat_to_int(v___x_92_);
+return v___x_93_;
 }
 }
 LEAN_EXPORT lean_object* l_instReprOrdering_repr(uint8_t v_x_100_, lean_object* v_prec_101_){
 _start:
 {
-lean_object* v___y_103_; lean_object* v___y_110_; lean_object* v___y_117_; 
 switch(v_x_100_)
 {
 case 0:
 {
-lean_object* v___x_123_; uint8_t v___x_124_; 
-v___x_123_ = lean_unsigned_to_nat(1024u);
-v___x_124_ = lean_nat_dec_le(v___x_123_, v_prec_101_);
-if (v___x_124_ == 0)
+lean_object* v___y_103_; lean_object* v___x_109_; uint8_t v___x_110_; 
+v___x_109_ = lean_unsigned_to_nat(1024u);
+v___x_110_ = lean_nat_dec_le(v___x_109_, v_prec_101_);
+if (v___x_110_ == 0)
 {
-lean_object* v___x_125_; 
-v___x_125_ = lean_obj_once(&l_instReprOrdering_repr___closed__6, &l_instReprOrdering_repr___closed__6_once, _init_l_instReprOrdering_repr___closed__6);
-v___y_103_ = v___x_125_;
+lean_object* v___x_111_; 
+v___x_111_ = lean_obj_once(&l_instReprOrdering_repr___closed__2, &l_instReprOrdering_repr___closed__2_once, _init_l_instReprOrdering_repr___closed__2);
+v___y_103_ = v___x_111_;
 goto v___jp_102_;
 }
 else
 {
-lean_object* v___x_126_; 
-v___x_126_ = lean_obj_once(&l_instReprOrdering_repr___closed__7, &l_instReprOrdering_repr___closed__7_once, _init_l_instReprOrdering_repr___closed__7);
-v___y_103_ = v___x_126_;
+lean_object* v___x_112_; 
+v___x_112_ = lean_obj_once(&l_instReprOrdering_repr___closed__3, &l_instReprOrdering_repr___closed__3_once, _init_l_instReprOrdering_repr___closed__3);
+v___y_103_ = v___x_112_;
 goto v___jp_102_;
-}
-}
-case 1:
-{
-lean_object* v___x_127_; uint8_t v___x_128_; 
-v___x_127_ = lean_unsigned_to_nat(1024u);
-v___x_128_ = lean_nat_dec_le(v___x_127_, v_prec_101_);
-if (v___x_128_ == 0)
-{
-lean_object* v___x_129_; 
-v___x_129_ = lean_obj_once(&l_instReprOrdering_repr___closed__6, &l_instReprOrdering_repr___closed__6_once, _init_l_instReprOrdering_repr___closed__6);
-v___y_110_ = v___x_129_;
-goto v___jp_109_;
-}
-else
-{
-lean_object* v___x_130_; 
-v___x_130_ = lean_obj_once(&l_instReprOrdering_repr___closed__7, &l_instReprOrdering_repr___closed__7_once, _init_l_instReprOrdering_repr___closed__7);
-v___y_110_ = v___x_130_;
-goto v___jp_109_;
-}
-}
-default: 
-{
-lean_object* v___x_131_; uint8_t v___x_132_; 
-v___x_131_ = lean_unsigned_to_nat(1024u);
-v___x_132_ = lean_nat_dec_le(v___x_131_, v_prec_101_);
-if (v___x_132_ == 0)
-{
-lean_object* v___x_133_; 
-v___x_133_ = lean_obj_once(&l_instReprOrdering_repr___closed__6, &l_instReprOrdering_repr___closed__6_once, _init_l_instReprOrdering_repr___closed__6);
-v___y_117_ = v___x_133_;
-goto v___jp_116_;
-}
-else
-{
-lean_object* v___x_134_; 
-v___x_134_ = lean_obj_once(&l_instReprOrdering_repr___closed__7, &l_instReprOrdering_repr___closed__7_once, _init_l_instReprOrdering_repr___closed__7);
-v___y_117_ = v___x_134_;
-goto v___jp_116_;
-}
-}
 }
 v___jp_102_:
 {
@@ -552,35 +509,77 @@ lean_ctor_set_uint8(v___x_107_, sizeof(void*)*1, v___x_106_);
 v___x_108_ = l_Repr_addAppParen(v___x_107_, v_prec_101_);
 return v___x_108_;
 }
-v___jp_109_:
-{
-lean_object* v___x_111_; lean_object* v___x_112_; uint8_t v___x_113_; lean_object* v___x_114_; lean_object* v___x_115_; 
-v___x_111_ = ((lean_object*)(l_instReprOrdering_repr___closed__3));
-lean_inc(v___y_110_);
-v___x_112_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_112_, 0, v___y_110_);
-lean_ctor_set(v___x_112_, 1, v___x_111_);
-v___x_113_ = 0;
-v___x_114_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_114_, 0, v___x_112_);
-lean_ctor_set_uint8(v___x_114_, sizeof(void*)*1, v___x_113_);
-v___x_115_ = l_Repr_addAppParen(v___x_114_, v_prec_101_);
-return v___x_115_;
 }
-v___jp_116_:
+case 1:
 {
-lean_object* v___x_118_; lean_object* v___x_119_; uint8_t v___x_120_; lean_object* v___x_121_; lean_object* v___x_122_; 
-v___x_118_ = ((lean_object*)(l_instReprOrdering_repr___closed__5));
-lean_inc(v___y_117_);
-v___x_119_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_119_, 0, v___y_117_);
-lean_ctor_set(v___x_119_, 1, v___x_118_);
-v___x_120_ = 0;
-v___x_121_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_121_, 0, v___x_119_);
-lean_ctor_set_uint8(v___x_121_, sizeof(void*)*1, v___x_120_);
-v___x_122_ = l_Repr_addAppParen(v___x_121_, v_prec_101_);
-return v___x_122_;
+lean_object* v___y_114_; lean_object* v___x_120_; uint8_t v___x_121_; 
+v___x_120_ = lean_unsigned_to_nat(1024u);
+v___x_121_ = lean_nat_dec_le(v___x_120_, v_prec_101_);
+if (v___x_121_ == 0)
+{
+lean_object* v___x_122_; 
+v___x_122_ = lean_obj_once(&l_instReprOrdering_repr___closed__2, &l_instReprOrdering_repr___closed__2_once, _init_l_instReprOrdering_repr___closed__2);
+v___y_114_ = v___x_122_;
+goto v___jp_113_;
+}
+else
+{
+lean_object* v___x_123_; 
+v___x_123_ = lean_obj_once(&l_instReprOrdering_repr___closed__3, &l_instReprOrdering_repr___closed__3_once, _init_l_instReprOrdering_repr___closed__3);
+v___y_114_ = v___x_123_;
+goto v___jp_113_;
+}
+v___jp_113_:
+{
+lean_object* v___x_115_; lean_object* v___x_116_; uint8_t v___x_117_; lean_object* v___x_118_; lean_object* v___x_119_; 
+v___x_115_ = ((lean_object*)(l_instReprOrdering_repr___closed__5));
+lean_inc(v___y_114_);
+v___x_116_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_116_, 0, v___y_114_);
+lean_ctor_set(v___x_116_, 1, v___x_115_);
+v___x_117_ = 0;
+v___x_118_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_118_, 0, v___x_116_);
+lean_ctor_set_uint8(v___x_118_, sizeof(void*)*1, v___x_117_);
+v___x_119_ = l_Repr_addAppParen(v___x_118_, v_prec_101_);
+return v___x_119_;
+}
+}
+default: 
+{
+lean_object* v___y_125_; lean_object* v___x_131_; uint8_t v___x_132_; 
+v___x_131_ = lean_unsigned_to_nat(1024u);
+v___x_132_ = lean_nat_dec_le(v___x_131_, v_prec_101_);
+if (v___x_132_ == 0)
+{
+lean_object* v___x_133_; 
+v___x_133_ = lean_obj_once(&l_instReprOrdering_repr___closed__2, &l_instReprOrdering_repr___closed__2_once, _init_l_instReprOrdering_repr___closed__2);
+v___y_125_ = v___x_133_;
+goto v___jp_124_;
+}
+else
+{
+lean_object* v___x_134_; 
+v___x_134_ = lean_obj_once(&l_instReprOrdering_repr___closed__3, &l_instReprOrdering_repr___closed__3_once, _init_l_instReprOrdering_repr___closed__3);
+v___y_125_ = v___x_134_;
+goto v___jp_124_;
+}
+v___jp_124_:
+{
+lean_object* v___x_126_; lean_object* v___x_127_; uint8_t v___x_128_; lean_object* v___x_129_; lean_object* v___x_130_; 
+v___x_126_ = ((lean_object*)(l_instReprOrdering_repr___closed__7));
+lean_inc(v___y_125_);
+v___x_127_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_127_, 0, v___y_125_);
+lean_ctor_set(v___x_127_, 1, v___x_126_);
+v___x_128_ = 0;
+v___x_129_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_129_, 0, v___x_127_);
+lean_ctor_set_uint8(v___x_129_, sizeof(void*)*1, v___x_128_);
+v___x_130_ = l_Repr_addAppParen(v___x_129_, v_prec_101_);
+return v___x_130_;
+}
+}
 }
 }
 }

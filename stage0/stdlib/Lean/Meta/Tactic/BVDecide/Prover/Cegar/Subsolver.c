@@ -13,6 +13,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+typedef struct lean_struct_o_o_u8 { lean_object* f0; lean_object* f1; uint8_t f2; } lean_struct_o_o_u8;
 extern lean_object* l_Lean_instMonadExceptOfExceptionCoreM;
 lean_object* l_StateRefT_x27_instMonadExceptOf___redArg___lam__2(lean_object*, lean_object*, lean_object*, lean_object*, lean_object*);
 lean_object* l_StateRefT_x27_instMonadExceptOf___redArg___lam__0___boxed(lean_object*, lean_object*, lean_object*, lean_object*);
@@ -63,7 +64,7 @@ lean_object* l_ReaderT_pure___boxed(lean_object*, lean_object*, lean_object*, le
 lean_object* l_instMonadControlTOfPure___redArg(lean_object*);
 lean_object* l_instMonadControlTOfMonadControl___redArg___lam__3(lean_object*, lean_object*, lean_object*, lean_object*);
 lean_object* l_instMonadControlTOfMonadControl___redArg___lam__4(lean_object*, lean_object*, lean_object*, lean_object*);
-lean_object* l_Lean_Meta_Tactic_BVDecide_TacticContext_preProcessContext(lean_object*);
+lean_struct_o_o_u8 l_Lean_Meta_Tactic_BVDecide_TacticContext_preProcessContext___unboxed(lean_object*);
 lean_object* l_Lean_Meta_Tactic_BVDecide_Normalize_PreProcessContext_new(lean_object*, lean_object*, lean_object*);
 lean_object* l_Lean_Expr_mvarId_x21(lean_object*);
 lean_object* lean_mk_empty_array_with_capacity(lean_object*);
@@ -2361,16 +2362,13 @@ return v_res_778_;
 LEAN_EXPORT lean_object* l_Lean_Meta_Tactic_BVDecide_Cegar_SubsolverT_liftPreProcessM___redArg___lam__7(lean_object* v_x_782_, lean_object* v___x_783_, lean_object* v___x_784_, lean_object* v___x_785_, lean_object* v_inst_786_, lean_object* v_toBind_787_, lean_object* v___f_788_, lean_object* v_a_789_, lean_object* v___f_790_, lean_object* v_inst_791_, lean_object* v_a_792_){
 _start:
 {
-lean_object* v_ctx_793_; lean_object* v___x_794_; lean_object* v_config_795_; lean_object* v_mode_796_; lean_object* v___x_797_; lean_object* v___x_798_; lean_object* v___f_799_; lean_object* v___x_800_; lean_object* v___x_801_; lean_object* v___x_802_; 
+lean_object* v_ctx_793_; lean_struct_o_o_u8 v___x_794_; lean_object* v_config_795_; lean_object* v_mode_796_; lean_object* v___x_797_; lean_object* v___x_798_; lean_object* v___f_799_; lean_object* v___x_800_; lean_object* v___x_801_; lean_object* v___x_802_; 
 v_ctx_793_ = lean_ctor_get(v_a_792_, 4);
 lean_inc_ref(v_ctx_793_);
 lean_dec_ref(v_a_792_);
-v___x_794_ = l_Lean_Meta_Tactic_BVDecide_TacticContext_preProcessContext(v_ctx_793_);
-v_config_795_ = lean_ctor_get(v___x_794_, 0);
-lean_inc_ref(v_config_795_);
-v_mode_796_ = lean_ctor_get(v___x_794_, 1);
-lean_inc(v_mode_796_);
-lean_dec_ref(v___x_794_);
+v___x_794_ = l_Lean_Meta_Tactic_BVDecide_TacticContext_preProcessContext___unboxed(v_ctx_793_);
+v_config_795_ = v___x_794_.f0;
+v_mode_796_ = v___x_794_.f1;
 v___x_797_ = ((lean_object*)(l_Lean_Meta_Tactic_BVDecide_Cegar_SubsolverT_liftPreProcessM___redArg___lam__7___closed__0));
 v___x_798_ = l_Lean_Meta_Tactic_BVDecide_Normalize_PreProcessContext_new(v_mode_796_, v_config_795_, v___x_797_);
 lean_inc(v_inst_791_);

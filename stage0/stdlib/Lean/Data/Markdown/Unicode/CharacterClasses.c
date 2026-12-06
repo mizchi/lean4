@@ -13,8 +13,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-uint8_t lean_uint32_dec_le(uint32_t, uint32_t);
 uint8_t lean_uint32_dec_eq(uint32_t, uint32_t);
+uint8_t lean_uint32_dec_le(uint32_t, uint32_t);
 uint8_t lean_uint32_dec_lt(uint32_t, uint32_t);
 LEAN_EXPORT uint8_t l___private_Lean_Data_Markdown_Unicode_CharacterClasses_0__Lean_Markdown_punctuation__00A1__02DF(uint32_t);
 LEAN_EXPORT lean_object* l___private_Lean_Data_Markdown_Unicode_CharacterClasses_0__Lean_Markdown_punctuation__00A1__02DF___boxed(lean_object*);
@@ -590,32 +590,32 @@ return v_r_99_;
 LEAN_EXPORT uint8_t l___private_Lean_Data_Markdown_Unicode_CharacterClasses_0__Lean_Markdown_punctuation__05BE__06E9(uint32_t v_v_100_){
 _start:
 {
-uint32_t v___x_125_; uint8_t v___x_126_; 
-v___x_125_ = 1470;
-v___x_126_ = lean_uint32_dec_eq(v_v_100_, v___x_125_);
-if (v___x_126_ == 0)
+uint32_t v___x_101_; uint8_t v___x_102_; 
+v___x_101_ = 1470;
+v___x_102_ = lean_uint32_dec_eq(v_v_100_, v___x_101_);
+if (v___x_102_ == 0)
 {
-uint32_t v___x_127_; uint8_t v___x_128_; 
-v___x_127_ = 1472;
-v___x_128_ = lean_uint32_dec_eq(v_v_100_, v___x_127_);
-if (v___x_128_ == 0)
+uint32_t v___x_103_; uint8_t v___x_104_; 
+v___x_103_ = 1472;
+v___x_104_ = lean_uint32_dec_eq(v_v_100_, v___x_103_);
+if (v___x_104_ == 0)
 {
-uint32_t v___x_129_; uint8_t v___x_130_; 
-v___x_129_ = 1475;
-v___x_130_ = lean_uint32_dec_eq(v_v_100_, v___x_129_);
-if (v___x_130_ == 0)
+uint32_t v___x_105_; uint8_t v___x_106_; 
+v___x_105_ = 1475;
+v___x_106_ = lean_uint32_dec_eq(v_v_100_, v___x_105_);
+if (v___x_106_ == 0)
 {
-uint32_t v___x_131_; uint8_t v___x_132_; 
-v___x_131_ = 1478;
-v___x_132_ = lean_uint32_dec_eq(v_v_100_, v___x_131_);
-if (v___x_132_ == 0)
+uint32_t v___x_107_; uint8_t v___x_108_; 
+v___x_107_ = 1478;
+v___x_108_ = lean_uint32_dec_eq(v_v_100_, v___x_107_);
+if (v___x_108_ == 0)
 {
 uint32_t v___x_133_; uint8_t v___x_134_; 
 v___x_133_ = 1523;
 v___x_134_ = lean_uint32_dec_le(v___x_133_, v_v_100_);
 if (v___x_134_ == 0)
 {
-goto v___jp_120_;
+goto v___jp_128_;
 }
 else
 {
@@ -624,141 +624,141 @@ v___x_135_ = 1524;
 v___x_136_ = lean_uint32_dec_le(v_v_100_, v___x_135_);
 if (v___x_136_ == 0)
 {
-goto v___jp_120_;
+goto v___jp_128_;
 }
 else
 {
 return v___x_136_;
 }
 }
+v___jp_109_:
+{
+uint32_t v___x_110_; uint8_t v___x_111_; 
+v___x_110_ = 1748;
+v___x_111_ = lean_uint32_dec_eq(v_v_100_, v___x_110_);
+if (v___x_111_ == 0)
+{
+uint32_t v___x_112_; uint8_t v___x_113_; 
+v___x_112_ = 1758;
+v___x_113_ = lean_uint32_dec_eq(v_v_100_, v___x_112_);
+if (v___x_113_ == 0)
+{
+uint32_t v___x_114_; uint8_t v___x_115_; 
+v___x_114_ = 1769;
+v___x_115_ = lean_uint32_dec_eq(v_v_100_, v___x_114_);
+return v___x_115_;
+}
+else
+{
+return v___x_113_;
+}
+}
+else
+{
+return v___x_111_;
+}
+}
+v___jp_116_:
+{
+uint32_t v___x_117_; uint8_t v___x_118_; 
+v___x_117_ = 1642;
+v___x_118_ = lean_uint32_dec_le(v___x_117_, v_v_100_);
+if (v___x_118_ == 0)
+{
+goto v___jp_109_;
+}
+else
+{
+uint32_t v___x_119_; uint8_t v___x_120_; 
+v___x_119_ = 1645;
+v___x_120_ = lean_uint32_dec_le(v_v_100_, v___x_119_);
+if (v___x_120_ == 0)
+{
+goto v___jp_109_;
+}
+else
+{
+return v___x_120_;
+}
+}
+}
+v___jp_121_:
+{
+uint32_t v___x_122_; uint8_t v___x_123_; 
+v___x_122_ = 1563;
+v___x_123_ = lean_uint32_dec_eq(v_v_100_, v___x_122_);
+if (v___x_123_ == 0)
+{
+uint32_t v___x_124_; uint8_t v___x_125_; 
+v___x_124_ = 1565;
+v___x_125_ = lean_uint32_dec_le(v___x_124_, v_v_100_);
+if (v___x_125_ == 0)
+{
+goto v___jp_116_;
+}
+else
+{
+uint32_t v___x_126_; uint8_t v___x_127_; 
+v___x_126_ = 1567;
+v___x_127_ = lean_uint32_dec_le(v_v_100_, v___x_126_);
+if (v___x_127_ == 0)
+{
+goto v___jp_116_;
+}
+else
+{
+return v___x_127_;
+}
+}
+}
+else
+{
+return v___x_123_;
+}
+}
+v___jp_128_:
+{
+uint32_t v___x_129_; uint8_t v___x_130_; 
+v___x_129_ = 1542;
+v___x_130_ = lean_uint32_dec_le(v___x_129_, v_v_100_);
+if (v___x_130_ == 0)
+{
+goto v___jp_121_;
+}
+else
+{
+uint32_t v___x_131_; uint8_t v___x_132_; 
+v___x_131_ = 1551;
+v___x_132_ = lean_uint32_dec_le(v_v_100_, v___x_131_);
+if (v___x_132_ == 0)
+{
+goto v___jp_121_;
 }
 else
 {
 return v___x_132_;
 }
 }
-else
-{
-return v___x_130_;
 }
 }
 else
 {
-return v___x_128_;
+return v___x_108_;
 }
 }
 else
 {
-return v___x_126_;
-}
-v___jp_101_:
-{
-uint32_t v___x_102_; uint8_t v___x_103_; 
-v___x_102_ = 1748;
-v___x_103_ = lean_uint32_dec_eq(v_v_100_, v___x_102_);
-if (v___x_103_ == 0)
-{
-uint32_t v___x_104_; uint8_t v___x_105_; 
-v___x_104_ = 1758;
-v___x_105_ = lean_uint32_dec_eq(v_v_100_, v___x_104_);
-if (v___x_105_ == 0)
-{
-uint32_t v___x_106_; uint8_t v___x_107_; 
-v___x_106_ = 1769;
-v___x_107_ = lean_uint32_dec_eq(v_v_100_, v___x_106_);
-return v___x_107_;
-}
-else
-{
-return v___x_105_;
+return v___x_106_;
 }
 }
 else
 {
-return v___x_103_;
-}
-}
-v___jp_108_:
-{
-uint32_t v___x_109_; uint8_t v___x_110_; 
-v___x_109_ = 1642;
-v___x_110_ = lean_uint32_dec_le(v___x_109_, v_v_100_);
-if (v___x_110_ == 0)
-{
-goto v___jp_101_;
-}
-else
-{
-uint32_t v___x_111_; uint8_t v___x_112_; 
-v___x_111_ = 1645;
-v___x_112_ = lean_uint32_dec_le(v_v_100_, v___x_111_);
-if (v___x_112_ == 0)
-{
-goto v___jp_101_;
-}
-else
-{
-return v___x_112_;
-}
-}
-}
-v___jp_113_:
-{
-uint32_t v___x_114_; uint8_t v___x_115_; 
-v___x_114_ = 1563;
-v___x_115_ = lean_uint32_dec_eq(v_v_100_, v___x_114_);
-if (v___x_115_ == 0)
-{
-uint32_t v___x_116_; uint8_t v___x_117_; 
-v___x_116_ = 1565;
-v___x_117_ = lean_uint32_dec_le(v___x_116_, v_v_100_);
-if (v___x_117_ == 0)
-{
-goto v___jp_108_;
-}
-else
-{
-uint32_t v___x_118_; uint8_t v___x_119_; 
-v___x_118_ = 1567;
-v___x_119_ = lean_uint32_dec_le(v_v_100_, v___x_118_);
-if (v___x_119_ == 0)
-{
-goto v___jp_108_;
-}
-else
-{
-return v___x_119_;
-}
+return v___x_104_;
 }
 }
 else
 {
-return v___x_115_;
-}
-}
-v___jp_120_:
-{
-uint32_t v___x_121_; uint8_t v___x_122_; 
-v___x_121_ = 1542;
-v___x_122_ = lean_uint32_dec_le(v___x_121_, v_v_100_);
-if (v___x_122_ == 0)
-{
-goto v___jp_113_;
-}
-else
-{
-uint32_t v___x_123_; uint8_t v___x_124_; 
-v___x_123_ = 1551;
-v___x_124_ = lean_uint32_dec_le(v_v_100_, v___x_123_);
-if (v___x_124_ == 0)
-{
-goto v___jp_113_;
-}
-else
-{
-return v___x_124_;
-}
-}
+return v___x_102_;
 }
 }
 }
@@ -1080,17 +1080,17 @@ return v_r_211_;
 LEAN_EXPORT uint8_t l___private_Lean_Data_Markdown_Unicode_CharacterClasses_0__Lean_Markdown_punctuation__0A76__0E4F(uint32_t v_v_212_){
 _start:
 {
-uint32_t v___x_237_; uint8_t v___x_238_; 
-v___x_237_ = 2678;
-v___x_238_ = lean_uint32_dec_eq(v_v_212_, v___x_237_);
-if (v___x_238_ == 0)
+uint32_t v___x_213_; uint8_t v___x_214_; 
+v___x_213_ = 2678;
+v___x_214_ = lean_uint32_dec_eq(v_v_212_, v___x_213_);
+if (v___x_214_ == 0)
 {
 uint32_t v___x_239_; uint8_t v___x_240_; 
 v___x_239_ = 2800;
 v___x_240_ = lean_uint32_dec_le(v___x_239_, v_v_212_);
 if (v___x_240_ == 0)
 {
-goto v___jp_230_;
+goto v___jp_232_;
 }
 else
 {
@@ -1099,59 +1099,59 @@ v___x_241_ = 2801;
 v___x_242_ = lean_uint32_dec_le(v_v_212_, v___x_241_);
 if (v___x_242_ == 0)
 {
-goto v___jp_230_;
+goto v___jp_232_;
 }
 else
 {
 return v___x_242_;
 }
 }
-}
-else
-{
-return v___x_238_;
-}
-v___jp_213_:
-{
-uint32_t v___x_214_; uint8_t v___x_215_; 
-v___x_214_ = 3191;
-v___x_215_ = lean_uint32_dec_eq(v_v_212_, v___x_214_);
-if (v___x_215_ == 0)
+v___jp_215_:
 {
 uint32_t v___x_216_; uint8_t v___x_217_; 
-v___x_216_ = 3199;
+v___x_216_ = 3191;
 v___x_217_ = lean_uint32_dec_eq(v_v_212_, v___x_216_);
 if (v___x_217_ == 0)
 {
 uint32_t v___x_218_; uint8_t v___x_219_; 
-v___x_218_ = 3204;
+v___x_218_ = 3199;
 v___x_219_ = lean_uint32_dec_eq(v_v_212_, v___x_218_);
 if (v___x_219_ == 0)
 {
 uint32_t v___x_220_; uint8_t v___x_221_; 
-v___x_220_ = 3407;
+v___x_220_ = 3204;
 v___x_221_ = lean_uint32_dec_eq(v_v_212_, v___x_220_);
 if (v___x_221_ == 0)
 {
 uint32_t v___x_222_; uint8_t v___x_223_; 
-v___x_222_ = 3449;
+v___x_222_ = 3407;
 v___x_223_ = lean_uint32_dec_eq(v_v_212_, v___x_222_);
 if (v___x_223_ == 0)
 {
 uint32_t v___x_224_; uint8_t v___x_225_; 
-v___x_224_ = 3572;
+v___x_224_ = 3449;
 v___x_225_ = lean_uint32_dec_eq(v_v_212_, v___x_224_);
 if (v___x_225_ == 0)
 {
 uint32_t v___x_226_; uint8_t v___x_227_; 
-v___x_226_ = 3647;
+v___x_226_ = 3572;
 v___x_227_ = lean_uint32_dec_eq(v_v_212_, v___x_226_);
 if (v___x_227_ == 0)
 {
 uint32_t v___x_228_; uint8_t v___x_229_; 
-v___x_228_ = 3663;
+v___x_228_ = 3647;
 v___x_229_ = lean_uint32_dec_eq(v_v_212_, v___x_228_);
+if (v___x_229_ == 0)
+{
+uint32_t v___x_230_; uint8_t v___x_231_; 
+v___x_230_ = 3663;
+v___x_231_ = lean_uint32_dec_eq(v_v_212_, v___x_230_);
+return v___x_231_;
+}
+else
+{
 return v___x_229_;
+}
 }
 else
 {
@@ -1183,44 +1183,44 @@ else
 return v___x_217_;
 }
 }
-else
-{
-return v___x_215_;
-}
-}
-v___jp_230_:
-{
-uint32_t v___x_231_; uint8_t v___x_232_; 
-v___x_231_ = 2928;
-v___x_232_ = lean_uint32_dec_eq(v_v_212_, v___x_231_);
-if (v___x_232_ == 0)
+v___jp_232_:
 {
 uint32_t v___x_233_; uint8_t v___x_234_; 
-v___x_233_ = 3059;
-v___x_234_ = lean_uint32_dec_le(v___x_233_, v_v_212_);
+v___x_233_ = 2928;
+v___x_234_ = lean_uint32_dec_eq(v_v_212_, v___x_233_);
 if (v___x_234_ == 0)
 {
-goto v___jp_213_;
-}
-else
-{
 uint32_t v___x_235_; uint8_t v___x_236_; 
-v___x_235_ = 3066;
-v___x_236_ = lean_uint32_dec_le(v_v_212_, v___x_235_);
+v___x_235_ = 3059;
+v___x_236_ = lean_uint32_dec_le(v___x_235_, v_v_212_);
 if (v___x_236_ == 0)
 {
-goto v___jp_213_;
+goto v___jp_215_;
 }
 else
 {
-return v___x_236_;
+uint32_t v___x_237_; uint8_t v___x_238_; 
+v___x_237_ = 3066;
+v___x_238_ = lean_uint32_dec_le(v_v_212_, v___x_237_);
+if (v___x_238_ == 0)
+{
+goto v___jp_215_;
+}
+else
+{
+return v___x_238_;
 }
 }
 }
 else
 {
-return v___x_232_;
+return v___x_234_;
 }
+}
+}
+else
+{
+return v___x_214_;
 }
 }
 }
@@ -1773,17 +1773,17 @@ return v_r_365_;
 LEAN_EXPORT uint8_t l___private_Lean_Data_Markdown_Unicode_CharacterClasses_0__Lean_Markdown_punctuation__1940__1C3F(uint32_t v_v_366_){
 _start:
 {
-uint32_t v___x_417_; uint8_t v___x_418_; 
-v___x_417_ = 6464;
-v___x_418_ = lean_uint32_dec_eq(v_v_366_, v___x_417_);
-if (v___x_418_ == 0)
+uint32_t v___x_367_; uint8_t v___x_368_; 
+v___x_367_ = 6464;
+v___x_368_ = lean_uint32_dec_eq(v_v_366_, v___x_367_);
+if (v___x_368_ == 0)
 {
 uint32_t v___x_419_; uint8_t v___x_420_; 
 v___x_419_ = 6468;
 v___x_420_ = lean_uint32_dec_le(v___x_419_, v_v_366_);
 if (v___x_420_ == 0)
 {
-goto v___jp_412_;
+goto v___jp_414_;
 }
 else
 {
@@ -1792,250 +1792,250 @@ v___x_421_ = 6469;
 v___x_422_ = lean_uint32_dec_le(v_v_366_, v___x_421_);
 if (v___x_422_ == 0)
 {
-goto v___jp_412_;
+goto v___jp_414_;
 }
 else
 {
 return v___x_422_;
 }
 }
+v___jp_369_:
+{
+uint32_t v___x_370_; uint8_t v___x_371_; 
+v___x_370_ = 7227;
+v___x_371_ = lean_uint32_dec_le(v___x_370_, v_v_366_);
+if (v___x_371_ == 0)
+{
+return v___x_371_;
+}
+else
+{
+uint32_t v___x_372_; uint8_t v___x_373_; 
+v___x_372_ = 7231;
+v___x_373_ = lean_uint32_dec_le(v_v_366_, v___x_372_);
+return v___x_373_;
+}
+}
+v___jp_374_:
+{
+uint32_t v___x_375_; uint8_t v___x_376_; 
+v___x_375_ = 7164;
+v___x_376_ = lean_uint32_dec_le(v___x_375_, v_v_366_);
+if (v___x_376_ == 0)
+{
+goto v___jp_369_;
+}
+else
+{
+uint32_t v___x_377_; uint8_t v___x_378_; 
+v___x_377_ = 7167;
+v___x_378_ = lean_uint32_dec_le(v_v_366_, v___x_377_);
+if (v___x_378_ == 0)
+{
+goto v___jp_369_;
+}
+else
+{
+return v___x_378_;
+}
+}
+}
+v___jp_379_:
+{
+uint32_t v___x_380_; uint8_t v___x_381_; 
+v___x_380_ = 7028;
+v___x_381_ = lean_uint32_dec_le(v___x_380_, v_v_366_);
+if (v___x_381_ == 0)
+{
+goto v___jp_374_;
+}
+else
+{
+uint32_t v___x_382_; uint8_t v___x_383_; 
+v___x_382_ = 7039;
+v___x_383_ = lean_uint32_dec_le(v_v_366_, v___x_382_);
+if (v___x_383_ == 0)
+{
+goto v___jp_374_;
+}
+else
+{
+return v___x_383_;
+}
+}
+}
+v___jp_384_:
+{
+uint32_t v___x_385_; uint8_t v___x_386_; 
+v___x_385_ = 7002;
+v___x_386_ = lean_uint32_dec_le(v___x_385_, v_v_366_);
+if (v___x_386_ == 0)
+{
+goto v___jp_379_;
+}
+else
+{
+uint32_t v___x_387_; uint8_t v___x_388_; 
+v___x_387_ = 7018;
+v___x_388_ = lean_uint32_dec_le(v_v_366_, v___x_387_);
+if (v___x_388_ == 0)
+{
+goto v___jp_379_;
+}
+else
+{
+return v___x_388_;
+}
+}
+}
+v___jp_389_:
+{
+uint32_t v___x_390_; uint8_t v___x_391_; 
+v___x_390_ = 6990;
+v___x_391_ = lean_uint32_dec_le(v___x_390_, v_v_366_);
+if (v___x_391_ == 0)
+{
+goto v___jp_384_;
+}
+else
+{
+uint32_t v___x_392_; uint8_t v___x_393_; 
+v___x_392_ = 6991;
+v___x_393_ = lean_uint32_dec_le(v_v_366_, v___x_392_);
+if (v___x_393_ == 0)
+{
+goto v___jp_384_;
+}
+else
+{
+return v___x_393_;
+}
+}
+}
+v___jp_394_:
+{
+uint32_t v___x_395_; uint8_t v___x_396_; 
+v___x_395_ = 6824;
+v___x_396_ = lean_uint32_dec_le(v___x_395_, v_v_366_);
+if (v___x_396_ == 0)
+{
+goto v___jp_389_;
+}
+else
+{
+uint32_t v___x_397_; uint8_t v___x_398_; 
+v___x_397_ = 6829;
+v___x_398_ = lean_uint32_dec_le(v_v_366_, v___x_397_);
+if (v___x_398_ == 0)
+{
+goto v___jp_389_;
+}
+else
+{
+return v___x_398_;
+}
+}
+}
+v___jp_399_:
+{
+uint32_t v___x_400_; uint8_t v___x_401_; 
+v___x_400_ = 6816;
+v___x_401_ = lean_uint32_dec_le(v___x_400_, v_v_366_);
+if (v___x_401_ == 0)
+{
+goto v___jp_394_;
+}
+else
+{
+uint32_t v___x_402_; uint8_t v___x_403_; 
+v___x_402_ = 6822;
+v___x_403_ = lean_uint32_dec_le(v_v_366_, v___x_402_);
+if (v___x_403_ == 0)
+{
+goto v___jp_394_;
+}
+else
+{
+return v___x_403_;
+}
+}
+}
+v___jp_404_:
+{
+uint32_t v___x_405_; uint8_t v___x_406_; 
+v___x_405_ = 6686;
+v___x_406_ = lean_uint32_dec_le(v___x_405_, v_v_366_);
+if (v___x_406_ == 0)
+{
+goto v___jp_399_;
+}
+else
+{
+uint32_t v___x_407_; uint8_t v___x_408_; 
+v___x_407_ = 6687;
+v___x_408_ = lean_uint32_dec_le(v_v_366_, v___x_407_);
+if (v___x_408_ == 0)
+{
+goto v___jp_399_;
+}
+else
+{
+return v___x_408_;
+}
+}
+}
+v___jp_409_:
+{
+uint32_t v___x_410_; uint8_t v___x_411_; 
+v___x_410_ = 6624;
+v___x_411_ = lean_uint32_dec_le(v___x_410_, v_v_366_);
+if (v___x_411_ == 0)
+{
+goto v___jp_404_;
+}
+else
+{
+uint32_t v___x_412_; uint8_t v___x_413_; 
+v___x_412_ = 6655;
+v___x_413_ = lean_uint32_dec_le(v_v_366_, v___x_412_);
+if (v___x_413_ == 0)
+{
+goto v___jp_404_;
+}
+else
+{
+return v___x_413_;
+}
+}
+}
+v___jp_414_:
+{
+uint32_t v___x_415_; uint8_t v___x_416_; 
+v___x_415_ = 6622;
+v___x_416_ = lean_uint32_dec_le(v___x_415_, v_v_366_);
+if (v___x_416_ == 0)
+{
+goto v___jp_409_;
+}
+else
+{
+uint32_t v___x_417_; uint8_t v___x_418_; 
+v___x_417_ = 6623;
+v___x_418_ = lean_uint32_dec_le(v_v_366_, v___x_417_);
+if (v___x_418_ == 0)
+{
+goto v___jp_409_;
 }
 else
 {
 return v___x_418_;
 }
-v___jp_367_:
-{
-uint32_t v___x_368_; uint8_t v___x_369_; 
-v___x_368_ = 7227;
-v___x_369_ = lean_uint32_dec_le(v___x_368_, v_v_366_);
-if (v___x_369_ == 0)
-{
-return v___x_369_;
+}
+}
 }
 else
 {
-uint32_t v___x_370_; uint8_t v___x_371_; 
-v___x_370_ = 7231;
-v___x_371_ = lean_uint32_dec_le(v_v_366_, v___x_370_);
-return v___x_371_;
-}
-}
-v___jp_372_:
-{
-uint32_t v___x_373_; uint8_t v___x_374_; 
-v___x_373_ = 7164;
-v___x_374_ = lean_uint32_dec_le(v___x_373_, v_v_366_);
-if (v___x_374_ == 0)
-{
-goto v___jp_367_;
-}
-else
-{
-uint32_t v___x_375_; uint8_t v___x_376_; 
-v___x_375_ = 7167;
-v___x_376_ = lean_uint32_dec_le(v_v_366_, v___x_375_);
-if (v___x_376_ == 0)
-{
-goto v___jp_367_;
-}
-else
-{
-return v___x_376_;
-}
-}
-}
-v___jp_377_:
-{
-uint32_t v___x_378_; uint8_t v___x_379_; 
-v___x_378_ = 7028;
-v___x_379_ = lean_uint32_dec_le(v___x_378_, v_v_366_);
-if (v___x_379_ == 0)
-{
-goto v___jp_372_;
-}
-else
-{
-uint32_t v___x_380_; uint8_t v___x_381_; 
-v___x_380_ = 7039;
-v___x_381_ = lean_uint32_dec_le(v_v_366_, v___x_380_);
-if (v___x_381_ == 0)
-{
-goto v___jp_372_;
-}
-else
-{
-return v___x_381_;
-}
-}
-}
-v___jp_382_:
-{
-uint32_t v___x_383_; uint8_t v___x_384_; 
-v___x_383_ = 7002;
-v___x_384_ = lean_uint32_dec_le(v___x_383_, v_v_366_);
-if (v___x_384_ == 0)
-{
-goto v___jp_377_;
-}
-else
-{
-uint32_t v___x_385_; uint8_t v___x_386_; 
-v___x_385_ = 7018;
-v___x_386_ = lean_uint32_dec_le(v_v_366_, v___x_385_);
-if (v___x_386_ == 0)
-{
-goto v___jp_377_;
-}
-else
-{
-return v___x_386_;
-}
-}
-}
-v___jp_387_:
-{
-uint32_t v___x_388_; uint8_t v___x_389_; 
-v___x_388_ = 6990;
-v___x_389_ = lean_uint32_dec_le(v___x_388_, v_v_366_);
-if (v___x_389_ == 0)
-{
-goto v___jp_382_;
-}
-else
-{
-uint32_t v___x_390_; uint8_t v___x_391_; 
-v___x_390_ = 6991;
-v___x_391_ = lean_uint32_dec_le(v_v_366_, v___x_390_);
-if (v___x_391_ == 0)
-{
-goto v___jp_382_;
-}
-else
-{
-return v___x_391_;
-}
-}
-}
-v___jp_392_:
-{
-uint32_t v___x_393_; uint8_t v___x_394_; 
-v___x_393_ = 6824;
-v___x_394_ = lean_uint32_dec_le(v___x_393_, v_v_366_);
-if (v___x_394_ == 0)
-{
-goto v___jp_387_;
-}
-else
-{
-uint32_t v___x_395_; uint8_t v___x_396_; 
-v___x_395_ = 6829;
-v___x_396_ = lean_uint32_dec_le(v_v_366_, v___x_395_);
-if (v___x_396_ == 0)
-{
-goto v___jp_387_;
-}
-else
-{
-return v___x_396_;
-}
-}
-}
-v___jp_397_:
-{
-uint32_t v___x_398_; uint8_t v___x_399_; 
-v___x_398_ = 6816;
-v___x_399_ = lean_uint32_dec_le(v___x_398_, v_v_366_);
-if (v___x_399_ == 0)
-{
-goto v___jp_392_;
-}
-else
-{
-uint32_t v___x_400_; uint8_t v___x_401_; 
-v___x_400_ = 6822;
-v___x_401_ = lean_uint32_dec_le(v_v_366_, v___x_400_);
-if (v___x_401_ == 0)
-{
-goto v___jp_392_;
-}
-else
-{
-return v___x_401_;
-}
-}
-}
-v___jp_402_:
-{
-uint32_t v___x_403_; uint8_t v___x_404_; 
-v___x_403_ = 6686;
-v___x_404_ = lean_uint32_dec_le(v___x_403_, v_v_366_);
-if (v___x_404_ == 0)
-{
-goto v___jp_397_;
-}
-else
-{
-uint32_t v___x_405_; uint8_t v___x_406_; 
-v___x_405_ = 6687;
-v___x_406_ = lean_uint32_dec_le(v_v_366_, v___x_405_);
-if (v___x_406_ == 0)
-{
-goto v___jp_397_;
-}
-else
-{
-return v___x_406_;
-}
-}
-}
-v___jp_407_:
-{
-uint32_t v___x_408_; uint8_t v___x_409_; 
-v___x_408_ = 6624;
-v___x_409_ = lean_uint32_dec_le(v___x_408_, v_v_366_);
-if (v___x_409_ == 0)
-{
-goto v___jp_402_;
-}
-else
-{
-uint32_t v___x_410_; uint8_t v___x_411_; 
-v___x_410_ = 6655;
-v___x_411_ = lean_uint32_dec_le(v_v_366_, v___x_410_);
-if (v___x_411_ == 0)
-{
-goto v___jp_402_;
-}
-else
-{
-return v___x_411_;
-}
-}
-}
-v___jp_412_:
-{
-uint32_t v___x_413_; uint8_t v___x_414_; 
-v___x_413_ = 6622;
-v___x_414_ = lean_uint32_dec_le(v___x_413_, v_v_366_);
-if (v___x_414_ == 0)
-{
-goto v___jp_407_;
-}
-else
-{
-uint32_t v___x_415_; uint8_t v___x_416_; 
-v___x_415_ = 6623;
-v___x_416_ = lean_uint32_dec_le(v_v_366_, v___x_415_);
-if (v___x_416_ == 0)
-{
-goto v___jp_407_;
-}
-else
-{
-return v___x_416_;
-}
-}
+return v___x_368_;
 }
 }
 }
@@ -2661,17 +2661,17 @@ return v_r_568_;
 LEAN_EXPORT uint8_t l___private_Lean_Data_Markdown_Unicode_CharacterClasses_0__Lean_Markdown_punctuation__212E__24E9(uint32_t v_v_569_){
 _start:
 {
-uint32_t v___x_617_; uint8_t v___x_618_; 
-v___x_617_ = 8494;
-v___x_618_ = lean_uint32_dec_eq(v_v_569_, v___x_617_);
-if (v___x_618_ == 0)
+uint32_t v___x_570_; uint8_t v___x_571_; 
+v___x_570_ = 8494;
+v___x_571_ = lean_uint32_dec_eq(v_v_569_, v___x_570_);
+if (v___x_571_ == 0)
 {
 uint32_t v___x_619_; uint8_t v___x_620_; 
 v___x_619_ = 8506;
 v___x_620_ = lean_uint32_dec_le(v___x_619_, v_v_569_);
 if (v___x_620_ == 0)
 {
-goto v___jp_612_;
+goto v___jp_614_;
 }
 else
 {
@@ -2680,236 +2680,236 @@ v___x_621_ = 8507;
 v___x_622_ = lean_uint32_dec_le(v_v_569_, v___x_621_);
 if (v___x_622_ == 0)
 {
-goto v___jp_612_;
+goto v___jp_614_;
 }
 else
 {
 return v___x_622_;
 }
 }
+v___jp_572_:
+{
+uint32_t v___x_573_; uint8_t v___x_574_; 
+v___x_573_ = 9372;
+v___x_574_ = lean_uint32_dec_le(v___x_573_, v_v_569_);
+if (v___x_574_ == 0)
+{
+return v___x_574_;
+}
+else
+{
+uint32_t v___x_575_; uint8_t v___x_576_; 
+v___x_575_ = 9449;
+v___x_576_ = lean_uint32_dec_le(v_v_569_, v___x_575_);
+return v___x_576_;
+}
+}
+v___jp_577_:
+{
+uint32_t v___x_578_; uint8_t v___x_579_; 
+v___x_578_ = 9280;
+v___x_579_ = lean_uint32_dec_le(v___x_578_, v_v_569_);
+if (v___x_579_ == 0)
+{
+goto v___jp_572_;
+}
+else
+{
+uint32_t v___x_580_; uint8_t v___x_581_; 
+v___x_580_ = 9290;
+v___x_581_ = lean_uint32_dec_le(v_v_569_, v___x_580_);
+if (v___x_581_ == 0)
+{
+goto v___jp_572_;
+}
+else
+{
+return v___x_581_;
+}
+}
+}
+v___jp_582_:
+{
+uint32_t v___x_583_; uint8_t v___x_584_; 
+v___x_583_ = 9216;
+v___x_584_ = lean_uint32_dec_le(v___x_583_, v_v_569_);
+if (v___x_584_ == 0)
+{
+goto v___jp_577_;
+}
+else
+{
+uint32_t v___x_585_; uint8_t v___x_586_; 
+v___x_585_ = 9257;
+v___x_586_ = lean_uint32_dec_le(v_v_569_, v___x_585_);
+if (v___x_586_ == 0)
+{
+goto v___jp_577_;
+}
+else
+{
+return v___x_586_;
+}
+}
+}
+v___jp_587_:
+{
+uint32_t v___x_588_; uint8_t v___x_589_; 
+v___x_588_ = 8960;
+v___x_589_ = lean_uint32_dec_le(v___x_588_, v_v_569_);
+if (v___x_589_ == 0)
+{
+goto v___jp_582_;
+}
+else
+{
+uint32_t v___x_590_; uint8_t v___x_591_; 
+v___x_590_ = 9215;
+v___x_591_ = lean_uint32_dec_le(v_v_569_, v___x_590_);
+if (v___x_591_ == 0)
+{
+goto v___jp_582_;
+}
+else
+{
+return v___x_591_;
+}
+}
+}
+v___jp_592_:
+{
+uint32_t v___x_593_; uint8_t v___x_594_; 
+v___x_593_ = 8704;
+v___x_594_ = lean_uint32_dec_le(v___x_593_, v_v_569_);
+if (v___x_594_ == 0)
+{
+goto v___jp_587_;
+}
+else
+{
+uint32_t v___x_595_; uint8_t v___x_596_; 
+v___x_595_ = 8959;
+v___x_596_ = lean_uint32_dec_le(v_v_569_, v___x_595_);
+if (v___x_596_ == 0)
+{
+goto v___jp_587_;
+}
+else
+{
+return v___x_596_;
+}
+}
+}
+v___jp_597_:
+{
+uint32_t v___x_598_; uint8_t v___x_599_; 
+v___x_598_ = 8592;
+v___x_599_ = lean_uint32_dec_le(v___x_598_, v_v_569_);
+if (v___x_599_ == 0)
+{
+goto v___jp_592_;
+}
+else
+{
+uint32_t v___x_600_; uint8_t v___x_601_; 
+v___x_600_ = 8703;
+v___x_601_ = lean_uint32_dec_le(v_v_569_, v___x_600_);
+if (v___x_601_ == 0)
+{
+goto v___jp_592_;
+}
+else
+{
+return v___x_601_;
+}
+}
+}
+v___jp_602_:
+{
+uint32_t v___x_603_; uint8_t v___x_604_; 
+v___x_603_ = 8527;
+v___x_604_ = lean_uint32_dec_eq(v_v_569_, v___x_603_);
+if (v___x_604_ == 0)
+{
+uint32_t v___x_605_; uint8_t v___x_606_; 
+v___x_605_ = 8586;
+v___x_606_ = lean_uint32_dec_le(v___x_605_, v_v_569_);
+if (v___x_606_ == 0)
+{
+goto v___jp_597_;
+}
+else
+{
+uint32_t v___x_607_; uint8_t v___x_608_; 
+v___x_607_ = 8587;
+v___x_608_ = lean_uint32_dec_le(v_v_569_, v___x_607_);
+if (v___x_608_ == 0)
+{
+goto v___jp_597_;
+}
+else
+{
+return v___x_608_;
+}
+}
+}
+else
+{
+return v___x_604_;
+}
+}
+v___jp_609_:
+{
+uint32_t v___x_610_; uint8_t v___x_611_; 
+v___x_610_ = 8522;
+v___x_611_ = lean_uint32_dec_le(v___x_610_, v_v_569_);
+if (v___x_611_ == 0)
+{
+goto v___jp_602_;
+}
+else
+{
+uint32_t v___x_612_; uint8_t v___x_613_; 
+v___x_612_ = 8525;
+v___x_613_ = lean_uint32_dec_le(v_v_569_, v___x_612_);
+if (v___x_613_ == 0)
+{
+goto v___jp_602_;
+}
+else
+{
+return v___x_613_;
+}
+}
+}
+v___jp_614_:
+{
+uint32_t v___x_615_; uint8_t v___x_616_; 
+v___x_615_ = 8512;
+v___x_616_ = lean_uint32_dec_le(v___x_615_, v_v_569_);
+if (v___x_616_ == 0)
+{
+goto v___jp_609_;
+}
+else
+{
+uint32_t v___x_617_; uint8_t v___x_618_; 
+v___x_617_ = 8516;
+v___x_618_ = lean_uint32_dec_le(v_v_569_, v___x_617_);
+if (v___x_618_ == 0)
+{
+goto v___jp_609_;
 }
 else
 {
 return v___x_618_;
 }
-v___jp_570_:
-{
-uint32_t v___x_571_; uint8_t v___x_572_; 
-v___x_571_ = 9372;
-v___x_572_ = lean_uint32_dec_le(v___x_571_, v_v_569_);
-if (v___x_572_ == 0)
-{
-return v___x_572_;
-}
-else
-{
-uint32_t v___x_573_; uint8_t v___x_574_; 
-v___x_573_ = 9449;
-v___x_574_ = lean_uint32_dec_le(v_v_569_, v___x_573_);
-return v___x_574_;
-}
-}
-v___jp_575_:
-{
-uint32_t v___x_576_; uint8_t v___x_577_; 
-v___x_576_ = 9280;
-v___x_577_ = lean_uint32_dec_le(v___x_576_, v_v_569_);
-if (v___x_577_ == 0)
-{
-goto v___jp_570_;
-}
-else
-{
-uint32_t v___x_578_; uint8_t v___x_579_; 
-v___x_578_ = 9290;
-v___x_579_ = lean_uint32_dec_le(v_v_569_, v___x_578_);
-if (v___x_579_ == 0)
-{
-goto v___jp_570_;
-}
-else
-{
-return v___x_579_;
-}
-}
-}
-v___jp_580_:
-{
-uint32_t v___x_581_; uint8_t v___x_582_; 
-v___x_581_ = 9216;
-v___x_582_ = lean_uint32_dec_le(v___x_581_, v_v_569_);
-if (v___x_582_ == 0)
-{
-goto v___jp_575_;
-}
-else
-{
-uint32_t v___x_583_; uint8_t v___x_584_; 
-v___x_583_ = 9257;
-v___x_584_ = lean_uint32_dec_le(v_v_569_, v___x_583_);
-if (v___x_584_ == 0)
-{
-goto v___jp_575_;
-}
-else
-{
-return v___x_584_;
-}
-}
-}
-v___jp_585_:
-{
-uint32_t v___x_586_; uint8_t v___x_587_; 
-v___x_586_ = 8960;
-v___x_587_ = lean_uint32_dec_le(v___x_586_, v_v_569_);
-if (v___x_587_ == 0)
-{
-goto v___jp_580_;
-}
-else
-{
-uint32_t v___x_588_; uint8_t v___x_589_; 
-v___x_588_ = 9215;
-v___x_589_ = lean_uint32_dec_le(v_v_569_, v___x_588_);
-if (v___x_589_ == 0)
-{
-goto v___jp_580_;
-}
-else
-{
-return v___x_589_;
-}
-}
-}
-v___jp_590_:
-{
-uint32_t v___x_591_; uint8_t v___x_592_; 
-v___x_591_ = 8704;
-v___x_592_ = lean_uint32_dec_le(v___x_591_, v_v_569_);
-if (v___x_592_ == 0)
-{
-goto v___jp_585_;
-}
-else
-{
-uint32_t v___x_593_; uint8_t v___x_594_; 
-v___x_593_ = 8959;
-v___x_594_ = lean_uint32_dec_le(v_v_569_, v___x_593_);
-if (v___x_594_ == 0)
-{
-goto v___jp_585_;
-}
-else
-{
-return v___x_594_;
-}
-}
-}
-v___jp_595_:
-{
-uint32_t v___x_596_; uint8_t v___x_597_; 
-v___x_596_ = 8592;
-v___x_597_ = lean_uint32_dec_le(v___x_596_, v_v_569_);
-if (v___x_597_ == 0)
-{
-goto v___jp_590_;
-}
-else
-{
-uint32_t v___x_598_; uint8_t v___x_599_; 
-v___x_598_ = 8703;
-v___x_599_ = lean_uint32_dec_le(v_v_569_, v___x_598_);
-if (v___x_599_ == 0)
-{
-goto v___jp_590_;
-}
-else
-{
-return v___x_599_;
-}
-}
-}
-v___jp_600_:
-{
-uint32_t v___x_601_; uint8_t v___x_602_; 
-v___x_601_ = 8527;
-v___x_602_ = lean_uint32_dec_eq(v_v_569_, v___x_601_);
-if (v___x_602_ == 0)
-{
-uint32_t v___x_603_; uint8_t v___x_604_; 
-v___x_603_ = 8586;
-v___x_604_ = lean_uint32_dec_le(v___x_603_, v_v_569_);
-if (v___x_604_ == 0)
-{
-goto v___jp_595_;
-}
-else
-{
-uint32_t v___x_605_; uint8_t v___x_606_; 
-v___x_605_ = 8587;
-v___x_606_ = lean_uint32_dec_le(v_v_569_, v___x_605_);
-if (v___x_606_ == 0)
-{
-goto v___jp_595_;
-}
-else
-{
-return v___x_606_;
 }
 }
 }
 else
 {
-return v___x_602_;
-}
-}
-v___jp_607_:
-{
-uint32_t v___x_608_; uint8_t v___x_609_; 
-v___x_608_ = 8522;
-v___x_609_ = lean_uint32_dec_le(v___x_608_, v_v_569_);
-if (v___x_609_ == 0)
-{
-goto v___jp_600_;
-}
-else
-{
-uint32_t v___x_610_; uint8_t v___x_611_; 
-v___x_610_ = 8525;
-v___x_611_ = lean_uint32_dec_le(v_v_569_, v___x_610_);
-if (v___x_611_ == 0)
-{
-goto v___jp_600_;
-}
-else
-{
-return v___x_611_;
-}
-}
-}
-v___jp_612_:
-{
-uint32_t v___x_613_; uint8_t v___x_614_; 
-v___x_613_ = 8512;
-v___x_614_ = lean_uint32_dec_le(v___x_613_, v_v_569_);
-if (v___x_614_ == 0)
-{
-goto v___jp_607_;
-}
-else
-{
-uint32_t v___x_615_; uint8_t v___x_616_; 
-v___x_615_ = 8516;
-v___x_616_ = lean_uint32_dec_le(v_v_569_, v___x_615_);
-if (v___x_616_ == 0)
-{
-goto v___jp_607_;
-}
-else
-{
-return v___x_616_;
-}
-}
+return v___x_571_;
 }
 }
 }
@@ -3846,17 +3846,17 @@ return v_r_833_;
 LEAN_EXPORT uint8_t l___private_Lean_Data_Markdown_Unicode_CharacterClasses_0__Lean_Markdown_punctuation__31EF__A60F(uint32_t v_v_834_){
 _start:
 {
-uint32_t v___x_882_; uint8_t v___x_883_; 
-v___x_882_ = 12783;
-v___x_883_ = lean_uint32_dec_eq(v_v_834_, v___x_882_);
-if (v___x_883_ == 0)
+uint32_t v___x_835_; uint8_t v___x_836_; 
+v___x_835_ = 12783;
+v___x_836_ = lean_uint32_dec_eq(v_v_834_, v___x_835_);
+if (v___x_836_ == 0)
 {
 uint32_t v___x_884_; uint8_t v___x_885_; 
 v___x_884_ = 12800;
 v___x_885_ = lean_uint32_dec_le(v___x_884_, v_v_834_);
 if (v___x_885_ == 0)
 {
-goto v___jp_877_;
+goto v___jp_879_;
 }
 else
 {
@@ -3865,236 +3865,236 @@ v___x_886_ = 12830;
 v___x_887_ = lean_uint32_dec_le(v_v_834_, v___x_886_);
 if (v___x_887_ == 0)
 {
-goto v___jp_877_;
+goto v___jp_879_;
 }
 else
 {
 return v___x_887_;
 }
 }
+v___jp_837_:
+{
+uint32_t v___x_838_; uint8_t v___x_839_; 
+v___x_838_ = 42509;
+v___x_839_ = lean_uint32_dec_le(v___x_838_, v_v_834_);
+if (v___x_839_ == 0)
+{
+return v___x_839_;
+}
+else
+{
+uint32_t v___x_840_; uint8_t v___x_841_; 
+v___x_840_ = 42511;
+v___x_841_ = lean_uint32_dec_le(v_v_834_, v___x_840_);
+return v___x_841_;
+}
+}
+v___jp_842_:
+{
+uint32_t v___x_843_; uint8_t v___x_844_; 
+v___x_843_ = 42238;
+v___x_844_ = lean_uint32_dec_le(v___x_843_, v_v_834_);
+if (v___x_844_ == 0)
+{
+goto v___jp_837_;
+}
+else
+{
+uint32_t v___x_845_; uint8_t v___x_846_; 
+v___x_845_ = 42239;
+v___x_846_ = lean_uint32_dec_le(v_v_834_, v___x_845_);
+if (v___x_846_ == 0)
+{
+goto v___jp_837_;
+}
+else
+{
+return v___x_846_;
+}
+}
+}
+v___jp_847_:
+{
+uint32_t v___x_848_; uint8_t v___x_849_; 
+v___x_848_ = 42128;
+v___x_849_ = lean_uint32_dec_le(v___x_848_, v_v_834_);
+if (v___x_849_ == 0)
+{
+goto v___jp_842_;
+}
+else
+{
+uint32_t v___x_850_; uint8_t v___x_851_; 
+v___x_850_ = 42182;
+v___x_851_ = lean_uint32_dec_le(v_v_834_, v___x_850_);
+if (v___x_851_ == 0)
+{
+goto v___jp_842_;
+}
+else
+{
+return v___x_851_;
+}
+}
+}
+v___jp_852_:
+{
+uint32_t v___x_853_; uint8_t v___x_854_; 
+v___x_853_ = 19904;
+v___x_854_ = lean_uint32_dec_le(v___x_853_, v_v_834_);
+if (v___x_854_ == 0)
+{
+goto v___jp_847_;
+}
+else
+{
+uint32_t v___x_855_; uint8_t v___x_856_; 
+v___x_855_ = 19967;
+v___x_856_ = lean_uint32_dec_le(v_v_834_, v___x_855_);
+if (v___x_856_ == 0)
+{
+goto v___jp_847_;
+}
+else
+{
+return v___x_856_;
+}
+}
+}
+v___jp_857_:
+{
+uint32_t v___x_858_; uint8_t v___x_859_; 
+v___x_858_ = 13056;
+v___x_859_ = lean_uint32_dec_le(v___x_858_, v_v_834_);
+if (v___x_859_ == 0)
+{
+goto v___jp_852_;
+}
+else
+{
+uint32_t v___x_860_; uint8_t v___x_861_; 
+v___x_860_ = 13311;
+v___x_861_ = lean_uint32_dec_le(v_v_834_, v___x_860_);
+if (v___x_861_ == 0)
+{
+goto v___jp_852_;
+}
+else
+{
+return v___x_861_;
+}
+}
+}
+v___jp_862_:
+{
+uint32_t v___x_863_; uint8_t v___x_864_; 
+v___x_863_ = 12992;
+v___x_864_ = lean_uint32_dec_le(v___x_863_, v_v_834_);
+if (v___x_864_ == 0)
+{
+goto v___jp_857_;
+}
+else
+{
+uint32_t v___x_865_; uint8_t v___x_866_; 
+v___x_865_ = 13055;
+v___x_866_ = lean_uint32_dec_le(v_v_834_, v___x_865_);
+if (v___x_866_ == 0)
+{
+goto v___jp_857_;
+}
+else
+{
+return v___x_866_;
+}
+}
+}
+v___jp_867_:
+{
+uint32_t v___x_868_; uint8_t v___x_869_; 
+v___x_868_ = 12938;
+v___x_869_ = lean_uint32_dec_le(v___x_868_, v_v_834_);
+if (v___x_869_ == 0)
+{
+goto v___jp_862_;
+}
+else
+{
+uint32_t v___x_870_; uint8_t v___x_871_; 
+v___x_870_ = 12976;
+v___x_871_ = lean_uint32_dec_le(v_v_834_, v___x_870_);
+if (v___x_871_ == 0)
+{
+goto v___jp_862_;
+}
+else
+{
+return v___x_871_;
+}
+}
+}
+v___jp_872_:
+{
+uint32_t v___x_873_; uint8_t v___x_874_; 
+v___x_873_ = 12880;
+v___x_874_ = lean_uint32_dec_eq(v_v_834_, v___x_873_);
+if (v___x_874_ == 0)
+{
+uint32_t v___x_875_; uint8_t v___x_876_; 
+v___x_875_ = 12896;
+v___x_876_ = lean_uint32_dec_le(v___x_875_, v_v_834_);
+if (v___x_876_ == 0)
+{
+goto v___jp_867_;
+}
+else
+{
+uint32_t v___x_877_; uint8_t v___x_878_; 
+v___x_877_ = 12927;
+v___x_878_ = lean_uint32_dec_le(v_v_834_, v___x_877_);
+if (v___x_878_ == 0)
+{
+goto v___jp_867_;
+}
+else
+{
+return v___x_878_;
+}
+}
+}
+else
+{
+return v___x_874_;
+}
+}
+v___jp_879_:
+{
+uint32_t v___x_880_; uint8_t v___x_881_; 
+v___x_880_ = 12842;
+v___x_881_ = lean_uint32_dec_le(v___x_880_, v_v_834_);
+if (v___x_881_ == 0)
+{
+goto v___jp_872_;
+}
+else
+{
+uint32_t v___x_882_; uint8_t v___x_883_; 
+v___x_882_ = 12871;
+v___x_883_ = lean_uint32_dec_le(v_v_834_, v___x_882_);
+if (v___x_883_ == 0)
+{
+goto v___jp_872_;
 }
 else
 {
 return v___x_883_;
 }
-v___jp_835_:
-{
-uint32_t v___x_836_; uint8_t v___x_837_; 
-v___x_836_ = 42509;
-v___x_837_ = lean_uint32_dec_le(v___x_836_, v_v_834_);
-if (v___x_837_ == 0)
-{
-return v___x_837_;
-}
-else
-{
-uint32_t v___x_838_; uint8_t v___x_839_; 
-v___x_838_ = 42511;
-v___x_839_ = lean_uint32_dec_le(v_v_834_, v___x_838_);
-return v___x_839_;
-}
-}
-v___jp_840_:
-{
-uint32_t v___x_841_; uint8_t v___x_842_; 
-v___x_841_ = 42238;
-v___x_842_ = lean_uint32_dec_le(v___x_841_, v_v_834_);
-if (v___x_842_ == 0)
-{
-goto v___jp_835_;
-}
-else
-{
-uint32_t v___x_843_; uint8_t v___x_844_; 
-v___x_843_ = 42239;
-v___x_844_ = lean_uint32_dec_le(v_v_834_, v___x_843_);
-if (v___x_844_ == 0)
-{
-goto v___jp_835_;
-}
-else
-{
-return v___x_844_;
-}
-}
-}
-v___jp_845_:
-{
-uint32_t v___x_846_; uint8_t v___x_847_; 
-v___x_846_ = 42128;
-v___x_847_ = lean_uint32_dec_le(v___x_846_, v_v_834_);
-if (v___x_847_ == 0)
-{
-goto v___jp_840_;
-}
-else
-{
-uint32_t v___x_848_; uint8_t v___x_849_; 
-v___x_848_ = 42182;
-v___x_849_ = lean_uint32_dec_le(v_v_834_, v___x_848_);
-if (v___x_849_ == 0)
-{
-goto v___jp_840_;
-}
-else
-{
-return v___x_849_;
-}
-}
-}
-v___jp_850_:
-{
-uint32_t v___x_851_; uint8_t v___x_852_; 
-v___x_851_ = 19904;
-v___x_852_ = lean_uint32_dec_le(v___x_851_, v_v_834_);
-if (v___x_852_ == 0)
-{
-goto v___jp_845_;
-}
-else
-{
-uint32_t v___x_853_; uint8_t v___x_854_; 
-v___x_853_ = 19967;
-v___x_854_ = lean_uint32_dec_le(v_v_834_, v___x_853_);
-if (v___x_854_ == 0)
-{
-goto v___jp_845_;
-}
-else
-{
-return v___x_854_;
-}
-}
-}
-v___jp_855_:
-{
-uint32_t v___x_856_; uint8_t v___x_857_; 
-v___x_856_ = 13056;
-v___x_857_ = lean_uint32_dec_le(v___x_856_, v_v_834_);
-if (v___x_857_ == 0)
-{
-goto v___jp_850_;
-}
-else
-{
-uint32_t v___x_858_; uint8_t v___x_859_; 
-v___x_858_ = 13311;
-v___x_859_ = lean_uint32_dec_le(v_v_834_, v___x_858_);
-if (v___x_859_ == 0)
-{
-goto v___jp_850_;
-}
-else
-{
-return v___x_859_;
-}
-}
-}
-v___jp_860_:
-{
-uint32_t v___x_861_; uint8_t v___x_862_; 
-v___x_861_ = 12992;
-v___x_862_ = lean_uint32_dec_le(v___x_861_, v_v_834_);
-if (v___x_862_ == 0)
-{
-goto v___jp_855_;
-}
-else
-{
-uint32_t v___x_863_; uint8_t v___x_864_; 
-v___x_863_ = 13055;
-v___x_864_ = lean_uint32_dec_le(v_v_834_, v___x_863_);
-if (v___x_864_ == 0)
-{
-goto v___jp_855_;
-}
-else
-{
-return v___x_864_;
-}
-}
-}
-v___jp_865_:
-{
-uint32_t v___x_866_; uint8_t v___x_867_; 
-v___x_866_ = 12938;
-v___x_867_ = lean_uint32_dec_le(v___x_866_, v_v_834_);
-if (v___x_867_ == 0)
-{
-goto v___jp_860_;
-}
-else
-{
-uint32_t v___x_868_; uint8_t v___x_869_; 
-v___x_868_ = 12976;
-v___x_869_ = lean_uint32_dec_le(v_v_834_, v___x_868_);
-if (v___x_869_ == 0)
-{
-goto v___jp_860_;
-}
-else
-{
-return v___x_869_;
-}
-}
-}
-v___jp_870_:
-{
-uint32_t v___x_871_; uint8_t v___x_872_; 
-v___x_871_ = 12880;
-v___x_872_ = lean_uint32_dec_eq(v_v_834_, v___x_871_);
-if (v___x_872_ == 0)
-{
-uint32_t v___x_873_; uint8_t v___x_874_; 
-v___x_873_ = 12896;
-v___x_874_ = lean_uint32_dec_le(v___x_873_, v_v_834_);
-if (v___x_874_ == 0)
-{
-goto v___jp_865_;
-}
-else
-{
-uint32_t v___x_875_; uint8_t v___x_876_; 
-v___x_875_ = 12927;
-v___x_876_ = lean_uint32_dec_le(v_v_834_, v___x_875_);
-if (v___x_876_ == 0)
-{
-goto v___jp_865_;
-}
-else
-{
-return v___x_876_;
 }
 }
 }
 else
 {
-return v___x_872_;
-}
-}
-v___jp_877_:
-{
-uint32_t v___x_878_; uint8_t v___x_879_; 
-v___x_878_ = 12842;
-v___x_879_ = lean_uint32_dec_le(v___x_878_, v_v_834_);
-if (v___x_879_ == 0)
-{
-goto v___jp_870_;
-}
-else
-{
-uint32_t v___x_880_; uint8_t v___x_881_; 
-v___x_880_ = 12871;
-v___x_881_ = lean_uint32_dec_le(v_v_834_, v___x_880_);
-if (v___x_881_ == 0)
-{
-goto v___jp_870_;
-}
-else
-{
-return v___x_881_;
-}
-}
+return v___x_836_;
 }
 }
 }
@@ -4112,22 +4112,22 @@ return v_r_891_;
 LEAN_EXPORT uint8_t l___private_Lean_Data_Markdown_Unicode_CharacterClasses_0__Lean_Markdown_punctuation__A673__A8FC(uint32_t v_v_892_){
 _start:
 {
-uint32_t v___x_936_; uint8_t v___x_937_; 
-v___x_936_ = 42611;
-v___x_937_ = lean_uint32_dec_eq(v_v_892_, v___x_936_);
-if (v___x_937_ == 0)
+uint32_t v___x_893_; uint8_t v___x_894_; 
+v___x_893_ = 42611;
+v___x_894_ = lean_uint32_dec_eq(v_v_892_, v___x_893_);
+if (v___x_894_ == 0)
 {
-uint32_t v___x_938_; uint8_t v___x_939_; 
-v___x_938_ = 42622;
-v___x_939_ = lean_uint32_dec_eq(v_v_892_, v___x_938_);
-if (v___x_939_ == 0)
+uint32_t v___x_895_; uint8_t v___x_896_; 
+v___x_895_ = 42622;
+v___x_896_ = lean_uint32_dec_eq(v_v_892_, v___x_895_);
+if (v___x_896_ == 0)
 {
 uint32_t v___x_940_; uint8_t v___x_941_; 
 v___x_940_ = 42738;
 v___x_941_ = lean_uint32_dec_le(v___x_940_, v_v_892_);
 if (v___x_941_ == 0)
 {
-goto v___jp_931_;
+goto v___jp_935_;
 }
 else
 {
@@ -4136,221 +4136,221 @@ v___x_942_ = 42743;
 v___x_943_ = lean_uint32_dec_le(v_v_892_, v___x_942_);
 if (v___x_943_ == 0)
 {
-goto v___jp_931_;
+goto v___jp_935_;
 }
 else
 {
 return v___x_943_;
 }
 }
+v___jp_897_:
+{
+uint32_t v___x_898_; uint8_t v___x_899_; 
+v___x_898_ = 43260;
+v___x_899_ = lean_uint32_dec_eq(v_v_892_, v___x_898_);
+return v___x_899_;
+}
+v___jp_900_:
+{
+uint32_t v___x_901_; uint8_t v___x_902_; 
+v___x_901_ = 43256;
+v___x_902_ = lean_uint32_dec_le(v___x_901_, v_v_892_);
+if (v___x_902_ == 0)
+{
+goto v___jp_897_;
+}
+else
+{
+uint32_t v___x_903_; uint8_t v___x_904_; 
+v___x_903_ = 43258;
+v___x_904_ = lean_uint32_dec_le(v_v_892_, v___x_903_);
+if (v___x_904_ == 0)
+{
+goto v___jp_897_;
+}
+else
+{
+return v___x_904_;
+}
+}
+}
+v___jp_905_:
+{
+uint32_t v___x_906_; uint8_t v___x_907_; 
+v___x_906_ = 43214;
+v___x_907_ = lean_uint32_dec_le(v___x_906_, v_v_892_);
+if (v___x_907_ == 0)
+{
+goto v___jp_900_;
+}
+else
+{
+uint32_t v___x_908_; uint8_t v___x_909_; 
+v___x_908_ = 43215;
+v___x_909_ = lean_uint32_dec_le(v_v_892_, v___x_908_);
+if (v___x_909_ == 0)
+{
+goto v___jp_900_;
+}
+else
+{
+return v___x_909_;
+}
+}
+}
+v___jp_910_:
+{
+uint32_t v___x_911_; uint8_t v___x_912_; 
+v___x_911_ = 43124;
+v___x_912_ = lean_uint32_dec_le(v___x_911_, v_v_892_);
+if (v___x_912_ == 0)
+{
+goto v___jp_905_;
+}
+else
+{
+uint32_t v___x_913_; uint8_t v___x_914_; 
+v___x_913_ = 43127;
+v___x_914_ = lean_uint32_dec_le(v_v_892_, v___x_913_);
+if (v___x_914_ == 0)
+{
+goto v___jp_905_;
+}
+else
+{
+return v___x_914_;
+}
+}
+}
+v___jp_915_:
+{
+uint32_t v___x_916_; uint8_t v___x_917_; 
+v___x_916_ = 43062;
+v___x_917_ = lean_uint32_dec_le(v___x_916_, v_v_892_);
+if (v___x_917_ == 0)
+{
+goto v___jp_910_;
+}
+else
+{
+uint32_t v___x_918_; uint8_t v___x_919_; 
+v___x_918_ = 43065;
+v___x_919_ = lean_uint32_dec_le(v_v_892_, v___x_918_);
+if (v___x_919_ == 0)
+{
+goto v___jp_910_;
+}
+else
+{
+return v___x_919_;
+}
+}
+}
+v___jp_920_:
+{
+uint32_t v___x_921_; uint8_t v___x_922_; 
+v___x_921_ = 43048;
+v___x_922_ = lean_uint32_dec_le(v___x_921_, v_v_892_);
+if (v___x_922_ == 0)
+{
+goto v___jp_915_;
+}
+else
+{
+uint32_t v___x_923_; uint8_t v___x_924_; 
+v___x_923_ = 43051;
+v___x_924_ = lean_uint32_dec_le(v_v_892_, v___x_923_);
+if (v___x_924_ == 0)
+{
+goto v___jp_915_;
+}
+else
+{
+return v___x_924_;
+}
+}
+}
+v___jp_925_:
+{
+uint32_t v___x_926_; uint8_t v___x_927_; 
+v___x_926_ = 42889;
+v___x_927_ = lean_uint32_dec_le(v___x_926_, v_v_892_);
+if (v___x_927_ == 0)
+{
+goto v___jp_920_;
+}
+else
+{
+uint32_t v___x_928_; uint8_t v___x_929_; 
+v___x_928_ = 42890;
+v___x_929_ = lean_uint32_dec_le(v_v_892_, v___x_928_);
+if (v___x_929_ == 0)
+{
+goto v___jp_920_;
+}
+else
+{
+return v___x_929_;
+}
+}
+}
+v___jp_930_:
+{
+uint32_t v___x_931_; uint8_t v___x_932_; 
+v___x_931_ = 42784;
+v___x_932_ = lean_uint32_dec_le(v___x_931_, v_v_892_);
+if (v___x_932_ == 0)
+{
+goto v___jp_925_;
+}
+else
+{
+uint32_t v___x_933_; uint8_t v___x_934_; 
+v___x_933_ = 42785;
+v___x_934_ = lean_uint32_dec_le(v_v_892_, v___x_933_);
+if (v___x_934_ == 0)
+{
+goto v___jp_925_;
+}
+else
+{
+return v___x_934_;
+}
+}
+}
+v___jp_935_:
+{
+uint32_t v___x_936_; uint8_t v___x_937_; 
+v___x_936_ = 42752;
+v___x_937_ = lean_uint32_dec_le(v___x_936_, v_v_892_);
+if (v___x_937_ == 0)
+{
+goto v___jp_930_;
+}
+else
+{
+uint32_t v___x_938_; uint8_t v___x_939_; 
+v___x_938_ = 42774;
+v___x_939_ = lean_uint32_dec_le(v_v_892_, v___x_938_);
+if (v___x_939_ == 0)
+{
+goto v___jp_930_;
 }
 else
 {
 return v___x_939_;
 }
 }
-else
-{
-return v___x_937_;
 }
-v___jp_893_:
-{
-uint32_t v___x_894_; uint8_t v___x_895_; 
-v___x_894_ = 43260;
-v___x_895_ = lean_uint32_dec_eq(v_v_892_, v___x_894_);
-return v___x_895_;
-}
-v___jp_896_:
-{
-uint32_t v___x_897_; uint8_t v___x_898_; 
-v___x_897_ = 43256;
-v___x_898_ = lean_uint32_dec_le(v___x_897_, v_v_892_);
-if (v___x_898_ == 0)
-{
-goto v___jp_893_;
 }
 else
 {
-uint32_t v___x_899_; uint8_t v___x_900_; 
-v___x_899_ = 43258;
-v___x_900_ = lean_uint32_dec_le(v_v_892_, v___x_899_);
-if (v___x_900_ == 0)
-{
-goto v___jp_893_;
+return v___x_896_;
+}
 }
 else
 {
-return v___x_900_;
-}
-}
-}
-v___jp_901_:
-{
-uint32_t v___x_902_; uint8_t v___x_903_; 
-v___x_902_ = 43214;
-v___x_903_ = lean_uint32_dec_le(v___x_902_, v_v_892_);
-if (v___x_903_ == 0)
-{
-goto v___jp_896_;
-}
-else
-{
-uint32_t v___x_904_; uint8_t v___x_905_; 
-v___x_904_ = 43215;
-v___x_905_ = lean_uint32_dec_le(v_v_892_, v___x_904_);
-if (v___x_905_ == 0)
-{
-goto v___jp_896_;
-}
-else
-{
-return v___x_905_;
-}
-}
-}
-v___jp_906_:
-{
-uint32_t v___x_907_; uint8_t v___x_908_; 
-v___x_907_ = 43124;
-v___x_908_ = lean_uint32_dec_le(v___x_907_, v_v_892_);
-if (v___x_908_ == 0)
-{
-goto v___jp_901_;
-}
-else
-{
-uint32_t v___x_909_; uint8_t v___x_910_; 
-v___x_909_ = 43127;
-v___x_910_ = lean_uint32_dec_le(v_v_892_, v___x_909_);
-if (v___x_910_ == 0)
-{
-goto v___jp_901_;
-}
-else
-{
-return v___x_910_;
-}
-}
-}
-v___jp_911_:
-{
-uint32_t v___x_912_; uint8_t v___x_913_; 
-v___x_912_ = 43062;
-v___x_913_ = lean_uint32_dec_le(v___x_912_, v_v_892_);
-if (v___x_913_ == 0)
-{
-goto v___jp_906_;
-}
-else
-{
-uint32_t v___x_914_; uint8_t v___x_915_; 
-v___x_914_ = 43065;
-v___x_915_ = lean_uint32_dec_le(v_v_892_, v___x_914_);
-if (v___x_915_ == 0)
-{
-goto v___jp_906_;
-}
-else
-{
-return v___x_915_;
-}
-}
-}
-v___jp_916_:
-{
-uint32_t v___x_917_; uint8_t v___x_918_; 
-v___x_917_ = 43048;
-v___x_918_ = lean_uint32_dec_le(v___x_917_, v_v_892_);
-if (v___x_918_ == 0)
-{
-goto v___jp_911_;
-}
-else
-{
-uint32_t v___x_919_; uint8_t v___x_920_; 
-v___x_919_ = 43051;
-v___x_920_ = lean_uint32_dec_le(v_v_892_, v___x_919_);
-if (v___x_920_ == 0)
-{
-goto v___jp_911_;
-}
-else
-{
-return v___x_920_;
-}
-}
-}
-v___jp_921_:
-{
-uint32_t v___x_922_; uint8_t v___x_923_; 
-v___x_922_ = 42889;
-v___x_923_ = lean_uint32_dec_le(v___x_922_, v_v_892_);
-if (v___x_923_ == 0)
-{
-goto v___jp_916_;
-}
-else
-{
-uint32_t v___x_924_; uint8_t v___x_925_; 
-v___x_924_ = 42890;
-v___x_925_ = lean_uint32_dec_le(v_v_892_, v___x_924_);
-if (v___x_925_ == 0)
-{
-goto v___jp_916_;
-}
-else
-{
-return v___x_925_;
-}
-}
-}
-v___jp_926_:
-{
-uint32_t v___x_927_; uint8_t v___x_928_; 
-v___x_927_ = 42784;
-v___x_928_ = lean_uint32_dec_le(v___x_927_, v_v_892_);
-if (v___x_928_ == 0)
-{
-goto v___jp_921_;
-}
-else
-{
-uint32_t v___x_929_; uint8_t v___x_930_; 
-v___x_929_ = 42785;
-v___x_930_ = lean_uint32_dec_le(v_v_892_, v___x_929_);
-if (v___x_930_ == 0)
-{
-goto v___jp_921_;
-}
-else
-{
-return v___x_930_;
-}
-}
-}
-v___jp_931_:
-{
-uint32_t v___x_932_; uint8_t v___x_933_; 
-v___x_932_ = 42752;
-v___x_933_ = lean_uint32_dec_le(v___x_932_, v_v_892_);
-if (v___x_933_ == 0)
-{
-goto v___jp_926_;
-}
-else
-{
-uint32_t v___x_934_; uint8_t v___x_935_; 
-v___x_934_ = 42774;
-v___x_935_ = lean_uint32_dec_le(v_v_892_, v___x_934_);
-if (v___x_935_ == 0)
-{
-goto v___jp_926_;
-}
-else
-{
-return v___x_935_;
-}
-}
+return v___x_894_;
 }
 }
 }
@@ -4724,17 +4724,17 @@ return v_r_1034_;
 LEAN_EXPORT uint8_t l___private_Lean_Data_Markdown_Unicode_CharacterClasses_0__Lean_Markdown_punctuation__FB29__FF0F(uint32_t v_v_1035_){
 _start:
 {
-uint32_t v___x_1086_; uint8_t v___x_1087_; 
-v___x_1086_ = 64297;
-v___x_1087_ = lean_uint32_dec_eq(v_v_1035_, v___x_1086_);
-if (v___x_1087_ == 0)
+uint32_t v___x_1036_; uint8_t v___x_1037_; 
+v___x_1036_ = 64297;
+v___x_1037_ = lean_uint32_dec_eq(v_v_1035_, v___x_1036_);
+if (v___x_1037_ == 0)
 {
 uint32_t v___x_1088_; uint8_t v___x_1089_; 
 v___x_1088_ = 64434;
 v___x_1089_ = lean_uint32_dec_le(v___x_1088_, v_v_1035_);
 if (v___x_1089_ == 0)
 {
-goto v___jp_1081_;
+goto v___jp_1083_;
 }
 else
 {
@@ -4743,250 +4743,250 @@ v___x_1090_ = 64466;
 v___x_1091_ = lean_uint32_dec_le(v_v_1035_, v___x_1090_);
 if (v___x_1091_ == 0)
 {
-goto v___jp_1081_;
+goto v___jp_1083_;
 }
 else
 {
 return v___x_1091_;
 }
 }
+v___jp_1038_:
+{
+uint32_t v___x_1039_; uint8_t v___x_1040_; 
+v___x_1039_ = 65281;
+v___x_1040_ = lean_uint32_dec_le(v___x_1039_, v_v_1035_);
+if (v___x_1040_ == 0)
+{
+return v___x_1040_;
+}
+else
+{
+uint32_t v___x_1041_; uint8_t v___x_1042_; 
+v___x_1041_ = 65295;
+v___x_1042_ = lean_uint32_dec_le(v_v_1035_, v___x_1041_);
+return v___x_1042_;
+}
+}
+v___jp_1043_:
+{
+uint32_t v___x_1044_; uint8_t v___x_1045_; 
+v___x_1044_ = 65128;
+v___x_1045_ = lean_uint32_dec_le(v___x_1044_, v_v_1035_);
+if (v___x_1045_ == 0)
+{
+goto v___jp_1038_;
+}
+else
+{
+uint32_t v___x_1046_; uint8_t v___x_1047_; 
+v___x_1046_ = 65131;
+v___x_1047_ = lean_uint32_dec_le(v_v_1035_, v___x_1046_);
+if (v___x_1047_ == 0)
+{
+goto v___jp_1038_;
+}
+else
+{
+return v___x_1047_;
+}
+}
+}
+v___jp_1048_:
+{
+uint32_t v___x_1049_; uint8_t v___x_1050_; 
+v___x_1049_ = 65108;
+v___x_1050_ = lean_uint32_dec_le(v___x_1049_, v_v_1035_);
+if (v___x_1050_ == 0)
+{
+goto v___jp_1043_;
+}
+else
+{
+uint32_t v___x_1051_; uint8_t v___x_1052_; 
+v___x_1051_ = 65126;
+v___x_1052_ = lean_uint32_dec_le(v_v_1035_, v___x_1051_);
+if (v___x_1052_ == 0)
+{
+goto v___jp_1043_;
+}
+else
+{
+return v___x_1052_;
+}
+}
+}
+v___jp_1053_:
+{
+uint32_t v___x_1054_; uint8_t v___x_1055_; 
+v___x_1054_ = 65104;
+v___x_1055_ = lean_uint32_dec_le(v___x_1054_, v_v_1035_);
+if (v___x_1055_ == 0)
+{
+goto v___jp_1048_;
+}
+else
+{
+uint32_t v___x_1056_; uint8_t v___x_1057_; 
+v___x_1056_ = 65106;
+v___x_1057_ = lean_uint32_dec_le(v_v_1035_, v___x_1056_);
+if (v___x_1057_ == 0)
+{
+goto v___jp_1048_;
+}
+else
+{
+return v___x_1057_;
+}
+}
+}
+v___jp_1058_:
+{
+uint32_t v___x_1059_; uint8_t v___x_1060_; 
+v___x_1059_ = 65072;
+v___x_1060_ = lean_uint32_dec_le(v___x_1059_, v_v_1035_);
+if (v___x_1060_ == 0)
+{
+goto v___jp_1053_;
+}
+else
+{
+uint32_t v___x_1061_; uint8_t v___x_1062_; 
+v___x_1061_ = 65103;
+v___x_1062_ = lean_uint32_dec_le(v_v_1035_, v___x_1061_);
+if (v___x_1062_ == 0)
+{
+goto v___jp_1053_;
+}
+else
+{
+return v___x_1062_;
+}
+}
+}
+v___jp_1063_:
+{
+uint32_t v___x_1064_; uint8_t v___x_1065_; 
+v___x_1064_ = 65040;
+v___x_1065_ = lean_uint32_dec_le(v___x_1064_, v_v_1035_);
+if (v___x_1065_ == 0)
+{
+goto v___jp_1058_;
+}
+else
+{
+uint32_t v___x_1066_; uint8_t v___x_1067_; 
+v___x_1066_ = 65049;
+v___x_1067_ = lean_uint32_dec_le(v_v_1035_, v___x_1066_);
+if (v___x_1067_ == 0)
+{
+goto v___jp_1058_;
+}
+else
+{
+return v___x_1067_;
+}
+}
+}
+v___jp_1068_:
+{
+uint32_t v___x_1069_; uint8_t v___x_1070_; 
+v___x_1069_ = 65020;
+v___x_1070_ = lean_uint32_dec_le(v___x_1069_, v_v_1035_);
+if (v___x_1070_ == 0)
+{
+goto v___jp_1063_;
+}
+else
+{
+uint32_t v___x_1071_; uint8_t v___x_1072_; 
+v___x_1071_ = 65023;
+v___x_1072_ = lean_uint32_dec_le(v_v_1035_, v___x_1071_);
+if (v___x_1072_ == 0)
+{
+goto v___jp_1063_;
+}
+else
+{
+return v___x_1072_;
+}
+}
+}
+v___jp_1073_:
+{
+uint32_t v___x_1074_; uint8_t v___x_1075_; 
+v___x_1074_ = 64968;
+v___x_1075_ = lean_uint32_dec_le(v___x_1074_, v_v_1035_);
+if (v___x_1075_ == 0)
+{
+goto v___jp_1068_;
+}
+else
+{
+uint32_t v___x_1076_; uint8_t v___x_1077_; 
+v___x_1076_ = 64975;
+v___x_1077_ = lean_uint32_dec_le(v_v_1035_, v___x_1076_);
+if (v___x_1077_ == 0)
+{
+goto v___jp_1068_;
+}
+else
+{
+return v___x_1077_;
+}
+}
+}
+v___jp_1078_:
+{
+uint32_t v___x_1079_; uint8_t v___x_1080_; 
+v___x_1079_ = 64912;
+v___x_1080_ = lean_uint32_dec_le(v___x_1079_, v_v_1035_);
+if (v___x_1080_ == 0)
+{
+goto v___jp_1073_;
+}
+else
+{
+uint32_t v___x_1081_; uint8_t v___x_1082_; 
+v___x_1081_ = 64913;
+v___x_1082_ = lean_uint32_dec_le(v_v_1035_, v___x_1081_);
+if (v___x_1082_ == 0)
+{
+goto v___jp_1073_;
+}
+else
+{
+return v___x_1082_;
+}
+}
+}
+v___jp_1083_:
+{
+uint32_t v___x_1084_; uint8_t v___x_1085_; 
+v___x_1084_ = 64830;
+v___x_1085_ = lean_uint32_dec_le(v___x_1084_, v_v_1035_);
+if (v___x_1085_ == 0)
+{
+goto v___jp_1078_;
+}
+else
+{
+uint32_t v___x_1086_; uint8_t v___x_1087_; 
+v___x_1086_ = 64847;
+v___x_1087_ = lean_uint32_dec_le(v_v_1035_, v___x_1086_);
+if (v___x_1087_ == 0)
+{
+goto v___jp_1078_;
 }
 else
 {
 return v___x_1087_;
 }
-v___jp_1036_:
-{
-uint32_t v___x_1037_; uint8_t v___x_1038_; 
-v___x_1037_ = 65281;
-v___x_1038_ = lean_uint32_dec_le(v___x_1037_, v_v_1035_);
-if (v___x_1038_ == 0)
-{
-return v___x_1038_;
+}
+}
 }
 else
 {
-uint32_t v___x_1039_; uint8_t v___x_1040_; 
-v___x_1039_ = 65295;
-v___x_1040_ = lean_uint32_dec_le(v_v_1035_, v___x_1039_);
-return v___x_1040_;
-}
-}
-v___jp_1041_:
-{
-uint32_t v___x_1042_; uint8_t v___x_1043_; 
-v___x_1042_ = 65128;
-v___x_1043_ = lean_uint32_dec_le(v___x_1042_, v_v_1035_);
-if (v___x_1043_ == 0)
-{
-goto v___jp_1036_;
-}
-else
-{
-uint32_t v___x_1044_; uint8_t v___x_1045_; 
-v___x_1044_ = 65131;
-v___x_1045_ = lean_uint32_dec_le(v_v_1035_, v___x_1044_);
-if (v___x_1045_ == 0)
-{
-goto v___jp_1036_;
-}
-else
-{
-return v___x_1045_;
-}
-}
-}
-v___jp_1046_:
-{
-uint32_t v___x_1047_; uint8_t v___x_1048_; 
-v___x_1047_ = 65108;
-v___x_1048_ = lean_uint32_dec_le(v___x_1047_, v_v_1035_);
-if (v___x_1048_ == 0)
-{
-goto v___jp_1041_;
-}
-else
-{
-uint32_t v___x_1049_; uint8_t v___x_1050_; 
-v___x_1049_ = 65126;
-v___x_1050_ = lean_uint32_dec_le(v_v_1035_, v___x_1049_);
-if (v___x_1050_ == 0)
-{
-goto v___jp_1041_;
-}
-else
-{
-return v___x_1050_;
-}
-}
-}
-v___jp_1051_:
-{
-uint32_t v___x_1052_; uint8_t v___x_1053_; 
-v___x_1052_ = 65104;
-v___x_1053_ = lean_uint32_dec_le(v___x_1052_, v_v_1035_);
-if (v___x_1053_ == 0)
-{
-goto v___jp_1046_;
-}
-else
-{
-uint32_t v___x_1054_; uint8_t v___x_1055_; 
-v___x_1054_ = 65106;
-v___x_1055_ = lean_uint32_dec_le(v_v_1035_, v___x_1054_);
-if (v___x_1055_ == 0)
-{
-goto v___jp_1046_;
-}
-else
-{
-return v___x_1055_;
-}
-}
-}
-v___jp_1056_:
-{
-uint32_t v___x_1057_; uint8_t v___x_1058_; 
-v___x_1057_ = 65072;
-v___x_1058_ = lean_uint32_dec_le(v___x_1057_, v_v_1035_);
-if (v___x_1058_ == 0)
-{
-goto v___jp_1051_;
-}
-else
-{
-uint32_t v___x_1059_; uint8_t v___x_1060_; 
-v___x_1059_ = 65103;
-v___x_1060_ = lean_uint32_dec_le(v_v_1035_, v___x_1059_);
-if (v___x_1060_ == 0)
-{
-goto v___jp_1051_;
-}
-else
-{
-return v___x_1060_;
-}
-}
-}
-v___jp_1061_:
-{
-uint32_t v___x_1062_; uint8_t v___x_1063_; 
-v___x_1062_ = 65040;
-v___x_1063_ = lean_uint32_dec_le(v___x_1062_, v_v_1035_);
-if (v___x_1063_ == 0)
-{
-goto v___jp_1056_;
-}
-else
-{
-uint32_t v___x_1064_; uint8_t v___x_1065_; 
-v___x_1064_ = 65049;
-v___x_1065_ = lean_uint32_dec_le(v_v_1035_, v___x_1064_);
-if (v___x_1065_ == 0)
-{
-goto v___jp_1056_;
-}
-else
-{
-return v___x_1065_;
-}
-}
-}
-v___jp_1066_:
-{
-uint32_t v___x_1067_; uint8_t v___x_1068_; 
-v___x_1067_ = 65020;
-v___x_1068_ = lean_uint32_dec_le(v___x_1067_, v_v_1035_);
-if (v___x_1068_ == 0)
-{
-goto v___jp_1061_;
-}
-else
-{
-uint32_t v___x_1069_; uint8_t v___x_1070_; 
-v___x_1069_ = 65023;
-v___x_1070_ = lean_uint32_dec_le(v_v_1035_, v___x_1069_);
-if (v___x_1070_ == 0)
-{
-goto v___jp_1061_;
-}
-else
-{
-return v___x_1070_;
-}
-}
-}
-v___jp_1071_:
-{
-uint32_t v___x_1072_; uint8_t v___x_1073_; 
-v___x_1072_ = 64968;
-v___x_1073_ = lean_uint32_dec_le(v___x_1072_, v_v_1035_);
-if (v___x_1073_ == 0)
-{
-goto v___jp_1066_;
-}
-else
-{
-uint32_t v___x_1074_; uint8_t v___x_1075_; 
-v___x_1074_ = 64975;
-v___x_1075_ = lean_uint32_dec_le(v_v_1035_, v___x_1074_);
-if (v___x_1075_ == 0)
-{
-goto v___jp_1066_;
-}
-else
-{
-return v___x_1075_;
-}
-}
-}
-v___jp_1076_:
-{
-uint32_t v___x_1077_; uint8_t v___x_1078_; 
-v___x_1077_ = 64912;
-v___x_1078_ = lean_uint32_dec_le(v___x_1077_, v_v_1035_);
-if (v___x_1078_ == 0)
-{
-goto v___jp_1071_;
-}
-else
-{
-uint32_t v___x_1079_; uint8_t v___x_1080_; 
-v___x_1079_ = 64913;
-v___x_1080_ = lean_uint32_dec_le(v_v_1035_, v___x_1079_);
-if (v___x_1080_ == 0)
-{
-goto v___jp_1071_;
-}
-else
-{
-return v___x_1080_;
-}
-}
-}
-v___jp_1081_:
-{
-uint32_t v___x_1082_; uint8_t v___x_1083_; 
-v___x_1082_ = 64830;
-v___x_1083_ = lean_uint32_dec_le(v___x_1082_, v_v_1035_);
-if (v___x_1083_ == 0)
-{
-goto v___jp_1076_;
-}
-else
-{
-uint32_t v___x_1084_; uint8_t v___x_1085_; 
-v___x_1084_ = 64847;
-v___x_1085_ = lean_uint32_dec_le(v_v_1035_, v___x_1084_);
-if (v___x_1085_ == 0)
-{
-goto v___jp_1076_;
-}
-else
-{
-return v___x_1085_;
-}
-}
+return v___x_1037_;
 }
 }
 }
@@ -6112,22 +6112,22 @@ return v_r_1346_;
 LEAN_EXPORT uint8_t l___private_Lean_Data_Markdown_Unicode_CharacterClasses_0__Lean_Markdown_punctuation__1145D__11A9C(uint32_t v_v_1347_){
 _start:
 {
-uint32_t v___x_1384_; uint8_t v___x_1385_; 
-v___x_1384_ = 70749;
-v___x_1385_ = lean_uint32_dec_eq(v_v_1347_, v___x_1384_);
-if (v___x_1385_ == 0)
+uint32_t v___x_1348_; uint8_t v___x_1349_; 
+v___x_1348_ = 70749;
+v___x_1349_ = lean_uint32_dec_eq(v_v_1347_, v___x_1348_);
+if (v___x_1349_ == 0)
 {
-uint32_t v___x_1386_; uint8_t v___x_1387_; 
-v___x_1386_ = 70854;
-v___x_1387_ = lean_uint32_dec_eq(v_v_1347_, v___x_1386_);
-if (v___x_1387_ == 0)
+uint32_t v___x_1350_; uint8_t v___x_1351_; 
+v___x_1350_ = 70854;
+v___x_1351_ = lean_uint32_dec_eq(v_v_1347_, v___x_1350_);
+if (v___x_1351_ == 0)
 {
 uint32_t v___x_1388_; uint8_t v___x_1389_; 
 v___x_1388_ = 71105;
 v___x_1389_ = lean_uint32_dec_le(v___x_1388_, v_v_1347_);
 if (v___x_1389_ == 0)
 {
-goto v___jp_1379_;
+goto v___jp_1383_;
 }
 else
 {
@@ -6136,189 +6136,189 @@ v___x_1390_ = 71127;
 v___x_1391_ = lean_uint32_dec_le(v_v_1347_, v___x_1390_);
 if (v___x_1391_ == 0)
 {
-goto v___jp_1379_;
+goto v___jp_1383_;
 }
 else
 {
 return v___x_1391_;
 }
 }
+v___jp_1352_:
+{
+uint32_t v___x_1353_; uint8_t v___x_1354_; 
+v___x_1353_ = 72346;
+v___x_1354_ = lean_uint32_dec_le(v___x_1353_, v_v_1347_);
+if (v___x_1354_ == 0)
+{
+return v___x_1354_;
 }
 else
 {
-return v___x_1387_;
+uint32_t v___x_1355_; uint8_t v___x_1356_; 
+v___x_1355_ = 72348;
+v___x_1356_ = lean_uint32_dec_le(v_v_1347_, v___x_1355_);
+return v___x_1356_;
 }
 }
-else
-{
-return v___x_1385_;
-}
-v___jp_1348_:
-{
-uint32_t v___x_1349_; uint8_t v___x_1350_; 
-v___x_1349_ = 72346;
-v___x_1350_ = lean_uint32_dec_le(v___x_1349_, v_v_1347_);
-if (v___x_1350_ == 0)
-{
-return v___x_1350_;
-}
-else
-{
-uint32_t v___x_1351_; uint8_t v___x_1352_; 
-v___x_1351_ = 72348;
-v___x_1352_ = lean_uint32_dec_le(v_v_1347_, v___x_1351_);
-return v___x_1352_;
-}
-}
-v___jp_1353_:
-{
-uint32_t v___x_1354_; uint8_t v___x_1355_; 
-v___x_1354_ = 72162;
-v___x_1355_ = lean_uint32_dec_eq(v_v_1347_, v___x_1354_);
-if (v___x_1355_ == 0)
-{
-uint32_t v___x_1356_; uint8_t v___x_1357_; 
-v___x_1356_ = 72255;
-v___x_1357_ = lean_uint32_dec_le(v___x_1356_, v_v_1347_);
-if (v___x_1357_ == 0)
-{
-goto v___jp_1348_;
-}
-else
+v___jp_1357_:
 {
 uint32_t v___x_1358_; uint8_t v___x_1359_; 
-v___x_1358_ = 72262;
-v___x_1359_ = lean_uint32_dec_le(v_v_1347_, v___x_1358_);
+v___x_1358_ = 72162;
+v___x_1359_ = lean_uint32_dec_eq(v_v_1347_, v___x_1358_);
 if (v___x_1359_ == 0)
 {
-goto v___jp_1348_;
+uint32_t v___x_1360_; uint8_t v___x_1361_; 
+v___x_1360_ = 72255;
+v___x_1361_ = lean_uint32_dec_le(v___x_1360_, v_v_1347_);
+if (v___x_1361_ == 0)
+{
+goto v___jp_1352_;
+}
+else
+{
+uint32_t v___x_1362_; uint8_t v___x_1363_; 
+v___x_1362_ = 72262;
+v___x_1363_ = lean_uint32_dec_le(v_v_1347_, v___x_1362_);
+if (v___x_1363_ == 0)
+{
+goto v___jp_1352_;
+}
+else
+{
+return v___x_1363_;
+}
+}
 }
 else
 {
 return v___x_1359_;
 }
 }
-}
-else
-{
-return v___x_1355_;
-}
-}
-v___jp_1360_:
-{
-uint32_t v___x_1361_; uint8_t v___x_1362_; 
-v___x_1361_ = 71739;
-v___x_1362_ = lean_uint32_dec_eq(v_v_1347_, v___x_1361_);
-if (v___x_1362_ == 0)
-{
-uint32_t v___x_1363_; uint8_t v___x_1364_; 
-v___x_1363_ = 72004;
-v___x_1364_ = lean_uint32_dec_le(v___x_1363_, v_v_1347_);
-if (v___x_1364_ == 0)
-{
-goto v___jp_1353_;
-}
-else
+v___jp_1364_:
 {
 uint32_t v___x_1365_; uint8_t v___x_1366_; 
-v___x_1365_ = 72006;
-v___x_1366_ = lean_uint32_dec_le(v_v_1347_, v___x_1365_);
+v___x_1365_ = 71739;
+v___x_1366_ = lean_uint32_dec_eq(v_v_1347_, v___x_1365_);
 if (v___x_1366_ == 0)
 {
-goto v___jp_1353_;
+uint32_t v___x_1367_; uint8_t v___x_1368_; 
+v___x_1367_ = 72004;
+v___x_1368_ = lean_uint32_dec_le(v___x_1367_, v_v_1347_);
+if (v___x_1368_ == 0)
+{
+goto v___jp_1357_;
+}
+else
+{
+uint32_t v___x_1369_; uint8_t v___x_1370_; 
+v___x_1369_ = 72006;
+v___x_1370_ = lean_uint32_dec_le(v_v_1347_, v___x_1369_);
+if (v___x_1370_ == 0)
+{
+goto v___jp_1357_;
+}
+else
+{
+return v___x_1370_;
+}
+}
 }
 else
 {
 return v___x_1366_;
 }
 }
-}
-else
-{
-return v___x_1362_;
-}
-}
-v___jp_1367_:
-{
-uint32_t v___x_1368_; uint8_t v___x_1369_; 
-v___x_1368_ = 71353;
-v___x_1369_ = lean_uint32_dec_eq(v_v_1347_, v___x_1368_);
-if (v___x_1369_ == 0)
-{
-uint32_t v___x_1370_; uint8_t v___x_1371_; 
-v___x_1370_ = 71484;
-v___x_1371_ = lean_uint32_dec_le(v___x_1370_, v_v_1347_);
-if (v___x_1371_ == 0)
-{
-goto v___jp_1360_;
-}
-else
+v___jp_1371_:
 {
 uint32_t v___x_1372_; uint8_t v___x_1373_; 
-v___x_1372_ = 71487;
-v___x_1373_ = lean_uint32_dec_le(v_v_1347_, v___x_1372_);
+v___x_1372_ = 71353;
+v___x_1373_ = lean_uint32_dec_eq(v_v_1347_, v___x_1372_);
 if (v___x_1373_ == 0)
 {
-goto v___jp_1360_;
+uint32_t v___x_1374_; uint8_t v___x_1375_; 
+v___x_1374_ = 71484;
+v___x_1375_ = lean_uint32_dec_le(v___x_1374_, v_v_1347_);
+if (v___x_1375_ == 0)
+{
+goto v___jp_1364_;
+}
+else
+{
+uint32_t v___x_1376_; uint8_t v___x_1377_; 
+v___x_1376_ = 71487;
+v___x_1377_ = lean_uint32_dec_le(v_v_1347_, v___x_1376_);
+if (v___x_1377_ == 0)
+{
+goto v___jp_1364_;
+}
+else
+{
+return v___x_1377_;
+}
+}
 }
 else
 {
 return v___x_1373_;
 }
 }
+v___jp_1378_:
+{
+uint32_t v___x_1379_; uint8_t v___x_1380_; 
+v___x_1379_ = 71264;
+v___x_1380_ = lean_uint32_dec_le(v___x_1379_, v_v_1347_);
+if (v___x_1380_ == 0)
+{
+goto v___jp_1371_;
 }
 else
 {
-return v___x_1369_;
-}
-}
-v___jp_1374_:
+uint32_t v___x_1381_; uint8_t v___x_1382_; 
+v___x_1381_ = 71276;
+v___x_1382_ = lean_uint32_dec_le(v_v_1347_, v___x_1381_);
+if (v___x_1382_ == 0)
 {
-uint32_t v___x_1375_; uint8_t v___x_1376_; 
-v___x_1375_ = 71264;
-v___x_1376_ = lean_uint32_dec_le(v___x_1375_, v_v_1347_);
-if (v___x_1376_ == 0)
-{
-goto v___jp_1367_;
+goto v___jp_1371_;
 }
 else
 {
-uint32_t v___x_1377_; uint8_t v___x_1378_; 
-v___x_1377_ = 71276;
-v___x_1378_ = lean_uint32_dec_le(v_v_1347_, v___x_1377_);
-if (v___x_1378_ == 0)
+return v___x_1382_;
+}
+}
+}
+v___jp_1383_:
 {
-goto v___jp_1367_;
+uint32_t v___x_1384_; uint8_t v___x_1385_; 
+v___x_1384_ = 71233;
+v___x_1385_ = lean_uint32_dec_le(v___x_1384_, v_v_1347_);
+if (v___x_1385_ == 0)
+{
+goto v___jp_1378_;
 }
 else
 {
-return v___x_1378_;
-}
-}
-}
-v___jp_1379_:
+uint32_t v___x_1386_; uint8_t v___x_1387_; 
+v___x_1386_ = 71235;
+v___x_1387_ = lean_uint32_dec_le(v_v_1347_, v___x_1386_);
+if (v___x_1387_ == 0)
 {
-uint32_t v___x_1380_; uint8_t v___x_1381_; 
-v___x_1380_ = 71233;
-v___x_1381_ = lean_uint32_dec_le(v___x_1380_, v_v_1347_);
-if (v___x_1381_ == 0)
-{
-goto v___jp_1374_;
+goto v___jp_1378_;
 }
 else
 {
-uint32_t v___x_1382_; uint8_t v___x_1383_; 
-v___x_1382_ = 71235;
-v___x_1383_ = lean_uint32_dec_le(v_v_1347_, v___x_1382_);
-if (v___x_1383_ == 0)
-{
-goto v___jp_1374_;
+return v___x_1387_;
+}
+}
+}
 }
 else
 {
-return v___x_1383_;
+return v___x_1351_;
 }
 }
+else
+{
+return v___x_1349_;
 }
 }
 }
@@ -6695,17 +6695,17 @@ return v_r_1480_;
 LEAN_EXPORT uint8_t l___private_Lean_Data_Markdown_Unicode_CharacterClasses_0__Lean_Markdown_punctuation__16AF5__1CEBF(uint32_t v_v_1481_){
 _start:
 {
-uint32_t v___x_1523_; uint8_t v___x_1524_; 
-v___x_1523_ = 92917;
-v___x_1524_ = lean_uint32_dec_eq(v_v_1481_, v___x_1523_);
-if (v___x_1524_ == 0)
+uint32_t v___x_1482_; uint8_t v___x_1483_; 
+v___x_1482_ = 92917;
+v___x_1483_ = lean_uint32_dec_eq(v_v_1481_, v___x_1482_);
+if (v___x_1483_ == 0)
 {
 uint32_t v___x_1525_; uint8_t v___x_1526_; 
 v___x_1525_ = 92983;
 v___x_1526_ = lean_uint32_dec_le(v___x_1525_, v_v_1481_);
 if (v___x_1526_ == 0)
 {
-goto v___jp_1518_;
+goto v___jp_1520_;
 }
 else
 {
@@ -6714,120 +6714,120 @@ v___x_1527_ = 92991;
 v___x_1528_ = lean_uint32_dec_le(v_v_1481_, v___x_1527_);
 if (v___x_1528_ == 0)
 {
-goto v___jp_1518_;
+goto v___jp_1520_;
 }
 else
 {
 return v___x_1528_;
 }
 }
-}
-else
-{
-return v___x_1524_;
-}
-v___jp_1482_:
-{
-uint32_t v___x_1483_; uint8_t v___x_1484_; 
-v___x_1483_ = 118458;
-v___x_1484_ = lean_uint32_dec_le(v___x_1483_, v_v_1481_);
-if (v___x_1484_ == 0)
-{
-return v___x_1484_;
-}
-else
+v___jp_1484_:
 {
 uint32_t v___x_1485_; uint8_t v___x_1486_; 
-v___x_1485_ = 118463;
-v___x_1486_ = lean_uint32_dec_le(v_v_1481_, v___x_1485_);
+v___x_1485_ = 118458;
+v___x_1486_ = lean_uint32_dec_le(v___x_1485_, v_v_1481_);
+if (v___x_1486_ == 0)
+{
 return v___x_1486_;
 }
-}
-v___jp_1487_:
-{
-uint32_t v___x_1488_; uint8_t v___x_1489_; 
-v___x_1488_ = 118016;
-v___x_1489_ = lean_uint32_dec_le(v___x_1488_, v_v_1481_);
-if (v___x_1489_ == 0)
-{
-goto v___jp_1482_;
-}
 else
+{
+uint32_t v___x_1487_; uint8_t v___x_1488_; 
+v___x_1487_ = 118463;
+v___x_1488_ = lean_uint32_dec_le(v_v_1481_, v___x_1487_);
+return v___x_1488_;
+}
+}
+v___jp_1489_:
 {
 uint32_t v___x_1490_; uint8_t v___x_1491_; 
-v___x_1490_ = 118451;
-v___x_1491_ = lean_uint32_dec_le(v_v_1481_, v___x_1490_);
+v___x_1490_ = 118016;
+v___x_1491_ = lean_uint32_dec_le(v___x_1490_, v_v_1481_);
 if (v___x_1491_ == 0)
 {
-goto v___jp_1482_;
+goto v___jp_1484_;
 }
 else
 {
-return v___x_1491_;
-}
-}
-}
-v___jp_1492_:
+uint32_t v___x_1492_; uint8_t v___x_1493_; 
+v___x_1492_ = 118451;
+v___x_1493_ = lean_uint32_dec_le(v_v_1481_, v___x_1492_);
+if (v___x_1493_ == 0)
 {
-uint32_t v___x_1493_; uint8_t v___x_1494_; 
-v___x_1493_ = 118010;
-v___x_1494_ = lean_uint32_dec_le(v___x_1493_, v_v_1481_);
-if (v___x_1494_ == 0)
-{
-goto v___jp_1487_;
+goto v___jp_1484_;
 }
 else
+{
+return v___x_1493_;
+}
+}
+}
+v___jp_1494_:
 {
 uint32_t v___x_1495_; uint8_t v___x_1496_; 
-v___x_1495_ = 118012;
-v___x_1496_ = lean_uint32_dec_le(v_v_1481_, v___x_1495_);
+v___x_1495_ = 118010;
+v___x_1496_ = lean_uint32_dec_le(v___x_1495_, v_v_1481_);
 if (v___x_1496_ == 0)
 {
-goto v___jp_1487_;
+goto v___jp_1489_;
 }
 else
 {
-return v___x_1496_;
-}
-}
-}
-v___jp_1497_:
+uint32_t v___x_1497_; uint8_t v___x_1498_; 
+v___x_1497_ = 118012;
+v___x_1498_ = lean_uint32_dec_le(v_v_1481_, v___x_1497_);
+if (v___x_1498_ == 0)
 {
-uint32_t v___x_1498_; uint8_t v___x_1499_; 
-v___x_1498_ = 94178;
-v___x_1499_ = lean_uint32_dec_eq(v_v_1481_, v___x_1498_);
-if (v___x_1499_ == 0)
+goto v___jp_1489_;
+}
+else
+{
+return v___x_1498_;
+}
+}
+}
+v___jp_1499_:
 {
 uint32_t v___x_1500_; uint8_t v___x_1501_; 
-v___x_1500_ = 113820;
+v___x_1500_ = 94178;
 v___x_1501_ = lean_uint32_dec_eq(v_v_1481_, v___x_1500_);
 if (v___x_1501_ == 0)
 {
 uint32_t v___x_1502_; uint8_t v___x_1503_; 
-v___x_1502_ = 113823;
+v___x_1502_ = 113820;
 v___x_1503_ = lean_uint32_dec_eq(v_v_1481_, v___x_1502_);
 if (v___x_1503_ == 0)
 {
 uint32_t v___x_1504_; uint8_t v___x_1505_; 
-v___x_1504_ = 117760;
-v___x_1505_ = lean_uint32_dec_le(v___x_1504_, v_v_1481_);
+v___x_1504_ = 113823;
+v___x_1505_ = lean_uint32_dec_eq(v_v_1481_, v___x_1504_);
 if (v___x_1505_ == 0)
 {
-goto v___jp_1492_;
-}
-else
-{
 uint32_t v___x_1506_; uint8_t v___x_1507_; 
-v___x_1506_ = 117999;
-v___x_1507_ = lean_uint32_dec_le(v_v_1481_, v___x_1506_);
+v___x_1506_ = 117760;
+v___x_1507_ = lean_uint32_dec_le(v___x_1506_, v_v_1481_);
 if (v___x_1507_ == 0)
 {
-goto v___jp_1492_;
+goto v___jp_1494_;
 }
 else
 {
-return v___x_1507_;
+uint32_t v___x_1508_; uint8_t v___x_1509_; 
+v___x_1508_ = 117999;
+v___x_1509_ = lean_uint32_dec_le(v_v_1481_, v___x_1508_);
+if (v___x_1509_ == 0)
+{
+goto v___jp_1494_;
 }
+else
+{
+return v___x_1509_;
+}
+}
+}
+else
+{
+return v___x_1505_;
 }
 }
 else
@@ -6840,82 +6840,82 @@ else
 return v___x_1501_;
 }
 }
-else
-{
-return v___x_1499_;
-}
-}
-v___jp_1508_:
-{
-uint32_t v___x_1509_; uint8_t v___x_1510_; 
-v___x_1509_ = 93847;
-v___x_1510_ = lean_uint32_dec_le(v___x_1509_, v_v_1481_);
-if (v___x_1510_ == 0)
-{
-goto v___jp_1497_;
-}
-else
+v___jp_1510_:
 {
 uint32_t v___x_1511_; uint8_t v___x_1512_; 
-v___x_1511_ = 93850;
-v___x_1512_ = lean_uint32_dec_le(v_v_1481_, v___x_1511_);
+v___x_1511_ = 93847;
+v___x_1512_ = lean_uint32_dec_le(v___x_1511_, v_v_1481_);
 if (v___x_1512_ == 0)
 {
-goto v___jp_1497_;
+goto v___jp_1499_;
 }
 else
 {
-return v___x_1512_;
-}
-}
-}
-v___jp_1513_:
+uint32_t v___x_1513_; uint8_t v___x_1514_; 
+v___x_1513_ = 93850;
+v___x_1514_ = lean_uint32_dec_le(v_v_1481_, v___x_1513_);
+if (v___x_1514_ == 0)
 {
-uint32_t v___x_1514_; uint8_t v___x_1515_; 
-v___x_1514_ = 93549;
-v___x_1515_ = lean_uint32_dec_le(v___x_1514_, v_v_1481_);
-if (v___x_1515_ == 0)
-{
-goto v___jp_1508_;
+goto v___jp_1499_;
 }
 else
+{
+return v___x_1514_;
+}
+}
+}
+v___jp_1515_:
 {
 uint32_t v___x_1516_; uint8_t v___x_1517_; 
-v___x_1516_ = 93551;
-v___x_1517_ = lean_uint32_dec_le(v_v_1481_, v___x_1516_);
+v___x_1516_ = 93549;
+v___x_1517_ = lean_uint32_dec_le(v___x_1516_, v_v_1481_);
 if (v___x_1517_ == 0)
 {
-goto v___jp_1508_;
+goto v___jp_1510_;
 }
 else
 {
-return v___x_1517_;
-}
-}
-}
-v___jp_1518_:
+uint32_t v___x_1518_; uint8_t v___x_1519_; 
+v___x_1518_ = 93551;
+v___x_1519_ = lean_uint32_dec_le(v_v_1481_, v___x_1518_);
+if (v___x_1519_ == 0)
 {
-uint32_t v___x_1519_; uint8_t v___x_1520_; 
-v___x_1519_ = 92996;
-v___x_1520_ = lean_uint32_dec_le(v___x_1519_, v_v_1481_);
-if (v___x_1520_ == 0)
-{
-goto v___jp_1513_;
+goto v___jp_1510_;
 }
 else
+{
+return v___x_1519_;
+}
+}
+}
+v___jp_1520_:
 {
 uint32_t v___x_1521_; uint8_t v___x_1522_; 
-v___x_1521_ = 92997;
-v___x_1522_ = lean_uint32_dec_le(v_v_1481_, v___x_1521_);
+v___x_1521_ = 92996;
+v___x_1522_ = lean_uint32_dec_le(v___x_1521_, v_v_1481_);
 if (v___x_1522_ == 0)
 {
-goto v___jp_1513_;
+goto v___jp_1515_;
 }
 else
 {
-return v___x_1522_;
+uint32_t v___x_1523_; uint8_t v___x_1524_; 
+v___x_1523_ = 92997;
+v___x_1524_ = lean_uint32_dec_le(v_v_1481_, v___x_1523_);
+if (v___x_1524_ == 0)
+{
+goto v___jp_1515_;
+}
+else
+{
+return v___x_1524_;
 }
 }
+}
+}
+else
+{
+return v___x_1483_;
 }
 }
 }
@@ -7258,17 +7258,17 @@ return v_r_1605_;
 LEAN_EXPORT uint8_t l___private_Lean_Data_Markdown_Unicode_CharacterClasses_0__Lean_Markdown_punctuation__1D245__1D76F(uint32_t v_v_1606_){
 _start:
 {
-uint32_t v___x_1637_; uint8_t v___x_1638_; 
-v___x_1637_ = 119365;
-v___x_1638_ = lean_uint32_dec_eq(v_v_1606_, v___x_1637_);
-if (v___x_1638_ == 0)
+uint32_t v___x_1607_; uint8_t v___x_1608_; 
+v___x_1607_ = 119365;
+v___x_1608_ = lean_uint32_dec_eq(v_v_1606_, v___x_1607_);
+if (v___x_1608_ == 0)
 {
 uint32_t v___x_1639_; uint8_t v___x_1640_; 
 v___x_1639_ = 119379;
 v___x_1640_ = lean_uint32_dec_le(v___x_1639_, v_v_1606_);
 if (v___x_1640_ == 0)
 {
-goto v___jp_1632_;
+goto v___jp_1634_;
 }
 else
 {
@@ -7277,54 +7277,54 @@ v___x_1641_ = 119386;
 v___x_1642_ = lean_uint32_dec_le(v_v_1606_, v___x_1641_);
 if (v___x_1642_ == 0)
 {
-goto v___jp_1632_;
+goto v___jp_1634_;
 }
 else
 {
 return v___x_1642_;
 }
 }
-}
-else
-{
-return v___x_1638_;
-}
-v___jp_1607_:
-{
-uint32_t v___x_1608_; uint8_t v___x_1609_; 
-v___x_1608_ = 120513;
-v___x_1609_ = lean_uint32_dec_eq(v_v_1606_, v___x_1608_);
-if (v___x_1609_ == 0)
+v___jp_1609_:
 {
 uint32_t v___x_1610_; uint8_t v___x_1611_; 
-v___x_1610_ = 120539;
+v___x_1610_ = 120513;
 v___x_1611_ = lean_uint32_dec_eq(v_v_1606_, v___x_1610_);
 if (v___x_1611_ == 0)
 {
 uint32_t v___x_1612_; uint8_t v___x_1613_; 
-v___x_1612_ = 120571;
+v___x_1612_ = 120539;
 v___x_1613_ = lean_uint32_dec_eq(v_v_1606_, v___x_1612_);
 if (v___x_1613_ == 0)
 {
 uint32_t v___x_1614_; uint8_t v___x_1615_; 
-v___x_1614_ = 120597;
+v___x_1614_ = 120571;
 v___x_1615_ = lean_uint32_dec_eq(v_v_1606_, v___x_1614_);
 if (v___x_1615_ == 0)
 {
 uint32_t v___x_1616_; uint8_t v___x_1617_; 
-v___x_1616_ = 120629;
+v___x_1616_ = 120597;
 v___x_1617_ = lean_uint32_dec_eq(v_v_1606_, v___x_1616_);
 if (v___x_1617_ == 0)
 {
 uint32_t v___x_1618_; uint8_t v___x_1619_; 
-v___x_1618_ = 120655;
+v___x_1618_ = 120629;
 v___x_1619_ = lean_uint32_dec_eq(v_v_1606_, v___x_1618_);
 if (v___x_1619_ == 0)
 {
 uint32_t v___x_1620_; uint8_t v___x_1621_; 
-v___x_1620_ = 120687;
+v___x_1620_ = 120655;
 v___x_1621_ = lean_uint32_dec_eq(v_v_1606_, v___x_1620_);
+if (v___x_1621_ == 0)
+{
+uint32_t v___x_1622_; uint8_t v___x_1623_; 
+v___x_1622_ = 120687;
+v___x_1623_ = lean_uint32_dec_eq(v_v_1606_, v___x_1622_);
+return v___x_1623_;
+}
+else
+{
 return v___x_1621_;
+}
 }
 else
 {
@@ -7351,82 +7351,82 @@ else
 return v___x_1611_;
 }
 }
-else
-{
-return v___x_1609_;
-}
-}
-v___jp_1622_:
-{
-uint32_t v___x_1623_; uint8_t v___x_1624_; 
-v___x_1623_ = 119552;
-v___x_1624_ = lean_uint32_dec_le(v___x_1623_, v_v_1606_);
-if (v___x_1624_ == 0)
-{
-goto v___jp_1607_;
-}
-else
+v___jp_1624_:
 {
 uint32_t v___x_1625_; uint8_t v___x_1626_; 
-v___x_1625_ = 119638;
-v___x_1626_ = lean_uint32_dec_le(v_v_1606_, v___x_1625_);
+v___x_1625_ = 119552;
+v___x_1626_ = lean_uint32_dec_le(v___x_1625_, v_v_1606_);
 if (v___x_1626_ == 0)
 {
-goto v___jp_1607_;
+goto v___jp_1609_;
 }
 else
 {
-return v___x_1626_;
-}
-}
-}
-v___jp_1627_:
+uint32_t v___x_1627_; uint8_t v___x_1628_; 
+v___x_1627_ = 119638;
+v___x_1628_ = lean_uint32_dec_le(v_v_1606_, v___x_1627_);
+if (v___x_1628_ == 0)
 {
-uint32_t v___x_1628_; uint8_t v___x_1629_; 
-v___x_1628_ = 119392;
-v___x_1629_ = lean_uint32_dec_le(v___x_1628_, v_v_1606_);
-if (v___x_1629_ == 0)
-{
-goto v___jp_1622_;
+goto v___jp_1609_;
 }
 else
+{
+return v___x_1628_;
+}
+}
+}
+v___jp_1629_:
 {
 uint32_t v___x_1630_; uint8_t v___x_1631_; 
-v___x_1630_ = 119423;
-v___x_1631_ = lean_uint32_dec_le(v_v_1606_, v___x_1630_);
+v___x_1630_ = 119392;
+v___x_1631_ = lean_uint32_dec_le(v___x_1630_, v_v_1606_);
 if (v___x_1631_ == 0)
 {
-goto v___jp_1622_;
+goto v___jp_1624_;
 }
 else
 {
-return v___x_1631_;
-}
-}
-}
-v___jp_1632_:
+uint32_t v___x_1632_; uint8_t v___x_1633_; 
+v___x_1632_ = 119423;
+v___x_1633_ = lean_uint32_dec_le(v_v_1606_, v___x_1632_);
+if (v___x_1633_ == 0)
 {
-uint32_t v___x_1633_; uint8_t v___x_1634_; 
-v___x_1633_ = 119389;
-v___x_1634_ = lean_uint32_dec_le(v___x_1633_, v_v_1606_);
-if (v___x_1634_ == 0)
-{
-goto v___jp_1627_;
+goto v___jp_1624_;
 }
 else
+{
+return v___x_1633_;
+}
+}
+}
+v___jp_1634_:
 {
 uint32_t v___x_1635_; uint8_t v___x_1636_; 
-v___x_1635_ = 119390;
-v___x_1636_ = lean_uint32_dec_le(v_v_1606_, v___x_1635_);
+v___x_1635_ = 119389;
+v___x_1636_ = lean_uint32_dec_le(v___x_1635_, v_v_1606_);
 if (v___x_1636_ == 0)
 {
-goto v___jp_1627_;
+goto v___jp_1629_;
 }
 else
 {
-return v___x_1636_;
+uint32_t v___x_1637_; uint8_t v___x_1638_; 
+v___x_1637_ = 119390;
+v___x_1638_ = lean_uint32_dec_le(v_v_1606_, v___x_1637_);
+if (v___x_1638_ == 0)
+{
+goto v___jp_1629_;
+}
+else
+{
+return v___x_1638_;
 }
 }
+}
+}
+else
+{
+return v___x_1608_;
 }
 }
 }
@@ -7444,27 +7444,27 @@ return v_r_1646_;
 LEAN_EXPORT uint8_t l___private_Lean_Data_Markdown_Unicode_CharacterClasses_0__Lean_Markdown_punctuation__1D789__1E5FF(uint32_t v_v_1647_){
 _start:
 {
-uint32_t v___x_1680_; uint8_t v___x_1681_; 
-v___x_1680_ = 120713;
-v___x_1681_ = lean_uint32_dec_eq(v_v_1647_, v___x_1680_);
-if (v___x_1681_ == 0)
+uint32_t v___x_1648_; uint8_t v___x_1649_; 
+v___x_1648_ = 120713;
+v___x_1649_ = lean_uint32_dec_eq(v_v_1647_, v___x_1648_);
+if (v___x_1649_ == 0)
 {
-uint32_t v___x_1682_; uint8_t v___x_1683_; 
-v___x_1682_ = 120745;
-v___x_1683_ = lean_uint32_dec_eq(v_v_1647_, v___x_1682_);
-if (v___x_1683_ == 0)
+uint32_t v___x_1650_; uint8_t v___x_1651_; 
+v___x_1650_ = 120745;
+v___x_1651_ = lean_uint32_dec_eq(v_v_1647_, v___x_1650_);
+if (v___x_1651_ == 0)
 {
-uint32_t v___x_1684_; uint8_t v___x_1685_; 
-v___x_1684_ = 120771;
-v___x_1685_ = lean_uint32_dec_eq(v_v_1647_, v___x_1684_);
-if (v___x_1685_ == 0)
+uint32_t v___x_1652_; uint8_t v___x_1653_; 
+v___x_1652_ = 120771;
+v___x_1653_ = lean_uint32_dec_eq(v_v_1647_, v___x_1652_);
+if (v___x_1653_ == 0)
 {
 uint32_t v___x_1686_; uint8_t v___x_1687_; 
 v___x_1686_ = 120832;
 v___x_1687_ = lean_uint32_dec_le(v___x_1686_, v_v_1647_);
 if (v___x_1687_ == 0)
 {
-goto v___jp_1675_;
+goto v___jp_1681_;
 }
 else
 {
@@ -7473,174 +7473,174 @@ v___x_1688_ = 121343;
 v___x_1689_ = lean_uint32_dec_le(v_v_1647_, v___x_1688_);
 if (v___x_1689_ == 0)
 {
-goto v___jp_1675_;
+goto v___jp_1681_;
 }
 else
 {
 return v___x_1689_;
 }
 }
+v___jp_1654_:
+{
+uint32_t v___x_1655_; uint8_t v___x_1656_; 
+v___x_1655_ = 123215;
+v___x_1656_ = lean_uint32_dec_eq(v_v_1647_, v___x_1655_);
+if (v___x_1656_ == 0)
+{
+uint32_t v___x_1657_; uint8_t v___x_1658_; 
+v___x_1657_ = 123647;
+v___x_1658_ = lean_uint32_dec_eq(v_v_1647_, v___x_1657_);
+if (v___x_1658_ == 0)
+{
+uint32_t v___x_1659_; uint8_t v___x_1660_; 
+v___x_1659_ = 124415;
+v___x_1660_ = lean_uint32_dec_eq(v_v_1647_, v___x_1659_);
+return v___x_1660_;
+}
+else
+{
+return v___x_1658_;
+}
+}
+else
+{
+return v___x_1656_;
+}
+}
+v___jp_1661_:
+{
+uint32_t v___x_1662_; uint8_t v___x_1663_; 
+v___x_1662_ = 121600;
+v___x_1663_ = lean_uint32_dec_le(v___x_1662_, v_v_1647_);
+if (v___x_1663_ == 0)
+{
+goto v___jp_1654_;
+}
+else
+{
+uint32_t v___x_1664_; uint8_t v___x_1665_; 
+v___x_1664_ = 121628;
+v___x_1665_ = lean_uint32_dec_le(v_v_1647_, v___x_1664_);
+if (v___x_1665_ == 0)
+{
+goto v___jp_1654_;
+}
+else
+{
+return v___x_1665_;
+}
+}
+}
+v___jp_1666_:
+{
+uint32_t v___x_1667_; uint8_t v___x_1668_; 
+v___x_1667_ = 121477;
+v___x_1668_ = lean_uint32_dec_le(v___x_1667_, v_v_1647_);
+if (v___x_1668_ == 0)
+{
+goto v___jp_1661_;
+}
+else
+{
+uint32_t v___x_1669_; uint8_t v___x_1670_; 
+v___x_1669_ = 121483;
+v___x_1670_ = lean_uint32_dec_le(v_v_1647_, v___x_1669_);
+if (v___x_1670_ == 0)
+{
+goto v___jp_1661_;
+}
+else
+{
+return v___x_1670_;
+}
+}
+}
+v___jp_1671_:
+{
+uint32_t v___x_1672_; uint8_t v___x_1673_; 
+v___x_1672_ = 121462;
+v___x_1673_ = lean_uint32_dec_le(v___x_1672_, v_v_1647_);
+if (v___x_1673_ == 0)
+{
+goto v___jp_1666_;
+}
+else
+{
+uint32_t v___x_1674_; uint8_t v___x_1675_; 
+v___x_1674_ = 121475;
+v___x_1675_ = lean_uint32_dec_le(v_v_1647_, v___x_1674_);
+if (v___x_1675_ == 0)
+{
+goto v___jp_1666_;
+}
+else
+{
+return v___x_1675_;
+}
+}
+}
+v___jp_1676_:
+{
+uint32_t v___x_1677_; uint8_t v___x_1678_; 
+v___x_1677_ = 121453;
+v___x_1678_ = lean_uint32_dec_le(v___x_1677_, v_v_1647_);
+if (v___x_1678_ == 0)
+{
+goto v___jp_1671_;
+}
+else
+{
+uint32_t v___x_1679_; uint8_t v___x_1680_; 
+v___x_1679_ = 121460;
+v___x_1680_ = lean_uint32_dec_le(v_v_1647_, v___x_1679_);
+if (v___x_1680_ == 0)
+{
+goto v___jp_1671_;
+}
+else
+{
+return v___x_1680_;
+}
+}
+}
+v___jp_1681_:
+{
+uint32_t v___x_1682_; uint8_t v___x_1683_; 
+v___x_1682_ = 121399;
+v___x_1683_ = lean_uint32_dec_le(v___x_1682_, v_v_1647_);
+if (v___x_1683_ == 0)
+{
+goto v___jp_1676_;
+}
+else
+{
+uint32_t v___x_1684_; uint8_t v___x_1685_; 
+v___x_1684_ = 121402;
+v___x_1685_ = lean_uint32_dec_le(v_v_1647_, v___x_1684_);
+if (v___x_1685_ == 0)
+{
+goto v___jp_1676_;
 }
 else
 {
 return v___x_1685_;
 }
 }
-else
-{
-return v___x_1683_;
 }
 }
 else
 {
-return v___x_1681_;
-}
-v___jp_1648_:
-{
-uint32_t v___x_1649_; uint8_t v___x_1650_; 
-v___x_1649_ = 123215;
-v___x_1650_ = lean_uint32_dec_eq(v_v_1647_, v___x_1649_);
-if (v___x_1650_ == 0)
-{
-uint32_t v___x_1651_; uint8_t v___x_1652_; 
-v___x_1651_ = 123647;
-v___x_1652_ = lean_uint32_dec_eq(v_v_1647_, v___x_1651_);
-if (v___x_1652_ == 0)
-{
-uint32_t v___x_1653_; uint8_t v___x_1654_; 
-v___x_1653_ = 124415;
-v___x_1654_ = lean_uint32_dec_eq(v_v_1647_, v___x_1653_);
-return v___x_1654_;
-}
-else
-{
-return v___x_1652_;
+return v___x_1653_;
 }
 }
 else
 {
-return v___x_1650_;
+return v___x_1651_;
 }
-}
-v___jp_1655_:
-{
-uint32_t v___x_1656_; uint8_t v___x_1657_; 
-v___x_1656_ = 121600;
-v___x_1657_ = lean_uint32_dec_le(v___x_1656_, v_v_1647_);
-if (v___x_1657_ == 0)
-{
-goto v___jp_1648_;
 }
 else
 {
-uint32_t v___x_1658_; uint8_t v___x_1659_; 
-v___x_1658_ = 121628;
-v___x_1659_ = lean_uint32_dec_le(v_v_1647_, v___x_1658_);
-if (v___x_1659_ == 0)
-{
-goto v___jp_1648_;
-}
-else
-{
-return v___x_1659_;
-}
-}
-}
-v___jp_1660_:
-{
-uint32_t v___x_1661_; uint8_t v___x_1662_; 
-v___x_1661_ = 121477;
-v___x_1662_ = lean_uint32_dec_le(v___x_1661_, v_v_1647_);
-if (v___x_1662_ == 0)
-{
-goto v___jp_1655_;
-}
-else
-{
-uint32_t v___x_1663_; uint8_t v___x_1664_; 
-v___x_1663_ = 121483;
-v___x_1664_ = lean_uint32_dec_le(v_v_1647_, v___x_1663_);
-if (v___x_1664_ == 0)
-{
-goto v___jp_1655_;
-}
-else
-{
-return v___x_1664_;
-}
-}
-}
-v___jp_1665_:
-{
-uint32_t v___x_1666_; uint8_t v___x_1667_; 
-v___x_1666_ = 121462;
-v___x_1667_ = lean_uint32_dec_le(v___x_1666_, v_v_1647_);
-if (v___x_1667_ == 0)
-{
-goto v___jp_1660_;
-}
-else
-{
-uint32_t v___x_1668_; uint8_t v___x_1669_; 
-v___x_1668_ = 121475;
-v___x_1669_ = lean_uint32_dec_le(v_v_1647_, v___x_1668_);
-if (v___x_1669_ == 0)
-{
-goto v___jp_1660_;
-}
-else
-{
-return v___x_1669_;
-}
-}
-}
-v___jp_1670_:
-{
-uint32_t v___x_1671_; uint8_t v___x_1672_; 
-v___x_1671_ = 121453;
-v___x_1672_ = lean_uint32_dec_le(v___x_1671_, v_v_1647_);
-if (v___x_1672_ == 0)
-{
-goto v___jp_1665_;
-}
-else
-{
-uint32_t v___x_1673_; uint8_t v___x_1674_; 
-v___x_1673_ = 121460;
-v___x_1674_ = lean_uint32_dec_le(v_v_1647_, v___x_1673_);
-if (v___x_1674_ == 0)
-{
-goto v___jp_1665_;
-}
-else
-{
-return v___x_1674_;
-}
-}
-}
-v___jp_1675_:
-{
-uint32_t v___x_1676_; uint8_t v___x_1677_; 
-v___x_1676_ = 121399;
-v___x_1677_ = lean_uint32_dec_le(v___x_1676_, v_v_1647_);
-if (v___x_1677_ == 0)
-{
-goto v___jp_1670_;
-}
-else
-{
-uint32_t v___x_1678_; uint8_t v___x_1679_; 
-v___x_1678_ = 121402;
-v___x_1679_ = lean_uint32_dec_le(v_v_1647_, v___x_1678_);
-if (v___x_1679_ == 0)
-{
-goto v___jp_1670_;
-}
-else
-{
-return v___x_1679_;
-}
-}
+return v___x_1649_;
 }
 }
 }
@@ -9016,14 +9016,14 @@ return v_r_2007_;
 LEAN_EXPORT uint8_t l_Lean_Markdown_isUnicodePunctuation(uint32_t v_c_2008_){
 _start:
 {
-uint32_t v___x_2014_; uint8_t v___x_2015_; 
-v___x_2014_ = 128;
-v___x_2015_ = lean_uint32_dec_lt(v_c_2008_, v___x_2014_);
-if (v___x_2015_ == 0)
+uint32_t v___x_2009_; uint8_t v___x_2010_; 
+v___x_2009_ = 128;
+v___x_2010_ = lean_uint32_dec_lt(v_c_2008_, v___x_2009_);
+if (v___x_2010_ == 0)
 {
-uint8_t v___x_2026_; 
-v___x_2026_ = l___private_Lean_Data_Markdown_Unicode_CharacterClasses_0__Lean_Markdown_punctuation__00A1__1FBFA(v_c_2008_);
-return v___x_2026_;
+uint8_t v___x_2011_; 
+v___x_2011_ = l___private_Lean_Data_Markdown_Unicode_CharacterClasses_0__Lean_Markdown_punctuation__00A1__1FBFA(v_c_2008_);
+return v___x_2011_;
 }
 else
 {
@@ -9032,7 +9032,7 @@ v___x_2027_ = 33;
 v___x_2028_ = lean_uint32_dec_le(v___x_2027_, v_c_2008_);
 if (v___x_2028_ == 0)
 {
-goto v___jp_2021_;
+goto v___jp_2022_;
 }
 else
 {
@@ -9041,76 +9041,76 @@ v___x_2029_ = 47;
 v___x_2030_ = lean_uint32_dec_le(v_c_2008_, v___x_2029_);
 if (v___x_2030_ == 0)
 {
-goto v___jp_2021_;
+goto v___jp_2022_;
 }
 else
 {
-return v___x_2015_;
+return v___x_2010_;
 }
 }
-}
-v___jp_2009_:
+v___jp_2012_:
 {
-uint32_t v___x_2010_; uint8_t v___x_2011_; 
-v___x_2010_ = 123;
-v___x_2011_ = lean_uint32_dec_le(v___x_2010_, v_c_2008_);
-if (v___x_2011_ == 0)
+uint32_t v___x_2013_; uint8_t v___x_2014_; 
+v___x_2013_ = 123;
+v___x_2014_ = lean_uint32_dec_le(v___x_2013_, v_c_2008_);
+if (v___x_2014_ == 0)
 {
-return v___x_2011_;
-}
-else
-{
-uint32_t v___x_2012_; uint8_t v___x_2013_; 
-v___x_2012_ = 126;
-v___x_2013_ = lean_uint32_dec_le(v_c_2008_, v___x_2012_);
-return v___x_2013_;
-}
-}
-v___jp_2016_:
-{
-uint32_t v___x_2017_; uint8_t v___x_2018_; 
-v___x_2017_ = 91;
-v___x_2018_ = lean_uint32_dec_le(v___x_2017_, v_c_2008_);
-if (v___x_2018_ == 0)
-{
-goto v___jp_2009_;
+return v___x_2014_;
 }
 else
 {
-uint32_t v___x_2019_; uint8_t v___x_2020_; 
-v___x_2019_ = 96;
-v___x_2020_ = lean_uint32_dec_le(v_c_2008_, v___x_2019_);
-if (v___x_2020_ == 0)
+uint32_t v___x_2015_; uint8_t v___x_2016_; 
+v___x_2015_ = 126;
+v___x_2016_ = lean_uint32_dec_le(v_c_2008_, v___x_2015_);
+return v___x_2016_;
+}
+}
+v___jp_2017_:
 {
-goto v___jp_2009_;
+uint32_t v___x_2018_; uint8_t v___x_2019_; 
+v___x_2018_ = 91;
+v___x_2019_ = lean_uint32_dec_le(v___x_2018_, v_c_2008_);
+if (v___x_2019_ == 0)
+{
+goto v___jp_2012_;
 }
 else
 {
-return v___x_2015_;
-}
-}
-}
-v___jp_2021_:
+uint32_t v___x_2020_; uint8_t v___x_2021_; 
+v___x_2020_ = 96;
+v___x_2021_ = lean_uint32_dec_le(v_c_2008_, v___x_2020_);
+if (v___x_2021_ == 0)
 {
-uint32_t v___x_2022_; uint8_t v___x_2023_; 
-v___x_2022_ = 58;
-v___x_2023_ = lean_uint32_dec_le(v___x_2022_, v_c_2008_);
-if (v___x_2023_ == 0)
-{
-goto v___jp_2016_;
+goto v___jp_2012_;
 }
 else
 {
-uint32_t v___x_2024_; uint8_t v___x_2025_; 
-v___x_2024_ = 64;
-v___x_2025_ = lean_uint32_dec_le(v_c_2008_, v___x_2024_);
-if (v___x_2025_ == 0)
+return v___x_2010_;
+}
+}
+}
+v___jp_2022_:
 {
-goto v___jp_2016_;
+uint32_t v___x_2023_; uint8_t v___x_2024_; 
+v___x_2023_ = 58;
+v___x_2024_ = lean_uint32_dec_le(v___x_2023_, v_c_2008_);
+if (v___x_2024_ == 0)
+{
+goto v___jp_2017_;
 }
 else
 {
-return v___x_2015_;
+uint32_t v___x_2025_; uint8_t v___x_2026_; 
+v___x_2025_ = 64;
+v___x_2026_ = lean_uint32_dec_le(v_c_2008_, v___x_2025_);
+if (v___x_2026_ == 0)
+{
+goto v___jp_2017_;
+}
+else
+{
+return v___x_2010_;
+}
 }
 }
 }

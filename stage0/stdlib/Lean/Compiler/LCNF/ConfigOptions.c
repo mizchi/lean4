@@ -13,6 +13,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+typedef struct lean_struct_o_o_o_u8_u8_o_u8 { lean_object* f0; lean_object* f1; lean_object* f2; uint8_t f3; uint8_t f4; lean_object* f5; uint8_t f6; } lean_struct_o_o_o_u8_u8_o_u8;
 lean_object* l_Lean_Name_mkStr2(lean_object*, lean_object*);
 lean_object* l_Lean_Name_mkStr5(lean_object*, lean_object*, lean_object*, lean_object*, lean_object*);
 lean_object* lean_register_option(lean_object*, lean_object*);
@@ -163,7 +164,9 @@ LEAN_EXPORT lean_object* l_Lean_Option_get___at___00Lean_Compiler_LCNF_toConfigO
 LEAN_EXPORT lean_object* l_Lean_Option_get___at___00Lean_Compiler_LCNF_toConfigOptions_spec__0___boxed(lean_object*, lean_object*);
 LEAN_EXPORT uint8_t l_Lean_Option_get___at___00Lean_Compiler_LCNF_toConfigOptions_spec__1(lean_object*, lean_object*);
 LEAN_EXPORT lean_object* l_Lean_Option_get___at___00Lean_Compiler_LCNF_toConfigOptions_spec__1___boxed(lean_object*, lean_object*);
+LEAN_EXPORT lean_struct_o_o_o_u8_u8_o_u8 l_Lean_Compiler_LCNF_toConfigOptions___unboxed(lean_object*);
 LEAN_EXPORT lean_object* l_Lean_Compiler_LCNF_toConfigOptions(lean_object*);
+LEAN_EXPORT lean_object* l_Lean_Compiler_LCNF_toConfigOptions___unboxed___boxed(lean_object*);
 LEAN_EXPORT lean_object* l_Lean_Compiler_LCNF_toConfigOptions___boxed(lean_object*);
 LEAN_EXPORT lean_object* l_Lean_Option_register___at___00__private_Lean_Compiler_LCNF_ConfigOptions_0__Lean_Compiler_LCNF_initFn_00___x40_Lean_Compiler_LCNF_ConfigOptions_2418604597____hygCtx___hyg_4__spec__0(lean_object* v_name_9_, lean_object* v_decl_10_, lean_object* v_ref_11_){
 _start:
@@ -632,10 +635,10 @@ v_r_259_ = lean_box(v_res_258_);
 return v_r_259_;
 }
 }
-LEAN_EXPORT lean_object* l_Lean_Compiler_LCNF_toConfigOptions(lean_object* v_opts_260_){
+LEAN_EXPORT lean_struct_o_o_o_u8_u8_o_u8 l_Lean_Compiler_LCNF_toConfigOptions___unboxed(lean_object* v_opts_260_){
 _start:
 {
-lean_object* v___x_261_; lean_object* v___x_262_; lean_object* v___x_263_; lean_object* v___x_264_; lean_object* v___x_265_; lean_object* v___x_266_; lean_object* v___x_267_; uint8_t v___x_268_; lean_object* v___x_269_; uint8_t v___x_270_; lean_object* v___x_271_; lean_object* v___x_272_; lean_object* v___x_273_; uint8_t v___x_274_; lean_object* v___x_275_; 
+lean_object* v___x_261_; lean_object* v___x_262_; lean_object* v___x_263_; lean_object* v___x_264_; lean_object* v___x_265_; lean_object* v___x_266_; lean_object* v___x_267_; uint8_t v___x_268_; lean_object* v___x_269_; uint8_t v___x_270_; lean_object* v___x_271_; lean_object* v___x_272_; lean_object* v___x_273_; uint8_t v___x_274_; lean_struct_o_o_o_u8_u8_o_u8 v___s_275_; 
 v___x_261_ = l_Lean_Compiler_LCNF_compiler_small;
 v___x_262_ = l_Lean_Option_get___at___00Lean_Compiler_LCNF_toConfigOptions_spec__0(v_opts_260_, v___x_261_);
 v___x_263_ = l_Lean_Compiler_LCNF_compiler_maxRecInline;
@@ -650,24 +653,63 @@ v___x_271_ = l_Lean_Compiler_LCNF_compiler_maxRecSpecialize;
 v___x_272_ = l_Lean_Option_get___at___00Lean_Compiler_LCNF_toConfigOptions_spec__0(v_opts_260_, v___x_271_);
 v___x_273_ = l_Lean_Compiler_LCNF_compiler_reuse;
 v___x_274_ = l_Lean_Option_get___at___00Lean_Compiler_LCNF_toConfigOptions_spec__1(v_opts_260_, v___x_273_);
-v___x_275_ = lean_alloc_ctor(0, 4, 3);
-lean_ctor_set(v___x_275_, 0, v___x_262_);
-lean_ctor_set(v___x_275_, 1, v___x_264_);
-lean_ctor_set(v___x_275_, 2, v___x_266_);
-lean_ctor_set(v___x_275_, 3, v___x_272_);
-lean_ctor_set_uint8(v___x_275_, sizeof(void*)*4, v___x_268_);
-lean_ctor_set_uint8(v___x_275_, sizeof(void*)*4 + 1, v___x_270_);
-lean_ctor_set_uint8(v___x_275_, sizeof(void*)*4 + 2, v___x_274_);
-return v___x_275_;
+v___s_275_.f0 = v___x_262_;
+v___s_275_.f1 = v___x_264_;
+v___s_275_.f2 = v___x_266_;
+v___s_275_.f3 = v___x_268_;
+v___s_275_.f4 = v___x_270_;
+v___s_275_.f5 = v___x_272_;
+v___s_275_.f6 = v___x_274_;
+return v___s_275_;
 }
 }
-LEAN_EXPORT lean_object* l_Lean_Compiler_LCNF_toConfigOptions___boxed(lean_object* v_opts_276_){
+LEAN_EXPORT lean_object* l_Lean_Compiler_LCNF_toConfigOptions(lean_object* v_opts_276_){
 _start:
 {
-lean_object* v_res_277_; 
-v_res_277_ = l_Lean_Compiler_LCNF_toConfigOptions(v_opts_276_);
-lean_dec_ref(v_opts_276_);
-return v_res_277_;
+lean_struct_o_o_o_u8_u8_o_u8 v___r_277_; lean_object* v___f_278_; lean_object* v___f_279_; lean_object* v___f_280_; uint8_t v___f_281_; uint8_t v___f_282_; lean_object* v___f_283_; uint8_t v___f_284_; lean_object* v___y_285_; 
+v___r_277_ = l_Lean_Compiler_LCNF_toConfigOptions___unboxed(v_opts_276_);
+v___f_278_ = v___r_277_.f0;
+v___f_279_ = v___r_277_.f1;
+v___f_280_ = v___r_277_.f2;
+v___f_281_ = v___r_277_.f3;
+v___f_282_ = v___r_277_.f4;
+v___f_283_ = v___r_277_.f5;
+v___f_284_ = v___r_277_.f6;
+v___y_285_ = lean_alloc_ctor(0, 4, 3);
+lean_ctor_set(v___y_285_, 0, v___f_278_);
+lean_ctor_set(v___y_285_, 1, v___f_279_);
+lean_ctor_set(v___y_285_, 2, v___f_280_);
+lean_ctor_set(v___y_285_, 3, v___f_283_);
+lean_ctor_set_uint8(v___y_285_, sizeof(void*)*4, v___f_281_);
+lean_ctor_set_uint8(v___y_285_, sizeof(void*)*4 + 1, v___f_282_);
+lean_ctor_set_uint8(v___y_285_, sizeof(void*)*4 + 2, v___f_284_);
+return v___y_285_;
+}
+}
+LEAN_EXPORT lean_object* l_Lean_Compiler_LCNF_toConfigOptions___unboxed___boxed(lean_object* v_opts_286_){
+_start:
+{
+lean_struct_o_o_o_u8_u8_o_u8 v_res_287_; lean_object* v_r_288_; 
+v_res_287_ = l_Lean_Compiler_LCNF_toConfigOptions___unboxed(v_opts_286_);
+lean_dec_ref(v_opts_286_);
+v_r_288_ = lean_alloc_ctor(0, 7, 0);
+lean_ctor_set(v_r_288_, 0, v_res_287_.f0);
+lean_ctor_set(v_r_288_, 1, v_res_287_.f1);
+lean_ctor_set(v_r_288_, 2, v_res_287_.f2);
+lean_ctor_set(v_r_288_, 3, lean_box(v_res_287_.f3));
+lean_ctor_set(v_r_288_, 4, lean_box(v_res_287_.f4));
+lean_ctor_set(v_r_288_, 5, v_res_287_.f5);
+lean_ctor_set(v_r_288_, 6, lean_box(v_res_287_.f6));
+return v_r_288_;
+}
+}
+LEAN_EXPORT lean_object* l_Lean_Compiler_LCNF_toConfigOptions___boxed(lean_object* v_opts_289_){
+_start:
+{
+lean_object* v_res_290_; 
+v_res_290_ = l_Lean_Compiler_LCNF_toConfigOptions(v_opts_289_);
+lean_dec_ref(v_opts_289_);
+return v_res_290_;
 }
 }
 lean_object* runtime_initialize_Lean_Data_Options(uint8_t builtin);

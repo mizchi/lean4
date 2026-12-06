@@ -470,11 +470,11 @@ return v_res_200_;
 LEAN_EXPORT lean_object* l___private_Init_Data_Array_Basic_0__Array_foldlMUnsafe_fold___at___00Lean_Compiler_LCNF_Simp_markUsedCode_spec__0(lean_object* v_as_201_, size_t v_i_202_, size_t v_stop_203_, lean_object* v_b_204_, lean_object* v___y_205_, lean_object* v___y_206_, lean_object* v___y_207_, lean_object* v___y_208_, lean_object* v___y_209_, lean_object* v___y_210_, lean_object* v___y_211_){
 _start:
 {
-lean_object* v___y_214_; uint8_t v___x_220_; 
-v___x_220_ = lean_usize_dec_eq(v_i_202_, v_stop_203_);
-if (v___x_220_ == 0)
+uint8_t v___x_213_; 
+v___x_213_ = lean_usize_dec_eq(v_i_202_, v_stop_203_);
+if (v___x_213_ == 0)
 {
-lean_object* v___x_221_; 
+lean_object* v___y_215_; lean_object* v___x_221_; 
 v___x_221_ = lean_array_uget_borrowed(v_as_201_, v_i_202_);
 switch(lean_obj_tag(v___x_221_))
 {
@@ -483,24 +483,45 @@ case 0:
 lean_object* v_code_222_; 
 v_code_222_ = lean_ctor_get(v___x_221_, 2);
 lean_inc_ref(v_code_222_);
-v___y_214_ = v_code_222_;
-goto v___jp_213_;
+v___y_215_ = v_code_222_;
+goto v___jp_214_;
 }
 case 1:
 {
 lean_object* v_code_223_; 
 v_code_223_ = lean_ctor_get(v___x_221_, 1);
 lean_inc_ref(v_code_223_);
-v___y_214_ = v_code_223_;
-goto v___jp_213_;
+v___y_215_ = v_code_223_;
+goto v___jp_214_;
 }
 default: 
 {
 lean_object* v_code_224_; 
 v_code_224_ = lean_ctor_get(v___x_221_, 0);
 lean_inc_ref(v_code_224_);
-v___y_214_ = v_code_224_;
-goto v___jp_213_;
+v___y_215_ = v_code_224_;
+goto v___jp_214_;
+}
+}
+v___jp_214_:
+{
+lean_object* v___x_216_; 
+v___x_216_ = l_Lean_Compiler_LCNF_Simp_markUsedCode(v___y_215_, v___y_205_, v___y_206_, v___y_207_, v___y_208_, v___y_209_, v___y_210_, v___y_211_);
+if (lean_obj_tag(v___x_216_) == 0)
+{
+lean_object* v_a_217_; size_t v___x_218_; size_t v___x_219_; 
+v_a_217_ = lean_ctor_get(v___x_216_, 0);
+lean_inc(v_a_217_);
+lean_dec_ref_known(v___x_216_, 1);
+v___x_218_ = ((size_t)1ULL);
+v___x_219_ = lean_usize_add(v_i_202_, v___x_218_);
+v_i_202_ = v___x_219_;
+v_b_204_ = v_a_217_;
+goto _start;
+}
+else
+{
+return v___x_216_;
 }
 }
 }
@@ -510,27 +531,6 @@ lean_object* v___x_225_;
 v___x_225_ = lean_alloc_ctor(0, 1, 0);
 lean_ctor_set(v___x_225_, 0, v_b_204_);
 return v___x_225_;
-}
-v___jp_213_:
-{
-lean_object* v___x_215_; 
-v___x_215_ = l_Lean_Compiler_LCNF_Simp_markUsedCode(v___y_214_, v___y_205_, v___y_206_, v___y_207_, v___y_208_, v___y_209_, v___y_210_, v___y_211_);
-if (lean_obj_tag(v___x_215_) == 0)
-{
-lean_object* v_a_216_; size_t v___x_217_; size_t v___x_218_; 
-v_a_216_ = lean_ctor_get(v___x_215_, 0);
-lean_inc(v_a_216_);
-lean_dec_ref_known(v___x_215_, 1);
-v___x_217_ = ((size_t)1ULL);
-v___x_218_ = lean_usize_add(v_i_202_, v___x_217_);
-v_i_202_ = v___x_218_;
-v_b_204_ = v_a_216_;
-goto _start;
-}
-else
-{
-return v___x_215_;
-}
 }
 }
 }

@@ -106,24 +106,22 @@ lean_dec(v___x_34_);
 v___x_37_ = l_Lean_Syntax_isMissing(v_whereFinally_36_);
 if (v___x_37_ == 0)
 {
-lean_object* v___f_38_; lean_object* v___x_39_; lean_object* v___x_40_; uint8_t v___x_41_; 
+lean_object* v___x_38_; lean_object* v___x_39_; uint8_t v___x_40_; 
 lean_inc(v_toBind_31_);
-lean_inc(v_toPure_32_);
-lean_inc(v_whereFinally_36_);
-v___f_38_ = lean_alloc_closure((void*)(l_Lean_Elab_mkWhereFinallyView___redArg___lam__0), 3, 2);
-lean_closure_set(v___f_38_, 0, v_whereFinally_36_);
-lean_closure_set(v___f_38_, 1, v_toPure_32_);
-v___x_39_ = l_Lean_Syntax_getArg(v_whereFinally_36_, v___x_33_);
-v___x_40_ = l_Lean_Syntax_getArg(v___x_39_, v___x_35_);
+v___x_38_ = l_Lean_Syntax_getArg(v_whereFinally_36_, v___x_33_);
+v___x_39_ = l_Lean_Syntax_getArg(v___x_38_, v___x_35_);
+lean_dec(v___x_38_);
+v___x_40_ = l_Lean_Syntax_isMissing(v___x_39_);
 lean_dec(v___x_39_);
-v___x_41_ = l_Lean_Syntax_isMissing(v___x_40_);
-lean_dec(v___x_40_);
-if (v___x_41_ == 0)
+if (v___x_40_ == 0)
 {
-lean_object* v___f_42_; lean_object* v___x_43_; lean_object* v___x_44_; lean_object* v___x_45_; 
-lean_dec(v_whereFinally_36_);
+lean_object* v___f_41_; lean_object* v___f_42_; lean_object* v___x_43_; lean_object* v___x_44_; lean_object* v___x_45_; 
+lean_inc(v_toPure_32_);
+v___f_41_ = lean_alloc_closure((void*)(l_Lean_Elab_mkWhereFinallyView___redArg___lam__0), 3, 2);
+lean_closure_set(v___f_41_, 0, v_whereFinally_36_);
+lean_closure_set(v___f_41_, 1, v_toPure_32_);
 v___f_42_ = lean_alloc_closure((void*)(l_Lean_Elab_mkWhereFinallyView___redArg___lam__1), 2, 1);
-lean_closure_set(v___f_42_, 0, v___f_38_);
+lean_closure_set(v___f_42_, 0, v___f_41_);
 v___x_43_ = lean_obj_once(&l_Lean_Elab_mkWhereFinallyView___redArg___closed__1, &l_Lean_Elab_mkWhereFinallyView___redArg___closed__1_once, _init_l_Lean_Elab_mkWhereFinallyView___redArg___closed__1);
 v___x_44_ = l_Lean_throwErrorAt___redArg(v_inst_27_, v_inst_28_, v_stx_29_, v___x_43_);
 v___x_45_ = lean_apply_4(v_toBind_31_, lean_box(0), lean_box(0), v___x_44_, v___f_42_);
@@ -133,7 +131,6 @@ else
 {
 lean_object* v___x_46_; lean_object* v___x_47_; 
 lean_inc(v_toPure_32_);
-lean_dec_ref(v___f_38_);
 lean_dec(v_toBind_31_);
 lean_dec(v_stx_29_);
 lean_dec_ref(v_inst_28_);

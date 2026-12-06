@@ -27,8 +27,8 @@ lean_object* l_Lean_Meta_isConstructorApp_x3f(lean_object*, lean_object*, lean_o
 lean_object* l_Lean_Expr_constName_x21(lean_object*);
 lean_object* l_Lean_getMethodSpecTheorems(lean_object*, lean_object*, lean_object*, lean_object*, lean_object*, lean_object*);
 size_t lean_array_size(lean_object*);
-size_t lean_usize_add(size_t, size_t);
 uint8_t lean_usize_dec_lt(size_t, size_t);
+size_t lean_usize_add(size_t, size_t);
 extern lean_object* l_Lean_Meta_instInhabitedSimpTheorem_default;
 lean_object* lean_array_uget_borrowed(lean_object*, size_t);
 lean_object* l_Lean_Meta_mkSimpTheoremFromConst(lean_object*, uint8_t, uint8_t, lean_object*, uint8_t, lean_object*, lean_object*, lean_object*, lean_object*);
@@ -154,19 +154,19 @@ return v___x_35_;
 LEAN_EXPORT lean_object* l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop___at___00__private_Lean_Meta_Tactic_Simp_BuiltinSimprocs_MethodSpecs_0__reduceMethod_spec__1(uint8_t v___x_36_, lean_object* v_e_37_, lean_object* v_as_38_, size_t v_sz_39_, size_t v_i_40_, lean_object* v_b_41_, lean_object* v___y_42_, lean_object* v___y_43_, lean_object* v___y_44_, lean_object* v___y_45_, lean_object* v___y_46_, lean_object* v___y_47_, lean_object* v___y_48_){
 _start:
 {
-lean_object* v_a_51_; uint8_t v___x_55_; 
-v___x_55_ = lean_usize_dec_lt(v_i_40_, v_sz_39_);
-if (v___x_55_ == 0)
+uint8_t v___x_50_; 
+v___x_50_ = lean_usize_dec_lt(v_i_40_, v_sz_39_);
+if (v___x_50_ == 0)
 {
-lean_object* v___x_56_; 
+lean_object* v___x_51_; 
 lean_dec_ref(v_e_37_);
-v___x_56_ = lean_alloc_ctor(0, 1, 0);
-lean_ctor_set(v___x_56_, 0, v_b_41_);
-return v___x_56_;
+v___x_51_ = lean_alloc_ctor(0, 1, 0);
+lean_ctor_set(v___x_51_, 0, v_b_41_);
+return v___x_51_;
 }
 else
 {
-lean_object* v___x_57_; lean_object* v___x_58_; lean_object* v___x_59_; lean_object* v___x_60_; lean_object* v___x_61_; lean_object* v_a_62_; uint8_t v___x_63_; lean_object* v___x_64_; lean_object* v___x_65_; 
+lean_object* v_a_53_; lean_object* v___x_57_; lean_object* v___x_58_; lean_object* v___x_59_; lean_object* v___x_60_; lean_object* v___x_61_; lean_object* v_a_62_; uint8_t v___x_63_; lean_object* v___x_64_; lean_object* v___x_65_; 
 lean_dec_ref(v_b_41_);
 v___x_57_ = lean_unsigned_to_nat(1u);
 v___x_58_ = l_Lean_Meta_instInhabitedSimpTheorem_default;
@@ -246,8 +246,8 @@ lean_del_object(v___x_73_);
 v_a_79_ = lean_ctor_get(v_a_71_, 0);
 lean_inc(v_a_79_);
 lean_dec_ref_known(v_a_71_, 1);
-v_a_51_ = v_a_79_;
-goto v___jp_50_;
+v_a_53_ = v_a_79_;
+goto v___jp_52_;
 }
 }
 }
@@ -392,8 +392,8 @@ else
 {
 lean_del_object(v___x_93_);
 lean_dec(v_a_91_);
-v_a_51_ = v___x_61_;
-goto v___jp_50_;
+v_a_53_ = v___x_61_;
+goto v___jp_52_;
 }
 }
 }
@@ -483,15 +483,15 @@ return v___x_122_;
 }
 }
 }
-}
-v___jp_50_:
+v___jp_52_:
 {
-size_t v___x_52_; size_t v___x_53_; 
-v___x_52_ = ((size_t)1ULL);
-v___x_53_ = lean_usize_add(v_i_40_, v___x_52_);
-v_i_40_ = v___x_53_;
-v_b_41_ = v_a_51_;
+size_t v___x_54_; size_t v___x_55_; 
+v___x_54_ = ((size_t)1ULL);
+v___x_55_ = lean_usize_add(v_i_40_, v___x_54_);
+v_i_40_ = v___x_55_;
+v_b_41_ = v_a_53_;
 goto _start;
+}
 }
 }
 }

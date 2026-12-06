@@ -591,24 +591,23 @@ return v___x_237_;
 }
 else
 {
-lean_object* v___f_238_; lean_object* v___x_239_; 
-lean_inc(v_toPure_234_);
-v___f_238_ = lean_alloc_closure((void*)(l_Lean_Meta_matchMatcherApp_x3f___redArg___lam__0), 2, 1);
-lean_closure_set(v___f_238_, 0, v_toPure_234_);
-v___x_239_ = l_Lean_Expr_getAppFn(v_e_230_);
-if (lean_obj_tag(v___x_239_) == 4)
+lean_object* v___x_238_; 
+v___x_238_ = l_Lean_Expr_getAppFn(v_e_230_);
+if (lean_obj_tag(v___x_238_) == 4)
 {
-lean_object* v_declName_240_; lean_object* v_us_241_; lean_object* v___x_242_; lean_object* v___x_243_; lean_object* v___x_244_; lean_object* v___f_245_; lean_object* v___f_246_; lean_object* v___f_247_; lean_object* v___x_248_; lean_object* v___f_249_; lean_object* v___f_250_; lean_object* v___x_251_; lean_object* v___x_252_; 
-v_declName_240_ = lean_ctor_get(v___x_239_, 0);
-lean_inc_n(v_declName_240_, 4);
-v_us_241_ = lean_ctor_get(v___x_239_, 1);
-lean_inc_n(v_us_241_, 2);
-lean_dec_ref_known(v___x_239_, 2);
+lean_object* v_declName_239_; lean_object* v_us_240_; lean_object* v___f_241_; lean_object* v___x_242_; lean_object* v___x_243_; lean_object* v___x_244_; lean_object* v___f_245_; lean_object* v___f_246_; lean_object* v___f_247_; lean_object* v___x_248_; lean_object* v___f_249_; lean_object* v___f_250_; lean_object* v___x_251_; lean_object* v___x_252_; 
+v_declName_239_ = lean_ctor_get(v___x_238_, 0);
+lean_inc_n(v_declName_239_, 4);
+v_us_240_ = lean_ctor_get(v___x_238_, 1);
+lean_inc_n(v_us_240_, 2);
+lean_dec_ref_known(v___x_238_, 2);
+lean_inc_n(v_toPure_234_, 4);
+v___f_241_ = lean_alloc_closure((void*)(l_Lean_Meta_matchMatcherApp_x3f___redArg___lam__0), 2, 1);
+lean_closure_set(v___f_241_, 0, v_toPure_234_);
 v___x_242_ = l_Lean_instInhabitedExpr;
 v___x_243_ = l_Lean_Meta_Match_instInhabitedAltParamInfo_default;
 lean_inc_ref_n(v_inst_227_, 4);
 v___x_244_ = l_instInhabitedOfMonad___redArg(v_inst_227_, v___x_243_);
-lean_inc_n(v_toPure_234_, 3);
 v___f_245_ = lean_alloc_closure((void*)(l_Lean_Meta_matchMatcherApp_x3f___redArg___lam__1___boxed), 3, 2);
 lean_closure_set(v___f_245_, 0, v_toPure_234_);
 lean_closure_set(v___f_245_, 1, v___x_244_);
@@ -626,16 +625,16 @@ v___f_247_ = lean_alloc_closure((void*)(l_Lean_Meta_matchMatcherApp_x3f___redArg
 lean_closure_set(v___f_247_, 0, v_e_230_);
 lean_closure_set(v___f_247_, 1, v_toPure_234_);
 lean_closure_set(v___f_247_, 2, v___x_242_);
-lean_closure_set(v___f_247_, 3, v_us_241_);
-lean_closure_set(v___f_247_, 4, v_declName_240_);
+lean_closure_set(v___f_247_, 3, v_us_240_);
+lean_closure_set(v___f_247_, 4, v_declName_239_);
 lean_closure_set(v___f_247_, 5, v_inst_227_);
 lean_closure_set(v___f_247_, 6, v___f_246_);
 lean_closure_set(v___f_247_, 7, v_toBind_233_);
 v___x_248_ = lean_box(v_alsoCasesOn_231_);
 v___f_249_ = lean_alloc_closure((void*)(l_Lean_Meta_matchMatcherApp_x3f___redArg___lam__5___boxed), 9, 8);
-lean_closure_set(v___f_249_, 0, v___f_238_);
+lean_closure_set(v___f_249_, 0, v___f_241_);
 lean_closure_set(v___f_249_, 1, v___x_248_);
-lean_closure_set(v___f_249_, 2, v_declName_240_);
+lean_closure_set(v___f_249_, 2, v_declName_239_);
 lean_closure_set(v___f_249_, 3, v_inst_227_);
 lean_closure_set(v___f_249_, 4, v_inst_228_);
 lean_closure_set(v___f_249_, 5, v_inst_229_);
@@ -643,14 +642,14 @@ lean_closure_set(v___f_249_, 6, v_toBind_233_);
 lean_closure_set(v___f_249_, 7, v___f_247_);
 v___f_250_ = lean_alloc_closure((void*)(l_Lean_Meta_matchMatcherApp_x3f___redArg___lam__6___boxed), 9, 8);
 lean_closure_set(v___f_250_, 0, v_e_230_);
-lean_closure_set(v___f_250_, 1, v_us_241_);
+lean_closure_set(v___f_250_, 1, v_us_240_);
 lean_closure_set(v___f_250_, 2, v___x_242_);
-lean_closure_set(v___f_250_, 3, v_declName_240_);
+lean_closure_set(v___f_250_, 3, v_declName_239_);
 lean_closure_set(v___f_250_, 4, v_toPure_234_);
 lean_closure_set(v___f_250_, 5, v_inst_228_);
 lean_closure_set(v___f_250_, 6, v_toBind_233_);
 lean_closure_set(v___f_250_, 7, v___f_249_);
-v___x_251_ = l_Lean_Meta_getMatcherInfo_x3f___redArg(v_inst_227_, v_inst_228_, v_declName_240_);
+v___x_251_ = l_Lean_Meta_getMatcherInfo_x3f___redArg(v_inst_227_, v_inst_228_, v_declName_239_);
 v___x_252_ = lean_apply_4(v_toBind_233_, lean_box(0), lean_box(0), v___x_251_, v___f_250_);
 return v___x_252_;
 }
@@ -658,8 +657,7 @@ else
 {
 lean_object* v___x_253_; lean_object* v___x_254_; 
 lean_inc(v_toPure_234_);
-lean_dec_ref(v___x_239_);
-lean_dec_ref(v___f_238_);
+lean_dec_ref(v___x_238_);
 lean_dec(v_toBind_233_);
 lean_dec_ref(v_e_230_);
 lean_dec_ref(v_inst_229_);

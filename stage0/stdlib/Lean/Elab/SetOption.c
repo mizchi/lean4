@@ -37,9 +37,9 @@ lean_object* l_Lean_Name_mkStr3(lean_object*, lean_object*, lean_object*);
 lean_object* lean_io_error_to_string(lean_object*);
 lean_object* l_Lean_Syntax_getId(lean_object*);
 lean_object* l_Lean_Name_eraseMacroScopes(lean_object*);
-lean_object* l_Lean_MessageData_ofSyntax(lean_object*);
 lean_object* l_Lean_Syntax_isStrLit_x3f(lean_object*);
 lean_object* l_Lean_Syntax_isNatLit_x3f(lean_object*);
+lean_object* l_Lean_MessageData_ofSyntax(lean_object*);
 uint8_t lean_string_dec_eq(lean_object*, lean_object*);
 extern lean_object* l_Lean_KVMap_instValueDataValue;
 lean_object* l_Lean_Options_set___redArg(lean_object*, lean_object*, lean_object*, lean_object*);
@@ -53,8 +53,8 @@ lean_object* l_Array_toSubarray___redArg(lean_object*, lean_object*, lean_object
 lean_object* l_Subarray_copy___redArg(lean_object*);
 lean_object* l_Lean_Syntax_setArgs(lean_object*, lean_object*);
 lean_object* l_Lean_Elab_addCompletionInfo___redArg(lean_object*, lean_object*, lean_object*);
-lean_object* l_Lean_logWarning___redArg(lean_object*, lean_object*, lean_object*, lean_object*, lean_object*);
 lean_object* l_Lean_Option_get___redArg(lean_object*, lean_object*, lean_object*);
+lean_object* l_Lean_logWarning___redArg(lean_object*, lean_object*, lean_object*, lean_object*, lean_object*);
 extern lean_object* l_Lean_KVMap_instValueBool;
 LEAN_EXPORT lean_object* l_Lean_Option_register___at___00__private_Lean_Elab_SetOption_0__Lean_Elab_initFn_00___x40_Lean_Elab_SetOption_1989029226____hygCtx___hyg_4__spec__0(lean_object*, lean_object*, lean_object*);
 LEAN_EXPORT lean_object* l_Lean_Option_register___at___00__private_Lean_Elab_SetOption_0__Lean_Elab_initFn_00___x40_Lean_Elab_SetOption_1989029226____hygCtx___hyg_4__spec__0___boxed(lean_object*, lean_object*, lean_object*, lean_object*);
@@ -1045,13 +1045,13 @@ return v___x_329_;
 LEAN_EXPORT lean_object* l_Lean_Elab_elabSetOption___redArg___lam__1(lean_object* v_val_330_, lean_object* v_defValue_331_, lean_object* v_inst_332_, lean_object* v_inst_333_, lean_object* v_optionName_334_, lean_object* v_inst_335_, lean_object* v_decl_336_, lean_object* v_____r_337_){
 _start:
 {
-lean_object* v___x_352_; 
-v___x_352_ = l_Lean_Syntax_isStrLit_x3f(v_val_330_);
-if (lean_obj_tag(v___x_352_) == 0)
+lean_object* v___x_338_; 
+v___x_338_ = l_Lean_Syntax_isStrLit_x3f(v_val_330_);
+if (lean_obj_tag(v___x_338_) == 0)
 {
-lean_object* v___x_353_; 
-v___x_353_ = l_Lean_Syntax_isNatLit_x3f(v_val_330_);
-if (lean_obj_tag(v___x_353_) == 0)
+lean_object* v___x_339_; 
+v___x_339_ = l_Lean_Syntax_isNatLit_x3f(v_val_330_);
+if (lean_obj_tag(v___x_339_) == 0)
 {
 if (lean_obj_tag(v_val_330_) == 2)
 {
@@ -1068,7 +1068,7 @@ if (v___x_358_ == 0)
 {
 lean_dec_ref(v_decl_336_);
 lean_dec_ref(v_inst_335_);
-goto v___jp_338_;
+goto v___jp_340_;
 }
 else
 {
@@ -1094,25 +1094,65 @@ else
 {
 lean_dec_ref(v_decl_336_);
 lean_dec_ref(v_inst_335_);
-goto v___jp_338_;
+goto v___jp_340_;
+}
+v___jp_340_:
+{
+lean_object* v___x_341_; 
+v___x_341_ = l___private_Lean_Elab_SetOption_0__Lean_Elab_ctorType_x3f(v_defValue_331_);
+if (lean_obj_tag(v___x_341_) == 1)
+{
+lean_object* v_val_342_; lean_object* v___x_343_; lean_object* v___x_344_; lean_object* v___x_345_; lean_object* v___x_346_; lean_object* v___x_347_; lean_object* v___x_348_; lean_object* v___x_349_; lean_object* v___x_350_; lean_object* v___x_351_; lean_object* v___x_352_; 
+lean_dec(v_optionName_334_);
+v_val_342_ = lean_ctor_get(v___x_341_, 0);
+lean_inc(v_val_342_);
+lean_dec_ref_known(v___x_341_, 1);
+v___x_343_ = lean_obj_once(&l_Lean_Elab_elabSetOption___redArg___lam__1___closed__1, &l_Lean_Elab_elabSetOption___redArg___lam__1___closed__1_once, _init_l_Lean_Elab_elabSetOption___redArg___lam__1___closed__1);
+v___x_344_ = l_Lean_MessageData_ofSyntax(v_val_330_);
+v___x_345_ = lean_alloc_ctor(7, 2, 0);
+lean_ctor_set(v___x_345_, 0, v___x_343_);
+lean_ctor_set(v___x_345_, 1, v___x_344_);
+v___x_346_ = lean_obj_once(&l_Lean_Elab_elabSetOption___redArg___lam__1___closed__3, &l_Lean_Elab_elabSetOption___redArg___lam__1___closed__3_once, _init_l_Lean_Elab_elabSetOption___redArg___lam__1___closed__3);
+v___x_347_ = lean_alloc_ctor(7, 2, 0);
+lean_ctor_set(v___x_347_, 0, v___x_345_);
+lean_ctor_set(v___x_347_, 1, v___x_346_);
+v___x_348_ = l_Lean_MessageData_ofExpr(v_val_342_);
+v___x_349_ = lean_alloc_ctor(7, 2, 0);
+lean_ctor_set(v___x_349_, 0, v___x_347_);
+lean_ctor_set(v___x_349_, 1, v___x_348_);
+v___x_350_ = lean_obj_once(&l_Lean_Elab_elabSetOption___redArg___lam__1___closed__4, &l_Lean_Elab_elabSetOption___redArg___lam__1___closed__4_once, _init_l_Lean_Elab_elabSetOption___redArg___lam__1___closed__4);
+v___x_351_ = lean_alloc_ctor(7, 2, 0);
+lean_ctor_set(v___x_351_, 0, v___x_349_);
+lean_ctor_set(v___x_351_, 1, v___x_350_);
+v___x_352_ = l_Lean_throwError___redArg(v_inst_332_, v_inst_333_, v___x_351_);
+return v___x_352_;
+}
+else
+{
+lean_object* v___x_353_; 
+lean_dec(v___x_341_);
+lean_dec(v_val_330_);
+v___x_353_ = l___private_Lean_Elab_SetOption_0__Lean_Elab_throwUnconfigurable___redArg(v_inst_332_, v_inst_333_, v_optionName_334_);
+return v___x_353_;
+}
 }
 }
 else
 {
 lean_object* v_val_363_; lean_object* v___x_365_; uint8_t v_isShared_366_; uint8_t v_isSharedCheck_371_; 
 lean_dec(v_val_330_);
-v_val_363_ = lean_ctor_get(v___x_353_, 0);
-v_isSharedCheck_371_ = !lean_is_exclusive(v___x_353_);
+v_val_363_ = lean_ctor_get(v___x_339_, 0);
+v_isSharedCheck_371_ = !lean_is_exclusive(v___x_339_);
 if (v_isSharedCheck_371_ == 0)
 {
-v___x_365_ = v___x_353_;
+v___x_365_ = v___x_339_;
 v_isShared_366_ = v_isSharedCheck_371_;
 goto v_resetjp_364_;
 }
 else
 {
 lean_inc(v_val_363_);
-lean_dec(v___x_353_);
+lean_dec(v___x_339_);
 v___x_365_ = lean_box(0);
 v_isShared_366_ = v_isSharedCheck_371_;
 goto v_resetjp_364_;
@@ -1147,18 +1187,18 @@ else
 {
 lean_object* v_val_372_; lean_object* v___x_374_; uint8_t v_isShared_375_; uint8_t v_isSharedCheck_380_; 
 lean_dec(v_val_330_);
-v_val_372_ = lean_ctor_get(v___x_352_, 0);
-v_isSharedCheck_380_ = !lean_is_exclusive(v___x_352_);
+v_val_372_ = lean_ctor_get(v___x_338_, 0);
+v_isSharedCheck_380_ = !lean_is_exclusive(v___x_338_);
 if (v_isSharedCheck_380_ == 0)
 {
-v___x_374_ = v___x_352_;
+v___x_374_ = v___x_338_;
 v_isShared_375_ = v_isSharedCheck_380_;
 goto v_resetjp_373_;
 }
 else
 {
 lean_inc(v_val_372_);
-lean_dec(v___x_352_);
+lean_dec(v___x_338_);
 v___x_374_ = lean_box(0);
 v_isShared_375_ = v_isSharedCheck_380_;
 goto v_resetjp_373_;
@@ -1186,46 +1226,6 @@ lean_object* v___x_378_;
 v___x_378_ = l___private_Lean_Elab_SetOption_0__Lean_Elab_elabSetOption_setOption___redArg(v_inst_332_, v_inst_335_, v_inst_333_, v_optionName_334_, v_decl_336_, v___x_377_);
 return v___x_378_;
 }
-}
-}
-v___jp_338_:
-{
-lean_object* v___x_339_; 
-v___x_339_ = l___private_Lean_Elab_SetOption_0__Lean_Elab_ctorType_x3f(v_defValue_331_);
-if (lean_obj_tag(v___x_339_) == 1)
-{
-lean_object* v_val_340_; lean_object* v___x_341_; lean_object* v___x_342_; lean_object* v___x_343_; lean_object* v___x_344_; lean_object* v___x_345_; lean_object* v___x_346_; lean_object* v___x_347_; lean_object* v___x_348_; lean_object* v___x_349_; lean_object* v___x_350_; 
-lean_dec(v_optionName_334_);
-v_val_340_ = lean_ctor_get(v___x_339_, 0);
-lean_inc(v_val_340_);
-lean_dec_ref_known(v___x_339_, 1);
-v___x_341_ = lean_obj_once(&l_Lean_Elab_elabSetOption___redArg___lam__1___closed__1, &l_Lean_Elab_elabSetOption___redArg___lam__1___closed__1_once, _init_l_Lean_Elab_elabSetOption___redArg___lam__1___closed__1);
-v___x_342_ = l_Lean_MessageData_ofSyntax(v_val_330_);
-v___x_343_ = lean_alloc_ctor(7, 2, 0);
-lean_ctor_set(v___x_343_, 0, v___x_341_);
-lean_ctor_set(v___x_343_, 1, v___x_342_);
-v___x_344_ = lean_obj_once(&l_Lean_Elab_elabSetOption___redArg___lam__1___closed__3, &l_Lean_Elab_elabSetOption___redArg___lam__1___closed__3_once, _init_l_Lean_Elab_elabSetOption___redArg___lam__1___closed__3);
-v___x_345_ = lean_alloc_ctor(7, 2, 0);
-lean_ctor_set(v___x_345_, 0, v___x_343_);
-lean_ctor_set(v___x_345_, 1, v___x_344_);
-v___x_346_ = l_Lean_MessageData_ofExpr(v_val_340_);
-v___x_347_ = lean_alloc_ctor(7, 2, 0);
-lean_ctor_set(v___x_347_, 0, v___x_345_);
-lean_ctor_set(v___x_347_, 1, v___x_346_);
-v___x_348_ = lean_obj_once(&l_Lean_Elab_elabSetOption___redArg___lam__1___closed__4, &l_Lean_Elab_elabSetOption___redArg___lam__1___closed__4_once, _init_l_Lean_Elab_elabSetOption___redArg___lam__1___closed__4);
-v___x_349_ = lean_alloc_ctor(7, 2, 0);
-lean_ctor_set(v___x_349_, 0, v___x_347_);
-lean_ctor_set(v___x_349_, 1, v___x_348_);
-v___x_350_ = l_Lean_throwError___redArg(v_inst_332_, v_inst_333_, v___x_349_);
-return v___x_350_;
-}
-else
-{
-lean_object* v___x_351_; 
-lean_dec(v___x_339_);
-lean_dec(v_val_330_);
-v___x_351_ = l___private_Lean_Elab_SetOption_0__Lean_Elab_throwUnconfigurable___redArg(v_inst_332_, v_inst_333_, v_optionName_334_);
-return v___x_351_;
 }
 }
 }
@@ -1458,57 +1458,57 @@ return v___x_497_;
 LEAN_EXPORT lean_object* l_Lean_Elab_checkDeprecatedOption___redArg___lam__0(lean_object* v___x_498_, lean_object* v_toPure_499_, lean_object* v_decl_500_, lean_object* v_optionName_501_, lean_object* v_inst_502_, lean_object* v_inst_503_, lean_object* v_inst_504_, lean_object* v_inst_505_, lean_object* v_____do__lift_506_){
 _start:
 {
-lean_object* v___y_508_; lean_object* v___x_516_; lean_object* v___x_517_; uint8_t v___x_518_; 
-v___x_516_ = l_Lean_Elab_linter_deprecated_options;
-v___x_517_ = l_Lean_Option_get___redArg(v___x_498_, v_____do__lift_506_, v___x_516_);
-v___x_518_ = lean_unbox(v___x_517_);
-lean_dec(v___x_517_);
-if (v___x_518_ == 0)
+lean_object* v___x_507_; lean_object* v___x_508_; uint8_t v___x_509_; 
+v___x_507_ = l_Lean_Elab_linter_deprecated_options;
+v___x_508_ = l_Lean_Option_get___redArg(v___x_498_, v_____do__lift_506_, v___x_507_);
+v___x_509_ = lean_unbox(v___x_508_);
+lean_dec(v___x_508_);
+if (v___x_509_ == 0)
 {
-lean_object* v___x_519_; lean_object* v___x_520_; 
+lean_object* v___x_510_; lean_object* v___x_511_; 
 lean_dec_ref(v_inst_505_);
 lean_dec(v_inst_504_);
 lean_dec_ref(v_inst_503_);
 lean_dec_ref(v_inst_502_);
 lean_dec(v_optionName_501_);
 lean_dec_ref(v_decl_500_);
-v___x_519_ = lean_box(0);
-v___x_520_ = lean_apply_2(v_toPure_499_, lean_box(0), v___x_519_);
-return v___x_520_;
+v___x_510_ = lean_box(0);
+v___x_511_ = lean_apply_2(v_toPure_499_, lean_box(0), v___x_510_);
+return v___x_511_;
 }
 else
 {
-lean_object* v_deprecation_x3f_521_; 
-v_deprecation_x3f_521_ = lean_ctor_get(v_decl_500_, 4);
-lean_inc(v_deprecation_x3f_521_);
+lean_object* v_deprecation_x3f_512_; 
+v_deprecation_x3f_512_ = lean_ctor_get(v_decl_500_, 4);
+lean_inc(v_deprecation_x3f_512_);
 lean_dec_ref(v_decl_500_);
-if (lean_obj_tag(v_deprecation_x3f_521_) == 1)
+if (lean_obj_tag(v_deprecation_x3f_512_) == 1)
 {
-lean_object* v_val_522_; lean_object* v_text_x3f_523_; 
+lean_object* v_val_513_; lean_object* v_text_x3f_514_; lean_object* v_newName_x3f_515_; lean_object* v___y_517_; 
 lean_dec(v_toPure_499_);
-v_val_522_ = lean_ctor_get(v_deprecation_x3f_521_, 0);
-lean_inc(v_val_522_);
-lean_dec_ref_known(v_deprecation_x3f_521_, 1);
-v_text_x3f_523_ = lean_ctor_get(v_val_522_, 1);
-if (lean_obj_tag(v_text_x3f_523_) == 0)
+v_val_513_ = lean_ctor_get(v_deprecation_x3f_512_, 0);
+lean_inc(v_val_513_);
+lean_dec_ref_known(v_deprecation_x3f_512_, 1);
+v_text_x3f_514_ = lean_ctor_get(v_val_513_, 1);
+lean_inc(v_text_x3f_514_);
+v_newName_x3f_515_ = lean_ctor_get(v_val_513_, 2);
+lean_inc(v_newName_x3f_515_);
+lean_dec(v_val_513_);
+if (lean_obj_tag(v_text_x3f_514_) == 0)
 {
-lean_object* v_newName_x3f_524_; 
-v_newName_x3f_524_ = lean_ctor_get(v_val_522_, 2);
-lean_inc(v_newName_x3f_524_);
-lean_dec(v_val_522_);
-if (lean_obj_tag(v_newName_x3f_524_) == 0)
+if (lean_obj_tag(v_newName_x3f_515_) == 0)
 {
 lean_object* v___x_525_; 
 v___x_525_ = lean_obj_once(&l_Lean_Elab_checkDeprecatedOption___redArg___lam__0___closed__3, &l_Lean_Elab_checkDeprecatedOption___redArg___lam__0___closed__3_once, _init_l_Lean_Elab_checkDeprecatedOption___redArg___lam__0___closed__3);
-v___y_508_ = v___x_525_;
-goto v___jp_507_;
+v___y_517_ = v___x_525_;
+goto v___jp_516_;
 }
 else
 {
 lean_object* v_val_526_; lean_object* v___x_527_; lean_object* v___x_528_; lean_object* v___x_529_; lean_object* v___x_530_; lean_object* v___x_531_; 
-v_val_526_ = lean_ctor_get(v_newName_x3f_524_, 0);
+v_val_526_ = lean_ctor_get(v_newName_x3f_515_, 0);
 lean_inc(v_val_526_);
-lean_dec_ref_known(v_newName_x3f_524_, 1);
+lean_dec_ref_known(v_newName_x3f_515_, 1);
 v___x_527_ = lean_obj_once(&l_Lean_Elab_checkDeprecatedOption___redArg___lam__0___closed__5, &l_Lean_Elab_checkDeprecatedOption___redArg___lam__0___closed__5_once, _init_l_Lean_Elab_checkDeprecatedOption___redArg___lam__0___closed__5);
 v___x_528_ = l_Lean_MessageData_ofName(v_val_526_);
 v___x_529_ = lean_alloc_ctor(7, 2, 0);
@@ -1518,31 +1518,48 @@ v___x_530_ = lean_obj_once(&l_Lean_Elab_checkDeprecatedOption___redArg___lam__0_
 v___x_531_ = lean_alloc_ctor(7, 2, 0);
 lean_ctor_set(v___x_531_, 0, v___x_529_);
 lean_ctor_set(v___x_531_, 1, v___x_530_);
-v___y_508_ = v___x_531_;
-goto v___jp_507_;
+v___y_517_ = v___x_531_;
+goto v___jp_516_;
 }
 }
 else
 {
 lean_object* v_val_532_; lean_object* v___x_533_; lean_object* v___x_534_; lean_object* v___x_535_; 
-lean_inc_ref(v_text_x3f_523_);
-lean_dec(v_val_522_);
-v_val_532_ = lean_ctor_get(v_text_x3f_523_, 0);
+lean_dec(v_newName_x3f_515_);
+v_val_532_ = lean_ctor_get(v_text_x3f_514_, 0);
 lean_inc(v_val_532_);
-lean_dec_ref_known(v_text_x3f_523_, 1);
+lean_dec_ref_known(v_text_x3f_514_, 1);
 v___x_533_ = lean_obj_once(&l_Lean_Elab_checkDeprecatedOption___redArg___lam__0___closed__9, &l_Lean_Elab_checkDeprecatedOption___redArg___lam__0___closed__9_once, _init_l_Lean_Elab_checkDeprecatedOption___redArg___lam__0___closed__9);
 v___x_534_ = l_Lean_stringToMessageData(v_val_532_);
 v___x_535_ = lean_alloc_ctor(7, 2, 0);
 lean_ctor_set(v___x_535_, 0, v___x_533_);
 lean_ctor_set(v___x_535_, 1, v___x_534_);
-v___y_508_ = v___x_535_;
-goto v___jp_507_;
+v___y_517_ = v___x_535_;
+goto v___jp_516_;
+}
+v___jp_516_:
+{
+lean_object* v___x_518_; lean_object* v___x_519_; lean_object* v___x_520_; lean_object* v___x_521_; lean_object* v___x_522_; lean_object* v___x_523_; lean_object* v___x_524_; 
+v___x_518_ = lean_obj_once(&l_Lean_Elab_elabSetOption___redArg___lam__1___closed__4, &l_Lean_Elab_elabSetOption___redArg___lam__1___closed__4_once, _init_l_Lean_Elab_elabSetOption___redArg___lam__1___closed__4);
+v___x_519_ = l_Lean_MessageData_ofName(v_optionName_501_);
+v___x_520_ = lean_alloc_ctor(7, 2, 0);
+lean_ctor_set(v___x_520_, 0, v___x_518_);
+lean_ctor_set(v___x_520_, 1, v___x_519_);
+v___x_521_ = lean_obj_once(&l_Lean_Elab_checkDeprecatedOption___redArg___lam__0___closed__1, &l_Lean_Elab_checkDeprecatedOption___redArg___lam__0___closed__1_once, _init_l_Lean_Elab_checkDeprecatedOption___redArg___lam__0___closed__1);
+v___x_522_ = lean_alloc_ctor(7, 2, 0);
+lean_ctor_set(v___x_522_, 0, v___x_520_);
+lean_ctor_set(v___x_522_, 1, v___x_521_);
+v___x_523_ = lean_alloc_ctor(7, 2, 0);
+lean_ctor_set(v___x_523_, 0, v___x_522_);
+lean_ctor_set(v___x_523_, 1, v___y_517_);
+v___x_524_ = l_Lean_logWarning___redArg(v_inst_502_, v_inst_503_, v_inst_504_, v_inst_505_, v___x_523_);
+return v___x_524_;
 }
 }
 else
 {
 lean_object* v___x_536_; lean_object* v___x_537_; 
-lean_dec(v_deprecation_x3f_521_);
+lean_dec(v_deprecation_x3f_512_);
 lean_dec_ref(v_inst_505_);
 lean_dec(v_inst_504_);
 lean_dec_ref(v_inst_503_);
@@ -1552,24 +1569,6 @@ v___x_536_ = lean_box(0);
 v___x_537_ = lean_apply_2(v_toPure_499_, lean_box(0), v___x_536_);
 return v___x_537_;
 }
-}
-v___jp_507_:
-{
-lean_object* v___x_509_; lean_object* v___x_510_; lean_object* v___x_511_; lean_object* v___x_512_; lean_object* v___x_513_; lean_object* v___x_514_; lean_object* v___x_515_; 
-v___x_509_ = lean_obj_once(&l_Lean_Elab_elabSetOption___redArg___lam__1___closed__4, &l_Lean_Elab_elabSetOption___redArg___lam__1___closed__4_once, _init_l_Lean_Elab_elabSetOption___redArg___lam__1___closed__4);
-v___x_510_ = l_Lean_MessageData_ofName(v_optionName_501_);
-v___x_511_ = lean_alloc_ctor(7, 2, 0);
-lean_ctor_set(v___x_511_, 0, v___x_509_);
-lean_ctor_set(v___x_511_, 1, v___x_510_);
-v___x_512_ = lean_obj_once(&l_Lean_Elab_checkDeprecatedOption___redArg___lam__0___closed__1, &l_Lean_Elab_checkDeprecatedOption___redArg___lam__0___closed__1_once, _init_l_Lean_Elab_checkDeprecatedOption___redArg___lam__0___closed__1);
-v___x_513_ = lean_alloc_ctor(7, 2, 0);
-lean_ctor_set(v___x_513_, 0, v___x_511_);
-lean_ctor_set(v___x_513_, 1, v___x_512_);
-v___x_514_ = lean_alloc_ctor(7, 2, 0);
-lean_ctor_set(v___x_514_, 0, v___x_513_);
-lean_ctor_set(v___x_514_, 1, v___y_508_);
-v___x_515_ = l_Lean_logWarning___redArg(v_inst_502_, v_inst_503_, v_inst_504_, v_inst_505_, v___x_514_);
-return v___x_515_;
 }
 }
 }
