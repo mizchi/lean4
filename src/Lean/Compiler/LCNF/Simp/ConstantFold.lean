@@ -551,6 +551,32 @@ def Folder.ofNat (f : Nat → LitValue) (args : Array (Arg .pure)) : FolderM (Op
   let some value ← getNatLit fvarId | return none
   return some (.lit (f value))
 
+/-- Folder for `ofNat (toNat x) = x` on fixed-sized integer types. -/
+def Folder.ofNatToNat (toNat : Name) (args : Array (Arg .pure)) : FolderM (Option (LetValue .pure)) := do
+  let #[.fvar fvarId] := args | return none
+  let some (.const fn _ #[.fvar x]) ← findLetValue? (pu := .pure) fvarId | return none
+  unless fn == toNat do return none
+  return some (.fvar x #[])
+
+/--
+Folder for `USize.ofNat (a + b) = USize.ofNat a + USize.ofNat b`, applied if one of the summands is
+itself a `USize` or a literal, so that the `Nat` addition may become dead.
+-/
+def Folder.usizeOfNatAdd (args : Array (Arg .pure)) : FolderM (Option (LetValue .pure)) := do
+  let #[.fvar fvarId] := args | return none
+  let some (.const ``Nat.add _ #[.fvar a, .fvar b]) ← findLetValue? (pu := .pure) fvarId | return none
+  -- The `USize` value of `x` if it is available without conversion.
+  let cheap? (x : FVarId) : FolderM (Option FVarId) := do
+    match ← findLetValue? (pu := .pure) x with
+    | some (.const ``USize.toNat _ #[.fvar u]) => return some u
+    | some (.lit (.nat n)) => if n < 2^32 then return some (← mkAuxLetDecl (.lit (.usize n.toUInt64))) else return none
+    | _ => return none
+  let (a?, b?) := (← cheap? a, ← cheap? b)
+  if a?.isNone && b?.isNone then return none
+  let a ← match a? with | some u => pure u | none => mkAuxLetDecl (.const ``USize.ofNat [] #[.fvar a])
+  let b ← match b? with | some u => pure u | none => mkAuxLetDecl (.const ``USize.ofNat [] #[.fvar b])
+  return some (.const ``USize.add [] #[.fvar a, .fvar b])
+
 /--
 Folder for `ofNatLT` operations on fixed-sized integer types. The bound is a proof and carries no
 runtime content, so only the numeral matters.
@@ -710,11 +736,11 @@ def relationFolders : List (Name × Folder) := [
 ]
 
 def conversionFolders : List (Name × Folder) := [
-  (``UInt8.ofNat, Folder.ofNat (fun v => .uint8 (UInt8.ofNat v))),
-  (``UInt16.ofNat, Folder.ofNat (fun v => .uint16 (UInt16.ofNat v))),
-  (``UInt32.ofNat, Folder.ofNat (fun v => .uint32 (UInt32.ofNat v))),
-  (``UInt64.ofNat, Folder.ofNat (fun v => .uint64 (UInt64.ofNat v))),
-  (``USize.ofNat, Folder.ofNat (fun v => .usize (UInt64.ofNat v))),
+  (``UInt8.ofNat, Folder.first #[Folder.ofNat (fun v => .uint8 (UInt8.ofNat v)), Folder.ofNatToNat ``UInt8.toNat]),
+  (``UInt16.ofNat, Folder.first #[Folder.ofNat (fun v => .uint16 (UInt16.ofNat v)), Folder.ofNatToNat ``UInt16.toNat]),
+  (``UInt32.ofNat, Folder.first #[Folder.ofNat (fun v => .uint32 (UInt32.ofNat v)), Folder.ofNatToNat ``UInt32.toNat]),
+  (``UInt64.ofNat, Folder.first #[Folder.ofNat (fun v => .uint64 (UInt64.ofNat v)), Folder.ofNatToNat ``UInt64.toNat]),
+  (``USize.ofNat, Folder.first #[Folder.ofNat (fun v => .usize (UInt64.ofNat v)), Folder.ofNatToNat ``USize.toNat, Folder.usizeOfNatAdd]),
   (``Char.ofNat, Folder.charOfNat),
   (``UInt8.ofNatLT, Folder.ofNatLT (fun v => .uint8 (UInt8.ofNat v))),
   (``UInt16.ofNatLT, Folder.ofNatLT (fun v => .uint16 (UInt16.ofNat v))),

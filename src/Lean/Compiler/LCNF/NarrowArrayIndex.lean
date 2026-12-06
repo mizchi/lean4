@@ -25,8 +25,8 @@ ByteArray.uget d (USize.ofNat off + 1) h
 which only converts `off` once and lets the C compiler see plain machine arithmetic.
 
 The rewrite is only done if this makes the computation of the `Nat` index dead, that is, if it is
-only used as an index (possibly after further arithmetic). This is not the case for `d[i]!`, whose
-bounds check also uses the `Nat` index.
+only used as an index (possibly after further arithmetic), or if the index is computed from a
+`USize`. This is not the case for `d[i]!`, whose bounds check also uses the `Nat` index.
 A following `simp` removes the dead `Nat` arithmetic and folds the `USize` arithmetic.
 -/
 namespace NarrowArrayIndex
@@ -127,13 +127,23 @@ partial def mkUSizeOfNat (i : FVarId) : M FVarId := do
   | _ => pure ()
   emit (.const ``USize.ofNat [] #[.fvar i])
 
+/--
+Whether `i` is computed by `Nat.add` and `Nat.mul` from a `USize`, so that its `USize` value is
+cheaper to compute than its conversion.
+-/
+partial def isFromUSize (i : FVarId) : CompilerM Bool := do
+  match ← findLetValue? (pu := .pure) i with
+  | some (.const ``USize.toNat _ _) => return true
+  | some (.const fn _ #[.fvar a, .fvar b]) =>
+    if isNatArith fn then return (← isFromUSize a) || (← isFromUSize b) else return false
+  | _ => return false
+
 /-- The `USize` variant of the access `value`, if the access can be narrowed. -/
 def narrow? (value : LetValue .pure) : M (Option (LetValue .pure)) := do
   let .const fn _ args := value | return none
   let some (_, uName, idxPos) := accessors.find? (·.1 == fn) | return none
   let some (.fvar i) := args[idxPos]? | return none
-  let some (.const idxFn _ _) ← findLetValue? (pu := .pure) i | return none
-  unless idxFn == ``USize.toNat || (← read).contains i do return none
+  unless (← read).contains i || (← isFromUSize i) do return none
   let iNew ← mkUSizeOfNat i
   return some (.const uName [] (args.set! idxPos (.fvar iNew)))
 
