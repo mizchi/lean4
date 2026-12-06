@@ -138,6 +138,7 @@ def builtinPassManager : PassManager := {
     extendJoinPointContext (phase := .mono) (occurrence := 1),
     narrowArrayIndex,
     simp (occurrence := 5) (phase := .mono),
+    floatLetIn (phase := .mono) (occurrence := 3),
     elimDeadBranches,
     cse (occurrence := 2) (phase := .mono),
     saveMono,  -- End of mono phase
