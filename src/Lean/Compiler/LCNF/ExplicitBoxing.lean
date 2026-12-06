@@ -31,7 +31,7 @@ def requiresBoxedVersion (sig : Signature .impure) : CompilerM Bool := do
   let ps := sig.params
   let env ← getEnv
   return (ps.size > 0
-    && (sig.type.isScalar
+    && (sig.type.isScalar || sig.type.isStruct
       || ps.any (fun p => p.type.isScalar || p.borrow || p.type.isVoid)
       || isExtern env sig.name))
     || ps.size > closureMaxArgs
@@ -57,7 +57,7 @@ def mkBoxedVersion (sig : Signature .impure) : CompilerM (Decl .impure) := do
   let appDecl ← mkLetDecl `res sig.type (.fap sig.name args)
   body := body.push <| .let appDecl
   let value ←
-    if !sig.type.isScalar then
+    if !sig.type.isScalar && !sig.type.isStruct then
       pure <| attachCodeDecls body (.return appDecl.fvarId)
     else
       let decl ← mkLetDecl `r sig.type.boxed (.box sig.type appDecl.fvarId)
@@ -310,7 +310,7 @@ where
         return tagged
     | .lit (.str ..) =>
       return object
-    | .ctor i _ => return i.type
+    | .ctor i _ => return if currentType.isStruct then currentType else i.type
     | .fvar .. | .lit .. | .sproj .. | .oproj .. | .reset .. | .reuse .. =>
       return currentType
     | .box .. | .unbox .. | .isShared .. => unreachable!
@@ -324,6 +324,10 @@ where
       if i.isScalar && type.isScalar then
         let decl ← decl.updateValue (.lit (.impureTypeScalarNumLit type i.cidx))
         return code.updateLet! decl k
+      else if type.isStruct then
+        let (args, decls) ← castArgsIfNeededAux args fun i => type.structFields[i]!
+        let decl ← decl.updateValue (decl.value.updateArgs! args)
+        return attachCodeDecls decls (code.updateLet! decl k)
       else
         boxArgsIfNeeded args fun args => do
           let decl ← decl.updateValue (decl.value.updateArgs! args)

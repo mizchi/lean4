@@ -1,0 +1,109 @@
+import Lean
+
+/-!
+Tests that a function returning a structure with a scalar field gets a worker `f._unboxed` that
+returns the structure unboxed, and that callers that only destructure the result call the worker.
+-/
+
+@[noinline] def step (h : UInt64) (n : Nat) : UInt64 × Nat := (h * 31, n + 1)
+
+/--
+trace: [Compiler.result] size: 10
+    def twice h @&n : UInt64 :=
+      let _x.1 := step._unboxed h n;
+      let fst.2 := oproj[0] _x.1;
+      let snd.3 := oproj[1] _x.1;
+      let _x.4 := step._unboxed fst.2 snd.3;
+      dec snd.3;
+      let fst.5 := oproj[0] _x.4;
+      let snd.6 := oproj[1] _x.4;
+      let _x.7 := UInt64.ofNat snd.6;
+      dec snd.6;
+      let _x.8 := UInt64.add fst.5 _x.7;
+      return _x.8
+[Compiler.result] size: 5
+    def twice._boxed h n : obj :=
+      let h.boxed := unbox h;
+      dec[ref] h;
+      let res := twice h.boxed n;
+      dec n;
+      let r := box res;
+      return r
+-/
+#guard_msgs in
+set_option trace.Compiler.result true in
+def twice (h : UInt64) (n : Nat) : UInt64 :=
+  let (h, n) := step h n
+  let (h, n) := step h n
+  h + n.toUInt64
+
+/-! A self tail call returns the struct of the callee unchanged. -/
+
+/--
+trace: [Compiler.result] size: 14
+    def iter._unboxed h x.1 : struct UInt64 UInt32 :=
+      let zero := 0;
+      let isZero := Nat.decEq x.1 zero;
+      cases isZero : struct UInt64 UInt32
+      | Bool.true =>
+        dec x.1;
+        let _x.2 := 7;
+        let _s := ctor_0[Prod.mk] h _x.2;
+        return _s
+      | Bool.false =>
+        let one := 1;
+        let n.3 := Nat.sub x.1 one;
+        dec x.1;
+        let _x.4 := 31;
+        let _x.5 := UInt64.mul h _x.4;
+        let _x.6 := iter._unboxed _x.5 n.3;
+        return _x.6
+[Compiler.result] size: 7
+    def iter h x.1 : obj :=
+      let _r := iter._unboxed h x.1;
+      let _f := oproj[0] _r;
+      let _f := oproj[1] _r;
+      dec _r;
+      let _x.2 := box _f;
+      let _x.3 := box _f;
+      let _y := ctor_0[Prod.mk] _x.2 _x.3;
+      return _y
+[Compiler.result] size: 4
+    def iter._unboxed._boxed h x.1 : obj :=
+      let h.boxed := unbox h;
+      dec[ref] h;
+      let res := iter._unboxed h.boxed x.1;
+      let r := box res;
+      return r
+[Compiler.result] size: 3
+    def iter._boxed h x.1 : obj :=
+      let h.boxed := unbox h;
+      dec[ref] h;
+      let res := iter h.boxed x.1;
+      return res
+-/
+#guard_msgs in
+set_option trace.Compiler.result true in
+def iter (h : UInt64) : Nat → UInt64 × UInt32
+  | 0 => (h, 7)
+  | k + 1 => iter (h * 31) k
+
+/-! A result that escapes is boxed by the wrapper. -/
+
+def escapes (h : UInt64) : List (UInt64 × Nat) := [step h 0]
+
+open Lean Compiler LCNF in
+def hasWorker (declName : Name) : CoreM Bool :=
+  return (← getImpureSignature? (.str declName "_unboxed")).isSome
+
+/-- info: true -/
+#guard_msgs in
+#eval hasWorker ``step
+
+/-! Structures without a scalar field are returned boxed. -/
+
+@[noinline] def pair (n : Nat) : Nat × Nat := (n, n + 1)
+
+/-- info: false -/
+#guard_msgs in
+#eval hasWorker ``pair

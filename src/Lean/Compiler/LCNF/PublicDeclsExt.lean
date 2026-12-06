@@ -39,6 +39,10 @@ public def isDeclPublic (env : Environment) (declName : Name) : Bool := Id.run d
   let inferFor := match declName with
     | .str n "_boxed" => n
     | n               => n
+  -- Likewise for the worker returning an unboxed structure.
+  let inferFor := match inferFor with
+    | .str n "_unboxed" => n
+    | n                 => n
   let (_, map) := publicDeclsExt.getState env
   map.contains inferFor
 
