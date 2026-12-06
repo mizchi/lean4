@@ -101,6 +101,32 @@ def benchXxhLong (d : ByteArray) (iters : Nat) : UInt64 := Id.run do
     acc := acc + xxh64 d (i % 8) (d.size - 8) acc
   return acc
 
+/-! ## XXH64 stripe loop, verified style
+
+Accesses carry in-bounds proofs instead of being checked at runtime.
+-/
+
+@[inline] def readU64LEProof (d : ByteArray) (off : Nat) (h : off + 8 ≤ d.size) : UInt64 :=
+  d[off].toUInt64 ||| (d[off+1].toUInt64 <<< 8) ||| (d[off+2].toUInt64 <<< 16) |||
+  (d[off+3].toUInt64 <<< 24) ||| (d[off+4].toUInt64 <<< 32) ||| (d[off+5].toUInt64 <<< 40) |||
+  (d[off+6].toUInt64 <<< 48) ||| (d[off+7].toUInt64 <<< 56)
+
+def stripesProof (d : ByteArray) (a1 a2 a3 a4 : UInt64) (pos : Nat) : UInt64 :=
+  if h : pos + 32 ≤ d.size then
+    stripesProof d (round a1 (readU64LEProof d pos (by omega)))
+      (round a2 (readU64LEProof d (pos + 8) (by omega)))
+      (round a3 (readU64LEProof d (pos + 16) (by omega)))
+      (round a4 (readU64LEProof d (pos + 24) (by omega))) (pos + 32)
+  else
+    rotl a1 1 + rotl a2 7 + rotl a3 12 + rotl a4 18
+termination_by d.size - pos
+
+def benchXxhProof (d : ByteArray) (iters : Nat) : UInt64 := Id.run do
+  let mut acc : UInt64 := 0
+  for i in [0:iters] do
+    acc := acc + stripesProof d (acc + P1 + P2) (acc + P2) acc (acc - P1) (i % 8)
+  return acc
+
 /-! ## Bit reader -/
 
 structure BitReader where
@@ -177,5 +203,6 @@ def main (args : List String) : IO Unit := do
   let d := mkData 65536
   timed "xxh64_short" fun _ => benchXxhShort d (200000 * scale)
   timed "xxh64_long" fun _ => benchXxhLong d (200 * scale)
+  timed "xxh64_proof" fun _ => benchXxhProof d (200 * scale)
   timed "bits" fun _ => benchBits d (2 * scale)
   timed "lz" fun _ => benchLz d (20000 * scale)
