@@ -207,13 +207,16 @@ def getDecl? (declName : Name) : CompilerM (Option ((pu : Purity) × Decl pu)) :
     | .base => pure (baseExt, s.importedBaseDecls[declName]?)
     | .mono => pure (monoExt, s.importedMonoDecls[declName]?)
     | .impure => throwError "Internal compiler error: getDecl? on impure is unsupported for now"
-  if let some decl := cached? then
-    return some ⟨_, decl⟩
   let env ← getEnv
-  if let some decl := findImportedExtEntry? env ext declName findDeclAtSorted? then
-    match (← getPhase) with
-    | .base => modify fun s => { s with importedBaseDecls := s.importedBaseDecls.insert declName decl }
-    | _ => modify fun s => { s with importedMonoDecls := s.importedMonoDecls.insert declName decl }
+  let imported? ← match cached? with
+    | some imported? => pure imported?
+    | none =>
+      let imported? := findImportedExtEntry? env ext declName findDeclAtSorted?
+      match (← getPhase) with
+      | .base => modify fun s => { s with importedBaseDecls := s.importedBaseDecls.insert declName imported? }
+      | _ => modify fun s => { s with importedMonoDecls := s.importedMonoDecls.insert declName imported? }
+      pure imported?
+  if let some decl := imported? then
     return some ⟨_, decl⟩
   return (ext.getState env).find? declName |>.map (⟨_, ·⟩)
 
