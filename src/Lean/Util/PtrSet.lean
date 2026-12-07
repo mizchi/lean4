@@ -28,6 +28,8 @@ Set of pointers. It is a low-level auxiliary datastructure used for traversing D
 @[expose] unsafe def PtrSet (α : Type) :=
   Std.HashSet (Ptr α)
 
+-- A shared empty set would be copied on the first insertion.
+@[noinline, never_extract]
 unsafe def mkPtrSet {α : Type} (capacity : Nat := 64) : PtrSet α :=
   Std.HashSet.emptyWithCapacity capacity
 
@@ -43,6 +45,8 @@ Map of pointers. It is a low-level auxiliary datastructure used for traversing D
 @[expose] unsafe def PtrMap (α : Type) (β : Type) :=
   Std.HashMap (Ptr α) β
 
+-- A shared empty map would be copied on the first insertion.
+@[noinline, never_extract]
 unsafe def mkPtrMap {α β : Type} (capacity : Nat := 64) : PtrMap α β :=
   Std.HashMap.emptyWithCapacity capacity
 

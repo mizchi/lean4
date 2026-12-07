@@ -36,8 +36,10 @@ structure State where
   -/
   checked : Std.HashSet Expr
 
-unsafe def initCache : State := {
-  visited := .replicate cacheSize.toNat (cast lcProof notAnExpr)
+/-- A fresh cache: the first update of a shared one would copy all of `visited`. -/
+@[noinline, never_extract]
+unsafe def initCache (size : Nat) : State := {
+  visited := .replicate size (cast lcProof notAnExpr)
   checked := {}
 }
 
@@ -65,7 +67,7 @@ def checked (e : Expr) : ForEachM m Bool := do
 
 /-- `Expr.forEachWhere` (unsafe) implementation -/
 unsafe def visit (p : Expr → Bool) (f : Expr → m Unit) (e : Expr) (stopWhenVisited : Bool := false) : m Unit := do
-  go e |>.run' initCache
+  go e |>.run' (initCache cacheSize.toNat)
 where
   go (e : Expr) : StateRefT' ω State m Unit := do
     unless (← visited e) do
