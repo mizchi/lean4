@@ -197,10 +197,25 @@ def getDeclAt? (declName : Name) (phase : Phase) : CoreM (Option (Decl phase.toP
   | .mono => getMonoDecl? declName
   | .impure => throwError "Internal compiler error: getDecl? on impure is unsupported for now"
 
-@[inline]
+/--
+`getDeclAt?` for the current phase. Passes such as `simp` look up the same declarations repeatedly,
+so the ones of imported modules, which never change, are cached in the `CompilerM` state.
+-/
 def getDecl? (declName : Name) : CompilerM (Option ((pu : Purity) × Decl pu)) := do
-  let some decl ← getDeclAt? declName (← getPhase) | return none
-  return some ⟨_, decl⟩
+  let s ← get
+  let (ext, cached?) ← match (← getPhase) with
+    | .base => pure (baseExt, s.importedBaseDecls[declName]?)
+    | .mono => pure (monoExt, s.importedMonoDecls[declName]?)
+    | .impure => throwError "Internal compiler error: getDecl? on impure is unsupported for now"
+  if let some decl := cached? then
+    return some ⟨_, decl⟩
+  let env ← getEnv
+  if let some decl := findImportedExtEntry? env ext declName findDeclAtSorted? then
+    match (← getPhase) with
+    | .base => modify fun s => { s with importedBaseDecls := s.importedBaseDecls.insert declName decl }
+    | _ => modify fun s => { s with importedMonoDecls := s.importedMonoDecls.insert declName decl }
+    return some ⟨_, decl⟩
+  return (ext.getState env).find? declName |>.map (⟨_, ·⟩)
 
 def getLocalDeclAt? (declName : Name) (phase : Phase) : CompilerM (Option (Decl phase.toPurity)) :=
   match phase with
