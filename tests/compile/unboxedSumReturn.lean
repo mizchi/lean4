@@ -3,8 +3,8 @@ Checks that functions returning values of types with several constructors, such 
 `Option`, compute the same results when their workers return the value unboxed: through recursive
 readers that thread a structure, functions returning the results of others, self tail calls,
 results that escape into arrays and closures, constructors without fields, values that the worker
-gets boxed from elsewhere, mutual recursion, types with three constructors and payloads that cannot
-be unboxed.
+gets boxed from elsewhere, mutual recursion, types with three constructors, payloads that cannot be
+unboxed and structures nested in the result that the function allocates or gets from elsewhere.
 -/
 
 structure BitReader where
@@ -81,6 +81,33 @@ inductive Res where
 
 @[noinline] def half (x : Float) : Option Float := if x > 0 then some (x / 2) else none
 
+structure Entry where
+  key : String
+  size : UInt32
+  deriving Repr
+
+@[noinline] def mkEntry (key : String) : Entry := { key, size := key.length.toUInt32 }
+
+inductive Found where
+  | hit (e : Entry) (idx : UInt32)
+  | miss
+  deriving Repr
+
+@[noinline] def lookup (keys : Array String) (i : Nat) : Option Entry :=
+  if h : i < keys.size then some (mkEntry keys[i]) else none
+
+@[noinline] def find (keys : Array String) (i : Nat) : Found :=
+  if h : i < keys.size then .hit (mkEntry keys[i]) i.toUInt32 else .miss
+
+@[noinline] def findFirst (keys : Array String) : Found := find keys 0
+
+@[noinline] def findLocal (keys : Array String) (i : Nat) : Found :=
+  if h : i < keys.size then .hit { key := keys[i], size := 3 } i.toUInt32 else .miss
+
+def foundSize : Found → UInt32
+  | .hit e i => e.size + i
+  | .miss => 0
+
 def main (args : List String) : IO Unit := do
   let z := args.length
   let data := ByteArray.mk #[0xA5, 0x3C, 0xFF, 0x01, (z + 0x80).toUInt8]
@@ -101,3 +128,8 @@ def main (args : List String) : IO Unit := do
   IO.println (repr ((List.range 6).map evenSteps))
   IO.println (repr ((List.range 4).map fun i => classify (i.toUInt32 + z.toUInt32)))
   IO.println (repr (half 3.0, half (-1.0)))
+  let keys := #["ab", "cde", s!"f{z}"]
+  IO.println (repr (lookup keys 1, lookup keys 5))
+  IO.println (repr (find keys 2, find keys 3, findFirst keys))
+  IO.println (repr (findLocal keys 1, findLocal #[] 0))
+  IO.println (repr ([0, 1, 2, 3].map fun i => foundSize (find keys i) + foundSize (findLocal keys i)))

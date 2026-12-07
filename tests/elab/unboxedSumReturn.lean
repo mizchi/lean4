@@ -303,3 +303,201 @@ trace: [Compiler.result] size: 2
 #guard_msgs in
 set_option trace.Compiler.result true in
 @[noinline] def nth (l : List (Option UInt32)) (i : Nat) : Option UInt32 := l.getD i none
+
+structure Entry where
+  key : String
+  size : UInt32
+
+@[noinline] def mkEntry (key : String) : Entry := { key, size := key.length.toUInt32 }
+
+inductive Found where
+  | hit (e : Entry) (idx : UInt32)
+  | miss
+
+/-!
+A worker does not take apart structures nested in its result that it does not allocate: callers
+that need the result boxed would allocate them again. Here, that leaves nothing to unbox.
+-/
+
+/--
+trace: [Compiler.result] size: 10
+    def lookup @&keys @&i : tobj :=
+      let _x.1 := Array.size ◾ keys;
+      let _x.2 := Nat.decLt i _x.1;
+      cases _x.2 : tobj
+      | Bool.false =>
+        let _x.3 := ctor_0[Option.none];
+        return _x.3
+      | Bool.true =>
+        let _x.4 := Array.getInternalBorrowed ◾ keys i ◾;
+        inc _x.4;
+        let _x.5 := mkEntry _x.4;
+        let _x.6 := ctor_1[Option.some] _x.5;
+        return _x.6
+[Compiler.result] size: 3
+    def lookup._boxed keys i : tobj :=
+      let res := lookup keys i;
+      dec i;
+      dec[ref] keys;
+      return res
+-/
+#guard_msgs in
+set_option trace.Compiler.result true in
+@[noinline] def lookup (keys : Array String) (i : Nat) : Option Entry :=
+  if h : i < keys.size then some (mkEntry keys[i]) else none
+
+/-! Here, the worker returns the nested structure boxed. -/
+
+/--
+trace: [Compiler.result] size: 14
+    def find._unboxed @&keys @&i : struct tobj UInt32 UInt8 :=
+      let _x.1 := Array.size ◾ keys;
+      let _x.2 := Nat.decLt i _x.1;
+      cases _x.2 : struct tobj UInt32 UInt8
+      | Bool.false =>
+        let _t := 1;
+        let _z := 0;
+        let _s := ctor_0[Found] ◾ _z _t;
+        return _s
+      | Bool.true =>
+        let _x.3 := Array.getInternalBorrowed ◾ keys i ◾;
+        inc _x.3;
+        let _x.4 := mkEntry _x.3;
+        let _x.5 := UInt32.ofNat i;
+        let _t := 0;
+        let _s := ctor_0[Found] _x.4 _x.5 _t;
+        return _s
+[Compiler.result] size: 12
+    def find @&keys @&i : tobj :=
+      let _r := find._unboxed keys i;
+      let _tag := oproj[2] _r;
+      cases _tag : tobj
+      | Found.hit =>
+        let _f := oproj[0] _r;
+        let _f := oproj[1] _r;
+        let _y := ctor_0.0.4[Found.hit] _f;
+        sset _y[1, 0] := _f;
+        return _y
+      | Found.miss =>
+        let _f := oproj[0] _r;
+        dec _f;
+        let _y := ctor_1[Found.miss];
+        return _y
+[Compiler.result] size: 4
+    def find._unboxed._boxed keys i : obj :=
+      let res := find._unboxed keys i;
+      dec i;
+      dec[ref] keys;
+      let r := box res;
+      return r
+[Compiler.result] size: 3
+    def find._boxed keys i : tobj :=
+      let res := find keys i;
+      dec i;
+      dec[ref] keys;
+      return res
+-/
+#guard_msgs in
+set_option trace.Compiler.result true in
+@[noinline] def find (keys : Array String) (i : Nat) : Found :=
+  if h : i < keys.size then .hit (mkEntry keys[i]) i.toUInt32 else .miss
+
+/-! A function that returns the result of such a worker returns it in the same layout. -/
+
+/--
+trace: [Compiler.result] size: 2
+    def findFirst._unboxed @&keys : struct tobj UInt32 UInt8 :=
+      let _x.1 := 0;
+      let _x.2 := find._unboxed keys _x.1;
+      return _x.2
+[Compiler.result] size: 12
+    def findFirst @&keys : tobj :=
+      let _r := findFirst._unboxed keys;
+      let _tag := oproj[2] _r;
+      cases _tag : tobj
+      | Found.hit =>
+        let _f := oproj[0] _r;
+        let _f := oproj[1] _r;
+        let _y := ctor_0.0.4[Found.hit] _f;
+        sset _y[1, 0] := _f;
+        return _y
+      | Found.miss =>
+        let _f := oproj[0] _r;
+        dec _f;
+        let _y := ctor_1[Found.miss];
+        return _y
+[Compiler.result] size: 3
+    def findFirst._unboxed._boxed keys : obj :=
+      let res := findFirst._unboxed keys;
+      dec[ref] keys;
+      let r := box res;
+      return r
+[Compiler.result] size: 2
+    def findFirst._boxed keys : tobj :=
+      let res := findFirst keys;
+      dec[ref] keys;
+      return res
+-/
+#guard_msgs in
+set_option trace.Compiler.result true in
+@[noinline] def findFirst (keys : Array String) : Found := find keys 0
+
+/-! Nested structures allocated by the function are flattened. -/
+
+/--
+trace: [Compiler.result] size: 15
+    def findLocal._unboxed @&keys @&i : struct tobj UInt32 UInt32 UInt8 :=
+      let _x.1 := Array.size ◾ keys;
+      let _x.2 := Nat.decLt i _x.1;
+      cases _x.2 : struct tobj UInt32 UInt32 UInt8
+      | Bool.false =>
+        let _t := 1;
+        let _z := 0;
+        let _z := 0;
+        let _s := ctor_0[Found] ◾ _z _z _t;
+        return _s
+      | Bool.true =>
+        let _x.3 := Array.getInternalBorrowed ◾ keys i ◾;
+        let _x.4 := 3;
+        let _x.5 := UInt32.ofNat i;
+        let _t := 0;
+        inc _x.3;
+        let _s := ctor_0[Found] _x.3 _x.4 _x.5 _t;
+        return _s
+[Compiler.result] size: 15
+    def findLocal @&keys @&i : tobj :=
+      let _r := findLocal._unboxed keys i;
+      let _tag := oproj[3] _r;
+      cases _tag : tobj
+      | Found.hit =>
+        let _f := oproj[0] _r;
+        let _f := oproj[1] _r;
+        let _f := oproj[2] _r;
+        let _y := ctor_0.0.4[Entry.mk] _f;
+        sset _y[1, 0] := _f;
+        let _y := ctor_0.0.4[Found.hit] _y;
+        sset _y[1, 0] := _f;
+        return _y
+      | Found.miss =>
+        let _f := oproj[0] _r;
+        dec _f;
+        let _y := ctor_1[Found.miss];
+        return _y
+[Compiler.result] size: 4
+    def findLocal._unboxed._boxed keys i : obj :=
+      let res := findLocal._unboxed keys i;
+      dec i;
+      dec[ref] keys;
+      let r := box res;
+      return r
+[Compiler.result] size: 3
+    def findLocal._boxed keys i : tobj :=
+      let res := findLocal keys i;
+      dec i;
+      dec[ref] keys;
+      return res
+-/
+#guard_msgs in
+set_option trace.Compiler.result true in
+@[noinline] def findLocal (keys : Array String) (i : Nat) : Found :=
+  if h : i < keys.size then .hit { key := keys[i], size := 3 } i.toUInt32 else .miss
