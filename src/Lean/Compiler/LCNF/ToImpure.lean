@@ -284,29 +284,38 @@ partial def collectUseInfo (code : Code .pure) (info : UseInfo := {}) : UseInfo 
       | .proj _ i x =>
         let info := addChild (use info x) x i decl.fvarId
         { info with destructed := info.destructed.insert x }
-      | .const n _ args => { addArgs info args with ctors := info.ctors.insert decl.fvarId (n, args) }
-      | .fvar f args => addArgs { (use info f) with escaping := info.escaping.insert f } args
+      | .const n _ args =>
+        let info := addArgs info args
+        { info with ctors := info.ctors.insert decl.fvarId (n, args) }
+      | .fvar f args => addArgs (escape info f) args
       | .lit .. | .erased => info
     collectUseInfo k info
   | .jp decl k | .fun decl k _ => collectUseInfo k (collectUseInfo decl.value info)
   | .jmp _ args => addArgs info args
   | .cases c =>
-    let info := { (use info c.discr) with destructed := info.destructed.insert c.discr }
+    let info := use info c.discr
+    let info := { info with destructed := info.destructed.insert c.discr }
     let info := match c.alts with
       | #[.alt _ ps _] => ps.zipIdx.foldl (init := info) fun info (p, i) => addChild info c.discr i p.fvarId
       | _ => info
     c.alts.foldl (init := info) fun info alt => collectUseInfo alt.getCode info
-  | .return x => { (use info x) with returned := info.returned.insert x }
+  | .return x =>
+    let info := use info x
+    { info with returned := info.returned.insert x }
   | .unreach .. => info
 where
+  -- Each update below must leave `info` unshared, or the sets and maps are copied.
   use (info : UseInfo) (x : FVarId) : UseInfo :=
-    { info with numUses := info.numUses.insert x (info.numUses.getD x 0 + 1) }
+    { info with numUses := info.numUses.alter x fun n? => some (n?.getD 0 + 1) }
+  escape (info : UseInfo) (x : FVarId) : UseInfo :=
+    let info := use info x
+    { info with escaping := info.escaping.insert x }
   addChild (info : UseInfo) (x : FVarId) (i : Nat) (y : FVarId) : UseInfo :=
-    { info with children := info.children.insert x ((info.children.getD x #[]).push (i, y)) }
+    { info with children := info.children.alter x fun cs? => some ((cs?.getD #[]).push (i, y)) }
   addArgs (info : UseInfo) (args : Array (Arg .pure)) : UseInfo :=
     args.foldl (init := info) fun info arg =>
       match arg with
-      | .fvar x => { (use info x) with escaping := info.escaping.insert x }
+      | .fvar x => escape info x
       | .erased | .type .. => info
 
 structure BuilderState where
