@@ -55,4 +55,13 @@ Return `true` iff `declName` is the name of a type with builtin support in the r
 def isRuntimeBuiltinType (declName : Name) : Bool :=
   builtinRuntimeTypeSet.contains declName
 
+/--
+Return `true` iff `declName` allocates an empty array. The compiler does not share the results of
+separate applications: such arrays are usually filled in place, and the first push onto a shared one
+copies it, so sharing them saves nothing.
+-/
+def isEmptyArrayAlloc (declName : Name) : Bool :=
+  declName == ``Array.mkEmpty || declName == ``Array.emptyWithCapacity ||
+    declName == ``ByteArray.emptyWithCapacity || declName == ``FloatArray.emptyWithCapacity
+
 end Lean.Compiler.LCNF

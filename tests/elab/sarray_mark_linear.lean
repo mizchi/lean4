@@ -46,30 +46,30 @@ trace: [Compiler.extractClosed] size: 7
 set_option trace.Compiler.extractClosed true in
 def table : ByteArray := ByteArray.mk #[1, 2, 3, 4]
 
-@[inline] def idA (n : Nat) : Nat := n
-@[inline] def idB (n : Nat) : Nat := n
+@[inline] def dataA (xs : Array Float) : Array Float := xs
+@[inline] def dataB (xs : Array Float) : Array Float := xs
 
 /--
 trace: [Compiler.cse] size: 7
-    def markedPair n : FloatArray × FloatArray :=
-      let _x.1 := idA n;
-      let _x.2 := FloatArray.emptyWithCapacity _x.1;
+    def markedPair xs : FloatArray × FloatArray :=
+      let _x.1 := dataA xs;
+      let _x.2 := FloatArray.mk _x.1;
       let _x.3 := FloatArray.markLinear _x.2;
-      let _x.4 := idB n;
-      let _x.5 := FloatArray.emptyWithCapacity _x.4;
+      let _x.4 := dataB xs;
+      let _x.5 := FloatArray.mk _x.4;
       let _x.6 := FloatArray.markLinear _x.5;
       let _x.7 := @Prod.mk _ _ _x.3 _x.6;
       return _x.7
 [Compiler.cse] size: 4
-    def markedPair n : FloatArray × FloatArray :=
-      let _x.1 := FloatArray.emptyWithCapacity n;
+    def markedPair xs : FloatArray × FloatArray :=
+      let _x.1 := FloatArray.mk xs;
       let _x.2 := FloatArray.markLinear _x.1;
       let _x.3 := FloatArray.markLinear _x.1;
       let _x.4 := @Prod.mk _ _ _x.2 _x.3;
       return _x.4
 [Compiler.cse] size: 4
-    def markedPair n : Prod FloatArray FloatArray :=
-      let _x.1 := FloatArray.emptyWithCapacity n;
+    def markedPair xs : Prod FloatArray FloatArray :=
+      let _x.1 := FloatArray.mk xs;
       let _x.2 := FloatArray.markLinear _x.1;
       let _x.3 := FloatArray.markLinear _x.1;
       let _x.4 := Prod.mk ◾ ◾ _x.2 _x.3;
@@ -77,30 +77,30 @@ trace: [Compiler.cse] size: 7
 -/
 #guard_msgs in
 set_option trace.Compiler.cse true in
-def markedPair (n : Nat) : FloatArray × FloatArray :=
-  ((FloatArray.emptyWithCapacity (idA n)).markLinear, (FloatArray.emptyWithCapacity (idB n)).markLinear)
+def markedPair (xs : Array Float) : FloatArray × FloatArray :=
+  ((FloatArray.mk (dataA xs)).markLinear, (FloatArray.mk (dataB xs)).markLinear)
 
 /--
 trace: [Compiler.cse] size: 5
-    def pair n : FloatArray × FloatArray :=
-      let _x.1 := idA n;
-      let _x.2 := FloatArray.emptyWithCapacity _x.1;
-      let _x.3 := idB n;
-      let _x.4 := FloatArray.emptyWithCapacity _x.3;
+    def pair xs : FloatArray × FloatArray :=
+      let _x.1 := dataA xs;
+      let _x.2 := FloatArray.mk _x.1;
+      let _x.3 := dataB xs;
+      let _x.4 := FloatArray.mk _x.3;
       let _x.5 := @Prod.mk _ _ _x.2 _x.4;
       return _x.5
 [Compiler.cse] size: 2
-    def pair n : FloatArray × FloatArray :=
-      let _x.1 := FloatArray.emptyWithCapacity n;
+    def pair xs : FloatArray × FloatArray :=
+      let _x.1 := FloatArray.mk xs;
       let _x.2 := @Prod.mk _ _ _x.1 _x.1;
       return _x.2
 [Compiler.cse] size: 2
-    def pair n : Prod FloatArray FloatArray :=
-      let _x.1 := FloatArray.emptyWithCapacity n;
+    def pair xs : Prod FloatArray FloatArray :=
+      let _x.1 := FloatArray.mk xs;
       let _x.2 := Prod.mk ◾ ◾ _x.1 _x.1;
       return _x.2
 -/
 #guard_msgs in
 set_option trace.Compiler.cse true in
-def pair (n : Nat) : FloatArray × FloatArray :=
-  (FloatArray.emptyWithCapacity (idA n), FloatArray.emptyWithCapacity (idB n))
+def pair (xs : Array Float) : FloatArray × FloatArray :=
+  (FloatArray.mk (dataA xs), FloatArray.mk (dataB xs))

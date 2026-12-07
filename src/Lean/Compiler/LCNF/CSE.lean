@@ -9,6 +9,7 @@ prelude
 public import Lean.Compiler.LCNF.ToExpr
 public import Lean.Compiler.LCNF.PassManager
 public import Lean.Compiler.NeverExtractAttr
+import Lean.Compiler.LCNF.Util
 
 public section
 
@@ -48,10 +49,11 @@ def replaceFun (decl : FunDecl .pure) (fvarId : FVarId) : M Unit := do
   eraseFunDecl decl
   addFVarSubst decl.fvarId fvarId
 
-def hasNeverExtract (v : LetValue .pure) : CompilerM Bool :=
+/-- Whether `v` is kept apart from equal values. -/
+def keepsApart (v : LetValue .pure) : CompilerM Bool :=
   match v with
   | .const declName .. =>
-    return hasNeverExtractAttribute (← getEnv) declName
+    return isEmptyArrayAlloc declName || hasNeverExtractAttribute (← getEnv) declName
   | .lit _ | .erased | .proj .. | .fvar .. =>
     return false
 
@@ -69,7 +71,7 @@ where
     match code with
     | .let decl k =>
       let decl ← normLetDecl decl
-      if (← hasNeverExtract decl.value) then
+      if (← keepsApart decl.value) then
         return code.updateLet! decl (← go k)
       else
         -- We only apply CSE to pure code
