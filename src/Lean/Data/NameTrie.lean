@@ -7,6 +7,7 @@ module
 
 prelude
 public import Lean.Data.PrefixTree
+import Lean.PrivateName
 import Init.Data.Ord.String
 
 public section
@@ -63,6 +64,33 @@ def NameTrie.find? (t : NameTrie β) (k : Name) : Option β :=
 @[inline, inherit_doc PrefixTree.findLongestPrefix?]
 def NameTrie.findLongestPrefix? (t : NameTrie β) (k : Name) : Option β :=
   PrefixTree.findLongestPrefix? t (toKey k)
+
+/--
+`t.findLongestPrefix? (privateToUserName k)`, without constructing that name or a list of its parts.
+-/
+def NameTrie.findLongestPrefixOfUserName? (t : NameTrie β) (k : Name) : Option β :=
+  go t.val (userLength k) none
+where
+  /-- The number of parts of `privateToUserName n`. -/
+  userLength : Name → Nat
+    | .str p _ => userLength p + 1
+    | n@(.num p _) => if isPrivatePrefix n then 0 else userLength p + 1
+    | .anonymous => 0
+  /-- The last part of `n` without its last `i` parts. -/
+  partAt : Name → Nat → NamePart
+    | .str _ s, 0 => .str s
+    | .num _ n, 0 => .num n
+    | .str p _, i + 1 | .num p _, i + 1 => partAt p i
+    | .anonymous, _ => .num 0
+  /-- `PrefixTreeNode.findLongestPrefix?.loop` on the last `i` parts of the user name of `k`. -/
+  go (t : PrefixTreeNode NamePart β NamePart.cmp) (i : Nat) (acc? : Option β) : Option β :=
+    let .Node val m := t
+    match i with
+    | 0 => val <|> acc?
+    | i + 1 =>
+      match m.get? (partAt k i) with
+      | none => val
+      | some t => go t i (val <|> acc?)
 
 @[inline]
 def NameTrie.foldMatchingM [Monad m] (t : NameTrie β) (k : Name) (init : σ) (f : β → σ → m σ) : m σ :=
