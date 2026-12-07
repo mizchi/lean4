@@ -131,6 +131,23 @@ partial def StructRet.mapIdx (st : StructRet) (f : Nat → Nat) : StructRet :=
     tag? := st.tag?.map fun (i, cidx) => (f i, cidx)
     alts := st.alts.map (·.mapIdx f) }
 
+/-- Whether `st` lays out a field that is a structure as the leaves of that structure. -/
+partial def StructRet.flattens (st : StructRet) : Bool :=
+  st.nested.any (·.isSome) || st.alts.any (·.flattens)
+
+/--
+Whether `a` and `b` lay out values the same way. Layouts of different trees can have the same
+`struct` type because the constructors of a type with several constructors share fields.
+-/
+partial def StructRet.sameLayout (a b : StructRet) : Bool :=
+  a.ctorName == b.ctorName && a.type == b.type && a.fieldIdx == b.fieldIdx && a.tag? == b.tag? &&
+    a.nested.size == b.nested.size && a.alts.size == b.alts.size &&
+    (a.nested.zip b.nested).all (fun
+      | (some x, some y) => x.sameLayout y
+      | (none, none) => true
+      | _ => false) &&
+    (a.alts.zip b.alts).all fun (x, y) => x.sameLayout y
+
 /--
 The type constructor of `type` and its constructors with their parameter counts and field types if
 values of `type` can be returned as a `struct` holding a tag and the fields of the constructors.
@@ -167,8 +184,8 @@ def scalarSize (type : Expr) : Nat :=
 
 /--
 Lays out the values of `type`, which has several constructors, as a `struct` of at most eight
-fields if a constructor has a scalar leaf or two leaves. A field holds a leaf of each constructor that uses it, so object fields are `tobject` unless
-every constructor stores an `object` there. Object fields come first and scalars are ordered by
+fields if a constructor has a scalar leaf or two leaves. A field holds a leaf of each constructor
+that uses it, so object fields are `tobject` unless every constructor stores an `object` there. Object fields come first and scalars are ordered by
 decreasing size, so that small results fit into two registers.
 -/
 def sumRetOfType? (type : Expr) (flatten : Bool) (avoid : Array Name) : CoreM (Option StructRet) := do
@@ -222,20 +239,24 @@ def sumRetOfType? (type : Expr) (flatten : Bool) (avoid : Array Name) : CoreM (O
 
 /--
 Returns the unboxed representation of the mono type `type` if it is a structure with between two
-and eight relevant leaves, one of which is a scalar. Structures of the same type constructor as one
-of `paramTypes`, the parameter types of the function returning `type`, are kept boxed: the function
-can reuse the memory of such a parameter for the result, and such a value is often passed through to
-the next call.
+and eight relevant leaves, one of which is a scalar, or a type with several constructors laid out by
+`sumRetOfType?`. Structures of the same type constructor as one of `paramTypes`, the parameter types
+of the function returning `type`, are kept boxed: the function can reuse the memory of such a
+parameter for the result, and such a value is often passed through to the next call. Unless
+`flatten` is set, all fields that are structures are kept boxed.
 -/
-def structRetOfType? (type : Expr) (paramTypes : Array Expr) : CoreM (Option StructRet) := do
+def structRetOfType? (type : Expr) (paramTypes : Array Expr) (flatten := true) :
+    CoreM (Option StructRet) := do
   let avoid := paramTypes.filterMap (·.getAppFn.constName?)
   if type.getAppFn.constName?.any avoid.contains then return none
   let ok (tys : Array Expr) := 2 ≤ tys.size && tys.size ≤ 8 && tys.any (·.isScalar)
-  if let some (st, tys) ← structNodeOfType? type (flatten := true) avoid #[] then
-    if ok tys then return some (st.setType (ImpureType.struct tys))
+  if flatten then
+    if let some (st, tys) ← structNodeOfType? type (flatten := true) avoid #[] then
+      if ok tys then return some (st.setType (ImpureType.struct tys))
   if let some (st, tys) ← structNodeOfType? type (flatten := false) avoid #[] then
     if ok tys then return some (st.setType (ImpureType.struct tys))
-  if let some st ← sumRetOfType? type (flatten := true) avoid then return some st
+  if flatten then
+    if let some st ← sumRetOfType? type (flatten := true) avoid then return some st
   sumRetOfType? type (flatten := false) avoid
 
 /-- Uses of the variables of a declaration that decide whether a structure needs to be boxed. -/
@@ -393,11 +414,12 @@ where resultTypeForArity (type : Lean.Expr) (arity : Nat) : Expr :=
     | _ => panic! "invalid arity"
 
 /--
-Returns the structure returned by the worker of `declName`, if it has one, and its arity.
-`resultType` is the mono type of the result of a call to `declName`.
+Returns the structure returned by the worker of `declName` from an earlier batch, if it has one, and
+its arity. `resultType` is the mono type of the result of a call to `declName`. A worker keeps the
+structures nested in its result boxed only if that changes its `struct` type.
 -/
-def getStructWorker? (declName : Name) (resultType : Expr) : ToImpureM (Option (StructRet × Nat)) := do
-  if let some w := (← get).workers[declName]? then return some w
+def getOtherStructWorker? (declName : Name) (resultType : Expr) :
+    CoreM (Option (StructRet × Nat)) := do
   let some sig ← getImpureSignature? (mkUnboxedName declName) | return none
   let paramTypes? ← do
     if let some decl ← getMonoDecl? declName then
@@ -407,15 +429,25 @@ def getStructWorker? (declName : Name) (resultType : Expr) : ToImpureM (Option (
       catch _ => pure none
   let some paramTypes := paramTypes? | return none
   let some st ← structRetOfType? resultType paramTypes | return none
-  unless st.type == sig.type do return none
-  return some (st, sig.params.size)
+  if st.type == sig.type then return some (st, sig.params.size)
+  let some st ← structRetOfType? resultType paramTypes (flatten := false) | return none
+  if st.type == sig.type then return some (st, sig.params.size)
+  return none
+
+/--
+Returns the structure returned by the worker of `declName`, if it has one, and its arity.
+`resultType` is the mono type of the result of a call to `declName`.
+-/
+def getStructWorker? (declName : Name) (resultType : Expr) : ToImpureM (Option (StructRet × Nat)) := do
+  if let some w := (← get).workers[declName]? then return some w
+  getOtherStructWorker? declName resultType
 
 /-- Whether the result `x` of a call returning `st` can stay an unboxed `struct`. -/
 def isStructUse (x : FVarId) (st : StructRet) : ToImpureM Bool := do
   let s ← get
   if s.uses.escaping.contains x then return false
   if s.uses.returned.contains x then
-    return s.retStruct?.any (·.type == st.type)
+    return s.retStruct?.any (·.sameLayout st)
   return true
 
 /--
@@ -862,33 +894,67 @@ partial def Alt.toImpure (discr : FVarId) (alt : Alt .pure) : ToImpureM (Alt .im
 end
 
 /--
-Returns the structure that `decl` returns if it can get a worker returning it unboxed, and the uses
-of the variables of its body.
+Whether returning the constructor application `x` laid out as `st` takes apart a nested structure
+that is not allocated next to it: callers that need the result boxed would allocate it again.
 -/
-def workerCandidate? (decl : Decl .pure) : CoreM (Option (StructRet × UseInfo)) := do
+partial def projectsNested (uses : UseInfo) (st : StructRet) (x : FVarId) : Bool := Id.run do
+  let some (n, args) := uses.ctors[x]? | return false
+  let st := st.alts.find? (·.ctorName == n) |>.getD st
+  unless n == st.ctorName && args.size == st.numParams + st.fieldIdx.size do return false
+  for h : i in 0...st.nested.size do
+    let (some sub, .fvar a) := (st.nested[i], args[st.numParams + i]!) | continue
+    unless uses.numUses.getD a 0 == 1 && !uses.destructed.contains a
+        && uses.ctors[a]?.any (·.1 == sub.ctorName) do
+      return true
+    if projectsNested uses sub a then return true
+  return false
+
+/-- A declaration that can get a worker returning its result unboxed. -/
+structure WorkerCandidate where
+  decl : Decl .pure
+  resultType : Expr
+  /-- The layouts that the worker can return the result in, the preferred one first. -/
+  layouts : Array StructRet
+  uses : UseInfo
+
+def workerCandidate? (decl : Decl .pure) : CoreM (Option WorkerCandidate) := do
   let .code code := decl.value | return none
   if decl.params.isEmpty || decl.inlineAttr || decl.alwaysInlineAttr then return none
-  let some st ← structRetOfType? (lowerResultType.resultTypeForArity decl.type decl.params.size)
-    (decl.params.map (·.type)) | return none
-  return some (st, collectUseInfo code)
+  let resultType := lowerResultType.resultTypeForArity decl.type decl.params.size
+  let paramTypes := decl.params.map (·.type)
+  let some st ← structRetOfType? resultType paramTypes | return none
+  let uses := collectUseInfo code
+  unless st.flattens do return some { decl, resultType, layouts := #[st], uses }
+  let boxed? ← structRetOfType? resultType paramTypes (flatten := false)
+  -- Callers tell the layouts apart by their `struct` types.
+  let boxed? := boxed?.filter (·.type != st.type)
+  if uses.returned.toList.any (projectsNested uses st) then
+    let some boxed := boxed? | return none
+    return some { decl, resultType, layouts := #[boxed, st], uses }
+  return some { decl, resultType, layouts := #[st] ++ boxed?.toArray, uses }
 
 /-- Whether a body with the uses `uses` returns a constructor application with relevant fields. -/
 def allocatesResult (uses : UseInfo) (st : StructRet) : Bool :=
   uses.returned.toList.any fun x => Id.run do
     let some (n, _) := uses.ctors[x]? | return false
-    let some alt := st.alts.find? (·.ctorName == n) | return false
+    let alt := st.alts.find? (·.ctorName == n) |>.getD st
+    unless alt.ctorName == n do return false
     return alt.fieldIdx.any (·.isSome) || alt.nested.any (·.isSome)
 
-/-- Whether a body with the uses `uses` returns the result of a call to a worker returning `st`. -/
-def returnsWorkerResult (workers : Std.HashMap Name (StructRet × Nat)) (uses : UseInfo)
-    (st : StructRet) : CoreM Bool := do
-  for x in uses.returned.toList do
-    let some (f, args) := uses.ctors[x]? | continue
-    if let some (st', arity) := workers[f]? then
-      if st'.type == st.type && arity == args.size then return true
-    else if let some sig ← getImpureSignature? (mkUnboxedName f) then
-      if sig.type == st.type && sig.params.size == args.size then return true
-  return false
+/--
+The layout among those of `c` of the result of a call to a worker that the body of `c` returns, if
+it returns one.
+-/
+def returnedWorkerLayout? (workers : Std.HashMap Name (StructRet × Nat)) (c : WorkerCandidate) :
+    CoreM (Option StructRet) := do
+  for x in c.uses.returned.toList do
+    let some (f, args) := c.uses.ctors[x]? | continue
+    let w? ← if let some w := workers[f]? then pure (some w)
+      else getOtherStructWorker? f c.resultType
+    let some (st, arity) := w? | continue
+    if arity == args.size then
+      if let some st := c.layouts.find? (·.sameLayout st) then return some st
+  return none
 
 def lowerCode (code : Code .pure) : ToImpureM (Code .impure) := do
   let uses := collectUseInfo code
@@ -990,21 +1056,25 @@ public def toImpure : Pass where
     let mut workers := {}
     let mut forwarders := #[]
     for decl in decls do
-      let some (st, uses) ← workerCandidate? decl | continue
-      -- A value of a type with several constructors is unboxed only if it is allocated here or
-      -- comes from a worker: returning one from elsewhere unboxed would make callers that need it
-      -- boxed allocate it again.
-      if !st.isSum || allocatesResult uses st then
-        workers := workers.insert decl.name (st, decl.params.size)
+      let some c ← workerCandidate? decl | continue
+      if allocatesResult c.uses c.layouts[0]! then
+        workers := workers.insert decl.name (c.layouts[0]!, decl.params.size)
       else
-        forwarders := forwarders.push (decl, st, uses)
+        forwarders := forwarders.push c
     for _ in 0...forwarders.size do
       let mut changed := false
-      for (decl, st, uses) in forwarders do
-        if !workers.contains decl.name && (← returnsWorkerResult workers uses st) then
-          workers := workers.insert decl.name (st, decl.params.size)
+      for c in forwarders do
+        if workers.contains c.decl.name then continue
+        if let some st ← returnedWorkerLayout? workers c then
+          workers := workers.insert c.decl.name (st, c.decl.params.size)
           changed := true
       unless changed do break
+    -- A value of a type with several constructors is unboxed only if it is allocated here or
+    -- comes from a worker: returning one from elsewhere unboxed would make callers that need it
+    -- boxed allocate it again.
+    for c in forwarders do
+      if !c.layouts[0]!.isSum && !workers.contains c.decl.name then
+        workers := workers.insert c.decl.name (c.layouts[0]!, c.decl.params.size)
     decls.flatMapM (·.toImpure workers)
   phase    := .mono
   phaseOut := .impure
