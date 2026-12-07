@@ -413,13 +413,13 @@ deriving Inhabited
 
 namespace AsyncConstantInfo
 
-def toConstantVal (c : AsyncConstantInfo) : ConstantVal :=
+@[inline] def toConstantVal (c : AsyncConstantInfo) : ConstantVal :=
   c.sig.get
 
-def toConstantInfo (c : AsyncConstantInfo) : ConstantInfo :=
+@[inline] def toConstantInfo (c : AsyncConstantInfo) : ConstantInfo :=
   c.constInfo.get
 
-def ofConstantInfo (c : ConstantInfo) : AsyncConstantInfo where
+@[inline] def ofConstantInfo (c : ConstantInfo) : AsyncConstantInfo where
   name := c.name
   kind := .ofConstantInfo c
   sig := .pure c.toConstantVal
@@ -979,7 +979,8 @@ negative lookups are as fast as positive ones.
 
 Use `findTask` instead if any blocking should be avoided.
 -/
-def findAsync? (env : @& Environment) (n : @& Name) (skipRealize := false) :
+-- Inlined so that callers that only inspect the result do not allocate it for imported constants.
+@[inline] def findAsync? (env : @& Environment) (n : @& Name) (skipRealize := false) :
     Option AsyncConstantInfo := do
   -- Avoid going through `AsyncConstantInfo` for `base` access
   if let some c := env.base.get env |>.constants.map₁.findConstCached? n then
