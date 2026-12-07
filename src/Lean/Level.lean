@@ -31,19 +31,19 @@ def Nat.imax (n m : Nat) : Nat :=
 instance : Inhabited Level.Data :=
   inferInstanceAs (Inhabited UInt64)
 
-def Level.Data.hash (c : Level.Data) : UInt64 :=
+@[inline] def Level.Data.hash (c : Level.Data) : UInt64 :=
   c.toUInt32.toUInt64
 
 instance : BEq Level.Data :=
   ⟨fun (a b : UInt64) => a == b⟩
 
-def Level.Data.depth (c : Level.Data) : UInt32 :=
+@[inline] def Level.Data.depth (c : Level.Data) : UInt32 :=
   (c.shiftRight 40).toUInt32
 
-def Level.Data.hasMVar (c : Level.Data) : Bool :=
+@[inline] def Level.Data.hasMVar (c : Level.Data) : Bool :=
   ((c.shiftRight 32).land 1) == 1
 
-def Level.Data.hasParam (c : Level.Data) : Bool :=
+@[inline] def Level.Data.hasParam (c : Level.Data) : Bool :=
   ((c.shiftRight 33).land 1) == 1
 
 @[extern "lean_level_mk_data"]
@@ -113,18 +113,18 @@ deriving Inhabited, Repr
 
 namespace Level
 
-protected def hash (u : Level) : UInt64 :=
+@[inline] protected def hash (u : Level) : UInt64 :=
   u.data.hash
 
 instance : Hashable Level := ⟨Level.hash⟩
 
-def depth (u : Level) : Nat :=
+@[inline] def depth (u : Level) : Nat :=
   u.data.depth.toNat
 
-def hasMVar (u : Level) : Bool :=
+@[inline] def hasMVar (u : Level) : Bool :=
   u.data.hasMVar
 
-def hasParam (u : Level) : Bool :=
+@[inline] def hasParam (u : Level) : Bool :=
   u.data.hasParam
 
 @[export lean_level_hash] def hashEx (u : Level) : UInt32 := hash u |>.toUInt32
