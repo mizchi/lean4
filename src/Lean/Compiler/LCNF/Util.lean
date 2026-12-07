@@ -46,10 +46,13 @@ def builtinRuntimeTypes : Array Name := #[
   ``Nat, ``Int
 ]
 
+private def builtinRuntimeTypeSet : Std.HashSet Name :=
+  .ofList builtinRuntimeTypes.toList
+
 /--
 Return `true` iff `declName` is the name of a type with builtin support in the runtime.
 -/
 def isRuntimeBuiltinType (declName : Name) : Bool :=
-  builtinRuntimeTypes.contains declName
+  builtinRuntimeTypeSet.contains declName
 
 end Lean.Compiler.LCNF
