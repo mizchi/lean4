@@ -35,6 +35,17 @@ def fillBits (d : ByteArray) (pos cnt : Nat) (buf : UInt64) : UInt64 :=
   else buf
 termination_by d.size - pos
 
+def rangeSum (d : ByteArray) (lo hi step : Nat) : UInt64 × Nat := Id.run do
+  let mut acc : UInt64 := 0
+  let mut last := 0
+  for i in ({ start := lo, stop := hi, step := step + 1, step_pos := by omega } : Std.Legacy.Range) do
+    acc := acc * 31 + i.toUInt64 + d[i % d.size]!.toUInt64
+    last := i
+  return (acc, last)
+
+partial def copyFrom (out : ByteArray) (start i n step : Nat) : ByteArray :=
+  if i < n then copyFrom (out.push out[start + i]!) start (i + step) n step else out
+
 partial def countTo (i n : Nat) (steps : Nat) : Nat × Nat :=
   if i + 3 ≤ n then countTo (i + 3) n (steps + 1) else (i, steps)
 
@@ -55,3 +66,13 @@ def main (args : List String) : IO Unit := do
   IO.println (fillBits d z z 0)
   IO.println (fillBits d (z + 995) (z + 3) 1)
   IO.println (fillBits d z (z + 2^64) 1)
+  IO.println (rangeSum d z 1000 0)
+  IO.println (rangeSum d (z + 5) 1000 6)
+  -- The bound plus the step is not a scalar.
+  IO.println (rangeSum d (z + maxScalar - 20) maxScalar 6)
+  -- The bound plus the step is the largest scalar.
+  IO.println (rangeSum d (z + maxScalar - 30) (maxScalar - 10) 9)
+  IO.println (rangeSum d (z + 2^62) (2^62 + 30) 4)
+  IO.println (rangeSum d (z + 2^64) (2^64 + 10) 2)
+  IO.println (copyFrom (mkBytes (10 + z)) 2 z 30 1).toList
+  IO.println (copyFrom (mkBytes (10 + z)) 0 z 20 2).toList
