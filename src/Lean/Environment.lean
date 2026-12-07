@@ -515,7 +515,7 @@ private def AsyncConsts.find? (aconsts : AsyncConsts) (declName : Name) : Option
 private def AsyncConsts.findPrefix? (aconsts : AsyncConsts) (declName : Name) : Option AsyncConst :=
   -- as macro scopes are a strict suffix, we do not have to remove them before calling
   -- `findLongestPrefix?`
-  aconsts.normalizedTrie.findLongestPrefix? (privateToUserName declName)
+  aconsts.normalizedTrie.findLongestPrefixOfUserName? declName
 
 /--
 Finds constants including from other environment branches by recursively looking up longest
