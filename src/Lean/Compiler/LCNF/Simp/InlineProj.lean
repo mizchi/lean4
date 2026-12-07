@@ -7,11 +7,54 @@ module
 
 prelude
 public import Lean.Compiler.LCNF.Simp.SimpM
+import Init.While
 
 public section
 
 namespace Lean.Compiler.LCNF
 namespace Simp
+
+/--
+Returns the part of `code`, the body of an instance, that `inlineProjInst?` needs to follow the
+projections `projs` into it, together with the projections that remain. The declarations of `code`
+that the projected value does not depend on are dropped, so that they are not internalized only to
+be erased again.
+-/
+def pruneInstBody (code : Code .pure) (projs : List Nat) : CoreM (Code .pure × List Nat) := do
+  let some (decls, ret) := split code #[] | return (code, projs)
+  let mut index : Std.HashMap FVarId Nat := {}
+  for h : i in *...decls.size do
+    index := index.insert decls[i].fvarId i
+  let mut fvarId := ret
+  let mut projs := projs
+  repeat
+    let j :: projs' := projs | break
+    let some k := index[fvarId]? | break
+    let .let decl := decls[k]! | break
+    match decl.value with
+    | .proj _ i s =>
+      fvarId := s
+      projs := i :: projs
+    | .const declName _ args =>
+      let some (.ctorInfo ctorVal) := (← getEnv).find? declName | break
+      let some (.fvar arg) := args[ctorVal.numParams + j]? | break
+      fvarId := arg
+      projs := projs'
+    | _ => break
+  -- Declarations only depend on earlier ones.
+  let mut used := (∅ : FVarIdHashSet).insert fvarId
+  let mut needed := #[]
+  for decl in decls.reverse do
+    if used.contains decl.fvarId then
+      used := decl.collectUsed used
+      needed := needed.push decl
+  return (attachCodeDecls needed.reverse (.return fvarId), projs)
+where
+  split : Code .pure → Array (CodeDecl .pure) → Option (Array (CodeDecl .pure) × FVarId)
+    | .let decl k, decls => split k (decls.push (.let decl))
+    | .fun decl k, decls => split k (decls.push (.fun decl))
+    | .return fvarId, decls => some (decls, fvarId)
+    | _, _ => none
 
 /--
 Auxiliary function for projecting "type class dictionary access".
@@ -36,8 +79,9 @@ By expanding `_x_3.1` we will be just expanding the code that creates this insta
 
 The result is representing a sequence of code containing let-declarations and local function declarations (`Array CodeDecl`)
 and the free variable containing the result (`FVarId`). The resulting `FVarId` often depends only on a small
-subset of `Array CodeDecl`. However, this method does try to filter the relevant ones.
-We rely on the `used` var set available in `SimpM` to filter them. See `attachCodeDecls`.
+subset of `Array CodeDecl`. `pruneInstBody` drops the declarations of instance bodies that it
+does not depend on, and we rely on the `used` var set available in `SimpM` to filter the others.
+See `attachCodeDecls`.
 -/
 partial def inlineProjInst? (e : LetValue .pure) : SimpM (Option (Array (CodeDecl .pure) × FVarId)) := do
   let .proj _ i s := e | return none
@@ -76,6 +120,7 @@ where
         match decl.value with
         | .code code =>
           guard (!decl.recursive && decl.getArity == args.size)
+          let (code, projs) ← pruneInstBody code projs
           let params := decl.instantiateParamsLevelParams us
           let code := code.instantiateValueLevelParams decl.levelParams us
           let code ← betaReduce params code args (mustInline := true)
@@ -86,5 +131,5 @@ where
     match code with
     | .let decl k => modify (·.push (.let decl)); visitCode k projs
     | .fun decl k => modify (·.push (.fun decl)); visitCode k projs
-    | .return fvarId => visit fvarId projs
+    | .return fvarId => if projs.isEmpty then return fvarId else visit fvarId projs
     | _ => eraseCode code; failure

@@ -83,9 +83,9 @@ def testWithoutAnnotation (n : Nat) (p q : Prod Nat Nat) : Prod Nat Nat :=
   { helper with fst := value }
 
 /--
-trace: [Compiler.inferBorrow] own _x.29: result of ctor call _x.29
-[Compiler.inferBorrow] own _x.31: result of ctor call _x.31
-[Compiler.inferBorrow] own n: argument to constructor call _x.31
+trace: [Compiler.inferBorrow] own _x.20: result of ctor call _x.20
+[Compiler.inferBorrow] own _x.22: result of ctor call _x.22
+[Compiler.inferBorrow] own n: argument to constructor call _x.22
 [Compiler.inferBorrow] size: 2
     def testArrayWithAnnotation._closed_0 : obj :=
       let _x.1 := 0;
@@ -106,10 +106,10 @@ def testArrayWithAnnotation (n : Nat) (ps : @&Array (Nat × Nat)) : Nat × Nat :
   { pair with fst := n }
 
 /--
-trace: [Compiler.inferBorrow] own _x.29: used in reset reuse _x.29
-[Compiler.inferBorrow] own _x.30: used in reset reuse _x.29
-[Compiler.inferBorrow] own n: argument to constructor call _x.29
-[Compiler.inferBorrow] own pair: used in reset reuse _x.30
+trace: [Compiler.inferBorrow] own _x.20: used in reset reuse _x.20
+[Compiler.inferBorrow] own _x.21: used in reset reuse _x.20
+[Compiler.inferBorrow] own n: argument to constructor call _x.20
+[Compiler.inferBorrow] own pair: used in reset reuse _x.21
 [Compiler.inferBorrow] own snd: fwd projection propagation snd
 [Compiler.inferBorrow] size: 5
     def testArrayWithoutAnnotation n @&ps : obj :=
@@ -129,8 +129,8 @@ def testArrayWithoutAnnotation (n : Nat) (ps : Array (Nat × Nat)) : Nat × Nat 
 /--
 warning: declaration uses `sorry`
 ---
-trace: [Compiler.inferBorrow] own _x.11: result of ctor call _x.11
-[Compiler.inferBorrow] own n: argument to constructor call _x.11
+trace: [Compiler.inferBorrow] own _x.10: result of ctor call _x.10
+[Compiler.inferBorrow] own n: argument to constructor call _x.10
 [Compiler.inferBorrow] size: 3
     def testArrayWithAnnotation' n @&ps : obj :=
       let pair := Array.getInternal ◾ ps n ◾;
@@ -147,8 +147,8 @@ def testArrayWithAnnotation' (n : Nat) (ps : @&Array (Nat × Nat)) : Nat × Nat 
 /--
 warning: declaration uses `sorry`
 ---
-trace: [Compiler.inferBorrow] own _x.13: result of ctor call _x.13
-[Compiler.inferBorrow] own _x.12: result of function call _x.12
+trace: [Compiler.inferBorrow] own _x.12: result of ctor call _x.12
+[Compiler.inferBorrow] own _x.11: result of function call _x.11
 [Compiler.inferBorrow] size: 4
     def testArrayWithAnnotation'' n @&ps : obj :=
       let pair := Array.uget ◾ ps n ◾;
