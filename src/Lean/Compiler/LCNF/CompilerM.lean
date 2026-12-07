@@ -39,6 +39,10 @@ structure CompilerM.State where
   lctx     : LCtx := {}
   /-- Next auxiliary variable suffix -/
   nextIdx : Nat := 1
+  /-- Declarations of imported modules found by `getDecl?` in the base phase. -/
+  importedBaseDecls : Std.HashMap Name (Decl .pure) := {}
+  /-- Declarations of imported modules found by `getDecl?` in the mono phase. -/
+  importedMonoDecls : Std.HashMap Name (Decl .pure) := {}
   deriving Inhabited
 
 structure CompilerM.Context where
