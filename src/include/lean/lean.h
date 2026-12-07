@@ -3386,10 +3386,45 @@ LEAN_EXPORT lean_obj_res lean_mk_io_user_error(lean_obj_arg str);
 
 /* ST Ref primitives */
 LEAN_EXPORT lean_obj_res lean_st_mk_ref(lean_obj_arg);
-LEAN_EXPORT lean_obj_res lean_st_ref_get(b_lean_obj_arg);
-LEAN_EXPORT lean_obj_res lean_st_ref_put(b_lean_obj_arg, lean_obj_arg);
-LEAN_EXPORT lean_obj_res lean_st_ref_take(b_lean_obj_arg);
+LEAN_EXPORT lean_obj_res lean_st_ref_get_cold(b_lean_obj_arg);
+LEAN_EXPORT lean_obj_res lean_st_ref_put_cold(b_lean_obj_arg, lean_obj_arg);
+LEAN_EXPORT lean_obj_res lean_st_ref_take_cold(b_lean_obj_arg);
 LEAN_EXPORT lean_obj_res lean_st_ref_swap(b_lean_obj_arg, lean_obj_arg);
+
+/* References shared between threads, including the persistent ones created during initialization,
+   and reads of empty references are handled by the `_cold` functions. */
+static inline lean_obj_res lean_st_ref_get(b_lean_obj_arg r) {
+    if (LEAN_LIKELY(lean_is_st(r))) {
+        lean_object * v = lean_to_ref(r)->m_value;
+        if (LEAN_LIKELY(v != NULL)) {
+            lean_inc(v);
+            return v;
+        }
+    }
+    return lean_st_ref_get_cold(r);
+}
+
+static inline lean_obj_res lean_st_ref_take(b_lean_obj_arg r) {
+    if (LEAN_LIKELY(lean_is_st(r))) {
+        lean_object * v = lean_to_ref(r)->m_value;
+        if (LEAN_LIKELY(v != NULL)) {
+            lean_to_ref(r)->m_value = NULL;
+            return v;
+        }
+    }
+    return lean_st_ref_take_cold(r);
+}
+
+static inline lean_obj_res lean_st_ref_put(b_lean_obj_arg r, lean_obj_arg a) {
+    if (LEAN_LIKELY(lean_is_st(r))) {
+        lean_object * old = lean_to_ref(r)->m_value;
+        lean_to_ref(r)->m_value = a;
+        if (old != NULL)
+            lean_dec(old);
+        return lean_box(0);
+    }
+    return lean_st_ref_put_cold(r, a);
+}
 
 /* pointer address unsafe primitive  */
 static inline size_t lean_ptr_addr(b_lean_obj_arg a) { return (size_t)a; }
