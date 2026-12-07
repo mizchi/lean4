@@ -4,7 +4,8 @@ Checks that functions returning values of types with several constructors, such 
 readers that thread a structure, functions returning the results of others, self tail calls,
 results that escape into arrays and closures, constructors without fields, values that the worker
 gets boxed from elsewhere, mutual recursion, types with three constructors, payloads that cannot be
-unboxed and structures nested in the result that the function allocates or gets from elsewhere.
+unboxed, structures nested in the result that the function allocates or gets from elsewhere, and
+`EIO` actions that throw or catch errors.
 -/
 
 structure BitReader where
@@ -108,6 +109,18 @@ def foundSize : Found → UInt32
   | .hit e i => e.size + i
   | .miss => 0
 
+@[noinline] def step (n : Nat) : EIO String Nat := do
+  if n > 100 then throw s!"too large: {n}"
+  return n + 1
+
+@[noinline] def twoSteps (n : Nat) : EIO String Nat := do
+  let a ← step n
+  let b ← step a
+  return a + b
+
+@[noinline] def stepOr (n : Nat) : EIO String Nat :=
+  tryCatch (step n) fun _ => pure 0
+
 def main (args : List String) : IO Unit := do
   let z := args.length
   let data := ByteArray.mk #[0xA5, 0x3C, 0xFF, 0x01, (z + 0x80).toUInt8]
@@ -133,3 +146,5 @@ def main (args : List String) : IO Unit := do
   IO.println (repr (find keys 2, find keys 3, findFirst keys))
   IO.println (repr (findLocal keys 1, findLocal #[] 0))
   IO.println (repr ([0, 1, 2, 3].map fun i => foundSize (find keys i) + foundSize (findLocal keys i)))
+  IO.println (repr (← (twoSteps (z + 5)).toBaseIO, ← (twoSteps (z + 100)).toBaseIO))
+  IO.println (repr (← (twoSteps (z + 200)).toBaseIO, ← (stepOr (z + 200)).toBaseIO, ← (stepOr z).toBaseIO))

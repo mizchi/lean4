@@ -13,3 +13,5 @@ Except.error "end of input after 0"
 (Found.hit { key := "f0", size := 2 } 2, Found.miss, Found.hit { key := "ab", size := 2 } 0)
 (Found.hit { key := "cde", size := 3 } 1, Found.miss)
 [5, 8, 9, 0]
+(Except.ok 13, Except.error "too large: 101")
+(Except.error "too large: 200", Except.ok 0, Except.ok 1)

@@ -7,6 +7,7 @@ module
 
 prelude
 import Lean.Compiler.LCNF.ToImpureType
+import Lean.Compiler.ExportAttr
 public import Lean.Compiler.LCNF.PassManager
 import Lean.Compiler.LCNF.PhaseExt
 import Lean.Compiler.LCNF.BaseTypes
@@ -154,8 +155,7 @@ values of `type` can be returned as a `struct` holding a tag and the fields of t
 -/
 def sumCtorsOfType? (type : Expr) : CoreM (Option (Name × Array (Name × Nat × Array Expr))) := do
   let .const typeName _ := type.getAppFn | return none
-  -- The results of `IO` actions keep their representation.
-  if isRuntimeBuiltinType typeName || typeName == ``EST.Out || typeName == ``EStateM.Result then
+  if isRuntimeBuiltinType typeName || typeName == ``EStateM.Result then
     return none
   let some (.inductInfo { ctors, numIndices := 0, isRec := false, numParams, .. }) :=
     (← getEnv).find? typeName | return none
@@ -185,8 +185,9 @@ def scalarSize (type : Expr) : Nat :=
 /--
 Lays out the values of `type`, which has several constructors, as a `struct` of at most eight
 fields if a constructor has a scalar leaf or two leaves. A field holds a leaf of each constructor
-that uses it, so object fields are `tobject` unless every constructor stores an `object` there. Object fields come first and scalars are ordered by
-decreasing size, so that small results fit into two registers.
+that uses it, so object fields are `tobject` unless every constructor stores an `object` there.
+Object fields come first and scalars are ordered by decreasing size, so that small results fit into
+two registers.
 -/
 def sumRetOfType? (type : Expr) (flatten : Bool) (avoid : Array Name) : CoreM (Option StructRet) := do
   let some (typeName, ctors) ← sumCtorsOfType? type | return none
@@ -197,7 +198,10 @@ def sumRetOfType? (type : Expr) (flatten : Bool) (avoid : Array Name) : CoreM (O
   for (ctorName, numParams, fieldTypes) in ctors do
     let some (alt, tys) ← structNodeOfFields ctorName numParams fieldTypes flatten avoid #[] 4
       | return none
-    saves := saves || tys.size ≥ 2 || tys.any (·.isScalar)
+    -- Unlike other values, the result of an `EST` action is allocated by every call returning a
+    -- value.
+    saves := saves || tys.size ≥ 2 || tys.any (·.isScalar) ||
+      ctorName == ``EST.Out.ok && !tys.isEmpty
     let mut used : Array Bool := .replicate slots.size false
     let mut map := #[]
     for ty in tys do
@@ -920,6 +924,9 @@ structure WorkerCandidate where
 def workerCandidate? (decl : Decl .pure) : CoreM (Option WorkerCandidate) := do
   let .code code := decl.value | return none
   if decl.params.isEmpty || decl.inlineAttr || decl.alwaysInlineAttr then return none
+  -- Exported functions keep owned parameters (see `InferBorrow`), which e.g.
+  -- `Environment.freeRegions` relies on; a worker's parameters would be inferred instead.
+  if isExport (← getEnv) decl.name then return none
   let resultType := lowerResultType.resultTypeForArity decl.type decl.params.size
   let paramTypes := decl.params.map (·.type)
   let some st ← structRetOfType? resultType paramTypes | return none
