@@ -11,6 +11,16 @@ public import Lean.Compiler.LCNF.CompilerM
 public section
 
 namespace Lean.Compiler.LCNF
+
+/-- Like `Simp.findFunDecl'?`, but looks the declarations up in `lctx`. -/
+partial def LCtx.findFunDecl'? (lctx : LCtx) (fvarId : FVarId) : Option (FunDecl pu) :=
+  if let some decl := (lctx.funDecls pu)[fvarId]? then
+    some decl
+  else if let some { value := .fvar fvarId' #[], .. } := (lctx.letDecls pu)[fvarId]? then
+    lctx.findFunDecl'? fvarId'
+  else
+    none
+
 namespace Simp
 
 /--
@@ -22,13 +32,8 @@ let _x.2 := _f.1
 ```
 `findFunDecl? _x.2` returns `none`, but `findFunDecl'? _x.2` returns the declaration for `_f.1`.
 -/
-partial def findFunDecl'? (fvarId : FVarId) : CompilerM (Option (FunDecl pu)) := do
-  if let some decl ← findFunDecl? (pu := pu) fvarId then
-    return decl
-  else if let some (.fvar fvarId' #[]) ← findLetValue? (pu := pu) fvarId then
-    findFunDecl'? fvarId'
-  else
-    return none
+def findFunDecl'? (fvarId : FVarId) : CompilerM (Option (FunDecl pu)) :=
+  return (← get).lctx.findFunDecl'? fvarId
 
 /-
 -- TODO: cleanup
