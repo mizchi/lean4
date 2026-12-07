@@ -2896,7 +2896,7 @@ extern "C" LEAN_EXPORT obj_res lean_copy_expand_array_nonlinear(obj_arg a, bool 
     return lean_copy_expand_array(a, expand);
 }
 
-extern "C" LEAN_EXPORT object * lean_array_push(obj_arg a, obj_arg v) {
+extern "C" LEAN_EXPORT object * lean_array_push_cold(obj_arg a, obj_arg v) {
     object * r;
     if (lean_is_exclusive(a)) {
         if (lean_array_capacity(a) > lean_array_size(a))
