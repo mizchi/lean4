@@ -297,7 +297,13 @@ def mkKey (params : Array (Param .pure)) (decls : Array (CodeDecl .pure)) (body 
       return .visit e.headBeta
     else
       return .continue
-  let key ← Meta.MetaM.run' <| Meta.transform (usedLetOnly := true) key pre
+  -- drop `let`s that are unused, e.g. after beta reduction
+  let post e := do
+    if let .letE _ _ _ b _ := e then
+      unless b.hasLooseBVar 0 do
+        return .done (b.lowerLooseBVars 1 1)
+    return .done e
+  let key ← Core.transform key pre post
   return normLevelParams key
 
 open Internalize in
