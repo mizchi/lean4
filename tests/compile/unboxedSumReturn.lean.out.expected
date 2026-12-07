@@ -1,0 +1,11 @@
+Except.ok 3195
+Except.error "end of input after 0"
+(some 2, some 4, none)
+#[some 3, none, some 0]
+[some 1, none, some 4]
+(some (26, 2), some (50, 10), none)
+(some 5, none)
+(Except.ok 12345, Except.error "not a digit: a")
+[some 0, none, some 2, none, some 4, none]
+[Res.num 0, Res.msg "r1" 1, Res.none, Res.num 1]
+(some 1.500000, none)
