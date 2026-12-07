@@ -395,6 +395,9 @@ where
     | .fap ``Array.uget args =>
       if let .fvar parent := args[1]! then
         if ← isOwned parent then ownFVar z (.forwardProjectionProp z)
+    | .fap ``Task.get args =>
+      if let .fvar parent := args[1]! then
+        if ← isOwned parent then ownFVar z (.forwardProjectionProp z)
     | .fap f args =>
       -- Constants remain alive at least until the end of execution and can thus effectively be seen
       -- as a "borrowed" read.

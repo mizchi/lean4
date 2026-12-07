@@ -212,6 +212,8 @@ def Context.addDerivedLetDecl (ctx : Context) (decl : LetDecl .impure) : Context
     ctx.addDerivedLetValue parents decl
   | .fap ``Array.uget args =>
     if let .fvar parent := args[1]! then ctx.addDerivedLetValue #[parent] decl else ctx
+  | .fap ``Task.get args =>
+    if let .fvar parent := args[1]! then ctx.addDerivedLetValue #[parent] decl else ctx
   | .fap _ #[] =>
     ctx.addDerivedLetValue #[] decl |>.addUnconditionalBorrow decl.fvarId
   | .fap .. | .ctor .. | .reuse ..  =>
@@ -552,6 +554,13 @@ def LetDecl.explicitRc (code : Code .impure) (decl : LetDecl .impure) (k : Code 
       pure <| code.updateLet! decl k
     | .uproj (var := fvarId) .. | .sproj (var := fvarId) .. | .unbox (fvarId := fvarId) .. =>
       let k ← addDecIfNeeded fvarId k
+      pure <| code.updateLet! decl k
+    | .fap ``Task.get args =>
+      -- Like `oproj`: read the value without consuming the task, then increment it if it is owned.
+      let ps := (← getImpureSignature? ``Task.getBorrowed).get!.params
+      let k ← addDecAfterFullApp args ps k
+      let k ← if !decl.type.isPossibleRef || (← isBorrowed decl.fvarId) then pure k else addInc decl.fvarId k
+      let decl ← decl.updateValue (.fap ``Task.getBorrowed args)
       pure <| code.updateLet! decl k
     | .fap f args =>
       let ps := (← getImpureSignature? f).get!.params
