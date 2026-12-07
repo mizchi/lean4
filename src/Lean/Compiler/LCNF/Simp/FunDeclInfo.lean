@@ -96,40 +96,44 @@ If `mustInline := true`, then all local function declarations occurring in
 Recall that we use `.mustInline` for local function declarations occurring in type class instances.
 -/
 partial def FunDeclInfoMap.update (s : FunDeclInfoMap) (code : Code .pure) (mustInline := false) : CompilerM FunDeclInfoMap := do
-  let (_, s) ← go code |>.run s
+  -- The local context does not change during the traversal.
+  let lctx := (← get).lctx
+  let (_, s) ← go lctx code |>.run s
   return s
 where
-  addArgOcc (arg : Arg .pure) : StateRefT FunDeclInfoMap CompilerM Unit := do
+  addArgOcc (lctx : LCtx) (s : FunDeclInfoMap) (arg : Arg .pure) : FunDeclInfoMap :=
     match arg with
     | .fvar fvarId =>
-      let some funDecl ← findFunDecl'? (pu := .pure) fvarId | return ()
-      modify fun s => s.addHo funDecl.fvarId
-    | .erased .. | .type .. => return ()
+      if let some funDecl := lctx.findFunDecl'? (pu := .pure) fvarId then
+        s.addHo funDecl.fvarId
+      else
+        s
+    | .erased .. | .type .. => s
 
-  addLetValueOccs (e : LetValue .pure) : StateRefT FunDeclInfoMap CompilerM Unit := do
+  addLetValueOccs (lctx : LCtx) (s : FunDeclInfoMap) (e : LetValue .pure) : FunDeclInfoMap :=
     match e with
-    | .erased | .lit .. | .proj .. => return ()
-    | .const _ _ args => args.forM addArgOcc
+    | .erased | .lit .. | .proj .. => s
+    | .const _ _ args => args.foldl (addArgOcc lctx) s
     | .fvar fvarId args =>
-      let some funDecl ← findFunDecl'? (pu := .pure) fvarId | return ()
-      modify fun s => s.add funDecl.fvarId
-      args.forM addArgOcc
+      if let some funDecl := lctx.findFunDecl'? (pu := .pure) fvarId then
+        args.foldl (addArgOcc lctx) (s.add funDecl.fvarId)
+      else
+        s
 
-  go (code : Code .pure) : StateRefT FunDeclInfoMap CompilerM Unit := do
+  go (lctx : LCtx) (code : Code .pure) : StateRefT FunDeclInfoMap CompilerM Unit := do
     match code with
     | .let decl k =>
-      addLetValueOccs decl.value
-      go k
+      modify (addLetValueOccs lctx · decl.value)
+      go lctx k
     | .fun decl k =>
       if mustInline then
         modify fun s => s.addMustInline decl.fvarId
-      go decl.value; go k
-    | .jp decl k => go decl.value; go k
-    | .cases c => c.alts.forM fun alt => go alt.getCode
+      go lctx decl.value; go lctx k
+    | .jp decl k => go lctx decl.value; go lctx k
+    | .cases c => c.alts.forM fun alt => go lctx alt.getCode
     | .jmp fvarId args =>
       let funDecl ← getFunDecl (pu := .pure) fvarId
-      modify fun s => s.add funDecl.fvarId
-      args.forM addArgOcc
+      modify fun s => args.foldl (addArgOcc lctx) (s.add funDecl.fvarId)
     | .return .. | .unreach .. => return ()
 
 end Simp
