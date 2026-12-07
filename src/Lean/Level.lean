@@ -65,7 +65,11 @@ open Level
 /-- Universe level metavariable Id   -/
 structure LevelMVarId where
   name : Name
-  deriving Inhabited, BEq, Hashable, Repr
+  deriving Inhabited, Repr
+
+-- Unlike derived instances, these are inlined into hash map operations. The hash is the derived one.
+instance : BEq LevelMVarId := ⟨fun a b => a.name == b.name⟩
+instance : Hashable LevelMVarId := ⟨fun a => mixHash 0 (hash a.name)⟩
 
 /-- Short for `LevelMVarId` -/
 abbrev LMVarId := LevelMVarId
