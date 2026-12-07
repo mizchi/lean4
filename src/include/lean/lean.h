@@ -1340,7 +1340,18 @@ static inline uint8_t lean_byte_array_fget(b_lean_obj_arg a, b_lean_obj_arg i) {
     return lean_byte_array_uget(a, lean_unbox(i));
 }
 
-LEAN_EXPORT lean_obj_res lean_byte_array_push(lean_obj_arg a, uint8_t b);
+LEAN_EXPORT lean_obj_res lean_byte_array_push_cold(lean_obj_arg a, uint8_t b);
+
+static inline lean_obj_res lean_byte_array_push(lean_obj_arg a, uint8_t b) {
+    if (LEAN_LIKELY(lean_is_exclusive(a))) {
+        lean_sarray_object * o = lean_to_sarray(a);
+        if (LEAN_LIKELY(o->m_size < o->m_capacity)) {
+            o->m_data[o->m_size++] = b;
+            return a;
+        }
+    }
+    return lean_byte_array_push_cold(a, b);
+}
 
 static inline lean_object * lean_byte_array_uset(lean_obj_arg a, size_t i, uint8_t v) {
     lean_obj_res r = lean_sarray_ensure_exclusive(a);

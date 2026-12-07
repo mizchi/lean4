@@ -2767,7 +2767,7 @@ extern "C" LEAN_EXPORT obj_res lean_byte_array_data(obj_arg a) {
     return r;
 }
 
-extern "C" LEAN_EXPORT obj_res lean_byte_array_push(obj_arg a, uint8 b) {
+extern "C" LEAN_EXPORT obj_res lean_byte_array_push_cold(obj_arg a, uint8 b) {
     object * r = lean_sarray_ensure_exclusive(lean_sarray_ensure_capacity(a, lean_sarray_size(a) + 1, /* exact */ false));
     size_t & sz  = lean_to_sarray(r)->m_size;
     uint8 * it   = lean_sarray_cptr(r) + sz;
