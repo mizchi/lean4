@@ -70,6 +70,244 @@ set_option trace.Compiler.narrowLoopCounters.narrowed true in
 partial def belowSquare (n k : Nat) : Nat :=
   if n + 1 < k * k then belowSquare (n + 1) k else n
 
+-- A `for` loop over a legacy range steps by the range's step, which, like the bound, is passed
+-- unchanged to every recursive call.
+/--
+trace: [Compiler.narrowLoopCounters.narrowed] _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.sumRange.spec_0._flat._redArg: narrowed [start,
+     stop,
+     step,
+     i]
+-/
+#guard_msgs in
+set_option trace.Compiler.narrowLoopCounters.narrowed true in
+def sumRange (d : ByteArray) (n : Nat) : UInt64 := Id.run do
+  let mut acc : UInt64 := 0
+  for i in [0:n] do
+    acc := acc + d[i]!.toUInt64
+  return acc
+
+-- A step that changes between iterations is not bounded.
+#guard_msgs in
+set_option trace.Compiler.narrowLoopCounters.narrowed true in
+partial def growingStep (i n step : Nat) : Nat :=
+  if i < n then growingStep (i + step) n (step + 1) else i
+
+-- Neither is a step bounded by a comparison with a bound that changes between iterations.
+#guard_msgs in
+set_option trace.Compiler.narrowLoopCounters.narrowed true in
+partial def shrinkingBound (i n step : Nat) : Nat :=
+  if i < n then shrinkingBound (i + step) (n - 1) step else i
+
+-- The dispatcher checks that the bound plus the step is a scalar. The sum `start + i` of two
+-- narrowed values cannot overflow, so the bounds check of `out[start + i]!` uses `USize` as well.
+/--
+trace: [Compiler.saveMono] size: 18
+    def copyFrom._usize out start i n step : ByteArray :=
+      let _x.1 := USize.decLt i n;
+      cases _x.1 : ByteArray
+      | Bool.false =>
+        return out
+      | Bool.true =>
+        jp _jp.2 _y.3 : ByteArray :=
+          let _x.4 := ByteArray.push out _y.3;
+          let _x.5 := USize.add i step;
+          let _x.6 := copyFrom._usize _x.4 start _x.5 n step;
+          return _x.6;
+        let _x.7 := USize.add start i;
+        let _x.8 := ByteArray.usize out;
+        let _x.9 := USize.decLt _x.7 _x.8;
+        cases _x.9 : ByteArray
+        | Bool.false =>
+          let _x.10 := 0;
+          let _x.11 := outOfBounds._redArg _x.10;
+          goto _jp.2 _x.11
+        | Bool.true =>
+          let _x.12 := @ByteArray.uget out _x.7 ◾;
+          goto _jp.2 _x.12
+[Compiler.saveMono] size: 19
+    def copyFrom._usize_step1 out start i n step : ByteArray :=
+      let _x.1 := USize.decLt i n;
+      cases _x.1 : ByteArray
+      | Bool.false =>
+        return out
+      | Bool.true =>
+        let _x.2 := 1;
+        jp _jp.3 _y.4 : ByteArray :=
+          let _x.5 := ByteArray.push out _y.4;
+          let _x.6 := USize.add i _x.2;
+          let _x.7 := copyFrom._usize_step1 _x.5 start _x.6 n _x.2;
+          return _x.7;
+        let _x.8 := USize.add start i;
+        let _x.9 := ByteArray.usize out;
+        let _x.10 := USize.decLt _x.8 _x.9;
+        cases _x.10 : ByteArray
+        | Bool.false =>
+          let _x.11 := 0;
+          let _x.12 := outOfBounds._redArg _x.11;
+          goto _jp.3 _x.12
+        | Bool.true =>
+          let _x.13 := @ByteArray.uget out _x.8 ◾;
+          goto _jp.3 _x.13
+[Compiler.saveMono] size: 55
+    def copyFrom out start i n step : ByteArray :=
+      jp _jp.1 : ByteArray :=
+        let _x.2 := Nat.decLt i n;
+        cases _x.2 : ByteArray
+        | Bool.false =>
+          return out
+        | Bool.true =>
+          jp _jp.3 _y.4 : ByteArray :=
+            let _x.5 := ByteArray.push out _y.4;
+            let _x.6 := Nat.add i step;
+            let _x.7 := copyFrom _x.5 start _x.6 n step;
+            return _x.7;
+          let _x.8 := Nat.add start i;
+          let _x.9 := ByteArray.size out;
+          let _x.10 := Nat.decLt _x.8 _x.9;
+          cases _x.10 : ByteArray
+          | Bool.false =>
+            let _x.11 := 0;
+            let _x.12 := outOfBounds._redArg _x.11;
+            goto _jp.3 _x.12
+          | Bool.true =>
+            let _x.13 := @ByteArray.get out _x.8 ◾;
+            goto _jp.3 _x.13;
+      let _x.14 := @isScalarObj ◾ start;
+      cases _x.14 : ByteArray
+      | Bool.false =>
+        goto _jp.1
+      | Bool.true =>
+        let _x.15 := @isScalarObj ◾ i;
+        cases _x.15 : ByteArray
+        | Bool.false =>
+          goto _jp.1
+        | Bool.true =>
+          let _x.16 := @isScalarObj ◾ n;
+          cases _x.16 : ByteArray
+          | Bool.false =>
+            goto _jp.1
+          | Bool.true =>
+            let _x.17 := @isScalarObj ◾ step;
+            cases _x.17 : ByteArray
+            | Bool.false =>
+              goto _jp.1
+            | Bool.true =>
+              let _x.18 := Nat.add n step;
+              let _x.19 := @isScalarObj ◾ _x.18;
+              cases _x.19 : ByteArray
+              | Bool.false =>
+                goto _jp.1
+              | Bool.true =>
+                let _x.20 := USize.ofNat start;
+                let _x.21 := USize.ofNat i;
+                let _x.22 := USize.ofNat n;
+                let _x.23 := USize.ofNat step;
+                let _x.24 := 1;
+                let _x.25 := USize.decEq _x.23 _x.24;
+                cases _x.25 : ByteArray
+                | Bool.false =>
+                  let _x.26 := copyFrom._usize out _x.20 _x.21 _x.22 _x.23;
+                  return _x.26
+                | Bool.true =>
+                  let _x.27 := copyFrom._usize_step1 out _x.20 _x.21 _x.22 _x.23;
+                  return _x.27
+-/
+#guard_msgs in
+set_option trace.Compiler.saveMono true in
+partial def copyFrom (out : ByteArray) (start i n step : Nat) : ByteArray :=
+  if i < n then copyFrom (out.push out[start + i]!) start (i + step) n step else out
+
+-- The bounds check of `d[pos]!` follows from `pos < endPos` if `endPos ≤ d.size`, which the
+-- dispatcher checks.
+/--
+trace: [Compiler.narrowLoopCounters.hoisted] xorRest: hoisted 1 bounds checks
+[Compiler.saveMono] size: 10
+    def xorRest._usize h d pos endPos : UInt64 :=
+      let _x.1 := USize.decLt pos endPos;
+      cases _x.1 : UInt64
+      | Bool.false =>
+        return h
+      | Bool.true =>
+        let _x.2 := @ByteArray.uget d pos ◾;
+        let _x.3 := UInt8.toUInt64 _x.2;
+        let _x.4 := UInt64.xor h _x.3;
+        let _x.5 := 1;
+        let _x.6 := USize.add pos _x.5;
+        let _x.7 := xorRest._usize _x.4 d _x.6 endPos;
+        return _x.7
+[Compiler.saveMono] size: 38
+    def xorRest h d pos endPos : UInt64 :=
+      jp _jp.1 : UInt64 :=
+        let _x.2 := Nat.decLt pos endPos;
+        cases _x.2 : UInt64
+        | Bool.false =>
+          return h
+        | Bool.true =>
+          jp _jp.3 _y.4 : UInt64 :=
+            let _x.5 := UInt8.toUInt64 _y.4;
+            let _x.6 := UInt64.xor h _x.5;
+            let _x.7 := 1;
+            let _x.8 := Nat.add pos _x.7;
+            let _x.9 := xorRest _x.6 d _x.8 endPos;
+            return _x.9;
+          let _x.10 := ByteArray.size d;
+          let _x.11 := Nat.decLt pos _x.10;
+          cases _x.11 : UInt64
+          | Bool.false =>
+            let _x.12 := 0;
+            let _x.13 := outOfBounds._redArg _x.12;
+            goto _jp.3 _x.13
+          | Bool.true =>
+            let _x.14 := @ByteArray.get d pos ◾;
+            goto _jp.3 _x.14;
+      let _x.15 := @isScalarObj ◾ pos;
+      cases _x.15 : UInt64
+      | Bool.false =>
+        goto _jp.1
+      | Bool.true =>
+        let _x.16 := @isScalarObj ◾ endPos;
+        cases _x.16 : UInt64
+        | Bool.false =>
+          goto _jp.1
+        | Bool.true =>
+          let _x.17 := ByteArray.size d;
+          let _x.18 := Nat.decLe endPos _x.17;
+          cases _x.18 : UInt64
+          | Bool.false =>
+            goto _jp.1
+          | Bool.true =>
+            let _x.19 := USize.ofNat pos;
+            let _x.20 := USize.ofNat endPos;
+            let _x.21 := xorRest._usize h d _x.19 _x.20;
+            return _x.21
+-/
+#guard_msgs in
+set_option trace.Compiler.narrowLoopCounters.hoisted true in
+set_option trace.Compiler.saveMono true in
+def xorRest (h : UInt64) (d : ByteArray) (pos endPos : Nat) : UInt64 :=
+  if pos < endPos then xorRest (h ^^^ d[pos]!.toUInt64) d (pos + 1) endPos else h
+termination_by endPos - pos
+
+-- A check whose failure does not panic is kept, as the loop may legitimately go past the end.
+#guard_msgs in
+set_option trace.Compiler.narrowLoopCounters.hoisted true in
+partial def sumGuarded (d : ByteArray) (pos endPos : Nat) (acc : UInt64) : UInt64 :=
+  if pos < endPos then
+    if h : pos < d.size then sumGuarded d (pos + 1) endPos (acc + d[pos].toUInt64) else acc
+  else acc
+
+-- Checked accesses to `Array`s are hoisted as well.
+/--
+trace: [Compiler.narrowLoopCounters.hoisted] _private.Init.Data.Range.Basic.0.Std.Legacy.Range.forIn'.loop._at_.sumArray.spec_0._flat._redArg: hoisted 1 bounds checks
+-/
+#guard_msgs in
+set_option trace.Compiler.narrowLoopCounters.hoisted true in
+def sumArray (a : Array Nat) (n : Nat) : Nat := Id.run do
+  let mut s := 0
+  for i in [0:n] do
+    s := s + a[i]!
+  return s
+
 -- The worker compares and steps on `USize`, and the dispatcher checks for scalars.
 /--
 trace: [Compiler.saveMono] size: 8
