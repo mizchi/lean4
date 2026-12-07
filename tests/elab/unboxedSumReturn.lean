@@ -1,0 +1,305 @@
+import Lean
+
+/-!
+Tests that a function returning a value of a type with several constructors, such as `Option` or
+`Except`, gets a worker `f._unboxed` that returns the value as a `struct` holding a tag and the fields
+of the constructors, and that callers that only match on the result call the worker.
+-/
+
+/-! A constructor with a scalar field and one without fields. The wrapper boxes the result. -/
+
+/--
+trace: [Compiler.result] size: 23
+    def first?._unboxed @&a x i : struct UInt32 UInt8 :=
+      let _x.1 := Array.size ◾ a;
+      let _x.2 := Nat.decLt i _x.1;
+      cases _x.2 : struct UInt32 UInt8
+      | Bool.false =>
+        dec i;
+        let _t := 0;
+        let _z := 0;
+        let _s := ctor_0[Option] _z _t;
+        return _s
+      | Bool.true =>
+        let _x.3 := Array.getInternalBorrowed ◾ a i ◾;
+        let _x.4 := unbox _x.3;
+        let _x.5 := UInt32.decLt x _x.4;
+        cases _x.5 : struct UInt32 UInt8
+        | Bool.false =>
+          let _x.6 := 1;
+          let _x.7 := Nat.add i _x.6;
+          dec i;
+          let _x.8 := first?._unboxed a x _x.7;
+          return _x.8
+        | Bool.true =>
+          dec i;
+          let _t := 1;
+          let _x.9 := unbox _x.3;
+          let _s := ctor_0[Option] _x.9 _t;
+          return _s
+[Compiler.result] size: 10
+    def first? @&a x i : tobj :=
+      let _r := first?._unboxed a x i;
+      let _f := oproj[0] _r;
+      let _tag := oproj[1] _r;
+      dec _r;
+      cases _tag : tobj
+      | Option.none =>
+        let _y := ctor_0[Option.none];
+        return _y
+      | Option.some =>
+        let _x.1 := box _f;
+        let _y := ctor_1[Option.some] _x.1;
+        return _y
+[Compiler.result] size: 5
+    def first?._unboxed._boxed a x i : obj :=
+      let x.boxed := unbox x;
+      dec x;
+      let res := first?._unboxed a x.boxed i;
+      dec[ref] a;
+      let r := box res;
+      return r
+[Compiler.result] size: 4
+    def first?._boxed a x i : tobj :=
+      let x.boxed := unbox x;
+      dec x;
+      let res := first? a x.boxed i;
+      dec[ref] a;
+      return res
+-/
+#guard_msgs in
+set_option trace.Compiler.result true in
+@[noinline] def first? (a : Array UInt32) (x : UInt32) (i : Nat) : Option UInt32 :=
+  if h : i < a.size then
+    if a[i] > x then some a[i] else first? a x (i + 1)
+  else none
+termination_by a.size - i
+
+/-! A caller that only matches on the result calls the worker. -/
+
+/--
+trace: [Compiler.result] size: 12
+    def useFirst @&a : UInt32 :=
+      let _x.1 := 3;
+      let _x.2 := 0;
+      let _x.3 := first?._unboxed a _x.1 _x.2;
+      let val.4 := oproj[0] _x.3;
+      let _tag := oproj[1] _x.3;
+      dec _x.3;
+      cases _tag : UInt32
+      | Option.none =>
+        let _x.5 := 0;
+        return _x.5
+      | Option.some =>
+        let _x.6 := 1;
+        let _x.7 := UInt32.add val.4 _x.6;
+        return _x.7
+[Compiler.result] size: 3
+    def useFirst._boxed a : tobj :=
+      let res := useFirst a;
+      dec[ref] a;
+      let r := box res;
+      return r
+-/
+#guard_msgs in
+set_option trace.Compiler.result true in
+def useFirst (a : Array UInt32) : UInt32 :=
+  match first? a 3 0 with
+  | some v => v + 1
+  | none => 0
+
+/-! A function that returns the result of a worker gets a worker that returns it unboxed. -/
+
+/--
+trace: [Compiler.result] size: 2
+    def firstFrom._unboxed @&a x : struct UInt32 UInt8 :=
+      let _x.1 := 1;
+      let _x.2 := first?._unboxed a x _x.1;
+      return _x.2
+[Compiler.result] size: 10
+    def firstFrom @&a x : tobj :=
+      let _r := firstFrom._unboxed a x;
+      let _f := oproj[0] _r;
+      let _tag := oproj[1] _r;
+      dec _r;
+      cases _tag : tobj
+      | Option.none =>
+        let _y := ctor_0[Option.none];
+        return _y
+      | Option.some =>
+        let _x.1 := box _f;
+        let _y := ctor_1[Option.some] _x.1;
+        return _y
+[Compiler.result] size: 5
+    def firstFrom._unboxed._boxed a x : obj :=
+      let x.boxed := unbox x;
+      dec x;
+      let res := firstFrom._unboxed a x.boxed;
+      dec[ref] a;
+      let r := box res;
+      return r
+[Compiler.result] size: 4
+    def firstFrom._boxed a x : tobj :=
+      let x.boxed := unbox x;
+      dec x;
+      let res := firstFrom a x.boxed;
+      dec[ref] a;
+      return res
+-/
+#guard_msgs in
+set_option trace.Compiler.result true in
+@[noinline] def firstFrom (a : Array UInt32) (x : UInt32) : Option UInt32 := first? a x 1
+
+/-! Constructors share the fields of the `struct` that they do not both use. -/
+
+/--
+trace: [Compiler.result] size: 1
+    def parse._closed_0 : obj :=
+      let _x.1 := "eof at ";
+      return _x.1
+[Compiler.result] size: 2
+    def parse._unboxed._boxed_const_1 : tobj :=
+      let _x.1 := 65;
+      let _x.2 := box _x.1;
+      return _x.2
+[Compiler.result] size: 26
+    def parse._unboxed s i : struct tobj UInt32 UInt8 :=
+      let _x.1 := String.length s;
+      let _x.2 := Nat.decLe _x.1 i;
+      cases _x.2 : struct tobj UInt32 UInt8
+      | Bool.false =>
+        let _x.3 := String.toListImpl s;
+        let _x.4 := parse._unboxed._boxed_const_1;
+        inc i;
+        let _x.5 := List.get!Internal._redArg _x.4 _x.3 i;
+        dec _x.3;
+        let _x.6 := 1;
+        let _x.7 := Nat.add i _x.6;
+        dec i;
+        let _t := 1;
+        let _x.8 := unbox _x.5;
+        dec _x.5;
+        let _s := ctor_0[Except] _x.7 _x.8 _t;
+        return _s
+      | Bool.true =>
+        dec[ref] s;
+        let _x.9 := parse._closed_0;
+        let _x.10 := Nat.reprFast i;
+        inc[persistent][ref] _x.9;
+        let _x.11 := String.append _x.9 _x.10;
+        dec[ref] _x.10;
+        let _t := 0;
+        let _z := 0;
+        let _s := ctor_0[Except] _x.11 _z _t;
+        return _s
+[Compiler.result] size: 12
+    def parse s i : obj :=
+      let _r := parse._unboxed s i;
+      let _tag := oproj[2] _r;
+      cases _tag : obj
+      | Except.error =>
+        let _f := oproj[0] _r;
+        let _y := ctor_0[Except.error] _f;
+        return _y
+      | Except.ok =>
+        let _f := oproj[0] _r;
+        let _f := oproj[1] _r;
+        let _x.1 := box _f;
+        let _y := ctor_0[Prod.mk] _x.1 _f;
+        let _y := ctor_1[Except.ok] _y;
+        return _y
+[Compiler.result] size: 2
+    def parse._unboxed._boxed s i : obj :=
+      let res := parse._unboxed s i;
+      let r := box res;
+      return r
+-/
+#guard_msgs in
+set_option trace.Compiler.result true in
+@[noinline] def parse (s : String) (i : Nat) : Except String (UInt32 × Nat) :=
+  if s.length ≤ i then .error s!"eof at {i}" else .ok ((s.toList[i]!).toNat.toUInt32, i + 1)
+
+/-! A closed term that is a constructor application is unpacked without a `cases`. -/
+
+/--
+trace: [Compiler.result] size: 1
+    def check._closed_0 : obj :=
+      let _x.1 := "too large";
+      return _x.1
+[Compiler.result] size: 3
+    def check._closed_1 : obj :=
+      let _x.1 := check._closed_0;
+      inc[persistent][ref] _x.1;
+      let _x.2 := ctor_0[Except.error] _x.1;
+      return _x.2
+[Compiler.result] size: 15
+    def check._unboxed x : struct tobj UInt32 UInt8 :=
+      let _x.1 := 100;
+      let _x.2 := UInt32.decLt x _x.1;
+      cases _x.2 : struct tobj UInt32 UInt8
+      | Bool.false =>
+        let _x.3 := check._closed_1;
+        let _t := 0;
+        let _f := oproj[0] _x.3;
+        let _z := 0;
+        inc _f;
+        let _s := ctor_0[Except] _f _z _t;
+        return _s
+      | Bool.true =>
+        let _x.4 := 1;
+        let _x.5 := UInt32.shiftLeft x _x.4;
+        let _t := 1;
+        let _s := ctor_0[Except] ◾ _x.5 _t;
+        return _s
+[Compiler.result] size: 12
+    def check x : obj :=
+      let _r := check._unboxed x;
+      let _tag := oproj[2] _r;
+      cases _tag : obj
+      | Except.error =>
+        let _f := oproj[0] _r;
+        let _y := ctor_0[Except.error] _f;
+        return _y
+      | Except.ok =>
+        let _f := oproj[0] _r;
+        let _f := oproj[1] _r;
+        dec _f;
+        let _x.1 := box _f;
+        let _y := ctor_1[Except.ok] _x.1;
+        return _y
+[Compiler.result] size: 4
+    def check._unboxed._boxed x : obj :=
+      let x.boxed := unbox x;
+      dec x;
+      let res := check._unboxed x.boxed;
+      let r := box res;
+      return r
+[Compiler.result] size: 3
+    def check._boxed x : obj :=
+      let x.boxed := unbox x;
+      dec x;
+      let res := check x.boxed;
+      return res
+-/
+#guard_msgs in
+set_option trace.Compiler.result true in
+@[noinline] def check (x : UInt32) : Except String UInt32 :=
+  if x < 100 then .ok (x * 2) else .error "too large"
+
+/-! A function that does not allocate the values it returns keeps returning them boxed. -/
+
+/--
+trace: [Compiler.result] size: 2
+    def nth @&l i : tobj :=
+      let _x.1 := ctor_0[Option.none];
+      let _x.2 := List.getD._redArg l i _x.1;
+      return _x.2
+[Compiler.result] size: 2
+    def nth._boxed l i : tobj :=
+      let res := nth l i;
+      dec l;
+      return res
+-/
+#guard_msgs in
+set_option trace.Compiler.result true in
+@[noinline] def nth (l : List (Option UInt32)) (i : Nat) : Option UInt32 := l.getD i none
