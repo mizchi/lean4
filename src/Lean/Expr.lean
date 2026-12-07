@@ -217,7 +217,11 @@ a `NameGenerator`.
 -/
 structure FVarId where
   name : Name
-  deriving Inhabited, BEq, Hashable
+  deriving Inhabited
+
+-- Unlike derived instances, these are inlined into hash map operations. The hash is the derived one.
+instance : BEq FVarId := ⟨fun a b => a.name == b.name⟩
+instance : Hashable FVarId := ⟨fun a => mixHash 0 (hash a.name)⟩
 
 instance : Repr FVarId where
   reprPrec n p := reprPrec n.name p
@@ -265,7 +269,11 @@ instance : Inhabited (FVarIdMap α) where
 /-- Expression metavariable Id   -/
 structure MVarId where
   name : Name
-  deriving Inhabited, BEq, Hashable
+  deriving Inhabited
+
+-- See the instances of `FVarId`.
+instance : BEq MVarId := ⟨fun a b => a.name == b.name⟩
+instance : Hashable MVarId := ⟨fun a => mixHash 0 (hash a.name)⟩
 
 instance : Repr MVarId where
   reprPrec n p := reprPrec n.name p
