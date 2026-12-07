@@ -645,9 +645,6 @@ structure Task (α : Type u) : Type u where
   get : α
   deriving Inhabited, Nonempty
 
-attribute [extern "lean_task_pure"] Task.pure
-attribute [extern "lean_task_get_own"] Task.get
-
 /--
 Version of `Task.get` that neither consumes the task nor increments the reference count of its
 result.
@@ -657,6 +654,11 @@ This is only intended for direct use by the compiler.
 @[extern "lean_task_get"]
 unsafe opaque Task.getBorrowed {α : Type u} (self : @& Task α) : α :=
   self.get
+
+-- The compiler implements calls to `Task.get` with `Task.getBorrowed`, including the one in the boxed
+-- version of `Task.get` that is compiled here.
+attribute [extern "lean_task_pure"] Task.pure
+attribute [extern "lean_task_get_own"] Task.get
 
 namespace Task
 /--
