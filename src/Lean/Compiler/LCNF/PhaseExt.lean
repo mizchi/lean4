@@ -72,9 +72,7 @@ private abbrev declLt (a b : Decl pu) :=
   Name.quickLt a.name b.name
 
 private abbrev findDeclAtSorted? (decls : Array (Decl pu)) (declName : Name) : Option (Decl pu) :=
-  let tmpDecl : Decl pu := default
-  let tmpDecl := { tmpDecl with name := declName }
-  decls.binSearch tmpDecl declLt
+  findSortedByKey? decls (·.name) declName
 
 @[expose] def DeclExt (pu : Purity) :=
    PersistentEnvExtension (Decl pu) (Decl pu) (DeclExtState pu)
@@ -122,9 +120,7 @@ private abbrev sigLt (a b : Signature pu) :=
   Name.quickLt a.name b.name
 
 private abbrev findSigAtSorted? (sigs : Array (Signature pu)) (declName : Name) : Option (Signature pu) :=
-  let tmpSig : Signature pu := default
-  let tmpSig := { tmpSig with name := declName }
-  sigs.binSearch tmpSig sigLt
+  findSortedByKey? sigs (·.name) declName
 
 def mkSigDeclExt (phase : Phase) (name : Name := by exact decl_name%) :
     IO (SigExt phase.toPurity) :=
