@@ -1250,6 +1250,22 @@ def instantiateRevRangeArgs (e : Expr) (beginIdx endIdx : Nat) (args : Array (Ar
     e.instantiateRevRange beginIdx endIdx (args.map (·.toExpr))
 
 /--
+`entries.binSearch e (fun a b => Name.quickLt (key a) (key b))` for an `e` with `key e = declName`,
+without constructing `e`: one `Name.quickCmp` per probe instead of up to two calls of `lt`.
+-/
+@[inline] def findSortedByKey? (entries : Array α) (key : α → Name) (declName : Name) : Option α :=
+  if h : 0 < entries.size then go 0 (entries.size - 1) (by omega) (by omega) else none
+where
+  @[specialize] go (lo hi : Nat) (hlo : lo ≤ hi) (hhi : hi < entries.size) : Option α :=
+    let m := (lo + hi) / 2
+    let e := entries[m]'(by omega)
+    match Name.quickCmp (key e) declName with
+    | .lt => if h : m + 1 ≤ hi then go (m + 1) hi h hhi else none
+    | .gt => if h : m = 0 ∨ m - 1 < lo then none else go lo (m - 1) (by omega) (by omega)
+    | .eq => some e
+  termination_by hi + 1 - lo
+
+/--
 Lookup function for compiler extensions with sorted persisted state that works in both `lean` and
 `leanir`.
 
