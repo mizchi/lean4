@@ -57,47 +57,46 @@ def combine (j : Nat) (p n : Ineq) : Ineq :=
 end Ineq
 
 /-- Fourier–Motzkin elimination of variable `j`. -/
-def eliminate (j : Nat) (cs : Array Ineq) : Array Ineq := Id.run do
-  let mut rest := #[]
-  let mut pos := #[]
-  let mut neg := #[]
-  for c in cs do
-    let a := c.coeffs[j]!
-    if a > 0 then pos := pos.push c
-    else if a < 0 then neg := neg.push c
-    else rest := rest.push c
-  for p in pos do
-    for n in neg do
-      rest := rest.push (Ineq.combine j p n)
-  return rest
+def eliminate (j : Nat) (cs : Array Ineq) : Array Ineq :=
+  let pos := cs.filter (·.coeffs[j]! > 0)
+  let neg := cs.filter (·.coeffs[j]! < 0)
+  cs.filter (·.coeffs[j]! == 0) ++ pos.flatMap fun p => neg.map (Ineq.combine j p)
+
+/--
+The inequalities `cs` without duplicates and without those that have no variables, or `none` if one
+of the latter does not hold.
+-/
+def prune (cs : Array Ineq) : Option (Array Ineq) :=
+  if cs.any fun c => c.isConst && c.const > 0 then none else
+    -- The inequalities kept so far, and the set of them.
+    some (cs.foldl (init := (#[], ({} : Std.HashSet Ineq))) fun acc c =>
+      if c.isConst || acc.2.contains c then acc else (acc.1.push c, acc.2.insert c)).1
+
+/-- The inequality `-x i ≤ 0` over `n` variables. -/
+def nonneg (n i : Nat) : Ineq :=
+  { coeffs := (Array.replicate n 0).set! i (-1), const := 0 }
 
 /--
 Whether the inequalities `cs` over `n` variables have no solution in the natural numbers. `false`
 means that there may be one.
 -/
-def unsat (n : Nat) (cs : Array Ineq) (maxIneqs : Nat := 256) : Bool := Id.run do
-  let mut cs := cs.map Ineq.normalize
-  for i in Array.range n do
-    cs := cs.push { coeffs := (Array.replicate n 0).set! i (-1), const := 0 }
-  let mut vars := Array.range n
-  for _ in Array.range (n + 1) do
-    let mut seen : Std.HashSet Ineq := {}
-    let mut next := #[]
-    for c in cs do
-      if c.isConst then
-        if c.const > 0 then return true
-      else if !seen.contains c then
-        seen := seen.insert c
-        next := next.push c
-    cs := next
-    if vars.isEmpty || cs.isEmpty || cs.size > maxIneqs then return false
-    -- Eliminate the variable that produces the fewest new inequalities.
-    let cost (j : Nat) :=
-      (cs.filter (·.coeffs[j]! > 0)).size * (cs.filter (·.coeffs[j]! < 0)).size
-    let j := vars.foldl (init := vars[0]!) fun best j => if cost j < cost best then j else best
-    vars := vars.erase j
-    cs := eliminate j cs
-  return false
+def unsat (n : Nat) (cs : Array Ineq) (maxIneqs : Nat := 256) : Bool :=
+  go (n + 1) (Array.range n) (cs.map Ineq.normalize ++ (Array.range n).map (nonneg n))
+where
+  /-- Eliminate the variables `vars` from `cs`, giving up after `fuel` steps. -/
+  go : Nat → Array Nat → Array Ineq → Bool
+    | 0, _, _ => false
+    | fuel + 1, vars, cs =>
+      match prune cs with
+      | none => true
+      | some cs =>
+        if vars.isEmpty || cs.isEmpty || cs.size > maxIneqs then false else
+          -- Eliminate the variable that produces the fewest new inequalities.
+          let cost (j : Nat) :=
+            (cs.filter (·.coeffs[j]! > 0)).size * (cs.filter (·.coeffs[j]! < 0)).size
+          let j := vars.foldl (init := vars[0]!) fun best j =>
+            if cost j < cost best then j else best
+          go fuel (vars.erase j) (eliminate j cs)
 
 /-- Whether `facts` imply `goal` in the natural numbers. `false` means that they may not. -/
 def implies (n : Nat) (facts : Array Ineq) (goal : Ineq) : Bool :=
