@@ -89,7 +89,7 @@ where
     | 0 => val <|> acc?
     | i + 1 =>
       match m.get? (partAt k i) with
-      | none => val
+      | none => val <|> acc?
       | some t => go t i (val <|> acc?)
 
 @[inline]
