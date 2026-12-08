@@ -64,7 +64,7 @@ for P in "$@"; do
     mkdir -p "$O/olean/$(dirname "$m")" "$O/c/$(dirname "$m")"
     (cd "$SRC" && LEAN_PATH="$O/olean:$P/lib/lean" "$P/bin/lean" -o "$O/olean/$m.olean" \
       -c "$O/c/$m.c" "$m.lean")
-    "$CC" -O3 -DNDEBUG -I"$P/include" -c "$O/c/$m.c" -o "$O/c/$m.o"
+    "$CC" -O3 -DNDEBUG -fPIC -fvisibility=hidden -I"$P/include" -c "$O/c/$m.c" -o "$O/c/$m.o"
     OBJS="$OBJS $O/c/$m.o"
   done
   # shellcheck disable=SC2086
