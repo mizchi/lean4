@@ -293,11 +293,17 @@ def Decl.coalesceBoundsChecks (decl : Decl .pure) : CompilerM (Array (Decl .pure
     return #[decl, cold]
   return #[decl]
 
+register_builtin_option compiler.coalesceBoundsChecks : Bool := {
+  defValue := true
+  descr    := "(compiler) share the bounds checks of neighboring array accesses"
+}
+
 def coalesceBoundsChecks : Pass where
   phase := .mono
   phaseOut := .mono
   name := `coalesceBoundsChecks
   run := fun decls => do
+    unless compiler.coalesceBoundsChecks.get (← getOptions) do return decls
     decls.foldlM (init := #[]) fun decls decl => return decls ++ (← decl.coalesceBoundsChecks)
 
 builtin_initialize

@@ -922,6 +922,21 @@ partial def projectsNested (uses : UseInfo) (st : StructRet) (x : FVarId) : Bool
     if projectsNested uses sub a then return true
   return false
 
+register_builtin_option compiler.unboxStructs : Bool := {
+  defValue := true
+  descr    := "(compiler) return structures with scalar fields unboxed"
+}
+
+register_builtin_option compiler.unboxSums : Bool := {
+  defValue := true
+  descr    := "(compiler) return values of types with several constructors, other than `EST.Out`, unboxed"
+}
+
+register_builtin_option compiler.unboxEST : Bool := {
+  defValue := true
+  descr    := "(compiler) return the results of `EST` actions unboxed"
+}
+
 /-- A declaration that can get a worker returning its result unboxed. -/
 structure WorkerCandidate where
   decl : Decl .pure
@@ -939,6 +954,9 @@ def workerCandidate? (decl : Decl .pure) : CoreM (Option WorkerCandidate) := do
   let resultType := lowerResultType.resultTypeForArity decl.type decl.params.size
   let paramTypes := decl.params.map (·.type)
   let some st ← structRetOfType? resultType paramTypes | return none
+  let opt := if resultType.isAppOf ``EST.Out then compiler.unboxEST
+    else if st.isSum then compiler.unboxSums else compiler.unboxStructs
+  unless opt.get (← getOptions) do return none
   let uses := collectUseInfo code
   unless st.flattens do return some { decl, resultType, layouts := #[st], uses }
   let boxed? ← structRetOfType? resultType paramTypes (flatten := false)

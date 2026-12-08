@@ -178,8 +178,15 @@ def Decl.narrowArrayIndex (decl : Decl .pure) : CompilerM (Decl .pure) := do
   let code ← visitCode code |>.run (computeNarrowable info) |>.run' #[]
   return { decl with value := .code code }
 
+register_builtin_option compiler.narrowArrayIndex : Bool := {
+  defValue := true
+  descr    := "(compiler) compute the indices of in-bounds array accesses in machine words"
+}
+
 def narrowArrayIndex : Pass :=
-  .mkPerDeclaration `narrowArrayIndex .mono Decl.narrowArrayIndex
+  .mkPerDeclaration `narrowArrayIndex .mono fun decl => do
+    unless compiler.narrowArrayIndex.get (← getOptions) do return decl
+    decl.narrowArrayIndex
 
 builtin_initialize
   registerTraceClass `Compiler.narrowArrayIndex (inherited := true)
