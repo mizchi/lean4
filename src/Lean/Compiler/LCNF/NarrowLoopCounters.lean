@@ -430,11 +430,17 @@ def Decl.narrowLoopCounters (decl : Decl .pure) : CompilerM (Array (Decl .pure))
     trace[Compiler.narrowLoopCounters.hoisted] "{decl.name}: hoisted {hoisted.size} bounds checks"
   return #[worker] ++ unitWorker?.toArray ++ #[dispatcher]
 
+register_builtin_option compiler.narrowLoopCounters : Bool := {
+  defValue := true
+  descr    := "(compiler) keep `Nat` loop counters that provably stay small in machine words"
+}
+
 def narrowLoopCounters : Pass where
   phase := .mono
   phaseOut := .mono
   name := `narrowLoopCounters
   run := fun decls => do
+    unless compiler.narrowLoopCounters.get (← getOptions) do return decls
     decls.foldlM (init := #[]) fun decls decl => return decls ++ (← decl.narrowLoopCounters)
 
 builtin_initialize
