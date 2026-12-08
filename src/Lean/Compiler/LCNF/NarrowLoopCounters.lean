@@ -9,6 +9,7 @@ prelude
 public import Lean.Compiler.LCNF.NarrowArrayIndex
 import Lean.Compiler.LCNF.Internalize
 import Lean.Compiler.LCNF.CoalesceBoundsChecks
+import Lean.Compiler.LCNF.ValidateClaims
 
 public section
 
@@ -37,9 +38,9 @@ Soundness rests on the invariant that, in the worker, every narrowed parameter i
 `2^(w-1)` where `w` is the word size, i.e. that it is a scalar `Nat`. The entry check establishes it,
 and a recursive call passes either a narrowed parameter, a literal less than `2^31`, or
 `x + c` with `x` narrowed and `c < 2^31` such that a dominating comparison shows `x + c ≤ b` for
-some `b` that is a narrowed parameter, a small literal or the size of an array (the runtime
-represents sizes as scalars). If `b` is a literal, it suffices that a dominating comparison
-`x + c' ≤ b` with `b + c - c' < 2^31` exists.
+some `b` that is a narrowed parameter, a small literal or the size of an array (sizes are scalars,
+see the runtime facts in `ValidateClaims`). If `b` is a literal, it suffices that a dominating
+comparison `x + c' ≤ b` with `b + c - c' < 2^31` exists.
 
 Loops over a `Std.Legacy.Range` such as `for i in [0:n]` step by the range's `step`, which is a
 parameter that, like the bound, every recursive call passes unchanged. A recursive call may hence
@@ -63,6 +64,11 @@ def rem1 (h : UInt64) (d : ByteArray) (pos endPos : Nat) : UInt64 :=
 ```
 Only checks whose failure panics are omitted: a loop that stops early when `x + k < a.size` fails
 may well have `b > a.size`, and would then never enter the worker.
+
+The precondition of the worker, that the narrowed parameters and the checked sums are scalars and
+that `b ≤ a.size` for the checked bounds, and what the worker's body relies on, are claims that
+`ValidateClaims` shows on the original body and the dispatcher. The declaration is left unchanged
+where they cannot be shown.
 -/
 namespace NarrowLoopCounters
 
@@ -217,17 +223,71 @@ def isExact (narrowed : FVarIdHashSet) (x : FVarId) : CompilerM Bool := do
   let some (.const ``Nat.add _ #[.fvar a, .fvar b]) ← findLetValue? (pu := .pure) x | return false
   isBound narrowed a <&&> isBound narrowed b
 
+/--
+The comparisons in `code`, other than `hoisted`, that can be computed exactly on `USize` in the
+worker.
+-/
+partial def exactComparisons (narrowed : FVarIdHashSet)
+    (hoisted : Std.HashMap FVarId (LetValue .pure)) (code : Code .pure)
+    (acc : FVarIdHashSet := {}) : CompilerM FVarIdHashSet := do
+  match code with
+  | .let decl k =>
+    let mut acc := acc
+    if let .const fn _ #[.fvar a, .fvar b] := decl.value then
+      if (fn == ``Nat.decLe || fn == ``Nat.decLt) && !hoisted.contains decl.fvarId then
+        if (← isExact narrowed a) && (← isExact narrowed b) then acc := acc.insert decl.fvarId
+    exactComparisons narrowed hoisted k acc
+  | .fun decl k _ | .jp decl k =>
+    exactComparisons narrowed hoisted k (← exactComparisons narrowed hoisted decl.value acc)
+  | .cases c =>
+    c.alts.foldlM (init := acc) fun acc alt => exactComparisons narrowed hoisted alt.getCode acc
+  | .jmp .. | .return .. | .unreach .. => return acc
+
+open ValidateClaims in
+/--
+The precondition of the worker for the `Nat` values `args` of its parameters: the narrowed
+parameters and the sums `scalarSums` are scalars, and `bound ≤ arr.size` for `sizeChecks`.
+-/
+private def precondition (narrowedIdx : Array Nat) (scalarSums : Array (Nat × Nat))
+    (sizeChecks : Array (Nat × Nat × CoalesceBoundsChecks.Kind)) (args : Array (Arg .pure)) :
+    CompilerM (Array Ineq) := do
+  let val (i : Nat) : CompilerM (Option Linear) := do
+    let .fvar x := args[i]! | return none
+    return some (← linearize x)
+  let mut pre := #[]
+  for i in narrowedIdx do
+    pre := pre.push <| match ← val i with
+      | some x => .lt x scalarBound
+      | none => .never
+  for (b, st) in scalarSums do
+    pre := pre.push <| match ← val b, ← val st with
+      | some b, some st => .lt (b + st) scalarBound
+      | _, _ => .never
+  for (b, a, _) in sizeChecks do
+    pre := pre.push <| match ← val b, args[a]! with
+      | some b, .fvar arr => .le b (.atom (.size arr))
+      | _, _ => .never
+  return pre
+
+/--
+The `Nat` value of the worker's parameter for the argument `arg`, which holds if it is a scalar.
+-/
+def workerArg (arg : Arg .pure) : CompilerM (Arg .pure) := do
+  let .fvar u := arg | return arg
+  let some (.const ``USize.ofNat _ #[x]) ← findLetValue? (pu := .pure) u | return arg
+  return x
+
 abbrev M := NarrowArrayIndex.M
 
 /--
-Rewrite the worker's body: recursive calls go to the worker, comparisons use `USize`, and the
-checks in `hoisted` are replaced by their in-bounds variants.
+Rewrite the worker's body: recursive calls go to the worker, the comparisons `exact` use `USize`,
+and the checks in `hoisted` are replaced by their in-bounds variants.
 -/
-partial def rewrite (declName workerName : Name) (narrowedIdx : Array Nat) (narrowed : FVarIdHashSet)
+partial def rewrite (declName workerName : Name) (narrowedIdx : Array Nat) (exact : FVarIdHashSet)
     (hoisted : Std.HashMap FVarId (LetValue .pure)) (code : Code .pure) : M (Code .pure) := do
   match code with
   | .let decl k =>
-    let k ← rewrite declName workerName narrowedIdx narrowed hoisted k
+    let k ← rewrite declName workerName narrowedIdx exact hoisted k
     set (#[] : Array (CodeDecl .pure))
     let value? : Option (LetValue .pure) ← if let some value := hoisted[decl.fvarId]? then
       pure (some value) else match decl.value with
@@ -242,7 +302,7 @@ partial def rewrite (declName workerName : Name) (narrowedIdx : Array Nat) (narr
           let uFn? := if fn == ``Nat.decLe then some ``USize.decLe
             else if fn == ``Nat.decLt then some ``USize.decLt else none
           if let some uFn := uFn? then
-            if (← isExact narrowed a) && (← isExact narrowed b) then
+            if exact.contains decl.fvarId then
               let a ← NarrowArrayIndex.mkUSizeOfNat a
               let b ← NarrowArrayIndex.mkUSizeOfNat b
               pure (some (.const uFn [] #[.fvar a, .fvar b]))
@@ -254,12 +314,12 @@ partial def rewrite (declName workerName : Name) (narrowedIdx : Array Nat) (narr
       return attachCodeDecls (← get) (.let (← decl.updateValue value) k)
     return code.updateLet! decl k
   | .fun decl k _ | .jp decl k =>
-    let value ← rewrite declName workerName narrowedIdx narrowed hoisted decl.value
+    let value ← rewrite declName workerName narrowedIdx exact hoisted decl.value
     let decl ← decl.update' decl.type value
-    return code.updateFun! decl (← rewrite declName workerName narrowedIdx narrowed hoisted k)
+    return code.updateFun! decl (← rewrite declName workerName narrowedIdx exact hoisted k)
   | .cases c =>
     let alts ← c.alts.mapMonoM fun (alt : Alt .pure) =>
-      return alt.updateCode (← rewrite declName workerName narrowedIdx narrowed hoisted alt.getCode)
+      return alt.updateCode (← rewrite declName workerName narrowedIdx exact hoisted alt.getCode)
     return code.updateAlts! alts
   | .jmp .. | .return .. | .unreach .. => return code
 
@@ -349,6 +409,22 @@ def Decl.narrowLoopCounters (decl : Decl .pure) : CompilerM (Array (Decl .pure))
     let some b := decl.params.findIdx? (·.fvarId == f.bound) | unreachable!
     hoisted := hoisted.insert check.fvarId fast
     unless sizeChecks.contains (b, a, key.kind) do sizeChecks := sizeChecks.push (b, a, key.kind)
+  let exact ← exactComparisons narrowed hoisted code
+  let pre := precondition narrowedIdx scalarSums sizeChecks
+  let claims ← ValidateClaims.collect (code := code) fun letDecl => do
+    let mut cs : Array ValidateClaims.Ineq := #[]
+    if let some fast := hoisted[letDecl.fvarId]? then
+      cs := cs.push ((← ValidateClaims.sameIfInBounds? letDecl.value fast).getD .never)
+    if exact.contains letDecl.fvarId then
+      if let .const _ _ #[.fvar a, .fvar b] := letDecl.value then
+        cs := cs.push (.lt (← ValidateClaims.linearize a) ValidateClaims.usizeBound)
+          |>.push (.lt (← ValidateClaims.linearize b) ValidateClaims.usizeBound)
+    if let .const fn _ args := letDecl.value then
+      if fn == decl.name then cs := cs ++ (← pre args)
+    return cs
+  let failed ← ValidateClaims.check code claims (← pre (decl.params.map (.fvar ·.fvarId)))
+  ValidateClaims.report `narrowLoopCounters decl.name claims.size failed
+  unless failed.isEmpty do return #[decl]
   let workerName := decl.name ++ `_usize
   let resultType ← code.inferType
   -- Slow path for the dispatcher, made before the worker reuses the original variables.
@@ -367,7 +443,7 @@ def Decl.narrowLoopCounters (decl : Decl .pure) : CompilerM (Array (Decl .pure))
       prefixDecls := prefixDecls.push (.let letDecl)
     else
       params := params.push param
-  let body ← rewrite decl.name workerName narrowedIdx narrowed hoisted code |>.run {} |>.run' #[]
+  let body ← rewrite decl.name workerName narrowedIdx exact hoisted code |>.run {} |>.run' #[]
   let workerType ← mkForallParams params resultType
   let worker := { decl with name := workerName, levelParams := [], type := workerType, params,
                             value := .code (attachCodeDecls prefixDecls body) }
@@ -398,9 +474,9 @@ def Decl.narrowLoopCounters (decl : Decl .pure) : CompilerM (Array (Decl .pure))
     let unitCall ← mkAuxLetDecl (.const unitWorker.name [] args)
     let mut enterUnit : Code .pure := .let unitCall (.return unitCall.fvarId)
     for st in steps.reverse do
-      let one ← mkAuxLetDecl (.lit (.usize 1))
-      let .fvar u := args[st]! | unreachable!
-      let isOne ← mkAuxLetDecl (.const ``USize.decEq [] #[.fvar u, .fvar one.fvarId])
+      let one ← mkAuxLetDecl (.lit (.nat 1))
+      let step := slowDecl.params[st]!.fvarId
+      let isOne ← mkAuxLetDecl (.const ``Nat.decEq [] #[.fvar step, .fvar one.fvarId])
       enterUnit := .let one <| .let isOne (.cases ⟨``Bool, resultType, isOne.fvarId,
         #[.alt ``Bool.false #[] (← enter.internalize), .alt ``Bool.true #[] enterUnit]⟩)
     enter := enterUnit
@@ -423,7 +499,24 @@ def Decl.narrowLoopCounters (decl : Decl .pure) : CompilerM (Array (Decl .pure))
     let isScalar ← mkAuxLetDecl (.const ``isScalarObj [.zero] #[.erased, .fvar slowDecl.params[i]!.fvarId])
     fast := .let isScalar (.cases ⟨``Bool, resultType, isScalar.fvarId,
       #[.alt ``Bool.false #[] (.jmp slowJp.fvarId #[]), .alt ``Bool.true #[] fast]⟩)
-  let dispatcher := { slowDecl with value := .code (.jp slowJp fast) }
+  let dispatcherBody : Code .pure := .jp slowJp fast
+  let unitName? := unitWorker?.map (·.name)
+  let claims ← ValidateClaims.collect (code := dispatcherBody) fun letDecl => do
+    let .const fn _ args := letDecl.value | return #[]
+    unless fn == workerName || some fn == unitName? do return #[]
+    let args ← args.mapM workerArg
+    let mut cs ← pre args
+    if some fn == unitName? then
+      for st in steps do
+        let .fvar x := args[st]! | cs := cs.push .never; continue
+        let x ← ValidateClaims.linearize x
+        cs := cs.push (.le x 1) |>.push (.le 1 x)
+    return cs
+  let failed ← ValidateClaims.check dispatcherBody claims
+  ValidateClaims.report `narrowLoopCounters slowDecl.name claims.size failed
+  -- The worker already uses the original variables.
+  unless failed.isEmpty do return #[slowDecl]
+  let dispatcher := { slowDecl with value := .code dispatcherBody }
   dispatcher.saveMono
   trace[Compiler.narrowLoopCounters.narrowed] "{decl.name}: narrowed {narrowedIdx.map (decl.params[·]!.binderName)}"
   unless hoisted.isEmpty do

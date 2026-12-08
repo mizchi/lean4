@@ -227,7 +227,7 @@ trace: [Compiler.saveMono] size: 13
                 let _x.26 := USize.ofNat step;
                 let _x.27 := USize.ofNat i;
                 let _x.28 := 1;
-                let _x.29 := USize.decEq _x.26 _x.28;
+                let _x.29 := Nat.decEq step _x.28;
                 cases _x.29 : Array String
                 | Bool.false =>
                   let _x.30 := Std.Legacy.Range.forInNew'.loop._at_.Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._at_.Array.forInNew'Unsafe.loop._at_.deletions.spec_2.spec_4.spec_4._flat._redArg._usize s' as sz _x.1 _x.24 _x.25 _x.26 _x.27 a.2;
@@ -375,7 +375,7 @@ trace: [Compiler.saveMono] size: 13
                 let _x.25 := USize.ofNat step;
                 let _x.26 := USize.ofNat i;
                 let _x.27 := 1;
-                let _x.28 := USize.decEq _x.25 _x.27;
+                let _x.28 := Nat.decEq step _x.27;
                 cases _x.28 : Array String
                 | Bool.false =>
                   let _x.29 := Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._flat._redArg._usize s' kcontinue _x.23 _x.24 _x.25 _x.26 a.1;
