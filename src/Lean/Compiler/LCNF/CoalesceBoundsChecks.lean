@@ -10,6 +10,7 @@ public import Lean.Compiler.LCNF.PassManager
 import Lean.Compiler.LCNF.InferType
 import Lean.Compiler.LCNF.Internalize
 import Lean.Compiler.LCNF.ElimDead
+import Lean.Compiler.LCNF.ValidateClaims
 
 public section
 
@@ -28,7 +29,9 @@ else <region>
 ```
 where `K` is the largest offset in the group. The original region is kept for the out-of-bounds case,
 so panics happen exactly as before. In the fast copy the indices are only used by the accesses
-themselves, so `narrowArrayIndex` can turn them into `USize` arithmetic.
+themselves, so `narrowArrayIndex` can turn them into `USize` arithmetic. Each replaced check is a
+claim that `ValidateClaims` shows from the dominating comparisons; the original check is restored
+where it cannot.
 
 If the region is the body of the declaration after some declarations, the out-of-bounds case instead calls
 a `[noinline]` copy `f._cold` of the original declaration. If `f` is then small, it is marked
@@ -118,6 +121,8 @@ structure State where
   original? : Option (Decl .pure) := none
   /-- The `[noinline]` copy of the original declaration, if it is used. -/
   cold? : Option (Decl .pure) := none
+  /-- The original values of the replaced checks, including those in copies of regions. -/
+  elided : Std.HashMap FVarId (LetValue .pure) := {}
 
 abbrev M := StateRefT State CompilerM
 
@@ -147,12 +152,13 @@ def count (key : Key) (code : Code .pure) : M Nat :=
   return (← offsetsOf key code).size
 
 /-- Replace the accesses with key `key` and offset at most `bound` by their in-bounds variants. -/
-partial def replace (key : Key) (bound : Nat) (code : Code .pure) : CompilerM (Code .pure) := do
+partial def replace (key : Key) (bound : Nat) (code : Code .pure) : M (Code .pure) := do
   match code with
   | .let decl k =>
     let k ← replace key bound k
     if let some (key', offset, fast) ← classify? decl.value then
       if key' == key && offset ≤ bound then
+        modify fun s => { s with elided := s.elided.insert decl.fvarId decl.value }
         return code.updateLet! (← decl.updateValue fast) k
     return code.updateLet! decl k
   | .fun decl k _ | .jp decl k =>
@@ -162,6 +168,18 @@ partial def replace (key : Key) (bound : Nat) (code : Code .pure) : CompilerM (C
     let alts ← c.alts.mapMonoM fun (alt : Alt .pure) => return alt.updateCode (← replace key bound alt.getCode)
     return code.updateAlts! alts
   | .jmp .. | .return .. | .unreach .. => return code
+
+/-- Copy `region` together with the original values of the checks replaced in it. -/
+def copyRegion (region : Code .pure) : M (Code .pure) := do
+  let (copy, subst) ← (Internalize.internalizeCode region).run {}
+  let mut elided := (← get).elided
+  for (x, value) in elided do
+    if let .fvar x' := normFVarImp subst x true then
+      if x' != x then
+        let value ← (normLetValue value : Internalize.InternalizeM .pure _).run' subst
+        elided := elided.insert x' value
+  modify fun s => { s with elided }
+  return copy
 
 partial def freezeAccesses (code : Code .pure) : M Unit := do
   match code with
@@ -187,7 +205,7 @@ def version (key : Key) (bound : Nat) (atTop : Bool) (region : Code .pure) : M (
       let decl ← mkLetDecl (← mkFreshBinderName `_x) resultType call
       pure (.let decl (.return decl.fvarId))
     | _, _ =>
-      let slow ← region.internalize
+      let slow ← copyRegion region
       freezeAccesses slow
       pure slow
   modify fun s => { s with original? := none }
@@ -280,6 +298,7 @@ def Decl.coalesceBoundsChecks (decl : Decl .pure) : CompilerM (Array (Decl .pure
         code := code'
     return code
   let (code, s) ← go.run { original? := some decl }
+  let code ← ValidateClaims.restoreUnshown `coalesceBoundsChecks decl.name code s.elided
   let mut decl := { decl with value := .code code }
   if let some cold := s.cold? then
     cold.saveMono

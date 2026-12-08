@@ -17,8 +17,9 @@ namespace Lean.Compiler.LCNF
 
 An access such as `d[off + 1]` with an in-bounds proof compiles to `ByteArray.get d (off + 1) h`,
 which computes the index with arbitrary-precision `Nat` arithmetic. Because the index is smaller
-than the size of the array, it fits in a `USize`, and since `USize.ofNat` commutes with addition and
-multiplication modulo the word size, the access can be rewritten to
+than the size of the array, which is a scalar (see the runtime facts in `ValidateClaims`), it fits
+in a `USize`, and since `USize.ofNat` commutes with addition and multiplication modulo the word
+size, the access can be rewritten to
 ```
 ByteArray.uget d (USize.ofNat off + 1) h
 ```
