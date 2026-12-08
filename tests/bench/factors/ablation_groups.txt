@@ -1,0 +1,10 @@
+# Groups of commits of the compiler changes for `ablation.py`: `<group> <commit>... # <description>`.
+# `<commit>:ours=<path>` keeps <path> unchanged when reverting <commit> conflicts there.
+simp 7c7a2c0d 3ad27291 fc480c53 c5053e8e # `simp`: used variables, constructor tracking, `FunDeclInfoMap.update`
+inlineProj b0d33fcf # `inlineProjInst?`
+impure 961c7236 50a7910e # `ToImpure.collectUseInfo`, specialization keys
+lcnfLookup 0b833f62 29ce3f93 83f5994d 4174bb36 # LCNF declaration lookups: by name, `getDecl?` cache, builtin types
+env bf5013bd fc56c069 324e36bb:ours=src/Lean/Data/NameTrie.lean # environment: borrowed lookups, `findAsync?`, prefix search
+runtime 92c2c574 3114b54c 7bfa336b 7e708299 # runtime fast paths: `Name` equality, `ST.Ref`, `push`
+inlineData 51ebbd8c 69836b8a # inlined `Expr`/`Level` data and variable id instances
+alloc 3807434c db62fbd4 # fresh pointer sets and caches, builtin attributes
