@@ -199,166 +199,166 @@ static const lean_string_object l_Std_Http_instReprMethod_repr___closed__0_value
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__0 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__0_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__1_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__0_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__1 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__1_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__2_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 32, .m_capacity = 32, .m_length = 31, .m_data = "Std.Http.Method.baselineControl"};
-static const lean_object* l_Std_Http_instReprMethod_repr___closed__2 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__2_value;
-static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__3_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__2_value)}};
-static const lean_object* l_Std_Http_instReprMethod_repr___closed__3 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__3_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__4_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 21, .m_capacity = 21, .m_length = 20, .m_data = "Std.Http.Method.bind"};
+static lean_once_cell_t l_Std_Http_instReprMethod_repr___closed__2_once = LEAN_ONCE_CELL_INITIALIZER;
+static lean_object* l_Std_Http_instReprMethod_repr___closed__2;
+static lean_once_cell_t l_Std_Http_instReprMethod_repr___closed__3_once = LEAN_ONCE_CELL_INITIALIZER;
+static lean_object* l_Std_Http_instReprMethod_repr___closed__3;
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__4_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 32, .m_capacity = 32, .m_length = 31, .m_data = "Std.Http.Method.baselineControl"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__4 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__4_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__5_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__4_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__5 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__5_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__6_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 24, .m_capacity = 24, .m_length = 23, .m_data = "Std.Http.Method.checkin"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__6_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 21, .m_capacity = 21, .m_length = 20, .m_data = "Std.Http.Method.bind"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__6 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__6_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__7_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__6_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__7 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__7_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__8_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 25, .m_capacity = 25, .m_length = 24, .m_data = "Std.Http.Method.checkout"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__8_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 24, .m_capacity = 24, .m_length = 23, .m_data = "Std.Http.Method.checkin"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__8 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__8_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__9_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__8_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__9 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__9_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__10_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 24, .m_capacity = 24, .m_length = 23, .m_data = "Std.Http.Method.connect"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__10_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 25, .m_capacity = 25, .m_length = 24, .m_data = "Std.Http.Method.checkout"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__10 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__10_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__11_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__10_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__11 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__11_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__12_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 21, .m_capacity = 21, .m_length = 20, .m_data = "Std.Http.Method.copy"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__12_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 24, .m_capacity = 24, .m_length = 23, .m_data = "Std.Http.Method.connect"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__12 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__12_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__13_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__12_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__13 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__13_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__14_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 23, .m_capacity = 23, .m_length = 22, .m_data = "Std.Http.Method.delete"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__14_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 21, .m_capacity = 21, .m_length = 20, .m_data = "Std.Http.Method.copy"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__14 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__14_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__15_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__14_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__15 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__15_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__16_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 20, .m_capacity = 20, .m_length = 19, .m_data = "Std.Http.Method.get"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__16_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 23, .m_capacity = 23, .m_length = 22, .m_data = "Std.Http.Method.delete"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__16 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__16_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__17_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__16_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__17 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__17_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__18_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 21, .m_capacity = 21, .m_length = 20, .m_data = "Std.Http.Method.head"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__18_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 20, .m_capacity = 20, .m_length = 19, .m_data = "Std.Http.Method.get"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__18 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__18_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__19_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__18_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__19 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__19_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__20_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 22, .m_capacity = 22, .m_length = 21, .m_data = "Std.Http.Method.label"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__20_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 21, .m_capacity = 21, .m_length = 20, .m_data = "Std.Http.Method.head"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__20 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__20_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__21_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__20_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__21 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__21_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__22_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 21, .m_capacity = 21, .m_length = 20, .m_data = "Std.Http.Method.link"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__22_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 22, .m_capacity = 22, .m_length = 21, .m_data = "Std.Http.Method.label"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__22 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__22_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__23_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__22_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__23 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__23_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__24_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 21, .m_capacity = 21, .m_length = 20, .m_data = "Std.Http.Method.lock"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__24_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 21, .m_capacity = 21, .m_length = 20, .m_data = "Std.Http.Method.link"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__24 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__24_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__25_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__24_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__25 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__25_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__26_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 22, .m_capacity = 22, .m_length = 21, .m_data = "Std.Http.Method.merge"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__26_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 21, .m_capacity = 21, .m_length = 20, .m_data = "Std.Http.Method.lock"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__26 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__26_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__27_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__26_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__27 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__27_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__28_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 27, .m_capacity = 27, .m_length = 26, .m_data = "Std.Http.Method.mkactivity"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__28_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 22, .m_capacity = 22, .m_length = 21, .m_data = "Std.Http.Method.merge"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__28 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__28_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__29_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__28_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__29 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__29_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__30_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 27, .m_capacity = 27, .m_length = 26, .m_data = "Std.Http.Method.mkcalendar"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__30_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 27, .m_capacity = 27, .m_length = 26, .m_data = "Std.Http.Method.mkactivity"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__30 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__30_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__31_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__30_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__31 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__31_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__32_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 22, .m_capacity = 22, .m_length = 21, .m_data = "Std.Http.Method.mkcol"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__32_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 27, .m_capacity = 27, .m_length = 26, .m_data = "Std.Http.Method.mkcalendar"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__32 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__32_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__33_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__32_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__33 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__33_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__34_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 30, .m_capacity = 30, .m_length = 29, .m_data = "Std.Http.Method.mkredirectref"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__34_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 22, .m_capacity = 22, .m_length = 21, .m_data = "Std.Http.Method.mkcol"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__34 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__34_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__35_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__34_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__35 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__35_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__36_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 28, .m_capacity = 28, .m_length = 27, .m_data = "Std.Http.Method.mkworkspace"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__36_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 30, .m_capacity = 30, .m_length = 29, .m_data = "Std.Http.Method.mkredirectref"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__36 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__36_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__37_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__36_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__37 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__37_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__38_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 21, .m_capacity = 21, .m_length = 20, .m_data = "Std.Http.Method.move"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__38_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 28, .m_capacity = 28, .m_length = 27, .m_data = "Std.Http.Method.mkworkspace"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__38 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__38_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__39_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__38_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__39 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__39_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__40_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 24, .m_capacity = 24, .m_length = 23, .m_data = "Std.Http.Method.options"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__40_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 21, .m_capacity = 21, .m_length = 20, .m_data = "Std.Http.Method.move"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__40 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__40_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__41_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__40_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__41 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__41_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__42_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 27, .m_capacity = 27, .m_length = 26, .m_data = "Std.Http.Method.orderpatch"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__42_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 24, .m_capacity = 24, .m_length = 23, .m_data = "Std.Http.Method.options"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__42 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__42_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__43_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__42_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__43 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__43_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__44_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 22, .m_capacity = 22, .m_length = 21, .m_data = "Std.Http.Method.patch"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__44_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 27, .m_capacity = 27, .m_length = 26, .m_data = "Std.Http.Method.orderpatch"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__44 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__44_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__45_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__44_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__45 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__45_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__46_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 21, .m_capacity = 21, .m_length = 20, .m_data = "Std.Http.Method.post"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__46_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 22, .m_capacity = 22, .m_length = 21, .m_data = "Std.Http.Method.patch"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__46 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__46_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__47_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__46_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__47 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__47_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__48_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 20, .m_capacity = 20, .m_length = 19, .m_data = "Std.Http.Method.pri"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__48_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 21, .m_capacity = 21, .m_length = 20, .m_data = "Std.Http.Method.post"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__48 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__48_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__49_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__48_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__49 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__49_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__50_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 25, .m_capacity = 25, .m_length = 24, .m_data = "Std.Http.Method.propfind"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__50_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 20, .m_capacity = 20, .m_length = 19, .m_data = "Std.Http.Method.pri"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__50 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__50_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__51_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__50_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__51 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__51_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__52_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 26, .m_capacity = 26, .m_length = 25, .m_data = "Std.Http.Method.proppatch"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__52_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 25, .m_capacity = 25, .m_length = 24, .m_data = "Std.Http.Method.propfind"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__52 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__52_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__53_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__52_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__53 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__53_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__54_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 20, .m_capacity = 20, .m_length = 19, .m_data = "Std.Http.Method.put"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__54_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 26, .m_capacity = 26, .m_length = 25, .m_data = "Std.Http.Method.proppatch"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__54 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__54_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__55_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__54_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__55 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__55_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__56_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 22, .m_capacity = 22, .m_length = 21, .m_data = "Std.Http.Method.query"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__56_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 20, .m_capacity = 20, .m_length = 19, .m_data = "Std.Http.Method.put"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__56 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__56_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__57_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__56_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__57 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__57_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__58_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 23, .m_capacity = 23, .m_length = 22, .m_data = "Std.Http.Method.rebind"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__58_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 22, .m_capacity = 22, .m_length = 21, .m_data = "Std.Http.Method.query"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__58 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__58_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__59_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__58_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__59 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__59_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__60_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 23, .m_capacity = 23, .m_length = 22, .m_data = "Std.Http.Method.report"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__60_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 23, .m_capacity = 23, .m_length = 22, .m_data = "Std.Http.Method.rebind"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__60 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__60_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__61_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__60_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__61 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__61_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__62_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 23, .m_capacity = 23, .m_length = 22, .m_data = "Std.Http.Method.search"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__62_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 23, .m_capacity = 23, .m_length = 22, .m_data = "Std.Http.Method.report"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__62 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__62_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__63_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__62_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__63 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__63_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__64_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 22, .m_capacity = 22, .m_length = 21, .m_data = "Std.Http.Method.trace"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__64_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 23, .m_capacity = 23, .m_length = 22, .m_data = "Std.Http.Method.search"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__64 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__64_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__65_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__64_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__65 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__65_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__66_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 23, .m_capacity = 23, .m_length = 22, .m_data = "Std.Http.Method.unbind"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__66_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 22, .m_capacity = 22, .m_length = 21, .m_data = "Std.Http.Method.trace"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__66 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__66_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__67_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__66_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__67 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__67_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__68_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 27, .m_capacity = 27, .m_length = 26, .m_data = "Std.Http.Method.uncheckout"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__68_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 23, .m_capacity = 23, .m_length = 22, .m_data = "Std.Http.Method.unbind"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__68 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__68_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__69_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__68_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__69 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__69_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__70_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 23, .m_capacity = 23, .m_length = 22, .m_data = "Std.Http.Method.unlink"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__70_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 27, .m_capacity = 27, .m_length = 26, .m_data = "Std.Http.Method.uncheckout"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__70 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__70_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__71_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__70_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__71 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__71_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__72_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 23, .m_capacity = 23, .m_length = 22, .m_data = "Std.Http.Method.unlock"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__72_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 23, .m_capacity = 23, .m_length = 22, .m_data = "Std.Http.Method.unlink"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__72 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__72_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__73_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__72_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__73 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__73_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__74_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 23, .m_capacity = 23, .m_length = 22, .m_data = "Std.Http.Method.update"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__74_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 23, .m_capacity = 23, .m_length = 22, .m_data = "Std.Http.Method.unlock"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__74 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__74_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__75_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__74_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__75 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__75_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__76_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 34, .m_capacity = 34, .m_length = 33, .m_data = "Std.Http.Method.updateredirectref"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__76_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 23, .m_capacity = 23, .m_length = 22, .m_data = "Std.Http.Method.update"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__76 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__76_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__77_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__76_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__77 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__77_value;
-static const lean_string_object l_Std_Http_instReprMethod_repr___closed__78_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 31, .m_capacity = 31, .m_length = 30, .m_data = "Std.Http.Method.versionControl"};
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__78_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 34, .m_capacity = 34, .m_length = 33, .m_data = "Std.Http.Method.updateredirectref"};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__78 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__78_value;
 static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__79_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__78_value)}};
 static const lean_object* l_Std_Http_instReprMethod_repr___closed__79 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__79_value;
-static lean_once_cell_t l_Std_Http_instReprMethod_repr___closed__80_once = LEAN_ONCE_CELL_INITIALIZER;
-static lean_object* l_Std_Http_instReprMethod_repr___closed__80;
-static lean_once_cell_t l_Std_Http_instReprMethod_repr___closed__81_once = LEAN_ONCE_CELL_INITIALIZER;
-static lean_object* l_Std_Http_instReprMethod_repr___closed__81;
+static const lean_string_object l_Std_Http_instReprMethod_repr___closed__80_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 31, .m_capacity = 31, .m_length = 30, .m_data = "Std.Http.Method.versionControl"};
+static const lean_object* l_Std_Http_instReprMethod_repr___closed__80 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__80_value;
+static const lean_ctor_object l_Std_Http_instReprMethod_repr___closed__81_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Http_instReprMethod_repr___closed__80_value)}};
+static const lean_object* l_Std_Http_instReprMethod_repr___closed__81 = (const lean_object*)&l_Std_Http_instReprMethod_repr___closed__81_value;
 LEAN_EXPORT lean_object* l_Std_Http_instReprMethod_repr(uint8_t, lean_object*);
 LEAN_EXPORT lean_object* l_Std_Http_instReprMethod_repr___boxed(lean_object*, lean_object*);
 static const lean_closure_object l_Std_Http_instReprMethod___closed__0_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_closure_object) + sizeof(void*)*0, .m_other = 0, .m_tag = 245}, .m_fun = (void*)l_Std_Http_instReprMethod_repr___boxed, .m_arity = 2, .m_num_fixed = 0, .m_objs = {} };
@@ -1939,830 +1939,47 @@ lean_dec(v_versionControl_539_);
 return v_res_541_;
 }
 }
-static lean_object* _init_l_Std_Http_instReprMethod_repr___closed__80(void){
+static lean_object* _init_l_Std_Http_instReprMethod_repr___closed__2(void){
 _start:
 {
-lean_object* v___x_662_; lean_object* v___x_663_; 
-v___x_662_ = lean_unsigned_to_nat(2u);
-v___x_663_ = lean_nat_to_int(v___x_662_);
-return v___x_663_;
+lean_object* v___x_545_; lean_object* v___x_546_; 
+v___x_545_ = lean_unsigned_to_nat(2u);
+v___x_546_ = lean_nat_to_int(v___x_545_);
+return v___x_546_;
 }
 }
-static lean_object* _init_l_Std_Http_instReprMethod_repr___closed__81(void){
+static lean_object* _init_l_Std_Http_instReprMethod_repr___closed__3(void){
 _start:
 {
-lean_object* v___x_664_; lean_object* v___x_665_; 
-v___x_664_ = lean_unsigned_to_nat(1u);
-v___x_665_ = lean_nat_to_int(v___x_664_);
-return v___x_665_;
+lean_object* v___x_547_; lean_object* v___x_548_; 
+v___x_547_ = lean_unsigned_to_nat(1u);
+v___x_548_ = lean_nat_to_int(v___x_547_);
+return v___x_548_;
 }
 }
 LEAN_EXPORT lean_object* l_Std_Http_instReprMethod_repr(uint8_t v_x_666_, lean_object* v_prec_667_){
 _start:
 {
-lean_object* v___y_669_; lean_object* v___y_676_; lean_object* v___y_683_; lean_object* v___y_690_; lean_object* v___y_697_; lean_object* v___y_704_; lean_object* v___y_711_; lean_object* v___y_718_; lean_object* v___y_725_; lean_object* v___y_732_; lean_object* v___y_739_; lean_object* v___y_746_; lean_object* v___y_753_; lean_object* v___y_760_; lean_object* v___y_767_; lean_object* v___y_774_; lean_object* v___y_781_; lean_object* v___y_788_; lean_object* v___y_795_; lean_object* v___y_802_; lean_object* v___y_809_; lean_object* v___y_816_; lean_object* v___y_823_; lean_object* v___y_830_; lean_object* v___y_837_; lean_object* v___y_844_; lean_object* v___y_851_; lean_object* v___y_858_; lean_object* v___y_865_; lean_object* v___y_872_; lean_object* v___y_879_; lean_object* v___y_886_; lean_object* v___y_893_; lean_object* v___y_900_; lean_object* v___y_907_; lean_object* v___y_914_; lean_object* v___y_921_; lean_object* v___y_928_; lean_object* v___y_935_; lean_object* v___y_942_; 
 switch(v_x_666_)
 {
 case 0:
 {
-lean_object* v___x_948_; uint8_t v___x_949_; 
-v___x_948_ = lean_unsigned_to_nat(1024u);
-v___x_949_ = lean_nat_dec_le(v___x_948_, v_prec_667_);
-if (v___x_949_ == 0)
+lean_object* v___y_669_; lean_object* v___x_675_; uint8_t v___x_676_; 
+v___x_675_ = lean_unsigned_to_nat(1024u);
+v___x_676_ = lean_nat_dec_le(v___x_675_, v_prec_667_);
+if (v___x_676_ == 0)
 {
-lean_object* v___x_950_; 
-v___x_950_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_669_ = v___x_950_;
+lean_object* v___x_677_; 
+v___x_677_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_669_ = v___x_677_;
 goto v___jp_668_;
 }
 else
 {
-lean_object* v___x_951_; 
-v___x_951_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_669_ = v___x_951_;
+lean_object* v___x_678_; 
+v___x_678_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_669_ = v___x_678_;
 goto v___jp_668_;
-}
-}
-case 1:
-{
-lean_object* v___x_952_; uint8_t v___x_953_; 
-v___x_952_ = lean_unsigned_to_nat(1024u);
-v___x_953_ = lean_nat_dec_le(v___x_952_, v_prec_667_);
-if (v___x_953_ == 0)
-{
-lean_object* v___x_954_; 
-v___x_954_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_676_ = v___x_954_;
-goto v___jp_675_;
-}
-else
-{
-lean_object* v___x_955_; 
-v___x_955_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_676_ = v___x_955_;
-goto v___jp_675_;
-}
-}
-case 2:
-{
-lean_object* v___x_956_; uint8_t v___x_957_; 
-v___x_956_ = lean_unsigned_to_nat(1024u);
-v___x_957_ = lean_nat_dec_le(v___x_956_, v_prec_667_);
-if (v___x_957_ == 0)
-{
-lean_object* v___x_958_; 
-v___x_958_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_683_ = v___x_958_;
-goto v___jp_682_;
-}
-else
-{
-lean_object* v___x_959_; 
-v___x_959_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_683_ = v___x_959_;
-goto v___jp_682_;
-}
-}
-case 3:
-{
-lean_object* v___x_960_; uint8_t v___x_961_; 
-v___x_960_ = lean_unsigned_to_nat(1024u);
-v___x_961_ = lean_nat_dec_le(v___x_960_, v_prec_667_);
-if (v___x_961_ == 0)
-{
-lean_object* v___x_962_; 
-v___x_962_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_690_ = v___x_962_;
-goto v___jp_689_;
-}
-else
-{
-lean_object* v___x_963_; 
-v___x_963_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_690_ = v___x_963_;
-goto v___jp_689_;
-}
-}
-case 4:
-{
-lean_object* v___x_964_; uint8_t v___x_965_; 
-v___x_964_ = lean_unsigned_to_nat(1024u);
-v___x_965_ = lean_nat_dec_le(v___x_964_, v_prec_667_);
-if (v___x_965_ == 0)
-{
-lean_object* v___x_966_; 
-v___x_966_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_697_ = v___x_966_;
-goto v___jp_696_;
-}
-else
-{
-lean_object* v___x_967_; 
-v___x_967_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_697_ = v___x_967_;
-goto v___jp_696_;
-}
-}
-case 5:
-{
-lean_object* v___x_968_; uint8_t v___x_969_; 
-v___x_968_ = lean_unsigned_to_nat(1024u);
-v___x_969_ = lean_nat_dec_le(v___x_968_, v_prec_667_);
-if (v___x_969_ == 0)
-{
-lean_object* v___x_970_; 
-v___x_970_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_704_ = v___x_970_;
-goto v___jp_703_;
-}
-else
-{
-lean_object* v___x_971_; 
-v___x_971_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_704_ = v___x_971_;
-goto v___jp_703_;
-}
-}
-case 6:
-{
-lean_object* v___x_972_; uint8_t v___x_973_; 
-v___x_972_ = lean_unsigned_to_nat(1024u);
-v___x_973_ = lean_nat_dec_le(v___x_972_, v_prec_667_);
-if (v___x_973_ == 0)
-{
-lean_object* v___x_974_; 
-v___x_974_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_711_ = v___x_974_;
-goto v___jp_710_;
-}
-else
-{
-lean_object* v___x_975_; 
-v___x_975_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_711_ = v___x_975_;
-goto v___jp_710_;
-}
-}
-case 7:
-{
-lean_object* v___x_976_; uint8_t v___x_977_; 
-v___x_976_ = lean_unsigned_to_nat(1024u);
-v___x_977_ = lean_nat_dec_le(v___x_976_, v_prec_667_);
-if (v___x_977_ == 0)
-{
-lean_object* v___x_978_; 
-v___x_978_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_718_ = v___x_978_;
-goto v___jp_717_;
-}
-else
-{
-lean_object* v___x_979_; 
-v___x_979_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_718_ = v___x_979_;
-goto v___jp_717_;
-}
-}
-case 8:
-{
-lean_object* v___x_980_; uint8_t v___x_981_; 
-v___x_980_ = lean_unsigned_to_nat(1024u);
-v___x_981_ = lean_nat_dec_le(v___x_980_, v_prec_667_);
-if (v___x_981_ == 0)
-{
-lean_object* v___x_982_; 
-v___x_982_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_725_ = v___x_982_;
-goto v___jp_724_;
-}
-else
-{
-lean_object* v___x_983_; 
-v___x_983_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_725_ = v___x_983_;
-goto v___jp_724_;
-}
-}
-case 9:
-{
-lean_object* v___x_984_; uint8_t v___x_985_; 
-v___x_984_ = lean_unsigned_to_nat(1024u);
-v___x_985_ = lean_nat_dec_le(v___x_984_, v_prec_667_);
-if (v___x_985_ == 0)
-{
-lean_object* v___x_986_; 
-v___x_986_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_732_ = v___x_986_;
-goto v___jp_731_;
-}
-else
-{
-lean_object* v___x_987_; 
-v___x_987_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_732_ = v___x_987_;
-goto v___jp_731_;
-}
-}
-case 10:
-{
-lean_object* v___x_988_; uint8_t v___x_989_; 
-v___x_988_ = lean_unsigned_to_nat(1024u);
-v___x_989_ = lean_nat_dec_le(v___x_988_, v_prec_667_);
-if (v___x_989_ == 0)
-{
-lean_object* v___x_990_; 
-v___x_990_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_739_ = v___x_990_;
-goto v___jp_738_;
-}
-else
-{
-lean_object* v___x_991_; 
-v___x_991_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_739_ = v___x_991_;
-goto v___jp_738_;
-}
-}
-case 11:
-{
-lean_object* v___x_992_; uint8_t v___x_993_; 
-v___x_992_ = lean_unsigned_to_nat(1024u);
-v___x_993_ = lean_nat_dec_le(v___x_992_, v_prec_667_);
-if (v___x_993_ == 0)
-{
-lean_object* v___x_994_; 
-v___x_994_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_746_ = v___x_994_;
-goto v___jp_745_;
-}
-else
-{
-lean_object* v___x_995_; 
-v___x_995_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_746_ = v___x_995_;
-goto v___jp_745_;
-}
-}
-case 12:
-{
-lean_object* v___x_996_; uint8_t v___x_997_; 
-v___x_996_ = lean_unsigned_to_nat(1024u);
-v___x_997_ = lean_nat_dec_le(v___x_996_, v_prec_667_);
-if (v___x_997_ == 0)
-{
-lean_object* v___x_998_; 
-v___x_998_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_753_ = v___x_998_;
-goto v___jp_752_;
-}
-else
-{
-lean_object* v___x_999_; 
-v___x_999_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_753_ = v___x_999_;
-goto v___jp_752_;
-}
-}
-case 13:
-{
-lean_object* v___x_1000_; uint8_t v___x_1001_; 
-v___x_1000_ = lean_unsigned_to_nat(1024u);
-v___x_1001_ = lean_nat_dec_le(v___x_1000_, v_prec_667_);
-if (v___x_1001_ == 0)
-{
-lean_object* v___x_1002_; 
-v___x_1002_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_760_ = v___x_1002_;
-goto v___jp_759_;
-}
-else
-{
-lean_object* v___x_1003_; 
-v___x_1003_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_760_ = v___x_1003_;
-goto v___jp_759_;
-}
-}
-case 14:
-{
-lean_object* v___x_1004_; uint8_t v___x_1005_; 
-v___x_1004_ = lean_unsigned_to_nat(1024u);
-v___x_1005_ = lean_nat_dec_le(v___x_1004_, v_prec_667_);
-if (v___x_1005_ == 0)
-{
-lean_object* v___x_1006_; 
-v___x_1006_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_767_ = v___x_1006_;
-goto v___jp_766_;
-}
-else
-{
-lean_object* v___x_1007_; 
-v___x_1007_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_767_ = v___x_1007_;
-goto v___jp_766_;
-}
-}
-case 15:
-{
-lean_object* v___x_1008_; uint8_t v___x_1009_; 
-v___x_1008_ = lean_unsigned_to_nat(1024u);
-v___x_1009_ = lean_nat_dec_le(v___x_1008_, v_prec_667_);
-if (v___x_1009_ == 0)
-{
-lean_object* v___x_1010_; 
-v___x_1010_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_774_ = v___x_1010_;
-goto v___jp_773_;
-}
-else
-{
-lean_object* v___x_1011_; 
-v___x_1011_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_774_ = v___x_1011_;
-goto v___jp_773_;
-}
-}
-case 16:
-{
-lean_object* v___x_1012_; uint8_t v___x_1013_; 
-v___x_1012_ = lean_unsigned_to_nat(1024u);
-v___x_1013_ = lean_nat_dec_le(v___x_1012_, v_prec_667_);
-if (v___x_1013_ == 0)
-{
-lean_object* v___x_1014_; 
-v___x_1014_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_781_ = v___x_1014_;
-goto v___jp_780_;
-}
-else
-{
-lean_object* v___x_1015_; 
-v___x_1015_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_781_ = v___x_1015_;
-goto v___jp_780_;
-}
-}
-case 17:
-{
-lean_object* v___x_1016_; uint8_t v___x_1017_; 
-v___x_1016_ = lean_unsigned_to_nat(1024u);
-v___x_1017_ = lean_nat_dec_le(v___x_1016_, v_prec_667_);
-if (v___x_1017_ == 0)
-{
-lean_object* v___x_1018_; 
-v___x_1018_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_788_ = v___x_1018_;
-goto v___jp_787_;
-}
-else
-{
-lean_object* v___x_1019_; 
-v___x_1019_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_788_ = v___x_1019_;
-goto v___jp_787_;
-}
-}
-case 18:
-{
-lean_object* v___x_1020_; uint8_t v___x_1021_; 
-v___x_1020_ = lean_unsigned_to_nat(1024u);
-v___x_1021_ = lean_nat_dec_le(v___x_1020_, v_prec_667_);
-if (v___x_1021_ == 0)
-{
-lean_object* v___x_1022_; 
-v___x_1022_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_795_ = v___x_1022_;
-goto v___jp_794_;
-}
-else
-{
-lean_object* v___x_1023_; 
-v___x_1023_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_795_ = v___x_1023_;
-goto v___jp_794_;
-}
-}
-case 19:
-{
-lean_object* v___x_1024_; uint8_t v___x_1025_; 
-v___x_1024_ = lean_unsigned_to_nat(1024u);
-v___x_1025_ = lean_nat_dec_le(v___x_1024_, v_prec_667_);
-if (v___x_1025_ == 0)
-{
-lean_object* v___x_1026_; 
-v___x_1026_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_802_ = v___x_1026_;
-goto v___jp_801_;
-}
-else
-{
-lean_object* v___x_1027_; 
-v___x_1027_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_802_ = v___x_1027_;
-goto v___jp_801_;
-}
-}
-case 20:
-{
-lean_object* v___x_1028_; uint8_t v___x_1029_; 
-v___x_1028_ = lean_unsigned_to_nat(1024u);
-v___x_1029_ = lean_nat_dec_le(v___x_1028_, v_prec_667_);
-if (v___x_1029_ == 0)
-{
-lean_object* v___x_1030_; 
-v___x_1030_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_809_ = v___x_1030_;
-goto v___jp_808_;
-}
-else
-{
-lean_object* v___x_1031_; 
-v___x_1031_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_809_ = v___x_1031_;
-goto v___jp_808_;
-}
-}
-case 21:
-{
-lean_object* v___x_1032_; uint8_t v___x_1033_; 
-v___x_1032_ = lean_unsigned_to_nat(1024u);
-v___x_1033_ = lean_nat_dec_le(v___x_1032_, v_prec_667_);
-if (v___x_1033_ == 0)
-{
-lean_object* v___x_1034_; 
-v___x_1034_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_816_ = v___x_1034_;
-goto v___jp_815_;
-}
-else
-{
-lean_object* v___x_1035_; 
-v___x_1035_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_816_ = v___x_1035_;
-goto v___jp_815_;
-}
-}
-case 22:
-{
-lean_object* v___x_1036_; uint8_t v___x_1037_; 
-v___x_1036_ = lean_unsigned_to_nat(1024u);
-v___x_1037_ = lean_nat_dec_le(v___x_1036_, v_prec_667_);
-if (v___x_1037_ == 0)
-{
-lean_object* v___x_1038_; 
-v___x_1038_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_823_ = v___x_1038_;
-goto v___jp_822_;
-}
-else
-{
-lean_object* v___x_1039_; 
-v___x_1039_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_823_ = v___x_1039_;
-goto v___jp_822_;
-}
-}
-case 23:
-{
-lean_object* v___x_1040_; uint8_t v___x_1041_; 
-v___x_1040_ = lean_unsigned_to_nat(1024u);
-v___x_1041_ = lean_nat_dec_le(v___x_1040_, v_prec_667_);
-if (v___x_1041_ == 0)
-{
-lean_object* v___x_1042_; 
-v___x_1042_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_830_ = v___x_1042_;
-goto v___jp_829_;
-}
-else
-{
-lean_object* v___x_1043_; 
-v___x_1043_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_830_ = v___x_1043_;
-goto v___jp_829_;
-}
-}
-case 24:
-{
-lean_object* v___x_1044_; uint8_t v___x_1045_; 
-v___x_1044_ = lean_unsigned_to_nat(1024u);
-v___x_1045_ = lean_nat_dec_le(v___x_1044_, v_prec_667_);
-if (v___x_1045_ == 0)
-{
-lean_object* v___x_1046_; 
-v___x_1046_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_837_ = v___x_1046_;
-goto v___jp_836_;
-}
-else
-{
-lean_object* v___x_1047_; 
-v___x_1047_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_837_ = v___x_1047_;
-goto v___jp_836_;
-}
-}
-case 25:
-{
-lean_object* v___x_1048_; uint8_t v___x_1049_; 
-v___x_1048_ = lean_unsigned_to_nat(1024u);
-v___x_1049_ = lean_nat_dec_le(v___x_1048_, v_prec_667_);
-if (v___x_1049_ == 0)
-{
-lean_object* v___x_1050_; 
-v___x_1050_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_844_ = v___x_1050_;
-goto v___jp_843_;
-}
-else
-{
-lean_object* v___x_1051_; 
-v___x_1051_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_844_ = v___x_1051_;
-goto v___jp_843_;
-}
-}
-case 26:
-{
-lean_object* v___x_1052_; uint8_t v___x_1053_; 
-v___x_1052_ = lean_unsigned_to_nat(1024u);
-v___x_1053_ = lean_nat_dec_le(v___x_1052_, v_prec_667_);
-if (v___x_1053_ == 0)
-{
-lean_object* v___x_1054_; 
-v___x_1054_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_851_ = v___x_1054_;
-goto v___jp_850_;
-}
-else
-{
-lean_object* v___x_1055_; 
-v___x_1055_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_851_ = v___x_1055_;
-goto v___jp_850_;
-}
-}
-case 27:
-{
-lean_object* v___x_1056_; uint8_t v___x_1057_; 
-v___x_1056_ = lean_unsigned_to_nat(1024u);
-v___x_1057_ = lean_nat_dec_le(v___x_1056_, v_prec_667_);
-if (v___x_1057_ == 0)
-{
-lean_object* v___x_1058_; 
-v___x_1058_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_858_ = v___x_1058_;
-goto v___jp_857_;
-}
-else
-{
-lean_object* v___x_1059_; 
-v___x_1059_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_858_ = v___x_1059_;
-goto v___jp_857_;
-}
-}
-case 28:
-{
-lean_object* v___x_1060_; uint8_t v___x_1061_; 
-v___x_1060_ = lean_unsigned_to_nat(1024u);
-v___x_1061_ = lean_nat_dec_le(v___x_1060_, v_prec_667_);
-if (v___x_1061_ == 0)
-{
-lean_object* v___x_1062_; 
-v___x_1062_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_865_ = v___x_1062_;
-goto v___jp_864_;
-}
-else
-{
-lean_object* v___x_1063_; 
-v___x_1063_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_865_ = v___x_1063_;
-goto v___jp_864_;
-}
-}
-case 29:
-{
-lean_object* v___x_1064_; uint8_t v___x_1065_; 
-v___x_1064_ = lean_unsigned_to_nat(1024u);
-v___x_1065_ = lean_nat_dec_le(v___x_1064_, v_prec_667_);
-if (v___x_1065_ == 0)
-{
-lean_object* v___x_1066_; 
-v___x_1066_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_872_ = v___x_1066_;
-goto v___jp_871_;
-}
-else
-{
-lean_object* v___x_1067_; 
-v___x_1067_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_872_ = v___x_1067_;
-goto v___jp_871_;
-}
-}
-case 30:
-{
-lean_object* v___x_1068_; uint8_t v___x_1069_; 
-v___x_1068_ = lean_unsigned_to_nat(1024u);
-v___x_1069_ = lean_nat_dec_le(v___x_1068_, v_prec_667_);
-if (v___x_1069_ == 0)
-{
-lean_object* v___x_1070_; 
-v___x_1070_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_879_ = v___x_1070_;
-goto v___jp_878_;
-}
-else
-{
-lean_object* v___x_1071_; 
-v___x_1071_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_879_ = v___x_1071_;
-goto v___jp_878_;
-}
-}
-case 31:
-{
-lean_object* v___x_1072_; uint8_t v___x_1073_; 
-v___x_1072_ = lean_unsigned_to_nat(1024u);
-v___x_1073_ = lean_nat_dec_le(v___x_1072_, v_prec_667_);
-if (v___x_1073_ == 0)
-{
-lean_object* v___x_1074_; 
-v___x_1074_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_886_ = v___x_1074_;
-goto v___jp_885_;
-}
-else
-{
-lean_object* v___x_1075_; 
-v___x_1075_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_886_ = v___x_1075_;
-goto v___jp_885_;
-}
-}
-case 32:
-{
-lean_object* v___x_1076_; uint8_t v___x_1077_; 
-v___x_1076_ = lean_unsigned_to_nat(1024u);
-v___x_1077_ = lean_nat_dec_le(v___x_1076_, v_prec_667_);
-if (v___x_1077_ == 0)
-{
-lean_object* v___x_1078_; 
-v___x_1078_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_893_ = v___x_1078_;
-goto v___jp_892_;
-}
-else
-{
-lean_object* v___x_1079_; 
-v___x_1079_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_893_ = v___x_1079_;
-goto v___jp_892_;
-}
-}
-case 33:
-{
-lean_object* v___x_1080_; uint8_t v___x_1081_; 
-v___x_1080_ = lean_unsigned_to_nat(1024u);
-v___x_1081_ = lean_nat_dec_le(v___x_1080_, v_prec_667_);
-if (v___x_1081_ == 0)
-{
-lean_object* v___x_1082_; 
-v___x_1082_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_900_ = v___x_1082_;
-goto v___jp_899_;
-}
-else
-{
-lean_object* v___x_1083_; 
-v___x_1083_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_900_ = v___x_1083_;
-goto v___jp_899_;
-}
-}
-case 34:
-{
-lean_object* v___x_1084_; uint8_t v___x_1085_; 
-v___x_1084_ = lean_unsigned_to_nat(1024u);
-v___x_1085_ = lean_nat_dec_le(v___x_1084_, v_prec_667_);
-if (v___x_1085_ == 0)
-{
-lean_object* v___x_1086_; 
-v___x_1086_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_907_ = v___x_1086_;
-goto v___jp_906_;
-}
-else
-{
-lean_object* v___x_1087_; 
-v___x_1087_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_907_ = v___x_1087_;
-goto v___jp_906_;
-}
-}
-case 35:
-{
-lean_object* v___x_1088_; uint8_t v___x_1089_; 
-v___x_1088_ = lean_unsigned_to_nat(1024u);
-v___x_1089_ = lean_nat_dec_le(v___x_1088_, v_prec_667_);
-if (v___x_1089_ == 0)
-{
-lean_object* v___x_1090_; 
-v___x_1090_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_914_ = v___x_1090_;
-goto v___jp_913_;
-}
-else
-{
-lean_object* v___x_1091_; 
-v___x_1091_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_914_ = v___x_1091_;
-goto v___jp_913_;
-}
-}
-case 36:
-{
-lean_object* v___x_1092_; uint8_t v___x_1093_; 
-v___x_1092_ = lean_unsigned_to_nat(1024u);
-v___x_1093_ = lean_nat_dec_le(v___x_1092_, v_prec_667_);
-if (v___x_1093_ == 0)
-{
-lean_object* v___x_1094_; 
-v___x_1094_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_921_ = v___x_1094_;
-goto v___jp_920_;
-}
-else
-{
-lean_object* v___x_1095_; 
-v___x_1095_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_921_ = v___x_1095_;
-goto v___jp_920_;
-}
-}
-case 37:
-{
-lean_object* v___x_1096_; uint8_t v___x_1097_; 
-v___x_1096_ = lean_unsigned_to_nat(1024u);
-v___x_1097_ = lean_nat_dec_le(v___x_1096_, v_prec_667_);
-if (v___x_1097_ == 0)
-{
-lean_object* v___x_1098_; 
-v___x_1098_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_928_ = v___x_1098_;
-goto v___jp_927_;
-}
-else
-{
-lean_object* v___x_1099_; 
-v___x_1099_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_928_ = v___x_1099_;
-goto v___jp_927_;
-}
-}
-case 38:
-{
-lean_object* v___x_1100_; uint8_t v___x_1101_; 
-v___x_1100_ = lean_unsigned_to_nat(1024u);
-v___x_1101_ = lean_nat_dec_le(v___x_1100_, v_prec_667_);
-if (v___x_1101_ == 0)
-{
-lean_object* v___x_1102_; 
-v___x_1102_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_935_ = v___x_1102_;
-goto v___jp_934_;
-}
-else
-{
-lean_object* v___x_1103_; 
-v___x_1103_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_935_ = v___x_1103_;
-goto v___jp_934_;
-}
-}
-default: 
-{
-lean_object* v___x_1104_; uint8_t v___x_1105_; 
-v___x_1104_ = lean_unsigned_to_nat(1024u);
-v___x_1105_ = lean_nat_dec_le(v___x_1104_, v_prec_667_);
-if (v___x_1105_ == 0)
-{
-lean_object* v___x_1106_; 
-v___x_1106_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__80, &l_Std_Http_instReprMethod_repr___closed__80_once, _init_l_Std_Http_instReprMethod_repr___closed__80);
-v___y_942_ = v___x_1106_;
-goto v___jp_941_;
-}
-else
-{
-lean_object* v___x_1107_; 
-v___x_1107_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__81, &l_Std_Http_instReprMethod_repr___closed__81_once, _init_l_Std_Http_instReprMethod_repr___closed__81);
-v___y_942_ = v___x_1107_;
-goto v___jp_941_;
-}
-}
 }
 v___jp_668_:
 {
@@ -2779,160 +1996,240 @@ lean_ctor_set_uint8(v___x_673_, sizeof(void*)*1, v___x_672_);
 v___x_674_ = l_Repr_addAppParen(v___x_673_, v_prec_667_);
 return v___x_674_;
 }
-v___jp_675_:
-{
-lean_object* v___x_677_; lean_object* v___x_678_; uint8_t v___x_679_; lean_object* v___x_680_; lean_object* v___x_681_; 
-v___x_677_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__3));
-lean_inc(v___y_676_);
-v___x_678_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_678_, 0, v___y_676_);
-lean_ctor_set(v___x_678_, 1, v___x_677_);
-v___x_679_ = 0;
-v___x_680_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_680_, 0, v___x_678_);
-lean_ctor_set_uint8(v___x_680_, sizeof(void*)*1, v___x_679_);
-v___x_681_ = l_Repr_addAppParen(v___x_680_, v_prec_667_);
-return v___x_681_;
 }
-v___jp_682_:
+case 1:
 {
-lean_object* v___x_684_; lean_object* v___x_685_; uint8_t v___x_686_; lean_object* v___x_687_; lean_object* v___x_688_; 
-v___x_684_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__5));
-lean_inc(v___y_683_);
-v___x_685_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_685_, 0, v___y_683_);
-lean_ctor_set(v___x_685_, 1, v___x_684_);
-v___x_686_ = 0;
-v___x_687_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_687_, 0, v___x_685_);
-lean_ctor_set_uint8(v___x_687_, sizeof(void*)*1, v___x_686_);
-v___x_688_ = l_Repr_addAppParen(v___x_687_, v_prec_667_);
-return v___x_688_;
+lean_object* v___y_680_; lean_object* v___x_686_; uint8_t v___x_687_; 
+v___x_686_ = lean_unsigned_to_nat(1024u);
+v___x_687_ = lean_nat_dec_le(v___x_686_, v_prec_667_);
+if (v___x_687_ == 0)
+{
+lean_object* v___x_688_; 
+v___x_688_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_680_ = v___x_688_;
+goto v___jp_679_;
 }
-v___jp_689_:
+else
 {
-lean_object* v___x_691_; lean_object* v___x_692_; uint8_t v___x_693_; lean_object* v___x_694_; lean_object* v___x_695_; 
-v___x_691_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__7));
-lean_inc(v___y_690_);
-v___x_692_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_692_, 0, v___y_690_);
-lean_ctor_set(v___x_692_, 1, v___x_691_);
-v___x_693_ = 0;
-v___x_694_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_694_, 0, v___x_692_);
-lean_ctor_set_uint8(v___x_694_, sizeof(void*)*1, v___x_693_);
-v___x_695_ = l_Repr_addAppParen(v___x_694_, v_prec_667_);
-return v___x_695_;
+lean_object* v___x_689_; 
+v___x_689_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_680_ = v___x_689_;
+goto v___jp_679_;
 }
-v___jp_696_:
+v___jp_679_:
 {
-lean_object* v___x_698_; lean_object* v___x_699_; uint8_t v___x_700_; lean_object* v___x_701_; lean_object* v___x_702_; 
-v___x_698_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__9));
-lean_inc(v___y_697_);
-v___x_699_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_699_, 0, v___y_697_);
-lean_ctor_set(v___x_699_, 1, v___x_698_);
-v___x_700_ = 0;
-v___x_701_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_701_, 0, v___x_699_);
-lean_ctor_set_uint8(v___x_701_, sizeof(void*)*1, v___x_700_);
-v___x_702_ = l_Repr_addAppParen(v___x_701_, v_prec_667_);
-return v___x_702_;
+lean_object* v___x_681_; lean_object* v___x_682_; uint8_t v___x_683_; lean_object* v___x_684_; lean_object* v___x_685_; 
+v___x_681_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__5));
+lean_inc(v___y_680_);
+v___x_682_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_682_, 0, v___y_680_);
+lean_ctor_set(v___x_682_, 1, v___x_681_);
+v___x_683_ = 0;
+v___x_684_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_684_, 0, v___x_682_);
+lean_ctor_set_uint8(v___x_684_, sizeof(void*)*1, v___x_683_);
+v___x_685_ = l_Repr_addAppParen(v___x_684_, v_prec_667_);
+return v___x_685_;
 }
-v___jp_703_:
-{
-lean_object* v___x_705_; lean_object* v___x_706_; uint8_t v___x_707_; lean_object* v___x_708_; lean_object* v___x_709_; 
-v___x_705_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__11));
-lean_inc(v___y_704_);
-v___x_706_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_706_, 0, v___y_704_);
-lean_ctor_set(v___x_706_, 1, v___x_705_);
-v___x_707_ = 0;
-v___x_708_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_708_, 0, v___x_706_);
-lean_ctor_set_uint8(v___x_708_, sizeof(void*)*1, v___x_707_);
-v___x_709_ = l_Repr_addAppParen(v___x_708_, v_prec_667_);
-return v___x_709_;
 }
-v___jp_710_:
+case 2:
 {
-lean_object* v___x_712_; lean_object* v___x_713_; uint8_t v___x_714_; lean_object* v___x_715_; lean_object* v___x_716_; 
-v___x_712_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__13));
-lean_inc(v___y_711_);
-v___x_713_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_713_, 0, v___y_711_);
-lean_ctor_set(v___x_713_, 1, v___x_712_);
-v___x_714_ = 0;
-v___x_715_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_715_, 0, v___x_713_);
-lean_ctor_set_uint8(v___x_715_, sizeof(void*)*1, v___x_714_);
-v___x_716_ = l_Repr_addAppParen(v___x_715_, v_prec_667_);
-return v___x_716_;
+lean_object* v___y_691_; lean_object* v___x_697_; uint8_t v___x_698_; 
+v___x_697_ = lean_unsigned_to_nat(1024u);
+v___x_698_ = lean_nat_dec_le(v___x_697_, v_prec_667_);
+if (v___x_698_ == 0)
+{
+lean_object* v___x_699_; 
+v___x_699_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_691_ = v___x_699_;
+goto v___jp_690_;
 }
-v___jp_717_:
+else
 {
-lean_object* v___x_719_; lean_object* v___x_720_; uint8_t v___x_721_; lean_object* v___x_722_; lean_object* v___x_723_; 
-v___x_719_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__15));
-lean_inc(v___y_718_);
-v___x_720_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_720_, 0, v___y_718_);
-lean_ctor_set(v___x_720_, 1, v___x_719_);
-v___x_721_ = 0;
-v___x_722_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_722_, 0, v___x_720_);
-lean_ctor_set_uint8(v___x_722_, sizeof(void*)*1, v___x_721_);
-v___x_723_ = l_Repr_addAppParen(v___x_722_, v_prec_667_);
-return v___x_723_;
+lean_object* v___x_700_; 
+v___x_700_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_691_ = v___x_700_;
+goto v___jp_690_;
 }
-v___jp_724_:
+v___jp_690_:
 {
-lean_object* v___x_726_; lean_object* v___x_727_; uint8_t v___x_728_; lean_object* v___x_729_; lean_object* v___x_730_; 
-v___x_726_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__17));
-lean_inc(v___y_725_);
-v___x_727_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_727_, 0, v___y_725_);
-lean_ctor_set(v___x_727_, 1, v___x_726_);
-v___x_728_ = 0;
-v___x_729_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_729_, 0, v___x_727_);
-lean_ctor_set_uint8(v___x_729_, sizeof(void*)*1, v___x_728_);
-v___x_730_ = l_Repr_addAppParen(v___x_729_, v_prec_667_);
-return v___x_730_;
+lean_object* v___x_692_; lean_object* v___x_693_; uint8_t v___x_694_; lean_object* v___x_695_; lean_object* v___x_696_; 
+v___x_692_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__7));
+lean_inc(v___y_691_);
+v___x_693_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_693_, 0, v___y_691_);
+lean_ctor_set(v___x_693_, 1, v___x_692_);
+v___x_694_ = 0;
+v___x_695_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_695_, 0, v___x_693_);
+lean_ctor_set_uint8(v___x_695_, sizeof(void*)*1, v___x_694_);
+v___x_696_ = l_Repr_addAppParen(v___x_695_, v_prec_667_);
+return v___x_696_;
 }
-v___jp_731_:
-{
-lean_object* v___x_733_; lean_object* v___x_734_; uint8_t v___x_735_; lean_object* v___x_736_; lean_object* v___x_737_; 
-v___x_733_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__19));
-lean_inc(v___y_732_);
-v___x_734_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_734_, 0, v___y_732_);
-lean_ctor_set(v___x_734_, 1, v___x_733_);
-v___x_735_ = 0;
-v___x_736_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_736_, 0, v___x_734_);
-lean_ctor_set_uint8(v___x_736_, sizeof(void*)*1, v___x_735_);
-v___x_737_ = l_Repr_addAppParen(v___x_736_, v_prec_667_);
-return v___x_737_;
 }
-v___jp_738_:
+case 3:
 {
-lean_object* v___x_740_; lean_object* v___x_741_; uint8_t v___x_742_; lean_object* v___x_743_; lean_object* v___x_744_; 
-v___x_740_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__21));
-lean_inc(v___y_739_);
-v___x_741_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_741_, 0, v___y_739_);
-lean_ctor_set(v___x_741_, 1, v___x_740_);
-v___x_742_ = 0;
-v___x_743_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_743_, 0, v___x_741_);
-lean_ctor_set_uint8(v___x_743_, sizeof(void*)*1, v___x_742_);
-v___x_744_ = l_Repr_addAppParen(v___x_743_, v_prec_667_);
-return v___x_744_;
+lean_object* v___y_702_; lean_object* v___x_708_; uint8_t v___x_709_; 
+v___x_708_ = lean_unsigned_to_nat(1024u);
+v___x_709_ = lean_nat_dec_le(v___x_708_, v_prec_667_);
+if (v___x_709_ == 0)
+{
+lean_object* v___x_710_; 
+v___x_710_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_702_ = v___x_710_;
+goto v___jp_701_;
+}
+else
+{
+lean_object* v___x_711_; 
+v___x_711_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_702_ = v___x_711_;
+goto v___jp_701_;
+}
+v___jp_701_:
+{
+lean_object* v___x_703_; lean_object* v___x_704_; uint8_t v___x_705_; lean_object* v___x_706_; lean_object* v___x_707_; 
+v___x_703_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__9));
+lean_inc(v___y_702_);
+v___x_704_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_704_, 0, v___y_702_);
+lean_ctor_set(v___x_704_, 1, v___x_703_);
+v___x_705_ = 0;
+v___x_706_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_706_, 0, v___x_704_);
+lean_ctor_set_uint8(v___x_706_, sizeof(void*)*1, v___x_705_);
+v___x_707_ = l_Repr_addAppParen(v___x_706_, v_prec_667_);
+return v___x_707_;
+}
+}
+case 4:
+{
+lean_object* v___y_713_; lean_object* v___x_719_; uint8_t v___x_720_; 
+v___x_719_ = lean_unsigned_to_nat(1024u);
+v___x_720_ = lean_nat_dec_le(v___x_719_, v_prec_667_);
+if (v___x_720_ == 0)
+{
+lean_object* v___x_721_; 
+v___x_721_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_713_ = v___x_721_;
+goto v___jp_712_;
+}
+else
+{
+lean_object* v___x_722_; 
+v___x_722_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_713_ = v___x_722_;
+goto v___jp_712_;
+}
+v___jp_712_:
+{
+lean_object* v___x_714_; lean_object* v___x_715_; uint8_t v___x_716_; lean_object* v___x_717_; lean_object* v___x_718_; 
+v___x_714_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__11));
+lean_inc(v___y_713_);
+v___x_715_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_715_, 0, v___y_713_);
+lean_ctor_set(v___x_715_, 1, v___x_714_);
+v___x_716_ = 0;
+v___x_717_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_717_, 0, v___x_715_);
+lean_ctor_set_uint8(v___x_717_, sizeof(void*)*1, v___x_716_);
+v___x_718_ = l_Repr_addAppParen(v___x_717_, v_prec_667_);
+return v___x_718_;
+}
+}
+case 5:
+{
+lean_object* v___y_724_; lean_object* v___x_730_; uint8_t v___x_731_; 
+v___x_730_ = lean_unsigned_to_nat(1024u);
+v___x_731_ = lean_nat_dec_le(v___x_730_, v_prec_667_);
+if (v___x_731_ == 0)
+{
+lean_object* v___x_732_; 
+v___x_732_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_724_ = v___x_732_;
+goto v___jp_723_;
+}
+else
+{
+lean_object* v___x_733_; 
+v___x_733_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_724_ = v___x_733_;
+goto v___jp_723_;
+}
+v___jp_723_:
+{
+lean_object* v___x_725_; lean_object* v___x_726_; uint8_t v___x_727_; lean_object* v___x_728_; lean_object* v___x_729_; 
+v___x_725_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__13));
+lean_inc(v___y_724_);
+v___x_726_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_726_, 0, v___y_724_);
+lean_ctor_set(v___x_726_, 1, v___x_725_);
+v___x_727_ = 0;
+v___x_728_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_728_, 0, v___x_726_);
+lean_ctor_set_uint8(v___x_728_, sizeof(void*)*1, v___x_727_);
+v___x_729_ = l_Repr_addAppParen(v___x_728_, v_prec_667_);
+return v___x_729_;
+}
+}
+case 6:
+{
+lean_object* v___y_735_; lean_object* v___x_741_; uint8_t v___x_742_; 
+v___x_741_ = lean_unsigned_to_nat(1024u);
+v___x_742_ = lean_nat_dec_le(v___x_741_, v_prec_667_);
+if (v___x_742_ == 0)
+{
+lean_object* v___x_743_; 
+v___x_743_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_735_ = v___x_743_;
+goto v___jp_734_;
+}
+else
+{
+lean_object* v___x_744_; 
+v___x_744_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_735_ = v___x_744_;
+goto v___jp_734_;
+}
+v___jp_734_:
+{
+lean_object* v___x_736_; lean_object* v___x_737_; uint8_t v___x_738_; lean_object* v___x_739_; lean_object* v___x_740_; 
+v___x_736_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__15));
+lean_inc(v___y_735_);
+v___x_737_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_737_, 0, v___y_735_);
+lean_ctor_set(v___x_737_, 1, v___x_736_);
+v___x_738_ = 0;
+v___x_739_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_739_, 0, v___x_737_);
+lean_ctor_set_uint8(v___x_739_, sizeof(void*)*1, v___x_738_);
+v___x_740_ = l_Repr_addAppParen(v___x_739_, v_prec_667_);
+return v___x_740_;
+}
+}
+case 7:
+{
+lean_object* v___y_746_; lean_object* v___x_752_; uint8_t v___x_753_; 
+v___x_752_ = lean_unsigned_to_nat(1024u);
+v___x_753_ = lean_nat_dec_le(v___x_752_, v_prec_667_);
+if (v___x_753_ == 0)
+{
+lean_object* v___x_754_; 
+v___x_754_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_746_ = v___x_754_;
+goto v___jp_745_;
+}
+else
+{
+lean_object* v___x_755_; 
+v___x_755_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_746_ = v___x_755_;
+goto v___jp_745_;
 }
 v___jp_745_:
 {
 lean_object* v___x_747_; lean_object* v___x_748_; uint8_t v___x_749_; lean_object* v___x_750_; lean_object* v___x_751_; 
-v___x_747_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__23));
+v___x_747_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__17));
 lean_inc(v___y_746_);
 v___x_748_ = lean_alloc_ctor(4, 2, 0);
 lean_ctor_set(v___x_748_, 0, v___y_746_);
@@ -2944,160 +2241,240 @@ lean_ctor_set_uint8(v___x_750_, sizeof(void*)*1, v___x_749_);
 v___x_751_ = l_Repr_addAppParen(v___x_750_, v_prec_667_);
 return v___x_751_;
 }
-v___jp_752_:
-{
-lean_object* v___x_754_; lean_object* v___x_755_; uint8_t v___x_756_; lean_object* v___x_757_; lean_object* v___x_758_; 
-v___x_754_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__25));
-lean_inc(v___y_753_);
-v___x_755_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_755_, 0, v___y_753_);
-lean_ctor_set(v___x_755_, 1, v___x_754_);
-v___x_756_ = 0;
-v___x_757_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_757_, 0, v___x_755_);
-lean_ctor_set_uint8(v___x_757_, sizeof(void*)*1, v___x_756_);
-v___x_758_ = l_Repr_addAppParen(v___x_757_, v_prec_667_);
-return v___x_758_;
 }
-v___jp_759_:
+case 8:
 {
-lean_object* v___x_761_; lean_object* v___x_762_; uint8_t v___x_763_; lean_object* v___x_764_; lean_object* v___x_765_; 
-v___x_761_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__27));
-lean_inc(v___y_760_);
-v___x_762_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_762_, 0, v___y_760_);
-lean_ctor_set(v___x_762_, 1, v___x_761_);
-v___x_763_ = 0;
-v___x_764_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_764_, 0, v___x_762_);
-lean_ctor_set_uint8(v___x_764_, sizeof(void*)*1, v___x_763_);
-v___x_765_ = l_Repr_addAppParen(v___x_764_, v_prec_667_);
-return v___x_765_;
+lean_object* v___y_757_; lean_object* v___x_763_; uint8_t v___x_764_; 
+v___x_763_ = lean_unsigned_to_nat(1024u);
+v___x_764_ = lean_nat_dec_le(v___x_763_, v_prec_667_);
+if (v___x_764_ == 0)
+{
+lean_object* v___x_765_; 
+v___x_765_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_757_ = v___x_765_;
+goto v___jp_756_;
 }
-v___jp_766_:
+else
 {
-lean_object* v___x_768_; lean_object* v___x_769_; uint8_t v___x_770_; lean_object* v___x_771_; lean_object* v___x_772_; 
-v___x_768_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__29));
-lean_inc(v___y_767_);
-v___x_769_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_769_, 0, v___y_767_);
-lean_ctor_set(v___x_769_, 1, v___x_768_);
-v___x_770_ = 0;
-v___x_771_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_771_, 0, v___x_769_);
-lean_ctor_set_uint8(v___x_771_, sizeof(void*)*1, v___x_770_);
-v___x_772_ = l_Repr_addAppParen(v___x_771_, v_prec_667_);
-return v___x_772_;
+lean_object* v___x_766_; 
+v___x_766_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_757_ = v___x_766_;
+goto v___jp_756_;
 }
-v___jp_773_:
+v___jp_756_:
 {
-lean_object* v___x_775_; lean_object* v___x_776_; uint8_t v___x_777_; lean_object* v___x_778_; lean_object* v___x_779_; 
-v___x_775_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__31));
-lean_inc(v___y_774_);
-v___x_776_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_776_, 0, v___y_774_);
-lean_ctor_set(v___x_776_, 1, v___x_775_);
-v___x_777_ = 0;
-v___x_778_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_778_, 0, v___x_776_);
-lean_ctor_set_uint8(v___x_778_, sizeof(void*)*1, v___x_777_);
-v___x_779_ = l_Repr_addAppParen(v___x_778_, v_prec_667_);
-return v___x_779_;
+lean_object* v___x_758_; lean_object* v___x_759_; uint8_t v___x_760_; lean_object* v___x_761_; lean_object* v___x_762_; 
+v___x_758_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__19));
+lean_inc(v___y_757_);
+v___x_759_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_759_, 0, v___y_757_);
+lean_ctor_set(v___x_759_, 1, v___x_758_);
+v___x_760_ = 0;
+v___x_761_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_761_, 0, v___x_759_);
+lean_ctor_set_uint8(v___x_761_, sizeof(void*)*1, v___x_760_);
+v___x_762_ = l_Repr_addAppParen(v___x_761_, v_prec_667_);
+return v___x_762_;
 }
-v___jp_780_:
-{
-lean_object* v___x_782_; lean_object* v___x_783_; uint8_t v___x_784_; lean_object* v___x_785_; lean_object* v___x_786_; 
-v___x_782_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__33));
-lean_inc(v___y_781_);
-v___x_783_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_783_, 0, v___y_781_);
-lean_ctor_set(v___x_783_, 1, v___x_782_);
-v___x_784_ = 0;
-v___x_785_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_785_, 0, v___x_783_);
-lean_ctor_set_uint8(v___x_785_, sizeof(void*)*1, v___x_784_);
-v___x_786_ = l_Repr_addAppParen(v___x_785_, v_prec_667_);
-return v___x_786_;
 }
-v___jp_787_:
+case 9:
 {
-lean_object* v___x_789_; lean_object* v___x_790_; uint8_t v___x_791_; lean_object* v___x_792_; lean_object* v___x_793_; 
-v___x_789_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__35));
-lean_inc(v___y_788_);
-v___x_790_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_790_, 0, v___y_788_);
-lean_ctor_set(v___x_790_, 1, v___x_789_);
-v___x_791_ = 0;
-v___x_792_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_792_, 0, v___x_790_);
-lean_ctor_set_uint8(v___x_792_, sizeof(void*)*1, v___x_791_);
-v___x_793_ = l_Repr_addAppParen(v___x_792_, v_prec_667_);
-return v___x_793_;
+lean_object* v___y_768_; lean_object* v___x_774_; uint8_t v___x_775_; 
+v___x_774_ = lean_unsigned_to_nat(1024u);
+v___x_775_ = lean_nat_dec_le(v___x_774_, v_prec_667_);
+if (v___x_775_ == 0)
+{
+lean_object* v___x_776_; 
+v___x_776_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_768_ = v___x_776_;
+goto v___jp_767_;
 }
-v___jp_794_:
+else
 {
-lean_object* v___x_796_; lean_object* v___x_797_; uint8_t v___x_798_; lean_object* v___x_799_; lean_object* v___x_800_; 
-v___x_796_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__37));
-lean_inc(v___y_795_);
-v___x_797_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_797_, 0, v___y_795_);
-lean_ctor_set(v___x_797_, 1, v___x_796_);
-v___x_798_ = 0;
-v___x_799_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_799_, 0, v___x_797_);
-lean_ctor_set_uint8(v___x_799_, sizeof(void*)*1, v___x_798_);
-v___x_800_ = l_Repr_addAppParen(v___x_799_, v_prec_667_);
-return v___x_800_;
+lean_object* v___x_777_; 
+v___x_777_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_768_ = v___x_777_;
+goto v___jp_767_;
 }
-v___jp_801_:
+v___jp_767_:
 {
-lean_object* v___x_803_; lean_object* v___x_804_; uint8_t v___x_805_; lean_object* v___x_806_; lean_object* v___x_807_; 
-v___x_803_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__39));
-lean_inc(v___y_802_);
-v___x_804_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_804_, 0, v___y_802_);
-lean_ctor_set(v___x_804_, 1, v___x_803_);
-v___x_805_ = 0;
-v___x_806_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_806_, 0, v___x_804_);
-lean_ctor_set_uint8(v___x_806_, sizeof(void*)*1, v___x_805_);
-v___x_807_ = l_Repr_addAppParen(v___x_806_, v_prec_667_);
-return v___x_807_;
+lean_object* v___x_769_; lean_object* v___x_770_; uint8_t v___x_771_; lean_object* v___x_772_; lean_object* v___x_773_; 
+v___x_769_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__21));
+lean_inc(v___y_768_);
+v___x_770_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_770_, 0, v___y_768_);
+lean_ctor_set(v___x_770_, 1, v___x_769_);
+v___x_771_ = 0;
+v___x_772_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_772_, 0, v___x_770_);
+lean_ctor_set_uint8(v___x_772_, sizeof(void*)*1, v___x_771_);
+v___x_773_ = l_Repr_addAppParen(v___x_772_, v_prec_667_);
+return v___x_773_;
 }
-v___jp_808_:
-{
-lean_object* v___x_810_; lean_object* v___x_811_; uint8_t v___x_812_; lean_object* v___x_813_; lean_object* v___x_814_; 
-v___x_810_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__41));
-lean_inc(v___y_809_);
-v___x_811_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_811_, 0, v___y_809_);
-lean_ctor_set(v___x_811_, 1, v___x_810_);
-v___x_812_ = 0;
-v___x_813_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_813_, 0, v___x_811_);
-lean_ctor_set_uint8(v___x_813_, sizeof(void*)*1, v___x_812_);
-v___x_814_ = l_Repr_addAppParen(v___x_813_, v_prec_667_);
-return v___x_814_;
 }
-v___jp_815_:
+case 10:
 {
-lean_object* v___x_817_; lean_object* v___x_818_; uint8_t v___x_819_; lean_object* v___x_820_; lean_object* v___x_821_; 
-v___x_817_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__43));
-lean_inc(v___y_816_);
-v___x_818_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_818_, 0, v___y_816_);
-lean_ctor_set(v___x_818_, 1, v___x_817_);
-v___x_819_ = 0;
-v___x_820_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_820_, 0, v___x_818_);
-lean_ctor_set_uint8(v___x_820_, sizeof(void*)*1, v___x_819_);
-v___x_821_ = l_Repr_addAppParen(v___x_820_, v_prec_667_);
-return v___x_821_;
+lean_object* v___y_779_; lean_object* v___x_785_; uint8_t v___x_786_; 
+v___x_785_ = lean_unsigned_to_nat(1024u);
+v___x_786_ = lean_nat_dec_le(v___x_785_, v_prec_667_);
+if (v___x_786_ == 0)
+{
+lean_object* v___x_787_; 
+v___x_787_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_779_ = v___x_787_;
+goto v___jp_778_;
+}
+else
+{
+lean_object* v___x_788_; 
+v___x_788_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_779_ = v___x_788_;
+goto v___jp_778_;
+}
+v___jp_778_:
+{
+lean_object* v___x_780_; lean_object* v___x_781_; uint8_t v___x_782_; lean_object* v___x_783_; lean_object* v___x_784_; 
+v___x_780_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__23));
+lean_inc(v___y_779_);
+v___x_781_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_781_, 0, v___y_779_);
+lean_ctor_set(v___x_781_, 1, v___x_780_);
+v___x_782_ = 0;
+v___x_783_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_783_, 0, v___x_781_);
+lean_ctor_set_uint8(v___x_783_, sizeof(void*)*1, v___x_782_);
+v___x_784_ = l_Repr_addAppParen(v___x_783_, v_prec_667_);
+return v___x_784_;
+}
+}
+case 11:
+{
+lean_object* v___y_790_; lean_object* v___x_796_; uint8_t v___x_797_; 
+v___x_796_ = lean_unsigned_to_nat(1024u);
+v___x_797_ = lean_nat_dec_le(v___x_796_, v_prec_667_);
+if (v___x_797_ == 0)
+{
+lean_object* v___x_798_; 
+v___x_798_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_790_ = v___x_798_;
+goto v___jp_789_;
+}
+else
+{
+lean_object* v___x_799_; 
+v___x_799_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_790_ = v___x_799_;
+goto v___jp_789_;
+}
+v___jp_789_:
+{
+lean_object* v___x_791_; lean_object* v___x_792_; uint8_t v___x_793_; lean_object* v___x_794_; lean_object* v___x_795_; 
+v___x_791_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__25));
+lean_inc(v___y_790_);
+v___x_792_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_792_, 0, v___y_790_);
+lean_ctor_set(v___x_792_, 1, v___x_791_);
+v___x_793_ = 0;
+v___x_794_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_794_, 0, v___x_792_);
+lean_ctor_set_uint8(v___x_794_, sizeof(void*)*1, v___x_793_);
+v___x_795_ = l_Repr_addAppParen(v___x_794_, v_prec_667_);
+return v___x_795_;
+}
+}
+case 12:
+{
+lean_object* v___y_801_; lean_object* v___x_807_; uint8_t v___x_808_; 
+v___x_807_ = lean_unsigned_to_nat(1024u);
+v___x_808_ = lean_nat_dec_le(v___x_807_, v_prec_667_);
+if (v___x_808_ == 0)
+{
+lean_object* v___x_809_; 
+v___x_809_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_801_ = v___x_809_;
+goto v___jp_800_;
+}
+else
+{
+lean_object* v___x_810_; 
+v___x_810_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_801_ = v___x_810_;
+goto v___jp_800_;
+}
+v___jp_800_:
+{
+lean_object* v___x_802_; lean_object* v___x_803_; uint8_t v___x_804_; lean_object* v___x_805_; lean_object* v___x_806_; 
+v___x_802_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__27));
+lean_inc(v___y_801_);
+v___x_803_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_803_, 0, v___y_801_);
+lean_ctor_set(v___x_803_, 1, v___x_802_);
+v___x_804_ = 0;
+v___x_805_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_805_, 0, v___x_803_);
+lean_ctor_set_uint8(v___x_805_, sizeof(void*)*1, v___x_804_);
+v___x_806_ = l_Repr_addAppParen(v___x_805_, v_prec_667_);
+return v___x_806_;
+}
+}
+case 13:
+{
+lean_object* v___y_812_; lean_object* v___x_818_; uint8_t v___x_819_; 
+v___x_818_ = lean_unsigned_to_nat(1024u);
+v___x_819_ = lean_nat_dec_le(v___x_818_, v_prec_667_);
+if (v___x_819_ == 0)
+{
+lean_object* v___x_820_; 
+v___x_820_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_812_ = v___x_820_;
+goto v___jp_811_;
+}
+else
+{
+lean_object* v___x_821_; 
+v___x_821_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_812_ = v___x_821_;
+goto v___jp_811_;
+}
+v___jp_811_:
+{
+lean_object* v___x_813_; lean_object* v___x_814_; uint8_t v___x_815_; lean_object* v___x_816_; lean_object* v___x_817_; 
+v___x_813_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__29));
+lean_inc(v___y_812_);
+v___x_814_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_814_, 0, v___y_812_);
+lean_ctor_set(v___x_814_, 1, v___x_813_);
+v___x_815_ = 0;
+v___x_816_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_816_, 0, v___x_814_);
+lean_ctor_set_uint8(v___x_816_, sizeof(void*)*1, v___x_815_);
+v___x_817_ = l_Repr_addAppParen(v___x_816_, v_prec_667_);
+return v___x_817_;
+}
+}
+case 14:
+{
+lean_object* v___y_823_; lean_object* v___x_829_; uint8_t v___x_830_; 
+v___x_829_ = lean_unsigned_to_nat(1024u);
+v___x_830_ = lean_nat_dec_le(v___x_829_, v_prec_667_);
+if (v___x_830_ == 0)
+{
+lean_object* v___x_831_; 
+v___x_831_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_823_ = v___x_831_;
+goto v___jp_822_;
+}
+else
+{
+lean_object* v___x_832_; 
+v___x_832_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_823_ = v___x_832_;
+goto v___jp_822_;
 }
 v___jp_822_:
 {
 lean_object* v___x_824_; lean_object* v___x_825_; uint8_t v___x_826_; lean_object* v___x_827_; lean_object* v___x_828_; 
-v___x_824_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__45));
+v___x_824_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__31));
 lean_inc(v___y_823_);
 v___x_825_ = lean_alloc_ctor(4, 2, 0);
 lean_ctor_set(v___x_825_, 0, v___y_823_);
@@ -3109,160 +2486,240 @@ lean_ctor_set_uint8(v___x_827_, sizeof(void*)*1, v___x_826_);
 v___x_828_ = l_Repr_addAppParen(v___x_827_, v_prec_667_);
 return v___x_828_;
 }
-v___jp_829_:
-{
-lean_object* v___x_831_; lean_object* v___x_832_; uint8_t v___x_833_; lean_object* v___x_834_; lean_object* v___x_835_; 
-v___x_831_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__47));
-lean_inc(v___y_830_);
-v___x_832_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_832_, 0, v___y_830_);
-lean_ctor_set(v___x_832_, 1, v___x_831_);
-v___x_833_ = 0;
-v___x_834_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_834_, 0, v___x_832_);
-lean_ctor_set_uint8(v___x_834_, sizeof(void*)*1, v___x_833_);
-v___x_835_ = l_Repr_addAppParen(v___x_834_, v_prec_667_);
-return v___x_835_;
 }
-v___jp_836_:
+case 15:
 {
-lean_object* v___x_838_; lean_object* v___x_839_; uint8_t v___x_840_; lean_object* v___x_841_; lean_object* v___x_842_; 
-v___x_838_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__49));
-lean_inc(v___y_837_);
-v___x_839_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_839_, 0, v___y_837_);
-lean_ctor_set(v___x_839_, 1, v___x_838_);
-v___x_840_ = 0;
-v___x_841_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_841_, 0, v___x_839_);
-lean_ctor_set_uint8(v___x_841_, sizeof(void*)*1, v___x_840_);
-v___x_842_ = l_Repr_addAppParen(v___x_841_, v_prec_667_);
-return v___x_842_;
+lean_object* v___y_834_; lean_object* v___x_840_; uint8_t v___x_841_; 
+v___x_840_ = lean_unsigned_to_nat(1024u);
+v___x_841_ = lean_nat_dec_le(v___x_840_, v_prec_667_);
+if (v___x_841_ == 0)
+{
+lean_object* v___x_842_; 
+v___x_842_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_834_ = v___x_842_;
+goto v___jp_833_;
 }
-v___jp_843_:
+else
 {
-lean_object* v___x_845_; lean_object* v___x_846_; uint8_t v___x_847_; lean_object* v___x_848_; lean_object* v___x_849_; 
-v___x_845_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__51));
-lean_inc(v___y_844_);
-v___x_846_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_846_, 0, v___y_844_);
-lean_ctor_set(v___x_846_, 1, v___x_845_);
-v___x_847_ = 0;
-v___x_848_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_848_, 0, v___x_846_);
-lean_ctor_set_uint8(v___x_848_, sizeof(void*)*1, v___x_847_);
-v___x_849_ = l_Repr_addAppParen(v___x_848_, v_prec_667_);
-return v___x_849_;
+lean_object* v___x_843_; 
+v___x_843_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_834_ = v___x_843_;
+goto v___jp_833_;
 }
-v___jp_850_:
+v___jp_833_:
 {
-lean_object* v___x_852_; lean_object* v___x_853_; uint8_t v___x_854_; lean_object* v___x_855_; lean_object* v___x_856_; 
-v___x_852_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__53));
-lean_inc(v___y_851_);
-v___x_853_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_853_, 0, v___y_851_);
-lean_ctor_set(v___x_853_, 1, v___x_852_);
-v___x_854_ = 0;
-v___x_855_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_855_, 0, v___x_853_);
-lean_ctor_set_uint8(v___x_855_, sizeof(void*)*1, v___x_854_);
-v___x_856_ = l_Repr_addAppParen(v___x_855_, v_prec_667_);
-return v___x_856_;
+lean_object* v___x_835_; lean_object* v___x_836_; uint8_t v___x_837_; lean_object* v___x_838_; lean_object* v___x_839_; 
+v___x_835_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__33));
+lean_inc(v___y_834_);
+v___x_836_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_836_, 0, v___y_834_);
+lean_ctor_set(v___x_836_, 1, v___x_835_);
+v___x_837_ = 0;
+v___x_838_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_838_, 0, v___x_836_);
+lean_ctor_set_uint8(v___x_838_, sizeof(void*)*1, v___x_837_);
+v___x_839_ = l_Repr_addAppParen(v___x_838_, v_prec_667_);
+return v___x_839_;
 }
-v___jp_857_:
-{
-lean_object* v___x_859_; lean_object* v___x_860_; uint8_t v___x_861_; lean_object* v___x_862_; lean_object* v___x_863_; 
-v___x_859_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__55));
-lean_inc(v___y_858_);
-v___x_860_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_860_, 0, v___y_858_);
-lean_ctor_set(v___x_860_, 1, v___x_859_);
-v___x_861_ = 0;
-v___x_862_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_862_, 0, v___x_860_);
-lean_ctor_set_uint8(v___x_862_, sizeof(void*)*1, v___x_861_);
-v___x_863_ = l_Repr_addAppParen(v___x_862_, v_prec_667_);
-return v___x_863_;
 }
-v___jp_864_:
+case 16:
 {
-lean_object* v___x_866_; lean_object* v___x_867_; uint8_t v___x_868_; lean_object* v___x_869_; lean_object* v___x_870_; 
-v___x_866_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__57));
-lean_inc(v___y_865_);
-v___x_867_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_867_, 0, v___y_865_);
-lean_ctor_set(v___x_867_, 1, v___x_866_);
-v___x_868_ = 0;
-v___x_869_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_869_, 0, v___x_867_);
-lean_ctor_set_uint8(v___x_869_, sizeof(void*)*1, v___x_868_);
-v___x_870_ = l_Repr_addAppParen(v___x_869_, v_prec_667_);
-return v___x_870_;
+lean_object* v___y_845_; lean_object* v___x_851_; uint8_t v___x_852_; 
+v___x_851_ = lean_unsigned_to_nat(1024u);
+v___x_852_ = lean_nat_dec_le(v___x_851_, v_prec_667_);
+if (v___x_852_ == 0)
+{
+lean_object* v___x_853_; 
+v___x_853_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_845_ = v___x_853_;
+goto v___jp_844_;
 }
-v___jp_871_:
+else
 {
-lean_object* v___x_873_; lean_object* v___x_874_; uint8_t v___x_875_; lean_object* v___x_876_; lean_object* v___x_877_; 
-v___x_873_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__59));
-lean_inc(v___y_872_);
-v___x_874_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_874_, 0, v___y_872_);
-lean_ctor_set(v___x_874_, 1, v___x_873_);
-v___x_875_ = 0;
-v___x_876_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_876_, 0, v___x_874_);
-lean_ctor_set_uint8(v___x_876_, sizeof(void*)*1, v___x_875_);
-v___x_877_ = l_Repr_addAppParen(v___x_876_, v_prec_667_);
-return v___x_877_;
+lean_object* v___x_854_; 
+v___x_854_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_845_ = v___x_854_;
+goto v___jp_844_;
 }
-v___jp_878_:
+v___jp_844_:
 {
-lean_object* v___x_880_; lean_object* v___x_881_; uint8_t v___x_882_; lean_object* v___x_883_; lean_object* v___x_884_; 
-v___x_880_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__61));
-lean_inc(v___y_879_);
-v___x_881_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_881_, 0, v___y_879_);
-lean_ctor_set(v___x_881_, 1, v___x_880_);
-v___x_882_ = 0;
-v___x_883_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_883_, 0, v___x_881_);
-lean_ctor_set_uint8(v___x_883_, sizeof(void*)*1, v___x_882_);
-v___x_884_ = l_Repr_addAppParen(v___x_883_, v_prec_667_);
-return v___x_884_;
+lean_object* v___x_846_; lean_object* v___x_847_; uint8_t v___x_848_; lean_object* v___x_849_; lean_object* v___x_850_; 
+v___x_846_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__35));
+lean_inc(v___y_845_);
+v___x_847_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_847_, 0, v___y_845_);
+lean_ctor_set(v___x_847_, 1, v___x_846_);
+v___x_848_ = 0;
+v___x_849_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_849_, 0, v___x_847_);
+lean_ctor_set_uint8(v___x_849_, sizeof(void*)*1, v___x_848_);
+v___x_850_ = l_Repr_addAppParen(v___x_849_, v_prec_667_);
+return v___x_850_;
 }
-v___jp_885_:
-{
-lean_object* v___x_887_; lean_object* v___x_888_; uint8_t v___x_889_; lean_object* v___x_890_; lean_object* v___x_891_; 
-v___x_887_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__63));
-lean_inc(v___y_886_);
-v___x_888_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_888_, 0, v___y_886_);
-lean_ctor_set(v___x_888_, 1, v___x_887_);
-v___x_889_ = 0;
-v___x_890_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_890_, 0, v___x_888_);
-lean_ctor_set_uint8(v___x_890_, sizeof(void*)*1, v___x_889_);
-v___x_891_ = l_Repr_addAppParen(v___x_890_, v_prec_667_);
-return v___x_891_;
 }
-v___jp_892_:
+case 17:
 {
-lean_object* v___x_894_; lean_object* v___x_895_; uint8_t v___x_896_; lean_object* v___x_897_; lean_object* v___x_898_; 
-v___x_894_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__65));
-lean_inc(v___y_893_);
-v___x_895_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_895_, 0, v___y_893_);
-lean_ctor_set(v___x_895_, 1, v___x_894_);
-v___x_896_ = 0;
-v___x_897_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_897_, 0, v___x_895_);
-lean_ctor_set_uint8(v___x_897_, sizeof(void*)*1, v___x_896_);
-v___x_898_ = l_Repr_addAppParen(v___x_897_, v_prec_667_);
-return v___x_898_;
+lean_object* v___y_856_; lean_object* v___x_862_; uint8_t v___x_863_; 
+v___x_862_ = lean_unsigned_to_nat(1024u);
+v___x_863_ = lean_nat_dec_le(v___x_862_, v_prec_667_);
+if (v___x_863_ == 0)
+{
+lean_object* v___x_864_; 
+v___x_864_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_856_ = v___x_864_;
+goto v___jp_855_;
+}
+else
+{
+lean_object* v___x_865_; 
+v___x_865_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_856_ = v___x_865_;
+goto v___jp_855_;
+}
+v___jp_855_:
+{
+lean_object* v___x_857_; lean_object* v___x_858_; uint8_t v___x_859_; lean_object* v___x_860_; lean_object* v___x_861_; 
+v___x_857_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__37));
+lean_inc(v___y_856_);
+v___x_858_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_858_, 0, v___y_856_);
+lean_ctor_set(v___x_858_, 1, v___x_857_);
+v___x_859_ = 0;
+v___x_860_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_860_, 0, v___x_858_);
+lean_ctor_set_uint8(v___x_860_, sizeof(void*)*1, v___x_859_);
+v___x_861_ = l_Repr_addAppParen(v___x_860_, v_prec_667_);
+return v___x_861_;
+}
+}
+case 18:
+{
+lean_object* v___y_867_; lean_object* v___x_873_; uint8_t v___x_874_; 
+v___x_873_ = lean_unsigned_to_nat(1024u);
+v___x_874_ = lean_nat_dec_le(v___x_873_, v_prec_667_);
+if (v___x_874_ == 0)
+{
+lean_object* v___x_875_; 
+v___x_875_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_867_ = v___x_875_;
+goto v___jp_866_;
+}
+else
+{
+lean_object* v___x_876_; 
+v___x_876_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_867_ = v___x_876_;
+goto v___jp_866_;
+}
+v___jp_866_:
+{
+lean_object* v___x_868_; lean_object* v___x_869_; uint8_t v___x_870_; lean_object* v___x_871_; lean_object* v___x_872_; 
+v___x_868_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__39));
+lean_inc(v___y_867_);
+v___x_869_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_869_, 0, v___y_867_);
+lean_ctor_set(v___x_869_, 1, v___x_868_);
+v___x_870_ = 0;
+v___x_871_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_871_, 0, v___x_869_);
+lean_ctor_set_uint8(v___x_871_, sizeof(void*)*1, v___x_870_);
+v___x_872_ = l_Repr_addAppParen(v___x_871_, v_prec_667_);
+return v___x_872_;
+}
+}
+case 19:
+{
+lean_object* v___y_878_; lean_object* v___x_884_; uint8_t v___x_885_; 
+v___x_884_ = lean_unsigned_to_nat(1024u);
+v___x_885_ = lean_nat_dec_le(v___x_884_, v_prec_667_);
+if (v___x_885_ == 0)
+{
+lean_object* v___x_886_; 
+v___x_886_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_878_ = v___x_886_;
+goto v___jp_877_;
+}
+else
+{
+lean_object* v___x_887_; 
+v___x_887_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_878_ = v___x_887_;
+goto v___jp_877_;
+}
+v___jp_877_:
+{
+lean_object* v___x_879_; lean_object* v___x_880_; uint8_t v___x_881_; lean_object* v___x_882_; lean_object* v___x_883_; 
+v___x_879_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__41));
+lean_inc(v___y_878_);
+v___x_880_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_880_, 0, v___y_878_);
+lean_ctor_set(v___x_880_, 1, v___x_879_);
+v___x_881_ = 0;
+v___x_882_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_882_, 0, v___x_880_);
+lean_ctor_set_uint8(v___x_882_, sizeof(void*)*1, v___x_881_);
+v___x_883_ = l_Repr_addAppParen(v___x_882_, v_prec_667_);
+return v___x_883_;
+}
+}
+case 20:
+{
+lean_object* v___y_889_; lean_object* v___x_895_; uint8_t v___x_896_; 
+v___x_895_ = lean_unsigned_to_nat(1024u);
+v___x_896_ = lean_nat_dec_le(v___x_895_, v_prec_667_);
+if (v___x_896_ == 0)
+{
+lean_object* v___x_897_; 
+v___x_897_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_889_ = v___x_897_;
+goto v___jp_888_;
+}
+else
+{
+lean_object* v___x_898_; 
+v___x_898_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_889_ = v___x_898_;
+goto v___jp_888_;
+}
+v___jp_888_:
+{
+lean_object* v___x_890_; lean_object* v___x_891_; uint8_t v___x_892_; lean_object* v___x_893_; lean_object* v___x_894_; 
+v___x_890_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__43));
+lean_inc(v___y_889_);
+v___x_891_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_891_, 0, v___y_889_);
+lean_ctor_set(v___x_891_, 1, v___x_890_);
+v___x_892_ = 0;
+v___x_893_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_893_, 0, v___x_891_);
+lean_ctor_set_uint8(v___x_893_, sizeof(void*)*1, v___x_892_);
+v___x_894_ = l_Repr_addAppParen(v___x_893_, v_prec_667_);
+return v___x_894_;
+}
+}
+case 21:
+{
+lean_object* v___y_900_; lean_object* v___x_906_; uint8_t v___x_907_; 
+v___x_906_ = lean_unsigned_to_nat(1024u);
+v___x_907_ = lean_nat_dec_le(v___x_906_, v_prec_667_);
+if (v___x_907_ == 0)
+{
+lean_object* v___x_908_; 
+v___x_908_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_900_ = v___x_908_;
+goto v___jp_899_;
+}
+else
+{
+lean_object* v___x_909_; 
+v___x_909_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_900_ = v___x_909_;
+goto v___jp_899_;
 }
 v___jp_899_:
 {
 lean_object* v___x_901_; lean_object* v___x_902_; uint8_t v___x_903_; lean_object* v___x_904_; lean_object* v___x_905_; 
-v___x_901_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__67));
+v___x_901_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__45));
 lean_inc(v___y_900_);
 v___x_902_ = lean_alloc_ctor(4, 2, 0);
 lean_ctor_set(v___x_902_, 0, v___y_900_);
@@ -3274,95 +2731,637 @@ lean_ctor_set_uint8(v___x_904_, sizeof(void*)*1, v___x_903_);
 v___x_905_ = l_Repr_addAppParen(v___x_904_, v_prec_667_);
 return v___x_905_;
 }
-v___jp_906_:
-{
-lean_object* v___x_908_; lean_object* v___x_909_; uint8_t v___x_910_; lean_object* v___x_911_; lean_object* v___x_912_; 
-v___x_908_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__69));
-lean_inc(v___y_907_);
-v___x_909_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_909_, 0, v___y_907_);
-lean_ctor_set(v___x_909_, 1, v___x_908_);
-v___x_910_ = 0;
-v___x_911_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_911_, 0, v___x_909_);
-lean_ctor_set_uint8(v___x_911_, sizeof(void*)*1, v___x_910_);
-v___x_912_ = l_Repr_addAppParen(v___x_911_, v_prec_667_);
-return v___x_912_;
 }
-v___jp_913_:
+case 22:
 {
-lean_object* v___x_915_; lean_object* v___x_916_; uint8_t v___x_917_; lean_object* v___x_918_; lean_object* v___x_919_; 
-v___x_915_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__71));
-lean_inc(v___y_914_);
-v___x_916_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_916_, 0, v___y_914_);
-lean_ctor_set(v___x_916_, 1, v___x_915_);
-v___x_917_ = 0;
-v___x_918_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_918_, 0, v___x_916_);
-lean_ctor_set_uint8(v___x_918_, sizeof(void*)*1, v___x_917_);
-v___x_919_ = l_Repr_addAppParen(v___x_918_, v_prec_667_);
-return v___x_919_;
+lean_object* v___y_911_; lean_object* v___x_917_; uint8_t v___x_918_; 
+v___x_917_ = lean_unsigned_to_nat(1024u);
+v___x_918_ = lean_nat_dec_le(v___x_917_, v_prec_667_);
+if (v___x_918_ == 0)
+{
+lean_object* v___x_919_; 
+v___x_919_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_911_ = v___x_919_;
+goto v___jp_910_;
 }
-v___jp_920_:
+else
 {
-lean_object* v___x_922_; lean_object* v___x_923_; uint8_t v___x_924_; lean_object* v___x_925_; lean_object* v___x_926_; 
-v___x_922_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__73));
-lean_inc(v___y_921_);
-v___x_923_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_923_, 0, v___y_921_);
-lean_ctor_set(v___x_923_, 1, v___x_922_);
-v___x_924_ = 0;
-v___x_925_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_925_, 0, v___x_923_);
-lean_ctor_set_uint8(v___x_925_, sizeof(void*)*1, v___x_924_);
-v___x_926_ = l_Repr_addAppParen(v___x_925_, v_prec_667_);
-return v___x_926_;
+lean_object* v___x_920_; 
+v___x_920_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_911_ = v___x_920_;
+goto v___jp_910_;
 }
-v___jp_927_:
+v___jp_910_:
 {
-lean_object* v___x_929_; lean_object* v___x_930_; uint8_t v___x_931_; lean_object* v___x_932_; lean_object* v___x_933_; 
-v___x_929_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__75));
-lean_inc(v___y_928_);
-v___x_930_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_930_, 0, v___y_928_);
-lean_ctor_set(v___x_930_, 1, v___x_929_);
-v___x_931_ = 0;
-v___x_932_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_932_, 0, v___x_930_);
-lean_ctor_set_uint8(v___x_932_, sizeof(void*)*1, v___x_931_);
-v___x_933_ = l_Repr_addAppParen(v___x_932_, v_prec_667_);
-return v___x_933_;
+lean_object* v___x_912_; lean_object* v___x_913_; uint8_t v___x_914_; lean_object* v___x_915_; lean_object* v___x_916_; 
+v___x_912_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__47));
+lean_inc(v___y_911_);
+v___x_913_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_913_, 0, v___y_911_);
+lean_ctor_set(v___x_913_, 1, v___x_912_);
+v___x_914_ = 0;
+v___x_915_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_915_, 0, v___x_913_);
+lean_ctor_set_uint8(v___x_915_, sizeof(void*)*1, v___x_914_);
+v___x_916_ = l_Repr_addAppParen(v___x_915_, v_prec_667_);
+return v___x_916_;
 }
-v___jp_934_:
-{
-lean_object* v___x_936_; lean_object* v___x_937_; uint8_t v___x_938_; lean_object* v___x_939_; lean_object* v___x_940_; 
-v___x_936_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__77));
-lean_inc(v___y_935_);
-v___x_937_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_937_, 0, v___y_935_);
-lean_ctor_set(v___x_937_, 1, v___x_936_);
-v___x_938_ = 0;
-v___x_939_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_939_, 0, v___x_937_);
-lean_ctor_set_uint8(v___x_939_, sizeof(void*)*1, v___x_938_);
-v___x_940_ = l_Repr_addAppParen(v___x_939_, v_prec_667_);
-return v___x_940_;
 }
-v___jp_941_:
+case 23:
 {
-lean_object* v___x_943_; lean_object* v___x_944_; uint8_t v___x_945_; lean_object* v___x_946_; lean_object* v___x_947_; 
-v___x_943_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__79));
-lean_inc(v___y_942_);
-v___x_944_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_944_, 0, v___y_942_);
-lean_ctor_set(v___x_944_, 1, v___x_943_);
-v___x_945_ = 0;
-v___x_946_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_946_, 0, v___x_944_);
-lean_ctor_set_uint8(v___x_946_, sizeof(void*)*1, v___x_945_);
-v___x_947_ = l_Repr_addAppParen(v___x_946_, v_prec_667_);
-return v___x_947_;
+lean_object* v___y_922_; lean_object* v___x_928_; uint8_t v___x_929_; 
+v___x_928_ = lean_unsigned_to_nat(1024u);
+v___x_929_ = lean_nat_dec_le(v___x_928_, v_prec_667_);
+if (v___x_929_ == 0)
+{
+lean_object* v___x_930_; 
+v___x_930_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_922_ = v___x_930_;
+goto v___jp_921_;
+}
+else
+{
+lean_object* v___x_931_; 
+v___x_931_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_922_ = v___x_931_;
+goto v___jp_921_;
+}
+v___jp_921_:
+{
+lean_object* v___x_923_; lean_object* v___x_924_; uint8_t v___x_925_; lean_object* v___x_926_; lean_object* v___x_927_; 
+v___x_923_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__49));
+lean_inc(v___y_922_);
+v___x_924_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_924_, 0, v___y_922_);
+lean_ctor_set(v___x_924_, 1, v___x_923_);
+v___x_925_ = 0;
+v___x_926_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_926_, 0, v___x_924_);
+lean_ctor_set_uint8(v___x_926_, sizeof(void*)*1, v___x_925_);
+v___x_927_ = l_Repr_addAppParen(v___x_926_, v_prec_667_);
+return v___x_927_;
+}
+}
+case 24:
+{
+lean_object* v___y_933_; lean_object* v___x_939_; uint8_t v___x_940_; 
+v___x_939_ = lean_unsigned_to_nat(1024u);
+v___x_940_ = lean_nat_dec_le(v___x_939_, v_prec_667_);
+if (v___x_940_ == 0)
+{
+lean_object* v___x_941_; 
+v___x_941_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_933_ = v___x_941_;
+goto v___jp_932_;
+}
+else
+{
+lean_object* v___x_942_; 
+v___x_942_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_933_ = v___x_942_;
+goto v___jp_932_;
+}
+v___jp_932_:
+{
+lean_object* v___x_934_; lean_object* v___x_935_; uint8_t v___x_936_; lean_object* v___x_937_; lean_object* v___x_938_; 
+v___x_934_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__51));
+lean_inc(v___y_933_);
+v___x_935_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_935_, 0, v___y_933_);
+lean_ctor_set(v___x_935_, 1, v___x_934_);
+v___x_936_ = 0;
+v___x_937_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_937_, 0, v___x_935_);
+lean_ctor_set_uint8(v___x_937_, sizeof(void*)*1, v___x_936_);
+v___x_938_ = l_Repr_addAppParen(v___x_937_, v_prec_667_);
+return v___x_938_;
+}
+}
+case 25:
+{
+lean_object* v___y_944_; lean_object* v___x_950_; uint8_t v___x_951_; 
+v___x_950_ = lean_unsigned_to_nat(1024u);
+v___x_951_ = lean_nat_dec_le(v___x_950_, v_prec_667_);
+if (v___x_951_ == 0)
+{
+lean_object* v___x_952_; 
+v___x_952_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_944_ = v___x_952_;
+goto v___jp_943_;
+}
+else
+{
+lean_object* v___x_953_; 
+v___x_953_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_944_ = v___x_953_;
+goto v___jp_943_;
+}
+v___jp_943_:
+{
+lean_object* v___x_945_; lean_object* v___x_946_; uint8_t v___x_947_; lean_object* v___x_948_; lean_object* v___x_949_; 
+v___x_945_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__53));
+lean_inc(v___y_944_);
+v___x_946_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_946_, 0, v___y_944_);
+lean_ctor_set(v___x_946_, 1, v___x_945_);
+v___x_947_ = 0;
+v___x_948_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_948_, 0, v___x_946_);
+lean_ctor_set_uint8(v___x_948_, sizeof(void*)*1, v___x_947_);
+v___x_949_ = l_Repr_addAppParen(v___x_948_, v_prec_667_);
+return v___x_949_;
+}
+}
+case 26:
+{
+lean_object* v___y_955_; lean_object* v___x_961_; uint8_t v___x_962_; 
+v___x_961_ = lean_unsigned_to_nat(1024u);
+v___x_962_ = lean_nat_dec_le(v___x_961_, v_prec_667_);
+if (v___x_962_ == 0)
+{
+lean_object* v___x_963_; 
+v___x_963_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_955_ = v___x_963_;
+goto v___jp_954_;
+}
+else
+{
+lean_object* v___x_964_; 
+v___x_964_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_955_ = v___x_964_;
+goto v___jp_954_;
+}
+v___jp_954_:
+{
+lean_object* v___x_956_; lean_object* v___x_957_; uint8_t v___x_958_; lean_object* v___x_959_; lean_object* v___x_960_; 
+v___x_956_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__55));
+lean_inc(v___y_955_);
+v___x_957_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_957_, 0, v___y_955_);
+lean_ctor_set(v___x_957_, 1, v___x_956_);
+v___x_958_ = 0;
+v___x_959_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_959_, 0, v___x_957_);
+lean_ctor_set_uint8(v___x_959_, sizeof(void*)*1, v___x_958_);
+v___x_960_ = l_Repr_addAppParen(v___x_959_, v_prec_667_);
+return v___x_960_;
+}
+}
+case 27:
+{
+lean_object* v___y_966_; lean_object* v___x_972_; uint8_t v___x_973_; 
+v___x_972_ = lean_unsigned_to_nat(1024u);
+v___x_973_ = lean_nat_dec_le(v___x_972_, v_prec_667_);
+if (v___x_973_ == 0)
+{
+lean_object* v___x_974_; 
+v___x_974_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_966_ = v___x_974_;
+goto v___jp_965_;
+}
+else
+{
+lean_object* v___x_975_; 
+v___x_975_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_966_ = v___x_975_;
+goto v___jp_965_;
+}
+v___jp_965_:
+{
+lean_object* v___x_967_; lean_object* v___x_968_; uint8_t v___x_969_; lean_object* v___x_970_; lean_object* v___x_971_; 
+v___x_967_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__57));
+lean_inc(v___y_966_);
+v___x_968_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_968_, 0, v___y_966_);
+lean_ctor_set(v___x_968_, 1, v___x_967_);
+v___x_969_ = 0;
+v___x_970_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_970_, 0, v___x_968_);
+lean_ctor_set_uint8(v___x_970_, sizeof(void*)*1, v___x_969_);
+v___x_971_ = l_Repr_addAppParen(v___x_970_, v_prec_667_);
+return v___x_971_;
+}
+}
+case 28:
+{
+lean_object* v___y_977_; lean_object* v___x_983_; uint8_t v___x_984_; 
+v___x_983_ = lean_unsigned_to_nat(1024u);
+v___x_984_ = lean_nat_dec_le(v___x_983_, v_prec_667_);
+if (v___x_984_ == 0)
+{
+lean_object* v___x_985_; 
+v___x_985_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_977_ = v___x_985_;
+goto v___jp_976_;
+}
+else
+{
+lean_object* v___x_986_; 
+v___x_986_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_977_ = v___x_986_;
+goto v___jp_976_;
+}
+v___jp_976_:
+{
+lean_object* v___x_978_; lean_object* v___x_979_; uint8_t v___x_980_; lean_object* v___x_981_; lean_object* v___x_982_; 
+v___x_978_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__59));
+lean_inc(v___y_977_);
+v___x_979_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_979_, 0, v___y_977_);
+lean_ctor_set(v___x_979_, 1, v___x_978_);
+v___x_980_ = 0;
+v___x_981_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_981_, 0, v___x_979_);
+lean_ctor_set_uint8(v___x_981_, sizeof(void*)*1, v___x_980_);
+v___x_982_ = l_Repr_addAppParen(v___x_981_, v_prec_667_);
+return v___x_982_;
+}
+}
+case 29:
+{
+lean_object* v___y_988_; lean_object* v___x_994_; uint8_t v___x_995_; 
+v___x_994_ = lean_unsigned_to_nat(1024u);
+v___x_995_ = lean_nat_dec_le(v___x_994_, v_prec_667_);
+if (v___x_995_ == 0)
+{
+lean_object* v___x_996_; 
+v___x_996_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_988_ = v___x_996_;
+goto v___jp_987_;
+}
+else
+{
+lean_object* v___x_997_; 
+v___x_997_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_988_ = v___x_997_;
+goto v___jp_987_;
+}
+v___jp_987_:
+{
+lean_object* v___x_989_; lean_object* v___x_990_; uint8_t v___x_991_; lean_object* v___x_992_; lean_object* v___x_993_; 
+v___x_989_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__61));
+lean_inc(v___y_988_);
+v___x_990_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_990_, 0, v___y_988_);
+lean_ctor_set(v___x_990_, 1, v___x_989_);
+v___x_991_ = 0;
+v___x_992_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_992_, 0, v___x_990_);
+lean_ctor_set_uint8(v___x_992_, sizeof(void*)*1, v___x_991_);
+v___x_993_ = l_Repr_addAppParen(v___x_992_, v_prec_667_);
+return v___x_993_;
+}
+}
+case 30:
+{
+lean_object* v___y_999_; lean_object* v___x_1005_; uint8_t v___x_1006_; 
+v___x_1005_ = lean_unsigned_to_nat(1024u);
+v___x_1006_ = lean_nat_dec_le(v___x_1005_, v_prec_667_);
+if (v___x_1006_ == 0)
+{
+lean_object* v___x_1007_; 
+v___x_1007_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_999_ = v___x_1007_;
+goto v___jp_998_;
+}
+else
+{
+lean_object* v___x_1008_; 
+v___x_1008_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_999_ = v___x_1008_;
+goto v___jp_998_;
+}
+v___jp_998_:
+{
+lean_object* v___x_1000_; lean_object* v___x_1001_; uint8_t v___x_1002_; lean_object* v___x_1003_; lean_object* v___x_1004_; 
+v___x_1000_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__63));
+lean_inc(v___y_999_);
+v___x_1001_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_1001_, 0, v___y_999_);
+lean_ctor_set(v___x_1001_, 1, v___x_1000_);
+v___x_1002_ = 0;
+v___x_1003_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_1003_, 0, v___x_1001_);
+lean_ctor_set_uint8(v___x_1003_, sizeof(void*)*1, v___x_1002_);
+v___x_1004_ = l_Repr_addAppParen(v___x_1003_, v_prec_667_);
+return v___x_1004_;
+}
+}
+case 31:
+{
+lean_object* v___y_1010_; lean_object* v___x_1016_; uint8_t v___x_1017_; 
+v___x_1016_ = lean_unsigned_to_nat(1024u);
+v___x_1017_ = lean_nat_dec_le(v___x_1016_, v_prec_667_);
+if (v___x_1017_ == 0)
+{
+lean_object* v___x_1018_; 
+v___x_1018_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_1010_ = v___x_1018_;
+goto v___jp_1009_;
+}
+else
+{
+lean_object* v___x_1019_; 
+v___x_1019_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_1010_ = v___x_1019_;
+goto v___jp_1009_;
+}
+v___jp_1009_:
+{
+lean_object* v___x_1011_; lean_object* v___x_1012_; uint8_t v___x_1013_; lean_object* v___x_1014_; lean_object* v___x_1015_; 
+v___x_1011_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__65));
+lean_inc(v___y_1010_);
+v___x_1012_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_1012_, 0, v___y_1010_);
+lean_ctor_set(v___x_1012_, 1, v___x_1011_);
+v___x_1013_ = 0;
+v___x_1014_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_1014_, 0, v___x_1012_);
+lean_ctor_set_uint8(v___x_1014_, sizeof(void*)*1, v___x_1013_);
+v___x_1015_ = l_Repr_addAppParen(v___x_1014_, v_prec_667_);
+return v___x_1015_;
+}
+}
+case 32:
+{
+lean_object* v___y_1021_; lean_object* v___x_1027_; uint8_t v___x_1028_; 
+v___x_1027_ = lean_unsigned_to_nat(1024u);
+v___x_1028_ = lean_nat_dec_le(v___x_1027_, v_prec_667_);
+if (v___x_1028_ == 0)
+{
+lean_object* v___x_1029_; 
+v___x_1029_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_1021_ = v___x_1029_;
+goto v___jp_1020_;
+}
+else
+{
+lean_object* v___x_1030_; 
+v___x_1030_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_1021_ = v___x_1030_;
+goto v___jp_1020_;
+}
+v___jp_1020_:
+{
+lean_object* v___x_1022_; lean_object* v___x_1023_; uint8_t v___x_1024_; lean_object* v___x_1025_; lean_object* v___x_1026_; 
+v___x_1022_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__67));
+lean_inc(v___y_1021_);
+v___x_1023_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_1023_, 0, v___y_1021_);
+lean_ctor_set(v___x_1023_, 1, v___x_1022_);
+v___x_1024_ = 0;
+v___x_1025_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_1025_, 0, v___x_1023_);
+lean_ctor_set_uint8(v___x_1025_, sizeof(void*)*1, v___x_1024_);
+v___x_1026_ = l_Repr_addAppParen(v___x_1025_, v_prec_667_);
+return v___x_1026_;
+}
+}
+case 33:
+{
+lean_object* v___y_1032_; lean_object* v___x_1038_; uint8_t v___x_1039_; 
+v___x_1038_ = lean_unsigned_to_nat(1024u);
+v___x_1039_ = lean_nat_dec_le(v___x_1038_, v_prec_667_);
+if (v___x_1039_ == 0)
+{
+lean_object* v___x_1040_; 
+v___x_1040_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_1032_ = v___x_1040_;
+goto v___jp_1031_;
+}
+else
+{
+lean_object* v___x_1041_; 
+v___x_1041_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_1032_ = v___x_1041_;
+goto v___jp_1031_;
+}
+v___jp_1031_:
+{
+lean_object* v___x_1033_; lean_object* v___x_1034_; uint8_t v___x_1035_; lean_object* v___x_1036_; lean_object* v___x_1037_; 
+v___x_1033_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__69));
+lean_inc(v___y_1032_);
+v___x_1034_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_1034_, 0, v___y_1032_);
+lean_ctor_set(v___x_1034_, 1, v___x_1033_);
+v___x_1035_ = 0;
+v___x_1036_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_1036_, 0, v___x_1034_);
+lean_ctor_set_uint8(v___x_1036_, sizeof(void*)*1, v___x_1035_);
+v___x_1037_ = l_Repr_addAppParen(v___x_1036_, v_prec_667_);
+return v___x_1037_;
+}
+}
+case 34:
+{
+lean_object* v___y_1043_; lean_object* v___x_1049_; uint8_t v___x_1050_; 
+v___x_1049_ = lean_unsigned_to_nat(1024u);
+v___x_1050_ = lean_nat_dec_le(v___x_1049_, v_prec_667_);
+if (v___x_1050_ == 0)
+{
+lean_object* v___x_1051_; 
+v___x_1051_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_1043_ = v___x_1051_;
+goto v___jp_1042_;
+}
+else
+{
+lean_object* v___x_1052_; 
+v___x_1052_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_1043_ = v___x_1052_;
+goto v___jp_1042_;
+}
+v___jp_1042_:
+{
+lean_object* v___x_1044_; lean_object* v___x_1045_; uint8_t v___x_1046_; lean_object* v___x_1047_; lean_object* v___x_1048_; 
+v___x_1044_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__71));
+lean_inc(v___y_1043_);
+v___x_1045_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_1045_, 0, v___y_1043_);
+lean_ctor_set(v___x_1045_, 1, v___x_1044_);
+v___x_1046_ = 0;
+v___x_1047_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_1047_, 0, v___x_1045_);
+lean_ctor_set_uint8(v___x_1047_, sizeof(void*)*1, v___x_1046_);
+v___x_1048_ = l_Repr_addAppParen(v___x_1047_, v_prec_667_);
+return v___x_1048_;
+}
+}
+case 35:
+{
+lean_object* v___y_1054_; lean_object* v___x_1060_; uint8_t v___x_1061_; 
+v___x_1060_ = lean_unsigned_to_nat(1024u);
+v___x_1061_ = lean_nat_dec_le(v___x_1060_, v_prec_667_);
+if (v___x_1061_ == 0)
+{
+lean_object* v___x_1062_; 
+v___x_1062_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_1054_ = v___x_1062_;
+goto v___jp_1053_;
+}
+else
+{
+lean_object* v___x_1063_; 
+v___x_1063_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_1054_ = v___x_1063_;
+goto v___jp_1053_;
+}
+v___jp_1053_:
+{
+lean_object* v___x_1055_; lean_object* v___x_1056_; uint8_t v___x_1057_; lean_object* v___x_1058_; lean_object* v___x_1059_; 
+v___x_1055_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__73));
+lean_inc(v___y_1054_);
+v___x_1056_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_1056_, 0, v___y_1054_);
+lean_ctor_set(v___x_1056_, 1, v___x_1055_);
+v___x_1057_ = 0;
+v___x_1058_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_1058_, 0, v___x_1056_);
+lean_ctor_set_uint8(v___x_1058_, sizeof(void*)*1, v___x_1057_);
+v___x_1059_ = l_Repr_addAppParen(v___x_1058_, v_prec_667_);
+return v___x_1059_;
+}
+}
+case 36:
+{
+lean_object* v___y_1065_; lean_object* v___x_1071_; uint8_t v___x_1072_; 
+v___x_1071_ = lean_unsigned_to_nat(1024u);
+v___x_1072_ = lean_nat_dec_le(v___x_1071_, v_prec_667_);
+if (v___x_1072_ == 0)
+{
+lean_object* v___x_1073_; 
+v___x_1073_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_1065_ = v___x_1073_;
+goto v___jp_1064_;
+}
+else
+{
+lean_object* v___x_1074_; 
+v___x_1074_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_1065_ = v___x_1074_;
+goto v___jp_1064_;
+}
+v___jp_1064_:
+{
+lean_object* v___x_1066_; lean_object* v___x_1067_; uint8_t v___x_1068_; lean_object* v___x_1069_; lean_object* v___x_1070_; 
+v___x_1066_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__75));
+lean_inc(v___y_1065_);
+v___x_1067_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_1067_, 0, v___y_1065_);
+lean_ctor_set(v___x_1067_, 1, v___x_1066_);
+v___x_1068_ = 0;
+v___x_1069_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_1069_, 0, v___x_1067_);
+lean_ctor_set_uint8(v___x_1069_, sizeof(void*)*1, v___x_1068_);
+v___x_1070_ = l_Repr_addAppParen(v___x_1069_, v_prec_667_);
+return v___x_1070_;
+}
+}
+case 37:
+{
+lean_object* v___y_1076_; lean_object* v___x_1082_; uint8_t v___x_1083_; 
+v___x_1082_ = lean_unsigned_to_nat(1024u);
+v___x_1083_ = lean_nat_dec_le(v___x_1082_, v_prec_667_);
+if (v___x_1083_ == 0)
+{
+lean_object* v___x_1084_; 
+v___x_1084_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_1076_ = v___x_1084_;
+goto v___jp_1075_;
+}
+else
+{
+lean_object* v___x_1085_; 
+v___x_1085_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_1076_ = v___x_1085_;
+goto v___jp_1075_;
+}
+v___jp_1075_:
+{
+lean_object* v___x_1077_; lean_object* v___x_1078_; uint8_t v___x_1079_; lean_object* v___x_1080_; lean_object* v___x_1081_; 
+v___x_1077_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__77));
+lean_inc(v___y_1076_);
+v___x_1078_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_1078_, 0, v___y_1076_);
+lean_ctor_set(v___x_1078_, 1, v___x_1077_);
+v___x_1079_ = 0;
+v___x_1080_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_1080_, 0, v___x_1078_);
+lean_ctor_set_uint8(v___x_1080_, sizeof(void*)*1, v___x_1079_);
+v___x_1081_ = l_Repr_addAppParen(v___x_1080_, v_prec_667_);
+return v___x_1081_;
+}
+}
+case 38:
+{
+lean_object* v___y_1087_; lean_object* v___x_1093_; uint8_t v___x_1094_; 
+v___x_1093_ = lean_unsigned_to_nat(1024u);
+v___x_1094_ = lean_nat_dec_le(v___x_1093_, v_prec_667_);
+if (v___x_1094_ == 0)
+{
+lean_object* v___x_1095_; 
+v___x_1095_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_1087_ = v___x_1095_;
+goto v___jp_1086_;
+}
+else
+{
+lean_object* v___x_1096_; 
+v___x_1096_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_1087_ = v___x_1096_;
+goto v___jp_1086_;
+}
+v___jp_1086_:
+{
+lean_object* v___x_1088_; lean_object* v___x_1089_; uint8_t v___x_1090_; lean_object* v___x_1091_; lean_object* v___x_1092_; 
+v___x_1088_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__79));
+lean_inc(v___y_1087_);
+v___x_1089_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_1089_, 0, v___y_1087_);
+lean_ctor_set(v___x_1089_, 1, v___x_1088_);
+v___x_1090_ = 0;
+v___x_1091_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_1091_, 0, v___x_1089_);
+lean_ctor_set_uint8(v___x_1091_, sizeof(void*)*1, v___x_1090_);
+v___x_1092_ = l_Repr_addAppParen(v___x_1091_, v_prec_667_);
+return v___x_1092_;
+}
+}
+default: 
+{
+lean_object* v___y_1098_; lean_object* v___x_1104_; uint8_t v___x_1105_; 
+v___x_1104_ = lean_unsigned_to_nat(1024u);
+v___x_1105_ = lean_nat_dec_le(v___x_1104_, v_prec_667_);
+if (v___x_1105_ == 0)
+{
+lean_object* v___x_1106_; 
+v___x_1106_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__2, &l_Std_Http_instReprMethod_repr___closed__2_once, _init_l_Std_Http_instReprMethod_repr___closed__2);
+v___y_1098_ = v___x_1106_;
+goto v___jp_1097_;
+}
+else
+{
+lean_object* v___x_1107_; 
+v___x_1107_ = lean_obj_once(&l_Std_Http_instReprMethod_repr___closed__3, &l_Std_Http_instReprMethod_repr___closed__3_once, _init_l_Std_Http_instReprMethod_repr___closed__3);
+v___y_1098_ = v___x_1107_;
+goto v___jp_1097_;
+}
+v___jp_1097_:
+{
+lean_object* v___x_1099_; lean_object* v___x_1100_; uint8_t v___x_1101_; lean_object* v___x_1102_; lean_object* v___x_1103_; 
+v___x_1099_ = ((lean_object*)(l_Std_Http_instReprMethod_repr___closed__81));
+lean_inc(v___y_1098_);
+v___x_1100_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_1100_, 0, v___y_1098_);
+lean_ctor_set(v___x_1100_, 1, v___x_1099_);
+v___x_1101_ = 0;
+v___x_1102_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_1102_, 0, v___x_1100_);
+lean_ctor_set_uint8(v___x_1102_, sizeof(void*)*1, v___x_1101_);
+v___x_1103_ = l_Repr_addAppParen(v___x_1102_, v_prec_667_);
+return v___x_1103_;
+}
+}
 }
 }
 }

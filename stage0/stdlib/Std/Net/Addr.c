@@ -1564,7 +1564,7 @@ return v___x_511_;
 LEAN_EXPORT uint8_t l_Std_Net_instDecidableEqInterfaceAddress_decEq(lean_object* v_x_512_, lean_object* v_x_513_){
 _start:
 {
-lean_object* v_name_514_; lean_object* v_physicalAddress_515_; uint8_t v_isLoopback_516_; lean_object* v_address_517_; lean_object* v_netMask_518_; lean_object* v_name_519_; lean_object* v_physicalAddress_520_; uint8_t v_isLoopback_521_; lean_object* v_address_522_; lean_object* v_netMask_523_; uint8_t v___x_527_; 
+lean_object* v_name_514_; lean_object* v_physicalAddress_515_; uint8_t v_isLoopback_516_; lean_object* v_address_517_; lean_object* v_netMask_518_; lean_object* v_name_519_; lean_object* v_physicalAddress_520_; uint8_t v_isLoopback_521_; lean_object* v_address_522_; lean_object* v_netMask_523_; uint8_t v___x_524_; 
 v_name_514_ = lean_ctor_get(v_x_512_, 0);
 v_physicalAddress_515_ = lean_ctor_get(v_x_512_, 1);
 v_isLoopback_516_ = lean_ctor_get_uint8(v_x_512_, sizeof(void*)*4);
@@ -1575,18 +1575,18 @@ v_physicalAddress_520_ = lean_ctor_get(v_x_513_, 1);
 v_isLoopback_521_ = lean_ctor_get_uint8(v_x_513_, sizeof(void*)*4);
 v_address_522_ = lean_ctor_get(v_x_513_, 2);
 v_netMask_523_ = lean_ctor_get(v_x_513_, 3);
-v___x_527_ = lean_string_dec_eq(v_name_514_, v_name_519_);
-if (v___x_527_ == 0)
+v___x_524_ = lean_string_dec_eq(v_name_514_, v_name_519_);
+if (v___x_524_ == 0)
 {
-return v___x_527_;
+return v___x_524_;
 }
 else
 {
-uint8_t v___x_528_; 
-v___x_528_ = l_Std_Net_instDecidableEqMACAddr_decEq(v_physicalAddress_515_, v_physicalAddress_520_);
-if (v___x_528_ == 0)
+uint8_t v___x_525_; 
+v___x_525_ = l_Std_Net_instDecidableEqMACAddr_decEq(v_physicalAddress_515_, v_physicalAddress_520_);
+if (v___x_525_ == 0)
 {
-return v___x_528_;
+return v___x_525_;
 }
 else
 {
@@ -1594,7 +1594,7 @@ if (v_isLoopback_521_ == 0)
 {
 if (v_isLoopback_516_ == 0)
 {
-goto v___jp_524_;
+goto v___jp_526_;
 }
 else
 {
@@ -1609,24 +1609,24 @@ return v_isLoopback_516_;
 }
 else
 {
-goto v___jp_524_;
+goto v___jp_526_;
 }
 }
-}
-}
-v___jp_524_:
+v___jp_526_:
 {
-uint8_t v___x_525_; 
-v___x_525_ = l_Std_Net_instDecidableEqIPAddr_decEq(v_address_517_, v_address_522_);
-if (v___x_525_ == 0)
+uint8_t v___x_527_; 
+v___x_527_ = l_Std_Net_instDecidableEqIPAddr_decEq(v_address_517_, v_address_522_);
+if (v___x_527_ == 0)
 {
-return v___x_525_;
+return v___x_527_;
 }
 else
 {
-uint8_t v___x_526_; 
-v___x_526_ = l_Std_Net_instDecidableEqIPAddr_decEq(v_netMask_518_, v_netMask_523_);
-return v___x_526_;
+uint8_t v___x_528_; 
+v___x_528_ = l_Std_Net_instDecidableEqIPAddr_decEq(v_netMask_518_, v_netMask_523_);
+return v___x_528_;
+}
+}
 }
 }
 }

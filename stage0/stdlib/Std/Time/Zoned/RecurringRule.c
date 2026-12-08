@@ -13,28 +13,28 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-lean_object* l_Repr_addAppParen(lean_object*, lean_object*);
 lean_object* l_Std_Time_Month_instReprOrdinal___lam__0(lean_object*, lean_object*);
 lean_object* l_Std_Time_Week_instReprOffset___lam__0(lean_object*, lean_object*);
 lean_object* l_Std_Time_Weekday_instReprOrdinal___lam__0(lean_object*, lean_object*);
+lean_object* l_Repr_addAppParen(lean_object*, lean_object*);
 uint8_t lean_nat_dec_le(lean_object*, lean_object*);
 lean_object* lean_nat_to_int(lean_object*);
 uint8_t lean_int_dec_lt(lean_object*, lean_object*);
 lean_object* l_Int_repr(lean_object*);
-lean_object* lean_int_add(lean_object*, lean_object*);
-lean_object* lean_int_sub(lean_object*, lean_object*);
-lean_object* lean_int_emod(lean_object*, lean_object*);
 lean_object* l_Std_Time_PlainDate_toEpochDay(lean_object*);
+lean_object* lean_int_sub(lean_object*, lean_object*);
+lean_object* lean_int_add(lean_object*, lean_object*);
 uint8_t lean_int_dec_le(lean_object*, lean_object*);
 lean_object* lean_int_mod(lean_object*, lean_object*);
 uint8_t lean_int_dec_eq(lean_object*, lean_object*);
+lean_object* lean_int_emod(lean_object*, lean_object*);
 lean_object* l_Std_Time_Month_Ordinal_days(uint8_t, lean_object*);
-lean_object* lean_int_neg(lean_object*);
 lean_object* l_String_quote(lean_object*);
 lean_object* l_Std_Time_TimeZone_instReprOffset_repr___redArg(lean_object*);
 lean_object* l_Std_Time_Second_instReprOffset___lam__0(lean_object*, lean_object*);
 lean_object* lean_string_length(lean_object*);
 lean_object* l_Rat_ofInt(lean_object*);
+lean_object* lean_int_neg(lean_object*);
 lean_object* lean_obj_tag_nat(lean_object*);
 uint8_t l_Std_Time_PlainDate_weekday(lean_object*);
 lean_object* l_Std_Time_Weekday_toOrdinal(uint8_t);
@@ -381,175 +381,192 @@ return v___x_66_;
 LEAN_EXPORT lean_object* l_Std_Time_TimeZone_instReprTransitionSpec_repr(lean_object* v_x_73_, lean_object* v_prec_74_){
 _start:
 {
-lean_object* v___y_76_; lean_object* v___y_77_; lean_object* v___y_78_; lean_object* v___y_85_; lean_object* v___y_86_; lean_object* v___y_87_; 
 switch(lean_obj_tag(v_x_73_))
 {
 case 0:
 {
-lean_object* v_month_93_; lean_object* v_week_94_; lean_object* v_day_95_; lean_object* v___y_97_; lean_object* v___x_113_; uint8_t v___x_114_; 
-v_month_93_ = lean_ctor_get(v_x_73_, 0);
-lean_inc(v_month_93_);
-v_week_94_ = lean_ctor_get(v_x_73_, 1);
-lean_inc(v_week_94_);
-v_day_95_ = lean_ctor_get(v_x_73_, 2);
-lean_inc(v_day_95_);
+lean_object* v_month_75_; lean_object* v_week_76_; lean_object* v_day_77_; lean_object* v___y_79_; lean_object* v___x_95_; uint8_t v___x_96_; 
+v_month_75_ = lean_ctor_get(v_x_73_, 0);
+lean_inc(v_month_75_);
+v_week_76_ = lean_ctor_get(v_x_73_, 1);
+lean_inc(v_week_76_);
+v_day_77_ = lean_ctor_get(v_x_73_, 2);
+lean_inc(v_day_77_);
 lean_dec_ref_known(v_x_73_, 3);
-v___x_113_ = lean_unsigned_to_nat(1024u);
-v___x_114_ = lean_nat_dec_le(v___x_113_, v_prec_74_);
-if (v___x_114_ == 0)
+v___x_95_ = lean_unsigned_to_nat(1024u);
+v___x_96_ = lean_nat_dec_le(v___x_95_, v_prec_74_);
+if (v___x_96_ == 0)
 {
-lean_object* v___x_115_; 
-v___x_115_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__3, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__3_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__3);
-v___y_97_ = v___x_115_;
-goto v___jp_96_;
+lean_object* v___x_97_; 
+v___x_97_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__3, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__3_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__3);
+v___y_79_ = v___x_97_;
+goto v___jp_78_;
 }
 else
 {
-lean_object* v___x_116_; 
-v___x_116_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4);
-v___y_97_ = v___x_116_;
-goto v___jp_96_;
+lean_object* v___x_98_; 
+v___x_98_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4);
+v___y_79_ = v___x_98_;
+goto v___jp_78_;
 }
-v___jp_96_:
+v___jp_78_:
 {
-lean_object* v___x_98_; lean_object* v___x_99_; lean_object* v___x_100_; lean_object* v___x_101_; lean_object* v___x_102_; lean_object* v___x_103_; lean_object* v___x_104_; lean_object* v___x_105_; lean_object* v___x_106_; lean_object* v___x_107_; lean_object* v___x_108_; lean_object* v___x_109_; uint8_t v___x_110_; lean_object* v___x_111_; lean_object* v___x_112_; 
-v___x_98_ = lean_box(1);
-v___x_99_ = ((lean_object*)(l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__2));
-v___x_100_ = lean_unsigned_to_nat(1024u);
-v___x_101_ = l_Std_Time_Month_instReprOrdinal___lam__0(v_month_93_, v___x_100_);
-lean_dec(v_month_93_);
-v___x_102_ = lean_alloc_ctor(5, 2, 0);
-lean_ctor_set(v___x_102_, 0, v___x_99_);
-lean_ctor_set(v___x_102_, 1, v___x_101_);
-v___x_103_ = lean_alloc_ctor(5, 2, 0);
-lean_ctor_set(v___x_103_, 0, v___x_102_);
-lean_ctor_set(v___x_103_, 1, v___x_98_);
-v___x_104_ = l_Std_Time_Week_instReprOffset___lam__0(v_week_94_, v___x_100_);
-lean_dec(v_week_94_);
-v___x_105_ = lean_alloc_ctor(5, 2, 0);
-lean_ctor_set(v___x_105_, 0, v___x_103_);
-lean_ctor_set(v___x_105_, 1, v___x_104_);
-v___x_106_ = lean_alloc_ctor(5, 2, 0);
-lean_ctor_set(v___x_106_, 0, v___x_105_);
-lean_ctor_set(v___x_106_, 1, v___x_98_);
-v___x_107_ = l_Std_Time_Weekday_instReprOrdinal___lam__0(v_day_95_, v___x_100_);
-lean_dec(v_day_95_);
-v___x_108_ = lean_alloc_ctor(5, 2, 0);
-lean_ctor_set(v___x_108_, 0, v___x_106_);
-lean_ctor_set(v___x_108_, 1, v___x_107_);
-lean_inc(v___y_97_);
-v___x_109_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_109_, 0, v___y_97_);
-lean_ctor_set(v___x_109_, 1, v___x_108_);
-v___x_110_ = 0;
-v___x_111_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_111_, 0, v___x_109_);
-lean_ctor_set_uint8(v___x_111_, sizeof(void*)*1, v___x_110_);
-v___x_112_ = l_Repr_addAppParen(v___x_111_, v_prec_74_);
-return v___x_112_;
+lean_object* v___x_80_; lean_object* v___x_81_; lean_object* v___x_82_; lean_object* v___x_83_; lean_object* v___x_84_; lean_object* v___x_85_; lean_object* v___x_86_; lean_object* v___x_87_; lean_object* v___x_88_; lean_object* v___x_89_; lean_object* v___x_90_; lean_object* v___x_91_; uint8_t v___x_92_; lean_object* v___x_93_; lean_object* v___x_94_; 
+v___x_80_ = lean_box(1);
+v___x_81_ = ((lean_object*)(l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__2));
+v___x_82_ = lean_unsigned_to_nat(1024u);
+v___x_83_ = l_Std_Time_Month_instReprOrdinal___lam__0(v_month_75_, v___x_82_);
+lean_dec(v_month_75_);
+v___x_84_ = lean_alloc_ctor(5, 2, 0);
+lean_ctor_set(v___x_84_, 0, v___x_81_);
+lean_ctor_set(v___x_84_, 1, v___x_83_);
+v___x_85_ = lean_alloc_ctor(5, 2, 0);
+lean_ctor_set(v___x_85_, 0, v___x_84_);
+lean_ctor_set(v___x_85_, 1, v___x_80_);
+v___x_86_ = l_Std_Time_Week_instReprOffset___lam__0(v_week_76_, v___x_82_);
+lean_dec(v_week_76_);
+v___x_87_ = lean_alloc_ctor(5, 2, 0);
+lean_ctor_set(v___x_87_, 0, v___x_85_);
+lean_ctor_set(v___x_87_, 1, v___x_86_);
+v___x_88_ = lean_alloc_ctor(5, 2, 0);
+lean_ctor_set(v___x_88_, 0, v___x_87_);
+lean_ctor_set(v___x_88_, 1, v___x_80_);
+v___x_89_ = l_Std_Time_Weekday_instReprOrdinal___lam__0(v_day_77_, v___x_82_);
+lean_dec(v_day_77_);
+v___x_90_ = lean_alloc_ctor(5, 2, 0);
+lean_ctor_set(v___x_90_, 0, v___x_88_);
+lean_ctor_set(v___x_90_, 1, v___x_89_);
+lean_inc(v___y_79_);
+v___x_91_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_91_, 0, v___y_79_);
+lean_ctor_set(v___x_91_, 1, v___x_90_);
+v___x_92_ = 0;
+v___x_93_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_93_, 0, v___x_91_);
+lean_ctor_set_uint8(v___x_93_, sizeof(void*)*1, v___x_92_);
+v___x_94_ = l_Repr_addAppParen(v___x_93_, v_prec_74_);
+return v___x_94_;
 }
 }
 case 1:
 {
-lean_object* v_day_117_; lean_object* v___x_119_; uint8_t v_isShared_120_; uint8_t v_isSharedCheck_140_; 
-v_day_117_ = lean_ctor_get(v_x_73_, 0);
-v_isSharedCheck_140_ = !lean_is_exclusive(v_x_73_);
-if (v_isSharedCheck_140_ == 0)
+lean_object* v_day_99_; lean_object* v___x_101_; uint8_t v_isShared_102_; uint8_t v_isSharedCheck_131_; 
+v_day_99_ = lean_ctor_get(v_x_73_, 0);
+v_isSharedCheck_131_ = !lean_is_exclusive(v_x_73_);
+if (v_isSharedCheck_131_ == 0)
 {
-v___x_119_ = v_x_73_;
-v_isShared_120_ = v_isSharedCheck_140_;
-goto v_resetjp_118_;
+v___x_101_ = v_x_73_;
+v_isShared_102_ = v_isSharedCheck_131_;
+goto v_resetjp_100_;
 }
 else
 {
-lean_inc(v_day_117_);
+lean_inc(v_day_99_);
 lean_dec(v_x_73_);
-v___x_119_ = lean_box(0);
-v_isShared_120_ = v_isSharedCheck_140_;
-goto v_resetjp_118_;
+v___x_101_ = lean_box(0);
+v_isShared_102_ = v_isSharedCheck_131_;
+goto v_resetjp_100_;
 }
-v_resetjp_118_:
+v_resetjp_100_:
 {
-lean_object* v___y_122_; lean_object* v___x_136_; uint8_t v___x_137_; 
-v___x_136_ = lean_unsigned_to_nat(1024u);
-v___x_137_ = lean_nat_dec_le(v___x_136_, v_prec_74_);
-if (v___x_137_ == 0)
+lean_object* v___y_104_; lean_object* v___y_105_; lean_object* v___y_106_; lean_object* v___y_113_; lean_object* v___x_127_; uint8_t v___x_128_; 
+v___x_127_ = lean_unsigned_to_nat(1024u);
+v___x_128_ = lean_nat_dec_le(v___x_127_, v_prec_74_);
+if (v___x_128_ == 0)
 {
-lean_object* v___x_138_; 
-v___x_138_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__3, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__3_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__3);
-v___y_122_ = v___x_138_;
-goto v___jp_121_;
-}
-else
-{
-lean_object* v___x_139_; 
-v___x_139_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4);
-v___y_122_ = v___x_139_;
-goto v___jp_121_;
-}
-v___jp_121_:
-{
-lean_object* v___x_123_; lean_object* v___x_124_; uint8_t v___x_125_; 
-v___x_123_ = ((lean_object*)(l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__7));
-v___x_124_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8);
-v___x_125_ = lean_int_dec_lt(v_day_117_, v___x_124_);
-if (v___x_125_ == 0)
-{
-lean_object* v___x_126_; lean_object* v___x_128_; 
-v___x_126_ = l_Int_repr(v_day_117_);
-lean_dec(v_day_117_);
-if (v_isShared_120_ == 0)
-{
-lean_ctor_set_tag(v___x_119_, 3);
-lean_ctor_set(v___x_119_, 0, v___x_126_);
-v___x_128_ = v___x_119_;
-goto v_reusejp_127_;
+lean_object* v___x_129_; 
+v___x_129_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__3, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__3_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__3);
+v___y_113_ = v___x_129_;
+goto v___jp_112_;
 }
 else
 {
-lean_object* v_reuseFailAlloc_129_; 
-v_reuseFailAlloc_129_ = lean_alloc_ctor(3, 1, 0);
-lean_ctor_set(v_reuseFailAlloc_129_, 0, v___x_126_);
-v___x_128_ = v_reuseFailAlloc_129_;
-goto v_reusejp_127_;
+lean_object* v___x_130_; 
+v___x_130_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4);
+v___y_113_ = v___x_130_;
+goto v___jp_112_;
 }
-v_reusejp_127_:
+v___jp_103_:
 {
-v___y_85_ = v___y_122_;
-v___y_86_ = v___x_123_;
-v___y_87_ = v___x_128_;
-goto v___jp_84_;
+lean_object* v___x_107_; lean_object* v___x_108_; uint8_t v___x_109_; lean_object* v___x_110_; lean_object* v___x_111_; 
+lean_inc(v___y_105_);
+v___x_107_ = lean_alloc_ctor(5, 2, 0);
+lean_ctor_set(v___x_107_, 0, v___y_105_);
+lean_ctor_set(v___x_107_, 1, v___y_106_);
+lean_inc(v___y_104_);
+v___x_108_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_108_, 0, v___y_104_);
+lean_ctor_set(v___x_108_, 1, v___x_107_);
+v___x_109_ = 0;
+v___x_110_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_110_, 0, v___x_108_);
+lean_ctor_set_uint8(v___x_110_, sizeof(void*)*1, v___x_109_);
+v___x_111_ = l_Repr_addAppParen(v___x_110_, v_prec_74_);
+return v___x_111_;
+}
+v___jp_112_:
+{
+lean_object* v___x_114_; lean_object* v___x_115_; uint8_t v___x_116_; 
+v___x_114_ = ((lean_object*)(l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__7));
+v___x_115_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8);
+v___x_116_ = lean_int_dec_lt(v_day_99_, v___x_115_);
+if (v___x_116_ == 0)
+{
+lean_object* v___x_117_; lean_object* v___x_119_; 
+v___x_117_ = l_Int_repr(v_day_99_);
+lean_dec(v_day_99_);
+if (v_isShared_102_ == 0)
+{
+lean_ctor_set_tag(v___x_101_, 3);
+lean_ctor_set(v___x_101_, 0, v___x_117_);
+v___x_119_ = v___x_101_;
+goto v_reusejp_118_;
+}
+else
+{
+lean_object* v_reuseFailAlloc_120_; 
+v_reuseFailAlloc_120_ = lean_alloc_ctor(3, 1, 0);
+lean_ctor_set(v_reuseFailAlloc_120_, 0, v___x_117_);
+v___x_119_ = v_reuseFailAlloc_120_;
+goto v_reusejp_118_;
+}
+v_reusejp_118_:
+{
+v___y_104_ = v___y_113_;
+v___y_105_ = v___x_114_;
+v___y_106_ = v___x_119_;
+goto v___jp_103_;
 }
 }
 else
 {
-lean_object* v___x_130_; lean_object* v___x_131_; lean_object* v___x_133_; 
-v___x_130_ = lean_unsigned_to_nat(1024u);
-v___x_131_ = l_Int_repr(v_day_117_);
-lean_dec(v_day_117_);
-if (v_isShared_120_ == 0)
+lean_object* v___x_121_; lean_object* v___x_122_; lean_object* v___x_124_; 
+v___x_121_ = lean_unsigned_to_nat(1024u);
+v___x_122_ = l_Int_repr(v_day_99_);
+lean_dec(v_day_99_);
+if (v_isShared_102_ == 0)
 {
-lean_ctor_set_tag(v___x_119_, 3);
-lean_ctor_set(v___x_119_, 0, v___x_131_);
-v___x_133_ = v___x_119_;
-goto v_reusejp_132_;
+lean_ctor_set_tag(v___x_101_, 3);
+lean_ctor_set(v___x_101_, 0, v___x_122_);
+v___x_124_ = v___x_101_;
+goto v_reusejp_123_;
 }
 else
 {
-lean_object* v_reuseFailAlloc_135_; 
-v_reuseFailAlloc_135_ = lean_alloc_ctor(3, 1, 0);
-lean_ctor_set(v_reuseFailAlloc_135_, 0, v___x_131_);
-v___x_133_ = v_reuseFailAlloc_135_;
-goto v_reusejp_132_;
+lean_object* v_reuseFailAlloc_126_; 
+v_reuseFailAlloc_126_ = lean_alloc_ctor(3, 1, 0);
+lean_ctor_set(v_reuseFailAlloc_126_, 0, v___x_122_);
+v___x_124_ = v_reuseFailAlloc_126_;
+goto v_reusejp_123_;
 }
-v_reusejp_132_:
+v_reusejp_123_:
 {
-lean_object* v___x_134_; 
-v___x_134_ = l_Repr_addAppParen(v___x_133_, v___x_130_);
-v___y_85_ = v___y_122_;
-v___y_86_ = v___x_123_;
-v___y_87_ = v___x_134_;
-goto v___jp_84_;
+lean_object* v___x_125_; 
+v___x_125_ = l_Repr_addAppParen(v___x_124_, v___x_121_);
+v___y_104_ = v___y_113_;
+v___y_105_ = v___x_114_;
+v___y_106_ = v___x_125_;
+goto v___jp_103_;
 }
 }
 }
@@ -557,26 +574,26 @@ goto v___jp_84_;
 }
 default: 
 {
-lean_object* v_day_141_; lean_object* v___x_143_; uint8_t v_isShared_144_; uint8_t v_isSharedCheck_164_; 
-v_day_141_ = lean_ctor_get(v_x_73_, 0);
+lean_object* v_day_132_; lean_object* v___x_134_; uint8_t v_isShared_135_; uint8_t v_isSharedCheck_164_; 
+v_day_132_ = lean_ctor_get(v_x_73_, 0);
 v_isSharedCheck_164_ = !lean_is_exclusive(v_x_73_);
 if (v_isSharedCheck_164_ == 0)
 {
-v___x_143_ = v_x_73_;
-v_isShared_144_ = v_isSharedCheck_164_;
-goto v_resetjp_142_;
+v___x_134_ = v_x_73_;
+v_isShared_135_ = v_isSharedCheck_164_;
+goto v_resetjp_133_;
 }
 else
 {
-lean_inc(v_day_141_);
+lean_inc(v_day_132_);
 lean_dec(v_x_73_);
-v___x_143_ = lean_box(0);
-v_isShared_144_ = v_isSharedCheck_164_;
-goto v_resetjp_142_;
+v___x_134_ = lean_box(0);
+v_isShared_135_ = v_isSharedCheck_164_;
+goto v_resetjp_133_;
 }
-v_resetjp_142_:
+v_resetjp_133_:
 {
-lean_object* v___y_146_; lean_object* v___x_160_; uint8_t v___x_161_; 
+lean_object* v___y_137_; lean_object* v___y_138_; lean_object* v___y_139_; lean_object* v___y_146_; lean_object* v___x_160_; uint8_t v___x_161_; 
 v___x_160_ = lean_unsigned_to_nat(1024u);
 v___x_161_ = lean_nat_dec_le(v___x_160_, v_prec_74_);
 if (v___x_161_ == 0)
@@ -593,22 +610,40 @@ v___x_163_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___cl
 v___y_146_ = v___x_163_;
 goto v___jp_145_;
 }
+v___jp_136_:
+{
+lean_object* v___x_140_; lean_object* v___x_141_; uint8_t v___x_142_; lean_object* v___x_143_; lean_object* v___x_144_; 
+lean_inc(v___y_137_);
+v___x_140_ = lean_alloc_ctor(5, 2, 0);
+lean_ctor_set(v___x_140_, 0, v___y_137_);
+lean_ctor_set(v___x_140_, 1, v___y_139_);
+lean_inc(v___y_138_);
+v___x_141_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_141_, 0, v___y_138_);
+lean_ctor_set(v___x_141_, 1, v___x_140_);
+v___x_142_ = 0;
+v___x_143_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_143_, 0, v___x_141_);
+lean_ctor_set_uint8(v___x_143_, sizeof(void*)*1, v___x_142_);
+v___x_144_ = l_Repr_addAppParen(v___x_143_, v_prec_74_);
+return v___x_144_;
+}
 v___jp_145_:
 {
 lean_object* v___x_147_; lean_object* v___x_148_; uint8_t v___x_149_; 
 v___x_147_ = ((lean_object*)(l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__11));
 v___x_148_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8);
-v___x_149_ = lean_int_dec_lt(v_day_141_, v___x_148_);
+v___x_149_ = lean_int_dec_lt(v_day_132_, v___x_148_);
 if (v___x_149_ == 0)
 {
 lean_object* v___x_150_; lean_object* v___x_152_; 
-v___x_150_ = l_Int_repr(v_day_141_);
-lean_dec(v_day_141_);
-if (v_isShared_144_ == 0)
+v___x_150_ = l_Int_repr(v_day_132_);
+lean_dec(v_day_132_);
+if (v_isShared_135_ == 0)
 {
-lean_ctor_set_tag(v___x_143_, 3);
-lean_ctor_set(v___x_143_, 0, v___x_150_);
-v___x_152_ = v___x_143_;
+lean_ctor_set_tag(v___x_134_, 3);
+lean_ctor_set(v___x_134_, 0, v___x_150_);
+v___x_152_ = v___x_134_;
 goto v_reusejp_151_;
 }
 else
@@ -621,23 +656,23 @@ goto v_reusejp_151_;
 }
 v_reusejp_151_:
 {
-v___y_76_ = v___x_147_;
-v___y_77_ = v___y_146_;
-v___y_78_ = v___x_152_;
-goto v___jp_75_;
+v___y_137_ = v___x_147_;
+v___y_138_ = v___y_146_;
+v___y_139_ = v___x_152_;
+goto v___jp_136_;
 }
 }
 else
 {
 lean_object* v___x_154_; lean_object* v___x_155_; lean_object* v___x_157_; 
 v___x_154_ = lean_unsigned_to_nat(1024u);
-v___x_155_ = l_Int_repr(v_day_141_);
-lean_dec(v_day_141_);
-if (v_isShared_144_ == 0)
+v___x_155_ = l_Int_repr(v_day_132_);
+lean_dec(v_day_132_);
+if (v_isShared_135_ == 0)
 {
-lean_ctor_set_tag(v___x_143_, 3);
-lean_ctor_set(v___x_143_, 0, v___x_155_);
-v___x_157_ = v___x_143_;
+lean_ctor_set_tag(v___x_134_, 3);
+lean_ctor_set(v___x_134_, 0, v___x_155_);
+v___x_157_ = v___x_134_;
 goto v_reusejp_156_;
 }
 else
@@ -652,51 +687,15 @@ v_reusejp_156_:
 {
 lean_object* v___x_158_; 
 v___x_158_ = l_Repr_addAppParen(v___x_157_, v___x_154_);
-v___y_76_ = v___x_147_;
-v___y_77_ = v___y_146_;
-v___y_78_ = v___x_158_;
-goto v___jp_75_;
+v___y_137_ = v___x_147_;
+v___y_138_ = v___y_146_;
+v___y_139_ = v___x_158_;
+goto v___jp_136_;
 }
 }
 }
 }
 }
-}
-v___jp_75_:
-{
-lean_object* v___x_79_; lean_object* v___x_80_; uint8_t v___x_81_; lean_object* v___x_82_; lean_object* v___x_83_; 
-lean_inc(v___y_76_);
-v___x_79_ = lean_alloc_ctor(5, 2, 0);
-lean_ctor_set(v___x_79_, 0, v___y_76_);
-lean_ctor_set(v___x_79_, 1, v___y_78_);
-lean_inc(v___y_77_);
-v___x_80_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_80_, 0, v___y_77_);
-lean_ctor_set(v___x_80_, 1, v___x_79_);
-v___x_81_ = 0;
-v___x_82_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_82_, 0, v___x_80_);
-lean_ctor_set_uint8(v___x_82_, sizeof(void*)*1, v___x_81_);
-v___x_83_ = l_Repr_addAppParen(v___x_82_, v_prec_74_);
-return v___x_83_;
-}
-v___jp_84_:
-{
-lean_object* v___x_88_; lean_object* v___x_89_; uint8_t v___x_90_; lean_object* v___x_91_; lean_object* v___x_92_; 
-lean_inc(v___y_86_);
-v___x_88_ = lean_alloc_ctor(5, 2, 0);
-lean_ctor_set(v___x_88_, 0, v___y_86_);
-lean_ctor_set(v___x_88_, 1, v___y_87_);
-lean_inc(v___y_85_);
-v___x_89_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_89_, 0, v___y_85_);
-lean_ctor_set(v___x_89_, 1, v___x_88_);
-v___x_90_ = 0;
-v___x_91_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_91_, 0, v___x_89_);
-lean_ctor_set_uint8(v___x_91_, sizeof(void*)*1, v___x_90_);
-v___x_92_ = l_Repr_addAppParen(v___x_91_, v_prec_74_);
-return v___x_92_;
 }
 }
 }
@@ -721,7 +720,7 @@ static lean_object* _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___clo
 _start:
 {
 lean_object* v___x_172_; lean_object* v___x_173_; 
-v___x_172_ = lean_unsigned_to_nat(7u);
+v___x_172_ = lean_unsigned_to_nat(5u);
 v___x_173_ = lean_nat_to_int(v___x_172_);
 return v___x_173_;
 }
@@ -730,7 +729,7 @@ static lean_object* _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___clo
 _start:
 {
 lean_object* v___x_174_; lean_object* v___x_175_; 
-v___x_174_ = lean_unsigned_to_nat(4u);
+v___x_174_ = lean_unsigned_to_nat(7u);
 v___x_175_ = lean_nat_to_int(v___x_174_);
 return v___x_175_;
 }
@@ -739,8 +738,8 @@ static lean_object* _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___clo
 _start:
 {
 lean_object* v___x_176_; lean_object* v___x_177_; 
-v___x_176_ = lean_unsigned_to_nat(100u);
-v___x_177_ = lean_nat_to_int(v___x_176_);
+v___x_176_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4);
+v___x_177_ = lean_int_neg(v___x_176_);
 return v___x_177_;
 }
 }
@@ -748,7 +747,7 @@ static lean_object* _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___clo
 _start:
 {
 lean_object* v___x_178_; lean_object* v___x_179_; 
-v___x_178_ = lean_unsigned_to_nat(400u);
+v___x_178_ = lean_unsigned_to_nat(30u);
 v___x_179_ = lean_nat_to_int(v___x_178_);
 return v___x_179_;
 }
@@ -756,328 +755,328 @@ return v___x_179_;
 static lean_object* _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__4(void){
 _start:
 {
-lean_object* v___x_180_; lean_object* v___x_181_; 
-v___x_180_ = lean_unsigned_to_nat(5u);
-v___x_181_ = lean_nat_to_int(v___x_180_);
-return v___x_181_;
+lean_object* v___x_180_; lean_object* v___x_181_; lean_object* v___x_182_; 
+v___x_180_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__3, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__3_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__3);
+v___x_181_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4);
+v___x_182_ = lean_int_add(v___x_181_, v___x_180_);
+return v___x_182_;
 }
 }
 static lean_object* _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__5(void){
 _start:
 {
-lean_object* v___x_182_; lean_object* v___x_183_; 
-v___x_182_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4);
-v___x_183_ = lean_int_neg(v___x_182_);
-return v___x_183_;
+lean_object* v___x_183_; lean_object* v___x_184_; lean_object* v___x_185_; 
+v___x_183_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4);
+v___x_184_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__4, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__4_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__4);
+v___x_185_ = lean_int_sub(v___x_184_, v___x_183_);
+return v___x_185_;
 }
 }
 static lean_object* _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__6(void){
 _start:
 {
-lean_object* v___x_184_; lean_object* v___x_185_; 
-v___x_184_ = lean_unsigned_to_nat(30u);
-v___x_185_ = lean_nat_to_int(v___x_184_);
-return v___x_185_;
+lean_object* v___x_186_; lean_object* v___x_187_; lean_object* v_range_188_; 
+v___x_186_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4);
+v___x_187_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__5, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__5_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__5);
+v_range_188_ = lean_int_add(v___x_187_, v___x_186_);
+return v_range_188_;
 }
 }
 static lean_object* _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__7(void){
 _start:
 {
-lean_object* v___x_186_; lean_object* v___x_187_; lean_object* v___x_188_; 
-v___x_186_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__6, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__6_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__6);
-v___x_187_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4);
-v___x_188_ = lean_int_add(v___x_187_, v___x_186_);
-return v___x_188_;
+lean_object* v___x_189_; lean_object* v___x_190_; 
+v___x_189_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4);
+v___x_190_ = lean_int_sub(v___x_189_, v___x_189_);
+return v___x_190_;
 }
 }
 static lean_object* _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__8(void){
 _start:
 {
-lean_object* v___x_189_; lean_object* v___x_190_; lean_object* v___x_191_; 
-v___x_189_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4);
-v___x_190_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__7, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__7_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__7);
-v___x_191_ = lean_int_sub(v___x_190_, v___x_189_);
-return v___x_191_;
+lean_object* v_range_191_; lean_object* v___x_192_; lean_object* v___x_193_; 
+v_range_191_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__6, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__6_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__6);
+v___x_192_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__7, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__7_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__7);
+v___x_193_ = lean_int_emod(v___x_192_, v_range_191_);
+return v___x_193_;
 }
 }
 static lean_object* _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__9(void){
 _start:
 {
-lean_object* v___x_192_; lean_object* v___x_193_; lean_object* v_range_194_; 
-v___x_192_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4);
-v___x_193_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__8, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__8_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__8);
-v_range_194_ = lean_int_add(v___x_193_, v___x_192_);
-return v_range_194_;
+lean_object* v_range_194_; lean_object* v___x_195_; lean_object* v___x_196_; 
+v_range_194_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__6, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__6_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__6);
+v___x_195_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__8, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__8_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__8);
+v___x_196_ = lean_int_add(v___x_195_, v_range_194_);
+return v___x_196_;
 }
 }
 static lean_object* _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__10(void){
 _start:
 {
-lean_object* v___x_195_; lean_object* v___x_196_; 
-v___x_195_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4);
-v___x_196_ = lean_int_sub(v___x_195_, v___x_195_);
-return v___x_196_;
+lean_object* v_range_197_; lean_object* v___x_198_; lean_object* v___x_199_; 
+v_range_197_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__6, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__6_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__6);
+v___x_198_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__9, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__9_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__9);
+v___x_199_ = lean_int_emod(v___x_198_, v_range_197_);
+return v___x_199_;
 }
 }
 static lean_object* _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__11(void){
 _start:
 {
-lean_object* v_range_197_; lean_object* v___x_198_; lean_object* v___x_199_; 
-v_range_197_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__9, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__9_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__9);
-v___x_198_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__10, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__10_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__10);
-v___x_199_ = lean_int_emod(v___x_198_, v_range_197_);
-return v___x_199_;
+lean_object* v___x_200_; lean_object* v___x_201_; lean_object* v___x_202_; 
+v___x_200_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4);
+v___x_201_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__10, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__10_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__10);
+v___x_202_ = lean_int_add(v___x_201_, v___x_200_);
+return v___x_202_;
 }
 }
 static lean_object* _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__12(void){
 _start:
 {
-lean_object* v_range_200_; lean_object* v___x_201_; lean_object* v___x_202_; 
-v_range_200_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__9, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__9_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__9);
-v___x_201_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__11, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__11_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__11);
-v___x_202_ = lean_int_add(v___x_201_, v_range_200_);
-return v___x_202_;
+lean_object* v___x_203_; lean_object* v___x_204_; 
+v___x_203_ = lean_unsigned_to_nat(4u);
+v___x_204_ = lean_nat_to_int(v___x_203_);
+return v___x_204_;
 }
 }
 static lean_object* _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__13(void){
 _start:
 {
-lean_object* v_range_203_; lean_object* v___x_204_; lean_object* v___x_205_; 
-v_range_203_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__9, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__9_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__9);
-v___x_204_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__12, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__12_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__12);
-v___x_205_ = lean_int_emod(v___x_204_, v_range_203_);
-return v___x_205_;
+lean_object* v___x_205_; lean_object* v___x_206_; 
+v___x_205_ = lean_unsigned_to_nat(100u);
+v___x_206_ = lean_nat_to_int(v___x_205_);
+return v___x_206_;
 }
 }
 static lean_object* _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__14(void){
 _start:
 {
-lean_object* v___x_206_; lean_object* v___x_207_; lean_object* v___x_208_; 
-v___x_206_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__4);
-v___x_207_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__13, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__13_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__13);
-v___x_208_ = lean_int_add(v___x_207_, v___x_206_);
+lean_object* v___x_207_; lean_object* v___x_208_; 
+v___x_207_ = lean_unsigned_to_nat(400u);
+v___x_208_ = lean_nat_to_int(v___x_207_);
 return v___x_208_;
 }
 }
 LEAN_EXPORT lean_object* l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD(lean_object* v_year_209_, lean_object* v_month_210_, lean_object* v_week_211_, lean_object* v_day_212_){
 _start:
 {
-lean_object* v___y_214_; lean_object* v___y_224_; uint8_t v___y_225_; uint8_t v___y_231_; lean_object* v___x_243_; uint8_t v___x_244_; 
-v___x_243_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__4, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__4_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__4);
-v___x_244_ = lean_int_dec_eq(v_week_211_, v___x_243_);
-if (v___x_244_ == 0)
+lean_object* v___x_213_; uint8_t v___x_214_; 
+v___x_213_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__0, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__0_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__0);
+v___x_214_ = lean_int_dec_eq(v_week_211_, v___x_213_);
+if (v___x_214_ == 0)
 {
-lean_object* v___y_246_; lean_object* v___x_259_; uint8_t v___y_261_; lean_object* v___x_266_; lean_object* v___x_267_; lean_object* v___x_268_; uint8_t v___x_269_; 
-v___x_259_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__14, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__14_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__14);
-v___x_266_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__1, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__1_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__1);
-v___x_267_ = lean_int_mod(v_year_209_, v___x_266_);
-v___x_268_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8);
-v___x_269_ = lean_int_dec_eq(v___x_267_, v___x_268_);
-lean_dec(v___x_267_);
-if (v___x_269_ == 0)
+lean_object* v___y_216_; lean_object* v___x_229_; uint8_t v___y_231_; lean_object* v___x_236_; lean_object* v___x_237_; lean_object* v___x_238_; uint8_t v___x_239_; 
+v___x_229_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__11, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__11_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__11);
+v___x_236_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__12, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__12_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__12);
+v___x_237_ = lean_int_mod(v_year_209_, v___x_236_);
+v___x_238_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8);
+v___x_239_ = lean_int_dec_eq(v___x_237_, v___x_238_);
+lean_dec(v___x_237_);
+if (v___x_239_ == 0)
 {
-v___y_261_ = v___x_269_;
-goto v___jp_260_;
+v___y_231_ = v___x_239_;
+goto v___jp_230_;
 }
 else
 {
-lean_object* v___x_270_; lean_object* v___x_271_; uint8_t v___x_272_; 
-v___x_270_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__2, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__2_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__2);
-v___x_271_ = lean_int_mod(v_year_209_, v___x_270_);
-v___x_272_ = lean_int_dec_eq(v___x_271_, v___x_268_);
-lean_dec(v___x_271_);
-if (v___x_272_ == 0)
+lean_object* v___x_240_; lean_object* v___x_241_; uint8_t v___x_242_; 
+v___x_240_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__13, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__13_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__13);
+v___x_241_ = lean_int_mod(v_year_209_, v___x_240_);
+v___x_242_ = lean_int_dec_eq(v___x_241_, v___x_238_);
+lean_dec(v___x_241_);
+if (v___x_242_ == 0)
 {
-v___y_261_ = v___x_269_;
-goto v___jp_260_;
+v___y_231_ = v___x_239_;
+goto v___jp_230_;
 }
 else
 {
-lean_object* v___x_273_; lean_object* v___x_274_; uint8_t v___x_275_; 
-v___x_273_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__3, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__3_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__3);
-v___x_274_ = lean_int_mod(v_year_209_, v___x_273_);
-v___x_275_ = lean_int_dec_eq(v___x_274_, v___x_268_);
-lean_dec(v___x_274_);
-v___y_261_ = v___x_275_;
-goto v___jp_260_;
+lean_object* v___x_243_; lean_object* v___x_244_; uint8_t v___x_245_; 
+v___x_243_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__14, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__14_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__14);
+v___x_244_ = lean_int_mod(v_year_209_, v___x_243_);
+v___x_245_ = lean_int_dec_eq(v___x_244_, v___x_238_);
+lean_dec(v___x_244_);
+v___y_231_ = v___x_245_;
+goto v___jp_230_;
 }
 }
-v___jp_245_:
+v___jp_215_:
 {
-uint8_t v___x_247_; lean_object* v_firstWday_248_; lean_object* v___x_249_; lean_object* v___x_250_; lean_object* v___x_251_; lean_object* v___x_252_; lean_object* v___x_253_; lean_object* v_firstOccurrence_254_; lean_object* v___x_255_; lean_object* v___x_256_; lean_object* v_extra_257_; lean_object* v___x_258_; 
-lean_inc_ref(v___y_246_);
-v___x_247_ = l_Std_Time_PlainDate_weekday(v___y_246_);
-v_firstWday_248_ = l_Std_Time_Weekday_toOrdinal(v___x_247_);
-v___x_249_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__0, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__0_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__0);
-v___x_250_ = lean_int_neg(v_firstWday_248_);
-lean_dec(v_firstWday_248_);
-v___x_251_ = lean_int_add(v_day_212_, v___x_250_);
-lean_dec(v___x_250_);
-v___x_252_ = lean_int_emod(v___x_251_, v___x_249_);
-lean_dec(v___x_251_);
-v___x_253_ = l_Std_Time_PlainDate_toEpochDay(v___y_246_);
-v_firstOccurrence_254_ = lean_int_add(v___x_253_, v___x_252_);
-lean_dec(v___x_252_);
-lean_dec(v___x_253_);
-v___x_255_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__5, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__5_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__5);
-v___x_256_ = lean_int_add(v_week_211_, v___x_255_);
-v_extra_257_ = lean_int_mul(v___x_256_, v___x_249_);
-lean_dec(v___x_256_);
-v___x_258_ = lean_int_add(v_firstOccurrence_254_, v_extra_257_);
-lean_dec(v_extra_257_);
-lean_dec(v_firstOccurrence_254_);
-return v___x_258_;
+uint8_t v___x_217_; lean_object* v_firstWday_218_; lean_object* v___x_219_; lean_object* v___x_220_; lean_object* v___x_221_; lean_object* v___x_222_; lean_object* v___x_223_; lean_object* v_firstOccurrence_224_; lean_object* v___x_225_; lean_object* v___x_226_; lean_object* v_extra_227_; lean_object* v___x_228_; 
+lean_inc_ref(v___y_216_);
+v___x_217_ = l_Std_Time_PlainDate_weekday(v___y_216_);
+v_firstWday_218_ = l_Std_Time_Weekday_toOrdinal(v___x_217_);
+v___x_219_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__1, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__1_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__1);
+v___x_220_ = lean_int_neg(v_firstWday_218_);
+lean_dec(v_firstWday_218_);
+v___x_221_ = lean_int_add(v_day_212_, v___x_220_);
+lean_dec(v___x_220_);
+v___x_222_ = lean_int_emod(v___x_221_, v___x_219_);
+lean_dec(v___x_221_);
+v___x_223_ = l_Std_Time_PlainDate_toEpochDay(v___y_216_);
+v_firstOccurrence_224_ = lean_int_add(v___x_223_, v___x_222_);
+lean_dec(v___x_222_);
+lean_dec(v___x_223_);
+v___x_225_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__2, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__2_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__2);
+v___x_226_ = lean_int_add(v_week_211_, v___x_225_);
+v_extra_227_ = lean_int_mul(v___x_226_, v___x_219_);
+lean_dec(v___x_226_);
+v___x_228_ = lean_int_add(v_firstOccurrence_224_, v_extra_227_);
+lean_dec(v_extra_227_);
+lean_dec(v_firstOccurrence_224_);
+return v___x_228_;
 }
-v___jp_260_:
+v___jp_230_:
 {
-lean_object* v_max_262_; uint8_t v___x_263_; 
-v_max_262_ = l_Std_Time_Month_Ordinal_days(v___y_261_, v_month_210_);
-v___x_263_ = lean_int_dec_lt(v_max_262_, v___x_259_);
-if (v___x_263_ == 0)
+lean_object* v_max_232_; uint8_t v___x_233_; 
+v_max_232_ = l_Std_Time_Month_Ordinal_days(v___y_231_, v_month_210_);
+v___x_233_ = lean_int_dec_lt(v_max_232_, v___x_229_);
+if (v___x_233_ == 0)
 {
-lean_object* v___x_264_; 
-lean_dec(v_max_262_);
-v___x_264_ = lean_alloc_ctor(0, 3, 0);
-lean_ctor_set(v___x_264_, 0, v_year_209_);
-lean_ctor_set(v___x_264_, 1, v_month_210_);
-lean_ctor_set(v___x_264_, 2, v___x_259_);
-v___y_246_ = v___x_264_;
-goto v___jp_245_;
+lean_object* v___x_234_; 
+lean_dec(v_max_232_);
+v___x_234_ = lean_alloc_ctor(0, 3, 0);
+lean_ctor_set(v___x_234_, 0, v_year_209_);
+lean_ctor_set(v___x_234_, 1, v_month_210_);
+lean_ctor_set(v___x_234_, 2, v___x_229_);
+v___y_216_ = v___x_234_;
+goto v___jp_215_;
 }
 else
 {
-lean_object* v___x_265_; 
-v___x_265_ = lean_alloc_ctor(0, 3, 0);
-lean_ctor_set(v___x_265_, 0, v_year_209_);
-lean_ctor_set(v___x_265_, 1, v_month_210_);
-lean_ctor_set(v___x_265_, 2, v_max_262_);
-v___y_246_ = v___x_265_;
-goto v___jp_245_;
+lean_object* v___x_235_; 
+v___x_235_ = lean_alloc_ctor(0, 3, 0);
+lean_ctor_set(v___x_235_, 0, v_year_209_);
+lean_ctor_set(v___x_235_, 1, v_month_210_);
+lean_ctor_set(v___x_235_, 2, v_max_232_);
+v___y_216_ = v___x_235_;
+goto v___jp_215_;
 }
 }
 }
 else
 {
-lean_object* v___x_276_; lean_object* v___x_277_; lean_object* v___x_278_; uint8_t v___x_279_; 
-v___x_276_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__1, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__1_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__1);
+lean_object* v___y_247_; lean_object* v___y_257_; uint8_t v___y_258_; uint8_t v___y_264_; lean_object* v___x_276_; lean_object* v___x_277_; lean_object* v___x_278_; uint8_t v___x_279_; 
+v___x_276_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__12, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__12_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__12);
 v___x_277_ = lean_int_mod(v_year_209_, v___x_276_);
 v___x_278_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8);
 v___x_279_ = lean_int_dec_eq(v___x_277_, v___x_278_);
 lean_dec(v___x_277_);
 if (v___x_279_ == 0)
 {
-v___y_231_ = v___x_279_;
-goto v___jp_230_;
+v___y_264_ = v___x_279_;
+goto v___jp_263_;
 }
 else
 {
 lean_object* v___x_280_; lean_object* v___x_281_; uint8_t v___x_282_; 
-v___x_280_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__2, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__2_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__2);
+v___x_280_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__13, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__13_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__13);
 v___x_281_ = lean_int_mod(v_year_209_, v___x_280_);
 v___x_282_ = lean_int_dec_eq(v___x_281_, v___x_278_);
 lean_dec(v___x_281_);
 if (v___x_282_ == 0)
 {
-v___y_231_ = v___x_279_;
-goto v___jp_230_;
+v___y_264_ = v___x_279_;
+goto v___jp_263_;
 }
 else
 {
 lean_object* v___x_283_; lean_object* v___x_284_; uint8_t v___x_285_; 
-v___x_283_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__3, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__3_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__3);
+v___x_283_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__14, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__14_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__14);
 v___x_284_ = lean_int_mod(v_year_209_, v___x_283_);
 v___x_285_ = lean_int_dec_eq(v___x_284_, v___x_278_);
 lean_dec(v___x_284_);
-v___y_231_ = v___x_285_;
-goto v___jp_230_;
+v___y_264_ = v___x_285_;
+goto v___jp_263_;
 }
 }
-}
-v___jp_213_:
+v___jp_246_:
 {
-uint8_t v___x_215_; lean_object* v_lastWday_216_; lean_object* v___x_217_; lean_object* v___x_218_; lean_object* v___x_219_; lean_object* v___x_220_; lean_object* v___x_221_; lean_object* v___x_222_; 
-lean_inc_ref(v___y_214_);
-v___x_215_ = l_Std_Time_PlainDate_weekday(v___y_214_);
-v_lastWday_216_ = l_Std_Time_Weekday_toOrdinal(v___x_215_);
-v___x_217_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__0, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__0_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__0);
-v___x_218_ = lean_int_neg(v_day_212_);
-v___x_219_ = lean_int_add(v_lastWday_216_, v___x_218_);
-lean_dec(v___x_218_);
-lean_dec(v_lastWday_216_);
-v___x_220_ = lean_int_emod(v___x_219_, v___x_217_);
-lean_dec(v___x_219_);
-v___x_221_ = l_Std_Time_PlainDate_toEpochDay(v___y_214_);
-v___x_222_ = lean_int_sub(v___x_221_, v___x_220_);
-lean_dec(v___x_220_);
-lean_dec(v___x_221_);
-return v___x_222_;
+uint8_t v___x_248_; lean_object* v_lastWday_249_; lean_object* v___x_250_; lean_object* v___x_251_; lean_object* v___x_252_; lean_object* v___x_253_; lean_object* v___x_254_; lean_object* v___x_255_; 
+lean_inc_ref(v___y_247_);
+v___x_248_ = l_Std_Time_PlainDate_weekday(v___y_247_);
+v_lastWday_249_ = l_Std_Time_Weekday_toOrdinal(v___x_248_);
+v___x_250_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__1, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__1_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__1);
+v___x_251_ = lean_int_neg(v_day_212_);
+v___x_252_ = lean_int_add(v_lastWday_249_, v___x_251_);
+lean_dec(v___x_251_);
+lean_dec(v_lastWday_249_);
+v___x_253_ = lean_int_emod(v___x_252_, v___x_250_);
+lean_dec(v___x_252_);
+v___x_254_ = l_Std_Time_PlainDate_toEpochDay(v___y_247_);
+v___x_255_ = lean_int_sub(v___x_254_, v___x_253_);
+lean_dec(v___x_253_);
+lean_dec(v___x_254_);
+return v___x_255_;
 }
-v___jp_223_:
+v___jp_256_:
 {
-lean_object* v_max_226_; uint8_t v___x_227_; 
-v_max_226_ = l_Std_Time_Month_Ordinal_days(v___y_225_, v_month_210_);
-v___x_227_ = lean_int_dec_lt(v_max_226_, v___y_224_);
-if (v___x_227_ == 0)
+lean_object* v_max_259_; uint8_t v___x_260_; 
+v_max_259_ = l_Std_Time_Month_Ordinal_days(v___y_258_, v_month_210_);
+v___x_260_ = lean_int_dec_lt(v_max_259_, v___y_257_);
+if (v___x_260_ == 0)
 {
-lean_object* v___x_228_; 
-lean_dec(v_max_226_);
-v___x_228_ = lean_alloc_ctor(0, 3, 0);
-lean_ctor_set(v___x_228_, 0, v_year_209_);
-lean_ctor_set(v___x_228_, 1, v_month_210_);
-lean_ctor_set(v___x_228_, 2, v___y_224_);
-v___y_214_ = v___x_228_;
-goto v___jp_213_;
-}
-else
-{
-lean_object* v___x_229_; 
-lean_dec(v___y_224_);
-v___x_229_ = lean_alloc_ctor(0, 3, 0);
-lean_ctor_set(v___x_229_, 0, v_year_209_);
-lean_ctor_set(v___x_229_, 1, v_month_210_);
-lean_ctor_set(v___x_229_, 2, v_max_226_);
-v___y_214_ = v___x_229_;
-goto v___jp_213_;
-}
-}
-v___jp_230_:
-{
-lean_object* v_lastDay_232_; lean_object* v___x_233_; lean_object* v___x_234_; lean_object* v___x_235_; uint8_t v___x_236_; 
-v_lastDay_232_ = l_Std_Time_Month_Ordinal_days(v___y_231_, v_month_210_);
-v___x_233_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__1, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__1_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__1);
-v___x_234_ = lean_int_mod(v_year_209_, v___x_233_);
-v___x_235_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8);
-v___x_236_ = lean_int_dec_eq(v___x_234_, v___x_235_);
-lean_dec(v___x_234_);
-if (v___x_236_ == 0)
-{
-v___y_224_ = v_lastDay_232_;
-v___y_225_ = v___x_236_;
-goto v___jp_223_;
+lean_object* v___x_261_; 
+lean_dec(v_max_259_);
+v___x_261_ = lean_alloc_ctor(0, 3, 0);
+lean_ctor_set(v___x_261_, 0, v_year_209_);
+lean_ctor_set(v___x_261_, 1, v_month_210_);
+lean_ctor_set(v___x_261_, 2, v___y_257_);
+v___y_247_ = v___x_261_;
+goto v___jp_246_;
 }
 else
 {
-lean_object* v___x_237_; lean_object* v___x_238_; uint8_t v___x_239_; 
-v___x_237_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__2, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__2_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__2);
-v___x_238_ = lean_int_mod(v_year_209_, v___x_237_);
-v___x_239_ = lean_int_dec_eq(v___x_238_, v___x_235_);
-lean_dec(v___x_238_);
-if (v___x_239_ == 0)
+lean_object* v___x_262_; 
+lean_dec(v___y_257_);
+v___x_262_ = lean_alloc_ctor(0, 3, 0);
+lean_ctor_set(v___x_262_, 0, v_year_209_);
+lean_ctor_set(v___x_262_, 1, v_month_210_);
+lean_ctor_set(v___x_262_, 2, v_max_259_);
+v___y_247_ = v___x_262_;
+goto v___jp_246_;
+}
+}
+v___jp_263_:
 {
-v___y_224_ = v_lastDay_232_;
-v___y_225_ = v___x_236_;
-goto v___jp_223_;
+lean_object* v_lastDay_265_; lean_object* v___x_266_; lean_object* v___x_267_; lean_object* v___x_268_; uint8_t v___x_269_; 
+v_lastDay_265_ = l_Std_Time_Month_Ordinal_days(v___y_264_, v_month_210_);
+v___x_266_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__12, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__12_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__12);
+v___x_267_ = lean_int_mod(v_year_209_, v___x_266_);
+v___x_268_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8);
+v___x_269_ = lean_int_dec_eq(v___x_267_, v___x_268_);
+lean_dec(v___x_267_);
+if (v___x_269_ == 0)
+{
+v___y_257_ = v_lastDay_265_;
+v___y_258_ = v___x_269_;
+goto v___jp_256_;
 }
 else
 {
-lean_object* v___x_240_; lean_object* v___x_241_; uint8_t v___x_242_; 
-v___x_240_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__3, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__3_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__3);
-v___x_241_ = lean_int_mod(v_year_209_, v___x_240_);
-v___x_242_ = lean_int_dec_eq(v___x_241_, v___x_235_);
-lean_dec(v___x_241_);
-v___y_224_ = v_lastDay_232_;
-v___y_225_ = v___x_242_;
-goto v___jp_223_;
+lean_object* v___x_270_; lean_object* v___x_271_; uint8_t v___x_272_; 
+v___x_270_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__13, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__13_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__13);
+v___x_271_ = lean_int_mod(v_year_209_, v___x_270_);
+v___x_272_ = lean_int_dec_eq(v___x_271_, v___x_268_);
+lean_dec(v___x_271_);
+if (v___x_272_ == 0)
+{
+v___y_257_ = v_lastDay_265_;
+v___y_258_ = v___x_269_;
+goto v___jp_256_;
+}
+else
+{
+lean_object* v___x_273_; lean_object* v___x_274_; uint8_t v___x_275_; 
+v___x_273_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__14, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__14_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__14);
+v___x_274_ = lean_int_mod(v_year_209_, v___x_273_);
+v___x_275_ = lean_int_dec_eq(v___x_274_, v___x_268_);
+lean_dec(v___x_274_);
+v___y_257_ = v_lastDay_265_;
+v___y_258_ = v___x_275_;
+goto v___jp_256_;
+}
 }
 }
 }
@@ -1155,7 +1154,7 @@ _start:
 {
 lean_object* v_range_307_; lean_object* v___x_308_; lean_object* v___x_309_; 
 v_range_307_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayJulian___closed__4, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayJulian___closed__4_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayJulian___closed__4);
-v___x_308_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__10, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__10_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__10);
+v___x_308_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__7, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__7_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__7);
 v___x_309_ = lean_int_emod(v___x_308_, v_range_307_);
 return v___x_309_;
 }
@@ -1195,8 +1194,8 @@ _start:
 {
 lean_object* v___y_322_; lean_object* v___y_323_; lean_object* v___y_330_; lean_object* v___y_333_; lean_object* v___y_338_; lean_object* v___x_349_; lean_object* v___x_350_; uint8_t v___y_352_; lean_object* v___x_357_; lean_object* v___x_358_; lean_object* v___x_359_; uint8_t v___x_360_; 
 v___x_349_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayJulian___closed__8, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayJulian___closed__8_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayJulian___closed__8);
-v___x_350_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__14, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__14_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__14);
-v___x_357_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__1, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__1_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__1);
+v___x_350_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__11, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__11_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__11);
+v___x_357_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__12, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__12_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__12);
 v___x_358_ = lean_int_mod(v_year_319_, v___x_357_);
 v___x_359_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8);
 v___x_360_ = lean_int_dec_eq(v___x_358_, v___x_359_);
@@ -1209,7 +1208,7 @@ goto v___jp_351_;
 else
 {
 lean_object* v___x_361_; lean_object* v___x_362_; uint8_t v___x_363_; 
-v___x_361_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__2, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__2_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__2);
+v___x_361_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__13, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__13_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__13);
 v___x_362_ = lean_int_mod(v_year_319_, v___x_361_);
 v___x_363_ = lean_int_dec_eq(v___x_362_, v___x_359_);
 lean_dec(v___x_362_);
@@ -1221,7 +1220,7 @@ goto v___jp_351_;
 else
 {
 lean_object* v___x_364_; lean_object* v___x_365_; uint8_t v___x_366_; 
-v___x_364_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__3, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__3_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__3);
+v___x_364_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__14, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__14_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__14);
 v___x_365_ = lean_int_mod(v_year_319_, v___x_364_);
 v___x_366_ = lean_int_dec_eq(v___x_365_, v___x_359_);
 lean_dec(v___x_365_);
@@ -1272,7 +1271,7 @@ goto v___jp_321_;
 v___jp_337_:
 {
 lean_object* v___x_339_; lean_object* v___x_340_; lean_object* v___x_341_; uint8_t v___x_342_; 
-v___x_339_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__1, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__1_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__1);
+v___x_339_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__12, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__12_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__12);
 v___x_340_ = lean_int_mod(v_year_319_, v___x_339_);
 v___x_341_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8);
 v___x_342_ = lean_int_dec_eq(v___x_340_, v___x_341_);
@@ -1286,7 +1285,7 @@ goto v___jp_329_;
 else
 {
 lean_object* v___x_343_; lean_object* v___x_344_; uint8_t v___x_345_; 
-v___x_343_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__2, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__2_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__2);
+v___x_343_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__13, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__13_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__13);
 v___x_344_ = lean_int_mod(v_year_319_, v___x_343_);
 v___x_345_ = lean_int_dec_eq(v___x_344_, v___x_341_);
 lean_dec(v___x_344_);
@@ -1299,7 +1298,7 @@ goto v___jp_332_;
 else
 {
 lean_object* v___x_346_; lean_object* v___x_347_; uint8_t v___x_348_; 
-v___x_346_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__3, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__3_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__3);
+v___x_346_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__14, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__14_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__14);
 v___x_347_ = lean_int_mod(v_year_319_, v___x_346_);
 lean_dec(v_year_319_);
 v___x_348_ = lean_int_dec_eq(v___x_347_, v___x_341_);
@@ -1362,8 +1361,8 @@ _start:
 {
 lean_object* v___y_373_; lean_object* v___x_376_; lean_object* v___x_377_; uint8_t v___y_379_; lean_object* v___x_384_; lean_object* v___x_385_; lean_object* v___x_386_; uint8_t v___x_387_; 
 v___x_376_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayJulian___closed__8, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayJulian___closed__8_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayJulian___closed__8);
-v___x_377_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__14, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__14_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__14);
-v___x_384_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__1, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__1_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__1);
+v___x_377_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__11, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__11_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__11);
+v___x_384_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__12, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__12_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__12);
 v___x_385_ = lean_int_mod(v_year_370_, v___x_384_);
 v___x_386_ = lean_obj_once(&l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8, &l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8_once, _init_l_Std_Time_TimeZone_instReprTransitionSpec_repr___closed__8);
 v___x_387_ = lean_int_dec_eq(v___x_385_, v___x_386_);
@@ -1376,7 +1375,7 @@ goto v___jp_378_;
 else
 {
 lean_object* v___x_388_; lean_object* v___x_389_; uint8_t v___x_390_; 
-v___x_388_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__2, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__2_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__2);
+v___x_388_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__13, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__13_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__13);
 v___x_389_ = lean_int_mod(v_year_370_, v___x_388_);
 v___x_390_ = lean_int_dec_eq(v___x_389_, v___x_386_);
 lean_dec(v___x_389_);
@@ -1388,7 +1387,7 @@ goto v___jp_378_;
 else
 {
 lean_object* v___x_391_; lean_object* v___x_392_; uint8_t v___x_393_; 
-v___x_391_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__3, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__3_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__3);
+v___x_391_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__14, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__14_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__14);
 v___x_392_ = lean_int_mod(v_year_370_, v___x_391_);
 v___x_393_ = lean_int_dec_eq(v___x_392_, v___x_386_);
 lean_dec(v___x_392_);
@@ -1934,7 +1933,7 @@ lean_ctor_set(v___x_638_, 1, v___x_637_);
 v___x_639_ = lean_alloc_ctor(5, 2, 0);
 lean_ctor_set(v___x_639_, 0, v___x_638_);
 lean_ctor_set(v___x_639_, 1, v___x_613_);
-v___x_640_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__0, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__0_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__0);
+v___x_640_ = lean_obj_once(&l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__1, &l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__1_once, _init_l_Std_Time_TimeZone_TransitionSpec_toEpochDayMWD___closed__1);
 v___x_641_ = l_Option_repr___at___00Std_Time_TimeZone_instReprRecurringRule_repr_spec__0(v_dst_612_, v___x_630_);
 v___x_642_ = lean_alloc_ctor(4, 2, 0);
 lean_ctor_set(v___x_642_, 0, v___x_640_);

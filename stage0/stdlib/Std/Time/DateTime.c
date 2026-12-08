@@ -4111,111 +4111,33 @@ goto v_resetjp_1272_;
 }
 v_resetjp_1272_:
 {
-lean_object* v___y_1276_; lean_object* v_year_1300_; lean_object* v_month_1301_; lean_object* v___x_1303_; uint8_t v_isShared_1304_; uint8_t v_isSharedCheck_1325_; 
-v_year_1300_ = lean_ctor_get(v_date_1270_, 0);
-v_month_1301_ = lean_ctor_get(v_date_1270_, 1);
+lean_object* v_year_1275_; lean_object* v_month_1276_; lean_object* v___x_1278_; uint8_t v_isShared_1279_; uint8_t v_isSharedCheck_1325_; 
+v_year_1275_ = lean_ctor_get(v_date_1270_, 0);
+v_month_1276_ = lean_ctor_get(v_date_1270_, 1);
 v_isSharedCheck_1325_ = !lean_is_exclusive(v_date_1270_);
 if (v_isSharedCheck_1325_ == 0)
 {
 lean_object* v_unused_1326_; 
 v_unused_1326_ = lean_ctor_get(v_date_1270_, 2);
 lean_dec(v_unused_1326_);
-v___x_1303_ = v_date_1270_;
-v_isShared_1304_ = v_isSharedCheck_1325_;
-goto v_resetjp_1302_;
+v___x_1278_ = v_date_1270_;
+v_isShared_1279_ = v_isSharedCheck_1325_;
+goto v_resetjp_1277_;
 }
 else
 {
-lean_inc(v_month_1301_);
-lean_inc(v_year_1300_);
+lean_inc(v_month_1276_);
+lean_inc(v_year_1275_);
 lean_dec(v_date_1270_);
-v___x_1303_ = lean_box(0);
-v_isShared_1304_ = v_isSharedCheck_1325_;
-goto v_resetjp_1302_;
+v___x_1278_ = lean_box(0);
+v_isShared_1279_ = v_isSharedCheck_1325_;
+goto v_resetjp_1277_;
 }
-v___jp_1275_:
+v_resetjp_1277_:
 {
-lean_object* v___x_1278_; 
-if (v_isShared_1274_ == 0)
-{
-lean_ctor_set(v___x_1273_, 0, v___y_1276_);
-v___x_1278_ = v___x_1273_;
-goto v_reusejp_1277_;
-}
-else
-{
-lean_object* v_reuseFailAlloc_1299_; 
-v_reuseFailAlloc_1299_ = lean_alloc_ctor(0, 2, 0);
-lean_ctor_set(v_reuseFailAlloc_1299_, 0, v___y_1276_);
-lean_ctor_set(v_reuseFailAlloc_1299_, 1, v_time_1271_);
-v___x_1278_ = v_reuseFailAlloc_1299_;
-goto v_reusejp_1277_;
-}
-v_reusejp_1277_:
-{
-lean_object* v_wt_1279_; lean_object* v_ltt_1280_; lean_object* v_tz_1281_; lean_object* v_offset_1282_; lean_object* v_second_1283_; lean_object* v_nano_1284_; lean_object* v___f_1285_; lean_object* v___x_1286_; lean_object* v___x_1287_; lean_object* v___x_1288_; lean_object* v___x_1289_; lean_object* v___x_1290_; lean_object* v_nanos_1291_; lean_object* v___x_1292_; lean_object* v_nanos_1293_; lean_object* v___x_1294_; lean_object* v___x_1295_; lean_object* v___x_1297_; 
-lean_inc_ref(v___x_1278_);
-v_wt_1279_ = l_Std_Time_PlainDateTime_toWallTime(v___x_1278_);
-lean_inc_ref(v_rules_1265_);
-v_ltt_1280_ = l_Std_Time_TimeZone_ZoneRules_findLocalTimeTypeForWallTime(v_rules_1265_, v_wt_1279_);
-v_tz_1281_ = l_Std_Time_TimeZone_LocalTimeType_getTimeZone(v_ltt_1280_);
-lean_dec_ref(v_ltt_1280_);
-v_offset_1282_ = lean_ctor_get(v_tz_1281_, 0);
-v_second_1283_ = lean_ctor_get(v_wt_1279_, 0);
-lean_inc(v_second_1283_);
-v_nano_1284_ = lean_ctor_get(v_wt_1279_, 1);
-lean_inc(v_nano_1284_);
-lean_dec_ref(v_wt_1279_);
-v___f_1285_ = lean_alloc_closure((void*)(l_Std_Time_DateTime_addMonthsClip___lam__0___boxed), 2, 1);
-lean_closure_set(v___f_1285_, 0, v___x_1278_);
-v___x_1286_ = lean_mk_thunk(v___f_1285_);
-v___x_1287_ = lean_int_neg(v_offset_1282_);
-v___x_1288_ = lean_obj_once(&l_Std_Time_DateTime_ofPlainDateTime___closed__0, &l_Std_Time_DateTime_ofPlainDateTime___closed__0_once, _init_l_Std_Time_DateTime_ofPlainDateTime___closed__0);
-v___x_1289_ = lean_obj_once(&l_Std_Time_DateTime_ofTimestamp___lam__0___closed__1, &l_Std_Time_DateTime_ofTimestamp___lam__0___closed__1_once, _init_l_Std_Time_DateTime_ofTimestamp___lam__0___closed__1);
-v___x_1290_ = lean_int_mul(v_second_1283_, v___x_1289_);
-lean_dec(v_second_1283_);
-v_nanos_1291_ = lean_int_add(v___x_1290_, v_nano_1284_);
-lean_dec(v_nano_1284_);
-lean_dec(v___x_1290_);
-v___x_1292_ = lean_int_mul(v___x_1287_, v___x_1289_);
-lean_dec(v___x_1287_);
-v_nanos_1293_ = lean_int_add(v___x_1292_, v___x_1288_);
-lean_dec(v___x_1292_);
-v___x_1294_ = lean_int_add(v_nanos_1291_, v_nanos_1293_);
-lean_dec(v_nanos_1293_);
-lean_dec(v_nanos_1291_);
-v___x_1295_ = l_Std_Time_Duration_ofNanoseconds(v___x_1294_);
-lean_dec(v___x_1294_);
-if (v_isShared_1268_ == 0)
-{
-lean_ctor_set(v___x_1267_, 3, v_tz_1281_);
-lean_ctor_set(v___x_1267_, 1, v___x_1295_);
-lean_ctor_set(v___x_1267_, 0, v___x_1286_);
-v___x_1297_ = v___x_1267_;
-goto v_reusejp_1296_;
-}
-else
-{
-lean_object* v_reuseFailAlloc_1298_; 
-v_reuseFailAlloc_1298_ = lean_alloc_ctor(0, 4, 0);
-lean_ctor_set(v_reuseFailAlloc_1298_, 0, v___x_1286_);
-lean_ctor_set(v_reuseFailAlloc_1298_, 1, v___x_1295_);
-lean_ctor_set(v_reuseFailAlloc_1298_, 2, v_rules_1265_);
-lean_ctor_set(v_reuseFailAlloc_1298_, 3, v_tz_1281_);
-v___x_1297_ = v_reuseFailAlloc_1298_;
-goto v_reusejp_1296_;
-}
-v_reusejp_1296_:
-{
-return v___x_1297_;
-}
-}
-}
-v_resetjp_1302_:
-{
-uint8_t v___y_1306_; lean_object* v___x_1315_; lean_object* v___x_1316_; lean_object* v___x_1317_; uint8_t v___x_1318_; 
+lean_object* v___y_1281_; uint8_t v___y_1306_; lean_object* v___x_1315_; lean_object* v___x_1316_; lean_object* v___x_1317_; uint8_t v___x_1318_; 
 v___x_1315_ = lean_obj_once(&l_Std_Time_DateTime_dayOfYear___closed__0, &l_Std_Time_DateTime_dayOfYear___closed__0_once, _init_l_Std_Time_DateTime_dayOfYear___closed__0);
-v___x_1316_ = lean_int_mod(v_year_1300_, v___x_1315_);
+v___x_1316_ = lean_int_mod(v_year_1275_, v___x_1315_);
 v___x_1317_ = lean_obj_once(&l_Std_Time_DateTime_ofTimestamp___lam__0___closed__0, &l_Std_Time_DateTime_ofTimestamp___lam__0___closed__0_once, _init_l_Std_Time_DateTime_ofTimestamp___lam__0___closed__0);
 v___x_1318_ = lean_int_dec_eq(v___x_1316_, v___x_1317_);
 lean_dec(v___x_1316_);
@@ -4228,7 +4150,7 @@ else
 {
 lean_object* v___x_1319_; lean_object* v___x_1320_; uint8_t v___x_1321_; 
 v___x_1319_ = lean_obj_once(&l_Std_Time_DateTime_dayOfYear___closed__1, &l_Std_Time_DateTime_dayOfYear___closed__1_once, _init_l_Std_Time_DateTime_dayOfYear___closed__1);
-v___x_1320_ = lean_int_mod(v_year_1300_, v___x_1319_);
+v___x_1320_ = lean_int_mod(v_year_1275_, v___x_1319_);
 v___x_1321_ = lean_int_dec_eq(v___x_1320_, v___x_1317_);
 lean_dec(v___x_1320_);
 if (v___x_1321_ == 0)
@@ -4240,68 +4162,146 @@ else
 {
 lean_object* v___x_1322_; lean_object* v___x_1323_; uint8_t v___x_1324_; 
 v___x_1322_ = lean_obj_once(&l_Std_Time_DateTime_dayOfYear___closed__2, &l_Std_Time_DateTime_dayOfYear___closed__2_once, _init_l_Std_Time_DateTime_dayOfYear___closed__2);
-v___x_1323_ = lean_int_mod(v_year_1300_, v___x_1322_);
+v___x_1323_ = lean_int_mod(v_year_1275_, v___x_1322_);
 v___x_1324_ = lean_int_dec_eq(v___x_1323_, v___x_1317_);
 lean_dec(v___x_1323_);
 v___y_1306_ = v___x_1324_;
 goto v___jp_1305_;
 }
 }
+v___jp_1280_:
+{
+lean_object* v___x_1283_; 
+if (v_isShared_1274_ == 0)
+{
+lean_ctor_set(v___x_1273_, 0, v___y_1281_);
+v___x_1283_ = v___x_1273_;
+goto v_reusejp_1282_;
+}
+else
+{
+lean_object* v_reuseFailAlloc_1304_; 
+v_reuseFailAlloc_1304_ = lean_alloc_ctor(0, 2, 0);
+lean_ctor_set(v_reuseFailAlloc_1304_, 0, v___y_1281_);
+lean_ctor_set(v_reuseFailAlloc_1304_, 1, v_time_1271_);
+v___x_1283_ = v_reuseFailAlloc_1304_;
+goto v_reusejp_1282_;
+}
+v_reusejp_1282_:
+{
+lean_object* v_wt_1284_; lean_object* v_ltt_1285_; lean_object* v_tz_1286_; lean_object* v_offset_1287_; lean_object* v_second_1288_; lean_object* v_nano_1289_; lean_object* v___f_1290_; lean_object* v___x_1291_; lean_object* v___x_1292_; lean_object* v___x_1293_; lean_object* v___x_1294_; lean_object* v___x_1295_; lean_object* v_nanos_1296_; lean_object* v___x_1297_; lean_object* v_nanos_1298_; lean_object* v___x_1299_; lean_object* v___x_1300_; lean_object* v___x_1302_; 
+lean_inc_ref(v___x_1283_);
+v_wt_1284_ = l_Std_Time_PlainDateTime_toWallTime(v___x_1283_);
+lean_inc_ref(v_rules_1265_);
+v_ltt_1285_ = l_Std_Time_TimeZone_ZoneRules_findLocalTimeTypeForWallTime(v_rules_1265_, v_wt_1284_);
+v_tz_1286_ = l_Std_Time_TimeZone_LocalTimeType_getTimeZone(v_ltt_1285_);
+lean_dec_ref(v_ltt_1285_);
+v_offset_1287_ = lean_ctor_get(v_tz_1286_, 0);
+v_second_1288_ = lean_ctor_get(v_wt_1284_, 0);
+lean_inc(v_second_1288_);
+v_nano_1289_ = lean_ctor_get(v_wt_1284_, 1);
+lean_inc(v_nano_1289_);
+lean_dec_ref(v_wt_1284_);
+v___f_1290_ = lean_alloc_closure((void*)(l_Std_Time_DateTime_addMonthsClip___lam__0___boxed), 2, 1);
+lean_closure_set(v___f_1290_, 0, v___x_1283_);
+v___x_1291_ = lean_mk_thunk(v___f_1290_);
+v___x_1292_ = lean_int_neg(v_offset_1287_);
+v___x_1293_ = lean_obj_once(&l_Std_Time_DateTime_ofPlainDateTime___closed__0, &l_Std_Time_DateTime_ofPlainDateTime___closed__0_once, _init_l_Std_Time_DateTime_ofPlainDateTime___closed__0);
+v___x_1294_ = lean_obj_once(&l_Std_Time_DateTime_ofTimestamp___lam__0___closed__1, &l_Std_Time_DateTime_ofTimestamp___lam__0___closed__1_once, _init_l_Std_Time_DateTime_ofTimestamp___lam__0___closed__1);
+v___x_1295_ = lean_int_mul(v_second_1288_, v___x_1294_);
+lean_dec(v_second_1288_);
+v_nanos_1296_ = lean_int_add(v___x_1295_, v_nano_1289_);
+lean_dec(v_nano_1289_);
+lean_dec(v___x_1295_);
+v___x_1297_ = lean_int_mul(v___x_1292_, v___x_1294_);
+lean_dec(v___x_1292_);
+v_nanos_1298_ = lean_int_add(v___x_1297_, v___x_1293_);
+lean_dec(v___x_1297_);
+v___x_1299_ = lean_int_add(v_nanos_1296_, v_nanos_1298_);
+lean_dec(v_nanos_1298_);
+lean_dec(v_nanos_1296_);
+v___x_1300_ = l_Std_Time_Duration_ofNanoseconds(v___x_1299_);
+lean_dec(v___x_1299_);
+if (v_isShared_1268_ == 0)
+{
+lean_ctor_set(v___x_1267_, 3, v_tz_1286_);
+lean_ctor_set(v___x_1267_, 1, v___x_1300_);
+lean_ctor_set(v___x_1267_, 0, v___x_1291_);
+v___x_1302_ = v___x_1267_;
+goto v_reusejp_1301_;
+}
+else
+{
+lean_object* v_reuseFailAlloc_1303_; 
+v_reuseFailAlloc_1303_ = lean_alloc_ctor(0, 4, 0);
+lean_ctor_set(v_reuseFailAlloc_1303_, 0, v___x_1291_);
+lean_ctor_set(v_reuseFailAlloc_1303_, 1, v___x_1300_);
+lean_ctor_set(v_reuseFailAlloc_1303_, 2, v_rules_1265_);
+lean_ctor_set(v_reuseFailAlloc_1303_, 3, v_tz_1286_);
+v___x_1302_ = v_reuseFailAlloc_1303_;
+goto v_reusejp_1301_;
+}
+v_reusejp_1301_:
+{
+return v___x_1302_;
+}
+}
+}
 v___jp_1305_:
 {
 lean_object* v_max_1307_; uint8_t v___x_1308_; 
-v_max_1307_ = l_Std_Time_Month_Ordinal_days(v___y_1306_, v_month_1301_);
+v_max_1307_ = l_Std_Time_Month_Ordinal_days(v___y_1306_, v_month_1276_);
 v___x_1308_ = lean_int_dec_lt(v_max_1307_, v_days_1263_);
 if (v___x_1308_ == 0)
 {
 lean_object* v___x_1310_; 
 lean_dec(v_max_1307_);
-if (v_isShared_1304_ == 0)
+if (v_isShared_1279_ == 0)
 {
-lean_ctor_set(v___x_1303_, 2, v_days_1263_);
-v___x_1310_ = v___x_1303_;
+lean_ctor_set(v___x_1278_, 2, v_days_1263_);
+v___x_1310_ = v___x_1278_;
 goto v_reusejp_1309_;
 }
 else
 {
 lean_object* v_reuseFailAlloc_1311_; 
 v_reuseFailAlloc_1311_ = lean_alloc_ctor(0, 3, 0);
-lean_ctor_set(v_reuseFailAlloc_1311_, 0, v_year_1300_);
-lean_ctor_set(v_reuseFailAlloc_1311_, 1, v_month_1301_);
+lean_ctor_set(v_reuseFailAlloc_1311_, 0, v_year_1275_);
+lean_ctor_set(v_reuseFailAlloc_1311_, 1, v_month_1276_);
 lean_ctor_set(v_reuseFailAlloc_1311_, 2, v_days_1263_);
 v___x_1310_ = v_reuseFailAlloc_1311_;
 goto v_reusejp_1309_;
 }
 v_reusejp_1309_:
 {
-v___y_1276_ = v___x_1310_;
-goto v___jp_1275_;
+v___y_1281_ = v___x_1310_;
+goto v___jp_1280_;
 }
 }
 else
 {
 lean_object* v___x_1313_; 
 lean_dec(v_days_1263_);
-if (v_isShared_1304_ == 0)
+if (v_isShared_1279_ == 0)
 {
-lean_ctor_set(v___x_1303_, 2, v_max_1307_);
-v___x_1313_ = v___x_1303_;
+lean_ctor_set(v___x_1278_, 2, v_max_1307_);
+v___x_1313_ = v___x_1278_;
 goto v_reusejp_1312_;
 }
 else
 {
 lean_object* v_reuseFailAlloc_1314_; 
 v_reuseFailAlloc_1314_ = lean_alloc_ctor(0, 3, 0);
-lean_ctor_set(v_reuseFailAlloc_1314_, 0, v_year_1300_);
-lean_ctor_set(v_reuseFailAlloc_1314_, 1, v_month_1301_);
+lean_ctor_set(v_reuseFailAlloc_1314_, 0, v_year_1275_);
+lean_ctor_set(v_reuseFailAlloc_1314_, 1, v_month_1276_);
 lean_ctor_set(v_reuseFailAlloc_1314_, 2, v_max_1307_);
 v___x_1313_ = v_reuseFailAlloc_1314_;
 goto v_reusejp_1312_;
 }
 v_reusejp_1312_:
 {
-v___y_1276_ = v___x_1313_;
-goto v___jp_1275_;
+v___y_1281_ = v___x_1313_;
+goto v___jp_1280_;
 }
 }
 }
@@ -4508,111 +4508,33 @@ goto v_resetjp_1387_;
 }
 v_resetjp_1387_:
 {
-lean_object* v___y_1391_; lean_object* v_year_1415_; lean_object* v_day_1416_; lean_object* v___x_1418_; uint8_t v_isShared_1419_; uint8_t v_isSharedCheck_1440_; 
-v_year_1415_ = lean_ctor_get(v_date_1385_, 0);
-v_day_1416_ = lean_ctor_get(v_date_1385_, 2);
+lean_object* v_year_1390_; lean_object* v_day_1391_; lean_object* v___x_1393_; uint8_t v_isShared_1394_; uint8_t v_isSharedCheck_1440_; 
+v_year_1390_ = lean_ctor_get(v_date_1385_, 0);
+v_day_1391_ = lean_ctor_get(v_date_1385_, 2);
 v_isSharedCheck_1440_ = !lean_is_exclusive(v_date_1385_);
 if (v_isSharedCheck_1440_ == 0)
 {
 lean_object* v_unused_1441_; 
 v_unused_1441_ = lean_ctor_get(v_date_1385_, 1);
 lean_dec(v_unused_1441_);
-v___x_1418_ = v_date_1385_;
-v_isShared_1419_ = v_isSharedCheck_1440_;
-goto v_resetjp_1417_;
+v___x_1393_ = v_date_1385_;
+v_isShared_1394_ = v_isSharedCheck_1440_;
+goto v_resetjp_1392_;
 }
 else
 {
-lean_inc(v_day_1416_);
-lean_inc(v_year_1415_);
+lean_inc(v_day_1391_);
+lean_inc(v_year_1390_);
 lean_dec(v_date_1385_);
-v___x_1418_ = lean_box(0);
-v_isShared_1419_ = v_isSharedCheck_1440_;
-goto v_resetjp_1417_;
+v___x_1393_ = lean_box(0);
+v_isShared_1394_ = v_isSharedCheck_1440_;
+goto v_resetjp_1392_;
 }
-v___jp_1390_:
+v_resetjp_1392_:
 {
-lean_object* v___x_1393_; 
-if (v_isShared_1389_ == 0)
-{
-lean_ctor_set(v___x_1388_, 0, v___y_1391_);
-v___x_1393_ = v___x_1388_;
-goto v_reusejp_1392_;
-}
-else
-{
-lean_object* v_reuseFailAlloc_1414_; 
-v_reuseFailAlloc_1414_ = lean_alloc_ctor(0, 2, 0);
-lean_ctor_set(v_reuseFailAlloc_1414_, 0, v___y_1391_);
-lean_ctor_set(v_reuseFailAlloc_1414_, 1, v_time_1386_);
-v___x_1393_ = v_reuseFailAlloc_1414_;
-goto v_reusejp_1392_;
-}
-v_reusejp_1392_:
-{
-lean_object* v_wt_1394_; lean_object* v_ltt_1395_; lean_object* v_tz_1396_; lean_object* v_offset_1397_; lean_object* v_second_1398_; lean_object* v_nano_1399_; lean_object* v___f_1400_; lean_object* v___x_1401_; lean_object* v___x_1402_; lean_object* v___x_1403_; lean_object* v___x_1404_; lean_object* v___x_1405_; lean_object* v_nanos_1406_; lean_object* v___x_1407_; lean_object* v_nanos_1408_; lean_object* v___x_1409_; lean_object* v___x_1410_; lean_object* v___x_1412_; 
-lean_inc_ref(v___x_1393_);
-v_wt_1394_ = l_Std_Time_PlainDateTime_toWallTime(v___x_1393_);
-lean_inc_ref(v_rules_1380_);
-v_ltt_1395_ = l_Std_Time_TimeZone_ZoneRules_findLocalTimeTypeForWallTime(v_rules_1380_, v_wt_1394_);
-v_tz_1396_ = l_Std_Time_TimeZone_LocalTimeType_getTimeZone(v_ltt_1395_);
-lean_dec_ref(v_ltt_1395_);
-v_offset_1397_ = lean_ctor_get(v_tz_1396_, 0);
-v_second_1398_ = lean_ctor_get(v_wt_1394_, 0);
-lean_inc(v_second_1398_);
-v_nano_1399_ = lean_ctor_get(v_wt_1394_, 1);
-lean_inc(v_nano_1399_);
-lean_dec_ref(v_wt_1394_);
-v___f_1400_ = lean_alloc_closure((void*)(l_Std_Time_DateTime_addMonthsClip___lam__0___boxed), 2, 1);
-lean_closure_set(v___f_1400_, 0, v___x_1393_);
-v___x_1401_ = lean_mk_thunk(v___f_1400_);
-v___x_1402_ = lean_int_neg(v_offset_1397_);
-v___x_1403_ = lean_obj_once(&l_Std_Time_DateTime_ofPlainDateTime___closed__0, &l_Std_Time_DateTime_ofPlainDateTime___closed__0_once, _init_l_Std_Time_DateTime_ofPlainDateTime___closed__0);
-v___x_1404_ = lean_obj_once(&l_Std_Time_DateTime_ofTimestamp___lam__0___closed__1, &l_Std_Time_DateTime_ofTimestamp___lam__0___closed__1_once, _init_l_Std_Time_DateTime_ofTimestamp___lam__0___closed__1);
-v___x_1405_ = lean_int_mul(v_second_1398_, v___x_1404_);
-lean_dec(v_second_1398_);
-v_nanos_1406_ = lean_int_add(v___x_1405_, v_nano_1399_);
-lean_dec(v_nano_1399_);
-lean_dec(v___x_1405_);
-v___x_1407_ = lean_int_mul(v___x_1402_, v___x_1404_);
-lean_dec(v___x_1402_);
-v_nanos_1408_ = lean_int_add(v___x_1407_, v___x_1403_);
-lean_dec(v___x_1407_);
-v___x_1409_ = lean_int_add(v_nanos_1406_, v_nanos_1408_);
-lean_dec(v_nanos_1408_);
-lean_dec(v_nanos_1406_);
-v___x_1410_ = l_Std_Time_Duration_ofNanoseconds(v___x_1409_);
-lean_dec(v___x_1409_);
-if (v_isShared_1383_ == 0)
-{
-lean_ctor_set(v___x_1382_, 3, v_tz_1396_);
-lean_ctor_set(v___x_1382_, 1, v___x_1410_);
-lean_ctor_set(v___x_1382_, 0, v___x_1401_);
-v___x_1412_ = v___x_1382_;
-goto v_reusejp_1411_;
-}
-else
-{
-lean_object* v_reuseFailAlloc_1413_; 
-v_reuseFailAlloc_1413_ = lean_alloc_ctor(0, 4, 0);
-lean_ctor_set(v_reuseFailAlloc_1413_, 0, v___x_1401_);
-lean_ctor_set(v_reuseFailAlloc_1413_, 1, v___x_1410_);
-lean_ctor_set(v_reuseFailAlloc_1413_, 2, v_rules_1380_);
-lean_ctor_set(v_reuseFailAlloc_1413_, 3, v_tz_1396_);
-v___x_1412_ = v_reuseFailAlloc_1413_;
-goto v_reusejp_1411_;
-}
-v_reusejp_1411_:
-{
-return v___x_1412_;
-}
-}
-}
-v_resetjp_1417_:
-{
-uint8_t v___y_1421_; lean_object* v___x_1430_; lean_object* v___x_1431_; lean_object* v___x_1432_; uint8_t v___x_1433_; 
+lean_object* v___y_1396_; uint8_t v___y_1421_; lean_object* v___x_1430_; lean_object* v___x_1431_; lean_object* v___x_1432_; uint8_t v___x_1433_; 
 v___x_1430_ = lean_obj_once(&l_Std_Time_DateTime_dayOfYear___closed__0, &l_Std_Time_DateTime_dayOfYear___closed__0_once, _init_l_Std_Time_DateTime_dayOfYear___closed__0);
-v___x_1431_ = lean_int_mod(v_year_1415_, v___x_1430_);
+v___x_1431_ = lean_int_mod(v_year_1390_, v___x_1430_);
 v___x_1432_ = lean_obj_once(&l_Std_Time_DateTime_ofTimestamp___lam__0___closed__0, &l_Std_Time_DateTime_ofTimestamp___lam__0___closed__0_once, _init_l_Std_Time_DateTime_ofTimestamp___lam__0___closed__0);
 v___x_1433_ = lean_int_dec_eq(v___x_1431_, v___x_1432_);
 lean_dec(v___x_1431_);
@@ -4625,7 +4547,7 @@ else
 {
 lean_object* v___x_1434_; lean_object* v___x_1435_; uint8_t v___x_1436_; 
 v___x_1434_ = lean_obj_once(&l_Std_Time_DateTime_dayOfYear___closed__1, &l_Std_Time_DateTime_dayOfYear___closed__1_once, _init_l_Std_Time_DateTime_dayOfYear___closed__1);
-v___x_1435_ = lean_int_mod(v_year_1415_, v___x_1434_);
+v___x_1435_ = lean_int_mod(v_year_1390_, v___x_1434_);
 v___x_1436_ = lean_int_dec_eq(v___x_1435_, v___x_1432_);
 lean_dec(v___x_1435_);
 if (v___x_1436_ == 0)
@@ -4637,60 +4559,138 @@ else
 {
 lean_object* v___x_1437_; lean_object* v___x_1438_; uint8_t v___x_1439_; 
 v___x_1437_ = lean_obj_once(&l_Std_Time_DateTime_dayOfYear___closed__2, &l_Std_Time_DateTime_dayOfYear___closed__2_once, _init_l_Std_Time_DateTime_dayOfYear___closed__2);
-v___x_1438_ = lean_int_mod(v_year_1415_, v___x_1437_);
+v___x_1438_ = lean_int_mod(v_year_1390_, v___x_1437_);
 v___x_1439_ = lean_int_dec_eq(v___x_1438_, v___x_1432_);
 lean_dec(v___x_1438_);
 v___y_1421_ = v___x_1439_;
 goto v___jp_1420_;
 }
 }
+v___jp_1395_:
+{
+lean_object* v___x_1398_; 
+if (v_isShared_1389_ == 0)
+{
+lean_ctor_set(v___x_1388_, 0, v___y_1396_);
+v___x_1398_ = v___x_1388_;
+goto v_reusejp_1397_;
+}
+else
+{
+lean_object* v_reuseFailAlloc_1419_; 
+v_reuseFailAlloc_1419_ = lean_alloc_ctor(0, 2, 0);
+lean_ctor_set(v_reuseFailAlloc_1419_, 0, v___y_1396_);
+lean_ctor_set(v_reuseFailAlloc_1419_, 1, v_time_1386_);
+v___x_1398_ = v_reuseFailAlloc_1419_;
+goto v_reusejp_1397_;
+}
+v_reusejp_1397_:
+{
+lean_object* v_wt_1399_; lean_object* v_ltt_1400_; lean_object* v_tz_1401_; lean_object* v_offset_1402_; lean_object* v_second_1403_; lean_object* v_nano_1404_; lean_object* v___f_1405_; lean_object* v___x_1406_; lean_object* v___x_1407_; lean_object* v___x_1408_; lean_object* v___x_1409_; lean_object* v___x_1410_; lean_object* v_nanos_1411_; lean_object* v___x_1412_; lean_object* v_nanos_1413_; lean_object* v___x_1414_; lean_object* v___x_1415_; lean_object* v___x_1417_; 
+lean_inc_ref(v___x_1398_);
+v_wt_1399_ = l_Std_Time_PlainDateTime_toWallTime(v___x_1398_);
+lean_inc_ref(v_rules_1380_);
+v_ltt_1400_ = l_Std_Time_TimeZone_ZoneRules_findLocalTimeTypeForWallTime(v_rules_1380_, v_wt_1399_);
+v_tz_1401_ = l_Std_Time_TimeZone_LocalTimeType_getTimeZone(v_ltt_1400_);
+lean_dec_ref(v_ltt_1400_);
+v_offset_1402_ = lean_ctor_get(v_tz_1401_, 0);
+v_second_1403_ = lean_ctor_get(v_wt_1399_, 0);
+lean_inc(v_second_1403_);
+v_nano_1404_ = lean_ctor_get(v_wt_1399_, 1);
+lean_inc(v_nano_1404_);
+lean_dec_ref(v_wt_1399_);
+v___f_1405_ = lean_alloc_closure((void*)(l_Std_Time_DateTime_addMonthsClip___lam__0___boxed), 2, 1);
+lean_closure_set(v___f_1405_, 0, v___x_1398_);
+v___x_1406_ = lean_mk_thunk(v___f_1405_);
+v___x_1407_ = lean_int_neg(v_offset_1402_);
+v___x_1408_ = lean_obj_once(&l_Std_Time_DateTime_ofPlainDateTime___closed__0, &l_Std_Time_DateTime_ofPlainDateTime___closed__0_once, _init_l_Std_Time_DateTime_ofPlainDateTime___closed__0);
+v___x_1409_ = lean_obj_once(&l_Std_Time_DateTime_ofTimestamp___lam__0___closed__1, &l_Std_Time_DateTime_ofTimestamp___lam__0___closed__1_once, _init_l_Std_Time_DateTime_ofTimestamp___lam__0___closed__1);
+v___x_1410_ = lean_int_mul(v_second_1403_, v___x_1409_);
+lean_dec(v_second_1403_);
+v_nanos_1411_ = lean_int_add(v___x_1410_, v_nano_1404_);
+lean_dec(v_nano_1404_);
+lean_dec(v___x_1410_);
+v___x_1412_ = lean_int_mul(v___x_1407_, v___x_1409_);
+lean_dec(v___x_1407_);
+v_nanos_1413_ = lean_int_add(v___x_1412_, v___x_1408_);
+lean_dec(v___x_1412_);
+v___x_1414_ = lean_int_add(v_nanos_1411_, v_nanos_1413_);
+lean_dec(v_nanos_1413_);
+lean_dec(v_nanos_1411_);
+v___x_1415_ = l_Std_Time_Duration_ofNanoseconds(v___x_1414_);
+lean_dec(v___x_1414_);
+if (v_isShared_1383_ == 0)
+{
+lean_ctor_set(v___x_1382_, 3, v_tz_1401_);
+lean_ctor_set(v___x_1382_, 1, v___x_1415_);
+lean_ctor_set(v___x_1382_, 0, v___x_1406_);
+v___x_1417_ = v___x_1382_;
+goto v_reusejp_1416_;
+}
+else
+{
+lean_object* v_reuseFailAlloc_1418_; 
+v_reuseFailAlloc_1418_ = lean_alloc_ctor(0, 4, 0);
+lean_ctor_set(v_reuseFailAlloc_1418_, 0, v___x_1406_);
+lean_ctor_set(v_reuseFailAlloc_1418_, 1, v___x_1415_);
+lean_ctor_set(v_reuseFailAlloc_1418_, 2, v_rules_1380_);
+lean_ctor_set(v_reuseFailAlloc_1418_, 3, v_tz_1401_);
+v___x_1417_ = v_reuseFailAlloc_1418_;
+goto v_reusejp_1416_;
+}
+v_reusejp_1416_:
+{
+return v___x_1417_;
+}
+}
+}
 v___jp_1420_:
 {
 lean_object* v_max_1422_; uint8_t v___x_1423_; 
 v_max_1422_ = l_Std_Time_Month_Ordinal_days(v___y_1421_, v_month_1378_);
-v___x_1423_ = lean_int_dec_lt(v_max_1422_, v_day_1416_);
+v___x_1423_ = lean_int_dec_lt(v_max_1422_, v_day_1391_);
 if (v___x_1423_ == 0)
 {
 lean_object* v___x_1425_; 
 lean_dec(v_max_1422_);
-if (v_isShared_1419_ == 0)
+if (v_isShared_1394_ == 0)
 {
-lean_ctor_set(v___x_1418_, 1, v_month_1378_);
-v___x_1425_ = v___x_1418_;
+lean_ctor_set(v___x_1393_, 1, v_month_1378_);
+v___x_1425_ = v___x_1393_;
 goto v_reusejp_1424_;
 }
 else
 {
 lean_object* v_reuseFailAlloc_1426_; 
 v_reuseFailAlloc_1426_ = lean_alloc_ctor(0, 3, 0);
-lean_ctor_set(v_reuseFailAlloc_1426_, 0, v_year_1415_);
+lean_ctor_set(v_reuseFailAlloc_1426_, 0, v_year_1390_);
 lean_ctor_set(v_reuseFailAlloc_1426_, 1, v_month_1378_);
-lean_ctor_set(v_reuseFailAlloc_1426_, 2, v_day_1416_);
+lean_ctor_set(v_reuseFailAlloc_1426_, 2, v_day_1391_);
 v___x_1425_ = v_reuseFailAlloc_1426_;
 goto v_reusejp_1424_;
 }
 v_reusejp_1424_:
 {
-v___y_1391_ = v___x_1425_;
-goto v___jp_1390_;
+v___y_1396_ = v___x_1425_;
+goto v___jp_1395_;
 }
 }
 else
 {
 lean_object* v___x_1428_; 
-lean_dec(v_day_1416_);
-if (v_isShared_1419_ == 0)
+lean_dec(v_day_1391_);
+if (v_isShared_1394_ == 0)
 {
-lean_ctor_set(v___x_1418_, 2, v_max_1422_);
-lean_ctor_set(v___x_1418_, 1, v_month_1378_);
-v___x_1428_ = v___x_1418_;
+lean_ctor_set(v___x_1393_, 2, v_max_1422_);
+lean_ctor_set(v___x_1393_, 1, v_month_1378_);
+v___x_1428_ = v___x_1393_;
 goto v_reusejp_1427_;
 }
 else
 {
 lean_object* v_reuseFailAlloc_1429_; 
 v_reuseFailAlloc_1429_ = lean_alloc_ctor(0, 3, 0);
-lean_ctor_set(v_reuseFailAlloc_1429_, 0, v_year_1415_);
+lean_ctor_set(v_reuseFailAlloc_1429_, 0, v_year_1390_);
 lean_ctor_set(v_reuseFailAlloc_1429_, 1, v_month_1378_);
 lean_ctor_set(v_reuseFailAlloc_1429_, 2, v_max_1422_);
 v___x_1428_ = v_reuseFailAlloc_1429_;
@@ -4698,8 +4698,8 @@ goto v_reusejp_1427_;
 }
 v_reusejp_1427_:
 {
-v___y_1391_ = v___x_1428_;
-goto v___jp_1390_;
+v___y_1396_ = v___x_1428_;
+goto v___jp_1395_;
 }
 }
 }
@@ -4898,109 +4898,31 @@ goto v_resetjp_1499_;
 }
 v_resetjp_1499_:
 {
-lean_object* v___y_1503_; lean_object* v_month_1527_; lean_object* v_day_1528_; lean_object* v___x_1530_; uint8_t v_isShared_1531_; uint8_t v_isSharedCheck_1552_; 
-v_month_1527_ = lean_ctor_get(v_date_1497_, 1);
-v_day_1528_ = lean_ctor_get(v_date_1497_, 2);
+lean_object* v_month_1502_; lean_object* v_day_1503_; lean_object* v___x_1505_; uint8_t v_isShared_1506_; uint8_t v_isSharedCheck_1552_; 
+v_month_1502_ = lean_ctor_get(v_date_1497_, 1);
+v_day_1503_ = lean_ctor_get(v_date_1497_, 2);
 v_isSharedCheck_1552_ = !lean_is_exclusive(v_date_1497_);
 if (v_isSharedCheck_1552_ == 0)
 {
 lean_object* v_unused_1553_; 
 v_unused_1553_ = lean_ctor_get(v_date_1497_, 0);
 lean_dec(v_unused_1553_);
-v___x_1530_ = v_date_1497_;
-v_isShared_1531_ = v_isSharedCheck_1552_;
-goto v_resetjp_1529_;
+v___x_1505_ = v_date_1497_;
+v_isShared_1506_ = v_isSharedCheck_1552_;
+goto v_resetjp_1504_;
 }
 else
 {
-lean_inc(v_day_1528_);
-lean_inc(v_month_1527_);
+lean_inc(v_day_1503_);
+lean_inc(v_month_1502_);
 lean_dec(v_date_1497_);
-v___x_1530_ = lean_box(0);
-v_isShared_1531_ = v_isSharedCheck_1552_;
-goto v_resetjp_1529_;
+v___x_1505_ = lean_box(0);
+v_isShared_1506_ = v_isSharedCheck_1552_;
+goto v_resetjp_1504_;
 }
-v___jp_1502_:
+v_resetjp_1504_:
 {
-lean_object* v___x_1505_; 
-if (v_isShared_1501_ == 0)
-{
-lean_ctor_set(v___x_1500_, 0, v___y_1503_);
-v___x_1505_ = v___x_1500_;
-goto v_reusejp_1504_;
-}
-else
-{
-lean_object* v_reuseFailAlloc_1526_; 
-v_reuseFailAlloc_1526_ = lean_alloc_ctor(0, 2, 0);
-lean_ctor_set(v_reuseFailAlloc_1526_, 0, v___y_1503_);
-lean_ctor_set(v_reuseFailAlloc_1526_, 1, v_time_1498_);
-v___x_1505_ = v_reuseFailAlloc_1526_;
-goto v_reusejp_1504_;
-}
-v_reusejp_1504_:
-{
-lean_object* v_wt_1506_; lean_object* v_ltt_1507_; lean_object* v_tz_1508_; lean_object* v_offset_1509_; lean_object* v_second_1510_; lean_object* v_nano_1511_; lean_object* v___f_1512_; lean_object* v___x_1513_; lean_object* v___x_1514_; lean_object* v___x_1515_; lean_object* v___x_1516_; lean_object* v___x_1517_; lean_object* v_nanos_1518_; lean_object* v___x_1519_; lean_object* v_nanos_1520_; lean_object* v___x_1521_; lean_object* v___x_1522_; lean_object* v___x_1524_; 
-lean_inc_ref(v___x_1505_);
-v_wt_1506_ = l_Std_Time_PlainDateTime_toWallTime(v___x_1505_);
-lean_inc_ref(v_rules_1492_);
-v_ltt_1507_ = l_Std_Time_TimeZone_ZoneRules_findLocalTimeTypeForWallTime(v_rules_1492_, v_wt_1506_);
-v_tz_1508_ = l_Std_Time_TimeZone_LocalTimeType_getTimeZone(v_ltt_1507_);
-lean_dec_ref(v_ltt_1507_);
-v_offset_1509_ = lean_ctor_get(v_tz_1508_, 0);
-v_second_1510_ = lean_ctor_get(v_wt_1506_, 0);
-lean_inc(v_second_1510_);
-v_nano_1511_ = lean_ctor_get(v_wt_1506_, 1);
-lean_inc(v_nano_1511_);
-lean_dec_ref(v_wt_1506_);
-v___f_1512_ = lean_alloc_closure((void*)(l_Std_Time_DateTime_addMonthsClip___lam__0___boxed), 2, 1);
-lean_closure_set(v___f_1512_, 0, v___x_1505_);
-v___x_1513_ = lean_mk_thunk(v___f_1512_);
-v___x_1514_ = lean_int_neg(v_offset_1509_);
-v___x_1515_ = lean_obj_once(&l_Std_Time_DateTime_ofPlainDateTime___closed__0, &l_Std_Time_DateTime_ofPlainDateTime___closed__0_once, _init_l_Std_Time_DateTime_ofPlainDateTime___closed__0);
-v___x_1516_ = lean_obj_once(&l_Std_Time_DateTime_ofTimestamp___lam__0___closed__1, &l_Std_Time_DateTime_ofTimestamp___lam__0___closed__1_once, _init_l_Std_Time_DateTime_ofTimestamp___lam__0___closed__1);
-v___x_1517_ = lean_int_mul(v_second_1510_, v___x_1516_);
-lean_dec(v_second_1510_);
-v_nanos_1518_ = lean_int_add(v___x_1517_, v_nano_1511_);
-lean_dec(v_nano_1511_);
-lean_dec(v___x_1517_);
-v___x_1519_ = lean_int_mul(v___x_1514_, v___x_1516_);
-lean_dec(v___x_1514_);
-v_nanos_1520_ = lean_int_add(v___x_1519_, v___x_1515_);
-lean_dec(v___x_1519_);
-v___x_1521_ = lean_int_add(v_nanos_1518_, v_nanos_1520_);
-lean_dec(v_nanos_1520_);
-lean_dec(v_nanos_1518_);
-v___x_1522_ = l_Std_Time_Duration_ofNanoseconds(v___x_1521_);
-lean_dec(v___x_1521_);
-if (v_isShared_1495_ == 0)
-{
-lean_ctor_set(v___x_1494_, 3, v_tz_1508_);
-lean_ctor_set(v___x_1494_, 1, v___x_1522_);
-lean_ctor_set(v___x_1494_, 0, v___x_1513_);
-v___x_1524_ = v___x_1494_;
-goto v_reusejp_1523_;
-}
-else
-{
-lean_object* v_reuseFailAlloc_1525_; 
-v_reuseFailAlloc_1525_ = lean_alloc_ctor(0, 4, 0);
-lean_ctor_set(v_reuseFailAlloc_1525_, 0, v___x_1513_);
-lean_ctor_set(v_reuseFailAlloc_1525_, 1, v___x_1522_);
-lean_ctor_set(v_reuseFailAlloc_1525_, 2, v_rules_1492_);
-lean_ctor_set(v_reuseFailAlloc_1525_, 3, v_tz_1508_);
-v___x_1524_ = v_reuseFailAlloc_1525_;
-goto v_reusejp_1523_;
-}
-v_reusejp_1523_:
-{
-return v___x_1524_;
-}
-}
-}
-v_resetjp_1529_:
-{
-uint8_t v___y_1533_; lean_object* v___x_1542_; lean_object* v___x_1543_; lean_object* v___x_1544_; uint8_t v___x_1545_; 
+lean_object* v___y_1508_; uint8_t v___y_1533_; lean_object* v___x_1542_; lean_object* v___x_1543_; lean_object* v___x_1544_; uint8_t v___x_1545_; 
 v___x_1542_ = lean_obj_once(&l_Std_Time_DateTime_dayOfYear___closed__0, &l_Std_Time_DateTime_dayOfYear___closed__0_once, _init_l_Std_Time_DateTime_dayOfYear___closed__0);
 v___x_1543_ = lean_int_mod(v_year_1490_, v___x_1542_);
 v___x_1544_ = lean_obj_once(&l_Std_Time_DateTime_ofTimestamp___lam__0___closed__0, &l_Std_Time_DateTime_ofTimestamp___lam__0___closed__0_once, _init_l_Std_Time_DateTime_ofTimestamp___lam__0___closed__0);
@@ -5034,19 +4956,97 @@ v___y_1533_ = v___x_1551_;
 goto v___jp_1532_;
 }
 }
+v___jp_1507_:
+{
+lean_object* v___x_1510_; 
+if (v_isShared_1501_ == 0)
+{
+lean_ctor_set(v___x_1500_, 0, v___y_1508_);
+v___x_1510_ = v___x_1500_;
+goto v_reusejp_1509_;
+}
+else
+{
+lean_object* v_reuseFailAlloc_1531_; 
+v_reuseFailAlloc_1531_ = lean_alloc_ctor(0, 2, 0);
+lean_ctor_set(v_reuseFailAlloc_1531_, 0, v___y_1508_);
+lean_ctor_set(v_reuseFailAlloc_1531_, 1, v_time_1498_);
+v___x_1510_ = v_reuseFailAlloc_1531_;
+goto v_reusejp_1509_;
+}
+v_reusejp_1509_:
+{
+lean_object* v_wt_1511_; lean_object* v_ltt_1512_; lean_object* v_tz_1513_; lean_object* v_offset_1514_; lean_object* v_second_1515_; lean_object* v_nano_1516_; lean_object* v___f_1517_; lean_object* v___x_1518_; lean_object* v___x_1519_; lean_object* v___x_1520_; lean_object* v___x_1521_; lean_object* v___x_1522_; lean_object* v_nanos_1523_; lean_object* v___x_1524_; lean_object* v_nanos_1525_; lean_object* v___x_1526_; lean_object* v___x_1527_; lean_object* v___x_1529_; 
+lean_inc_ref(v___x_1510_);
+v_wt_1511_ = l_Std_Time_PlainDateTime_toWallTime(v___x_1510_);
+lean_inc_ref(v_rules_1492_);
+v_ltt_1512_ = l_Std_Time_TimeZone_ZoneRules_findLocalTimeTypeForWallTime(v_rules_1492_, v_wt_1511_);
+v_tz_1513_ = l_Std_Time_TimeZone_LocalTimeType_getTimeZone(v_ltt_1512_);
+lean_dec_ref(v_ltt_1512_);
+v_offset_1514_ = lean_ctor_get(v_tz_1513_, 0);
+v_second_1515_ = lean_ctor_get(v_wt_1511_, 0);
+lean_inc(v_second_1515_);
+v_nano_1516_ = lean_ctor_get(v_wt_1511_, 1);
+lean_inc(v_nano_1516_);
+lean_dec_ref(v_wt_1511_);
+v___f_1517_ = lean_alloc_closure((void*)(l_Std_Time_DateTime_addMonthsClip___lam__0___boxed), 2, 1);
+lean_closure_set(v___f_1517_, 0, v___x_1510_);
+v___x_1518_ = lean_mk_thunk(v___f_1517_);
+v___x_1519_ = lean_int_neg(v_offset_1514_);
+v___x_1520_ = lean_obj_once(&l_Std_Time_DateTime_ofPlainDateTime___closed__0, &l_Std_Time_DateTime_ofPlainDateTime___closed__0_once, _init_l_Std_Time_DateTime_ofPlainDateTime___closed__0);
+v___x_1521_ = lean_obj_once(&l_Std_Time_DateTime_ofTimestamp___lam__0___closed__1, &l_Std_Time_DateTime_ofTimestamp___lam__0___closed__1_once, _init_l_Std_Time_DateTime_ofTimestamp___lam__0___closed__1);
+v___x_1522_ = lean_int_mul(v_second_1515_, v___x_1521_);
+lean_dec(v_second_1515_);
+v_nanos_1523_ = lean_int_add(v___x_1522_, v_nano_1516_);
+lean_dec(v_nano_1516_);
+lean_dec(v___x_1522_);
+v___x_1524_ = lean_int_mul(v___x_1519_, v___x_1521_);
+lean_dec(v___x_1519_);
+v_nanos_1525_ = lean_int_add(v___x_1524_, v___x_1520_);
+lean_dec(v___x_1524_);
+v___x_1526_ = lean_int_add(v_nanos_1523_, v_nanos_1525_);
+lean_dec(v_nanos_1525_);
+lean_dec(v_nanos_1523_);
+v___x_1527_ = l_Std_Time_Duration_ofNanoseconds(v___x_1526_);
+lean_dec(v___x_1526_);
+if (v_isShared_1495_ == 0)
+{
+lean_ctor_set(v___x_1494_, 3, v_tz_1513_);
+lean_ctor_set(v___x_1494_, 1, v___x_1527_);
+lean_ctor_set(v___x_1494_, 0, v___x_1518_);
+v___x_1529_ = v___x_1494_;
+goto v_reusejp_1528_;
+}
+else
+{
+lean_object* v_reuseFailAlloc_1530_; 
+v_reuseFailAlloc_1530_ = lean_alloc_ctor(0, 4, 0);
+lean_ctor_set(v_reuseFailAlloc_1530_, 0, v___x_1518_);
+lean_ctor_set(v_reuseFailAlloc_1530_, 1, v___x_1527_);
+lean_ctor_set(v_reuseFailAlloc_1530_, 2, v_rules_1492_);
+lean_ctor_set(v_reuseFailAlloc_1530_, 3, v_tz_1513_);
+v___x_1529_ = v_reuseFailAlloc_1530_;
+goto v_reusejp_1528_;
+}
+v_reusejp_1528_:
+{
+return v___x_1529_;
+}
+}
+}
 v___jp_1532_:
 {
 lean_object* v_max_1534_; uint8_t v___x_1535_; 
-v_max_1534_ = l_Std_Time_Month_Ordinal_days(v___y_1533_, v_month_1527_);
-v___x_1535_ = lean_int_dec_lt(v_max_1534_, v_day_1528_);
+v_max_1534_ = l_Std_Time_Month_Ordinal_days(v___y_1533_, v_month_1502_);
+v___x_1535_ = lean_int_dec_lt(v_max_1534_, v_day_1503_);
 if (v___x_1535_ == 0)
 {
 lean_object* v___x_1537_; 
 lean_dec(v_max_1534_);
-if (v_isShared_1531_ == 0)
+if (v_isShared_1506_ == 0)
 {
-lean_ctor_set(v___x_1530_, 0, v_year_1490_);
-v___x_1537_ = v___x_1530_;
+lean_ctor_set(v___x_1505_, 0, v_year_1490_);
+v___x_1537_ = v___x_1505_;
 goto v_reusejp_1536_;
 }
 else
@@ -5054,26 +5054,26 @@ else
 lean_object* v_reuseFailAlloc_1538_; 
 v_reuseFailAlloc_1538_ = lean_alloc_ctor(0, 3, 0);
 lean_ctor_set(v_reuseFailAlloc_1538_, 0, v_year_1490_);
-lean_ctor_set(v_reuseFailAlloc_1538_, 1, v_month_1527_);
-lean_ctor_set(v_reuseFailAlloc_1538_, 2, v_day_1528_);
+lean_ctor_set(v_reuseFailAlloc_1538_, 1, v_month_1502_);
+lean_ctor_set(v_reuseFailAlloc_1538_, 2, v_day_1503_);
 v___x_1537_ = v_reuseFailAlloc_1538_;
 goto v_reusejp_1536_;
 }
 v_reusejp_1536_:
 {
-v___y_1503_ = v___x_1537_;
-goto v___jp_1502_;
+v___y_1508_ = v___x_1537_;
+goto v___jp_1507_;
 }
 }
 else
 {
 lean_object* v___x_1540_; 
-lean_dec(v_day_1528_);
-if (v_isShared_1531_ == 0)
+lean_dec(v_day_1503_);
+if (v_isShared_1506_ == 0)
 {
-lean_ctor_set(v___x_1530_, 2, v_max_1534_);
-lean_ctor_set(v___x_1530_, 0, v_year_1490_);
-v___x_1540_ = v___x_1530_;
+lean_ctor_set(v___x_1505_, 2, v_max_1534_);
+lean_ctor_set(v___x_1505_, 0, v_year_1490_);
+v___x_1540_ = v___x_1505_;
 goto v_reusejp_1539_;
 }
 else
@@ -5081,15 +5081,15 @@ else
 lean_object* v_reuseFailAlloc_1541_; 
 v_reuseFailAlloc_1541_ = lean_alloc_ctor(0, 3, 0);
 lean_ctor_set(v_reuseFailAlloc_1541_, 0, v_year_1490_);
-lean_ctor_set(v_reuseFailAlloc_1541_, 1, v_month_1527_);
+lean_ctor_set(v_reuseFailAlloc_1541_, 1, v_month_1502_);
 lean_ctor_set(v_reuseFailAlloc_1541_, 2, v_max_1534_);
 v___x_1540_ = v_reuseFailAlloc_1541_;
 goto v_reusejp_1539_;
 }
 v_reusejp_1539_:
 {
-v___y_1503_ = v___x_1540_;
-goto v___jp_1502_;
+v___y_1508_ = v___x_1540_;
+goto v___jp_1507_;
 }
 }
 }

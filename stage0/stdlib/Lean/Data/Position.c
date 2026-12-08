@@ -48,7 +48,7 @@ lean_object* lean_nat_to_int(lean_object*);
 lean_object* lean_string_length(lean_object*);
 lean_object* lean_string_utf8_byte_size(lean_object*);
 lean_object* l_String_Slice_pos_x21(lean_object*, lean_object*);
-lean_object* l_String_Slice_Pos_nextn(lean_object*, lean_object*, lean_object*);
+lean_object* l_String_Slice_Pos_nextn___flat(lean_object*, lean_object*, lean_object*, lean_object*, lean_object*);
 uint8_t lean_nat_dec_lt(lean_object*, lean_object*);
 lean_object* lean_array_fget_borrowed(lean_object*, lean_object*);
 lean_object* l_Nat_decLt___boxed(lean_object*, lean_object*);
@@ -1437,8 +1437,8 @@ lean_ctor_set(v___x_454_, 0, v_source_448_);
 lean_ctor_set(v___x_454_, 1, v___x_453_);
 lean_ctor_set(v___x_454_, 2, v___x_452_);
 v___x_455_ = l_String_Slice_pos_x21(v___x_454_, v___y_451_);
-v___x_456_ = l_String_Slice_Pos_nextn(v___x_454_, v___x_455_, v_column_447_);
 lean_dec_ref_known(v___x_454_, 3);
+v___x_456_ = l_String_Slice_Pos_nextn___flat(v_source_448_, v___x_453_, v___x_452_, v___x_455_, v_column_447_);
 return v___x_456_;
 }
 }

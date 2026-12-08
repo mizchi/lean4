@@ -1398,13 +1398,13 @@ goto v_resetjp_635_;
 }
 v_resetjp_635_:
 {
-uint8_t v_trace_645_; 
-v_trace_645_ = lean_ctor_get_uint8(v_a_632_, sizeof(void*)*18);
+uint8_t v_trace_638_; 
+v_trace_638_ = lean_ctor_get_uint8(v_a_632_, sizeof(void*)*18);
 lean_dec(v_a_632_);
-if (v_trace_645_ == 0)
+if (v_trace_638_ == 0)
 {
 lean_dec(v_a_634_);
-goto v___jp_638_;
+goto v___jp_639_;
 }
 else
 {
@@ -1413,7 +1413,7 @@ v_useSorry_646_ = lean_ctor_get_uint8(v_a_634_, sizeof(void*)*18 + 31);
 lean_dec(v_a_634_);
 if (v_useSorry_646_ == 0)
 {
-goto v___jp_638_;
+goto v___jp_639_;
 }
 else
 {
@@ -1564,32 +1564,32 @@ return v___x_675_;
 }
 }
 }
-v___jp_638_:
+v___jp_639_:
 {
-lean_object* v___x_639_; lean_object* v___x_640_; lean_object* v___x_641_; lean_object* v___x_643_; 
-v___x_639_ = lean_box(0);
-v___x_640_ = lean_alloc_ctor(1, 2, 0);
-lean_ctor_set(v___x_640_, 0, v_goal_616_);
-lean_ctor_set(v___x_640_, 1, v___x_639_);
-v___x_641_ = lean_alloc_ctor(1, 1, 0);
-lean_ctor_set(v___x_641_, 0, v___x_640_);
+lean_object* v___x_640_; lean_object* v___x_641_; lean_object* v___x_642_; lean_object* v___x_644_; 
+v___x_640_ = lean_box(0);
+v___x_641_ = lean_alloc_ctor(1, 2, 0);
+lean_ctor_set(v___x_641_, 0, v_goal_616_);
+lean_ctor_set(v___x_641_, 1, v___x_640_);
+v___x_642_ = lean_alloc_ctor(1, 1, 0);
+lean_ctor_set(v___x_642_, 0, v___x_641_);
 if (v_isShared_637_ == 0)
 {
-lean_ctor_set(v___x_636_, 0, v___x_641_);
-v___x_643_ = v___x_636_;
-goto v_reusejp_642_;
+lean_ctor_set(v___x_636_, 0, v___x_642_);
+v___x_644_ = v___x_636_;
+goto v_reusejp_643_;
 }
 else
 {
-lean_object* v_reuseFailAlloc_644_; 
-v_reuseFailAlloc_644_ = lean_alloc_ctor(0, 1, 0);
-lean_ctor_set(v_reuseFailAlloc_644_, 0, v___x_641_);
-v___x_643_ = v_reuseFailAlloc_644_;
-goto v_reusejp_642_;
+lean_object* v_reuseFailAlloc_645_; 
+v_reuseFailAlloc_645_ = lean_alloc_ctor(0, 1, 0);
+lean_ctor_set(v_reuseFailAlloc_645_, 0, v___x_642_);
+v___x_644_ = v_reuseFailAlloc_645_;
+goto v_reusejp_643_;
 }
-v_reusejp_642_:
+v_reusejp_643_:
 {
-return v___x_643_;
+return v___x_644_;
 }
 }
 }

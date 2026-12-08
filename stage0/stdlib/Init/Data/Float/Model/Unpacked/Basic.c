@@ -16,10 +16,10 @@ extern "C" {
 lean_object* lean_obj_tag_nat(lean_object*);
 uint8_t lean_nat_dec_eq(lean_object*, lean_object*);
 uint8_t lean_int_dec_eq(lean_object*, lean_object*);
-lean_object* l_Repr_addAppParen(lean_object*, lean_object*);
-lean_object* l_Float_Model_UnpackedFloat_instReprSign_repr(uint8_t, lean_object*);
-uint8_t lean_nat_dec_le(lean_object*, lean_object*);
 lean_object* lean_nat_to_int(lean_object*);
+lean_object* l_Float_Model_UnpackedFloat_instReprSign_repr(uint8_t, lean_object*);
+lean_object* l_Repr_addAppParen(lean_object*, lean_object*);
+uint8_t lean_nat_dec_le(lean_object*, lean_object*);
 lean_object* l_Nat_reprFast(lean_object*);
 uint8_t lean_int_dec_lt(lean_object*, lean_object*);
 lean_object* l_Int_repr(lean_object*);
@@ -36,29 +36,29 @@ LEAN_EXPORT lean_object* l_Float_Model_UnpackedFloat_zero_elim___redArg(lean_obj
 LEAN_EXPORT lean_object* l_Float_Model_UnpackedFloat_zero_elim(lean_object*, lean_object*, lean_object*, lean_object*);
 LEAN_EXPORT lean_object* l_Float_Model_UnpackedFloat_finite_elim___redArg(lean_object*, lean_object*);
 LEAN_EXPORT lean_object* l_Float_Model_UnpackedFloat_finite_elim(lean_object*, lean_object*, lean_object*, lean_object*);
-static const lean_string_object l_Float_Model_instReprUnpackedFloat_repr___closed__0_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 2, .m_capacity = 2, .m_length = 1, .m_data = "_"};
+static const lean_string_object l_Float_Model_instReprUnpackedFloat_repr___closed__0_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 35, .m_capacity = 35, .m_length = 34, .m_data = "Float.Model.UnpackedFloat.infinity"};
 static const lean_object* l_Float_Model_instReprUnpackedFloat_repr___closed__0 = (const lean_object*)&l_Float_Model_instReprUnpackedFloat_repr___closed__0_value;
 static const lean_ctor_object l_Float_Model_instReprUnpackedFloat_repr___closed__1_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Float_Model_instReprUnpackedFloat_repr___closed__0_value)}};
 static const lean_object* l_Float_Model_instReprUnpackedFloat_repr___closed__1 = (const lean_object*)&l_Float_Model_instReprUnpackedFloat_repr___closed__1_value;
-static const lean_string_object l_Float_Model_instReprUnpackedFloat_repr___closed__2_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 37, .m_capacity = 37, .m_length = 36, .m_data = "Float.Model.UnpackedFloat.notANumber"};
+static const lean_ctor_object l_Float_Model_instReprUnpackedFloat_repr___closed__2_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*2 + 0, .m_other = 2, .m_tag = 5}, .m_objs = {((lean_object*)&l_Float_Model_instReprUnpackedFloat_repr___closed__1_value),((lean_object*)(((size_t)(1) << 1) | 1))}};
 static const lean_object* l_Float_Model_instReprUnpackedFloat_repr___closed__2 = (const lean_object*)&l_Float_Model_instReprUnpackedFloat_repr___closed__2_value;
-static const lean_ctor_object l_Float_Model_instReprUnpackedFloat_repr___closed__3_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Float_Model_instReprUnpackedFloat_repr___closed__2_value)}};
-static const lean_object* l_Float_Model_instReprUnpackedFloat_repr___closed__3 = (const lean_object*)&l_Float_Model_instReprUnpackedFloat_repr___closed__3_value;
-static const lean_string_object l_Float_Model_instReprUnpackedFloat_repr___closed__4_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 35, .m_capacity = 35, .m_length = 34, .m_data = "Float.Model.UnpackedFloat.infinity"};
-static const lean_object* l_Float_Model_instReprUnpackedFloat_repr___closed__4 = (const lean_object*)&l_Float_Model_instReprUnpackedFloat_repr___closed__4_value;
-static const lean_ctor_object l_Float_Model_instReprUnpackedFloat_repr___closed__5_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Float_Model_instReprUnpackedFloat_repr___closed__4_value)}};
+static lean_once_cell_t l_Float_Model_instReprUnpackedFloat_repr___closed__3_once = LEAN_ONCE_CELL_INITIALIZER;
+static lean_object* l_Float_Model_instReprUnpackedFloat_repr___closed__3;
+static lean_once_cell_t l_Float_Model_instReprUnpackedFloat_repr___closed__4_once = LEAN_ONCE_CELL_INITIALIZER;
+static lean_object* l_Float_Model_instReprUnpackedFloat_repr___closed__4;
+static const lean_string_object l_Float_Model_instReprUnpackedFloat_repr___closed__5_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 37, .m_capacity = 37, .m_length = 36, .m_data = "Float.Model.UnpackedFloat.notANumber"};
 static const lean_object* l_Float_Model_instReprUnpackedFloat_repr___closed__5 = (const lean_object*)&l_Float_Model_instReprUnpackedFloat_repr___closed__5_value;
-static const lean_ctor_object l_Float_Model_instReprUnpackedFloat_repr___closed__6_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*2 + 0, .m_other = 2, .m_tag = 5}, .m_objs = {((lean_object*)&l_Float_Model_instReprUnpackedFloat_repr___closed__5_value),((lean_object*)(((size_t)(1) << 1) | 1))}};
+static const lean_ctor_object l_Float_Model_instReprUnpackedFloat_repr___closed__6_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Float_Model_instReprUnpackedFloat_repr___closed__5_value)}};
 static const lean_object* l_Float_Model_instReprUnpackedFloat_repr___closed__6 = (const lean_object*)&l_Float_Model_instReprUnpackedFloat_repr___closed__6_value;
-static lean_once_cell_t l_Float_Model_instReprUnpackedFloat_repr___closed__7_once = LEAN_ONCE_CELL_INITIALIZER;
-static lean_object* l_Float_Model_instReprUnpackedFloat_repr___closed__7;
-static lean_once_cell_t l_Float_Model_instReprUnpackedFloat_repr___closed__8_once = LEAN_ONCE_CELL_INITIALIZER;
-static lean_object* l_Float_Model_instReprUnpackedFloat_repr___closed__8;
-static const lean_string_object l_Float_Model_instReprUnpackedFloat_repr___closed__9_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 31, .m_capacity = 31, .m_length = 30, .m_data = "Float.Model.UnpackedFloat.zero"};
+static const lean_string_object l_Float_Model_instReprUnpackedFloat_repr___closed__7_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 31, .m_capacity = 31, .m_length = 30, .m_data = "Float.Model.UnpackedFloat.zero"};
+static const lean_object* l_Float_Model_instReprUnpackedFloat_repr___closed__7 = (const lean_object*)&l_Float_Model_instReprUnpackedFloat_repr___closed__7_value;
+static const lean_ctor_object l_Float_Model_instReprUnpackedFloat_repr___closed__8_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Float_Model_instReprUnpackedFloat_repr___closed__7_value)}};
+static const lean_object* l_Float_Model_instReprUnpackedFloat_repr___closed__8 = (const lean_object*)&l_Float_Model_instReprUnpackedFloat_repr___closed__8_value;
+static const lean_ctor_object l_Float_Model_instReprUnpackedFloat_repr___closed__9_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*2 + 0, .m_other = 2, .m_tag = 5}, .m_objs = {((lean_object*)&l_Float_Model_instReprUnpackedFloat_repr___closed__8_value),((lean_object*)(((size_t)(1) << 1) | 1))}};
 static const lean_object* l_Float_Model_instReprUnpackedFloat_repr___closed__9 = (const lean_object*)&l_Float_Model_instReprUnpackedFloat_repr___closed__9_value;
-static const lean_ctor_object l_Float_Model_instReprUnpackedFloat_repr___closed__10_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Float_Model_instReprUnpackedFloat_repr___closed__9_value)}};
+static const lean_string_object l_Float_Model_instReprUnpackedFloat_repr___closed__10_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 2, .m_capacity = 2, .m_length = 1, .m_data = "_"};
 static const lean_object* l_Float_Model_instReprUnpackedFloat_repr___closed__10 = (const lean_object*)&l_Float_Model_instReprUnpackedFloat_repr___closed__10_value;
-static const lean_ctor_object l_Float_Model_instReprUnpackedFloat_repr___closed__11_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*2 + 0, .m_other = 2, .m_tag = 5}, .m_objs = {((lean_object*)&l_Float_Model_instReprUnpackedFloat_repr___closed__10_value),((lean_object*)(((size_t)(1) << 1) | 1))}};
+static const lean_ctor_object l_Float_Model_instReprUnpackedFloat_repr___closed__11_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Float_Model_instReprUnpackedFloat_repr___closed__10_value)}};
 static const lean_object* l_Float_Model_instReprUnpackedFloat_repr___closed__11 = (const lean_object*)&l_Float_Model_instReprUnpackedFloat_repr___closed__11_value;
 static const lean_string_object l_Float_Model_instReprUnpackedFloat_repr___closed__12_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 33, .m_capacity = 33, .m_length = 32, .m_data = "Float.Model.UnpackedFloat.finite"};
 static const lean_object* l_Float_Model_instReprUnpackedFloat_repr___closed__12 = (const lean_object*)&l_Float_Model_instReprUnpackedFloat_repr___closed__12_value;
@@ -210,22 +210,22 @@ v___x_58_ = l_Float_Model_UnpackedFloat_ctorElim___redArg(v_t_55_, v_finite_57_)
 return v___x_58_;
 }
 }
-static lean_object* _init_l_Float_Model_instReprUnpackedFloat_repr___closed__7(void){
+static lean_object* _init_l_Float_Model_instReprUnpackedFloat_repr___closed__3(void){
 _start:
 {
-lean_object* v___x_71_; lean_object* v___x_72_; 
-v___x_71_ = lean_unsigned_to_nat(2u);
-v___x_72_ = lean_nat_to_int(v___x_71_);
-return v___x_72_;
+lean_object* v___x_65_; lean_object* v___x_66_; 
+v___x_65_ = lean_unsigned_to_nat(2u);
+v___x_66_ = lean_nat_to_int(v___x_65_);
+return v___x_66_;
 }
 }
-static lean_object* _init_l_Float_Model_instReprUnpackedFloat_repr___closed__8(void){
+static lean_object* _init_l_Float_Model_instReprUnpackedFloat_repr___closed__4(void){
 _start:
 {
-lean_object* v___x_73_; lean_object* v___x_74_; 
-v___x_73_ = lean_unsigned_to_nat(1u);
-v___x_74_ = lean_nat_to_int(v___x_73_);
-return v___x_74_;
+lean_object* v___x_67_; lean_object* v___x_68_; 
+v___x_67_ = lean_unsigned_to_nat(1u);
+v___x_68_ = lean_nat_to_int(v___x_67_);
+return v___x_68_;
 }
 }
 static lean_object* _init_l_Float_Model_instReprUnpackedFloat_repr___closed__15(void){
@@ -240,137 +240,176 @@ return v___x_88_;
 LEAN_EXPORT lean_object* l_Float_Model_instReprUnpackedFloat_repr(lean_object* v_x_89_, lean_object* v_prec_90_){
 _start:
 {
-lean_object* v___y_92_; lean_object* v___y_93_; lean_object* v___y_94_; lean_object* v___y_95_; lean_object* v___y_105_; 
 switch(lean_obj_tag(v_x_89_))
 {
 case 0:
 {
-uint8_t v_sign_111_; lean_object* v___y_113_; lean_object* v___x_122_; uint8_t v___x_123_; 
-v_sign_111_ = lean_ctor_get_uint8(v_x_89_, 0);
+uint8_t v_sign_91_; lean_object* v___y_93_; lean_object* v___x_102_; uint8_t v___x_103_; 
+v_sign_91_ = lean_ctor_get_uint8(v_x_89_, 0);
 lean_dec_ref_known(v_x_89_, 0);
-v___x_122_ = lean_unsigned_to_nat(1024u);
-v___x_123_ = lean_nat_dec_le(v___x_122_, v_prec_90_);
-if (v___x_123_ == 0)
+v___x_102_ = lean_unsigned_to_nat(1024u);
+v___x_103_ = lean_nat_dec_le(v___x_102_, v_prec_90_);
+if (v___x_103_ == 0)
 {
-lean_object* v___x_124_; 
-v___x_124_ = lean_obj_once(&l_Float_Model_instReprUnpackedFloat_repr___closed__7, &l_Float_Model_instReprUnpackedFloat_repr___closed__7_once, _init_l_Float_Model_instReprUnpackedFloat_repr___closed__7);
-v___y_113_ = v___x_124_;
-goto v___jp_112_;
+lean_object* v___x_104_; 
+v___x_104_ = lean_obj_once(&l_Float_Model_instReprUnpackedFloat_repr___closed__3, &l_Float_Model_instReprUnpackedFloat_repr___closed__3_once, _init_l_Float_Model_instReprUnpackedFloat_repr___closed__3);
+v___y_93_ = v___x_104_;
+goto v___jp_92_;
 }
 else
 {
-lean_object* v___x_125_; 
-v___x_125_ = lean_obj_once(&l_Float_Model_instReprUnpackedFloat_repr___closed__8, &l_Float_Model_instReprUnpackedFloat_repr___closed__8_once, _init_l_Float_Model_instReprUnpackedFloat_repr___closed__8);
-v___y_113_ = v___x_125_;
-goto v___jp_112_;
+lean_object* v___x_105_; 
+v___x_105_ = lean_obj_once(&l_Float_Model_instReprUnpackedFloat_repr___closed__4, &l_Float_Model_instReprUnpackedFloat_repr___closed__4_once, _init_l_Float_Model_instReprUnpackedFloat_repr___closed__4);
+v___y_93_ = v___x_105_;
+goto v___jp_92_;
 }
-v___jp_112_:
+v___jp_92_:
 {
-lean_object* v___x_114_; lean_object* v___x_115_; lean_object* v___x_116_; lean_object* v___x_117_; lean_object* v___x_118_; uint8_t v___x_119_; lean_object* v___x_120_; lean_object* v___x_121_; 
-v___x_114_ = ((lean_object*)(l_Float_Model_instReprUnpackedFloat_repr___closed__6));
-v___x_115_ = lean_unsigned_to_nat(1024u);
-v___x_116_ = l_Float_Model_UnpackedFloat_instReprSign_repr(v_sign_111_, v___x_115_);
-v___x_117_ = lean_alloc_ctor(5, 2, 0);
-lean_ctor_set(v___x_117_, 0, v___x_114_);
-lean_ctor_set(v___x_117_, 1, v___x_116_);
-lean_inc(v___y_113_);
-v___x_118_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_118_, 0, v___y_113_);
-lean_ctor_set(v___x_118_, 1, v___x_117_);
-v___x_119_ = 0;
-v___x_120_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_120_, 0, v___x_118_);
-lean_ctor_set_uint8(v___x_120_, sizeof(void*)*1, v___x_119_);
-v___x_121_ = l_Repr_addAppParen(v___x_120_, v_prec_90_);
-return v___x_121_;
+lean_object* v___x_94_; lean_object* v___x_95_; lean_object* v___x_96_; lean_object* v___x_97_; lean_object* v___x_98_; uint8_t v___x_99_; lean_object* v___x_100_; lean_object* v___x_101_; 
+v___x_94_ = ((lean_object*)(l_Float_Model_instReprUnpackedFloat_repr___closed__2));
+v___x_95_ = lean_unsigned_to_nat(1024u);
+v___x_96_ = l_Float_Model_UnpackedFloat_instReprSign_repr(v_sign_91_, v___x_95_);
+v___x_97_ = lean_alloc_ctor(5, 2, 0);
+lean_ctor_set(v___x_97_, 0, v___x_94_);
+lean_ctor_set(v___x_97_, 1, v___x_96_);
+lean_inc(v___y_93_);
+v___x_98_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_98_, 0, v___y_93_);
+lean_ctor_set(v___x_98_, 1, v___x_97_);
+v___x_99_ = 0;
+v___x_100_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_100_, 0, v___x_98_);
+lean_ctor_set_uint8(v___x_100_, sizeof(void*)*1, v___x_99_);
+v___x_101_ = l_Repr_addAppParen(v___x_100_, v_prec_90_);
+return v___x_101_;
 }
 }
 case 1:
 {
-lean_object* v___x_126_; uint8_t v___x_127_; 
-v___x_126_ = lean_unsigned_to_nat(1024u);
-v___x_127_ = lean_nat_dec_le(v___x_126_, v_prec_90_);
-if (v___x_127_ == 0)
+lean_object* v___y_107_; lean_object* v___x_113_; uint8_t v___x_114_; 
+v___x_113_ = lean_unsigned_to_nat(1024u);
+v___x_114_ = lean_nat_dec_le(v___x_113_, v_prec_90_);
+if (v___x_114_ == 0)
 {
-lean_object* v___x_128_; 
-v___x_128_ = lean_obj_once(&l_Float_Model_instReprUnpackedFloat_repr___closed__7, &l_Float_Model_instReprUnpackedFloat_repr___closed__7_once, _init_l_Float_Model_instReprUnpackedFloat_repr___closed__7);
-v___y_105_ = v___x_128_;
-goto v___jp_104_;
+lean_object* v___x_115_; 
+v___x_115_ = lean_obj_once(&l_Float_Model_instReprUnpackedFloat_repr___closed__3, &l_Float_Model_instReprUnpackedFloat_repr___closed__3_once, _init_l_Float_Model_instReprUnpackedFloat_repr___closed__3);
+v___y_107_ = v___x_115_;
+goto v___jp_106_;
 }
 else
 {
-lean_object* v___x_129_; 
-v___x_129_ = lean_obj_once(&l_Float_Model_instReprUnpackedFloat_repr___closed__8, &l_Float_Model_instReprUnpackedFloat_repr___closed__8_once, _init_l_Float_Model_instReprUnpackedFloat_repr___closed__8);
-v___y_105_ = v___x_129_;
-goto v___jp_104_;
+lean_object* v___x_116_; 
+v___x_116_ = lean_obj_once(&l_Float_Model_instReprUnpackedFloat_repr___closed__4, &l_Float_Model_instReprUnpackedFloat_repr___closed__4_once, _init_l_Float_Model_instReprUnpackedFloat_repr___closed__4);
+v___y_107_ = v___x_116_;
+goto v___jp_106_;
+}
+v___jp_106_:
+{
+lean_object* v___x_108_; lean_object* v___x_109_; uint8_t v___x_110_; lean_object* v___x_111_; lean_object* v___x_112_; 
+v___x_108_ = ((lean_object*)(l_Float_Model_instReprUnpackedFloat_repr___closed__6));
+lean_inc(v___y_107_);
+v___x_109_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_109_, 0, v___y_107_);
+lean_ctor_set(v___x_109_, 1, v___x_108_);
+v___x_110_ = 0;
+v___x_111_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_111_, 0, v___x_109_);
+lean_ctor_set_uint8(v___x_111_, sizeof(void*)*1, v___x_110_);
+v___x_112_ = l_Repr_addAppParen(v___x_111_, v_prec_90_);
+return v___x_112_;
 }
 }
 case 2:
 {
-uint8_t v_sign_130_; lean_object* v___y_132_; lean_object* v___x_141_; uint8_t v___x_142_; 
-v_sign_130_ = lean_ctor_get_uint8(v_x_89_, 0);
+uint8_t v_sign_117_; lean_object* v___y_119_; lean_object* v___x_128_; uint8_t v___x_129_; 
+v_sign_117_ = lean_ctor_get_uint8(v_x_89_, 0);
 lean_dec_ref_known(v_x_89_, 0);
-v___x_141_ = lean_unsigned_to_nat(1024u);
-v___x_142_ = lean_nat_dec_le(v___x_141_, v_prec_90_);
-if (v___x_142_ == 0)
+v___x_128_ = lean_unsigned_to_nat(1024u);
+v___x_129_ = lean_nat_dec_le(v___x_128_, v_prec_90_);
+if (v___x_129_ == 0)
 {
-lean_object* v___x_143_; 
-v___x_143_ = lean_obj_once(&l_Float_Model_instReprUnpackedFloat_repr___closed__7, &l_Float_Model_instReprUnpackedFloat_repr___closed__7_once, _init_l_Float_Model_instReprUnpackedFloat_repr___closed__7);
-v___y_132_ = v___x_143_;
-goto v___jp_131_;
+lean_object* v___x_130_; 
+v___x_130_ = lean_obj_once(&l_Float_Model_instReprUnpackedFloat_repr___closed__3, &l_Float_Model_instReprUnpackedFloat_repr___closed__3_once, _init_l_Float_Model_instReprUnpackedFloat_repr___closed__3);
+v___y_119_ = v___x_130_;
+goto v___jp_118_;
 }
 else
 {
-lean_object* v___x_144_; 
-v___x_144_ = lean_obj_once(&l_Float_Model_instReprUnpackedFloat_repr___closed__8, &l_Float_Model_instReprUnpackedFloat_repr___closed__8_once, _init_l_Float_Model_instReprUnpackedFloat_repr___closed__8);
-v___y_132_ = v___x_144_;
-goto v___jp_131_;
+lean_object* v___x_131_; 
+v___x_131_ = lean_obj_once(&l_Float_Model_instReprUnpackedFloat_repr___closed__4, &l_Float_Model_instReprUnpackedFloat_repr___closed__4_once, _init_l_Float_Model_instReprUnpackedFloat_repr___closed__4);
+v___y_119_ = v___x_131_;
+goto v___jp_118_;
 }
-v___jp_131_:
+v___jp_118_:
 {
-lean_object* v___x_133_; lean_object* v___x_134_; lean_object* v___x_135_; lean_object* v___x_136_; lean_object* v___x_137_; uint8_t v___x_138_; lean_object* v___x_139_; lean_object* v___x_140_; 
-v___x_133_ = ((lean_object*)(l_Float_Model_instReprUnpackedFloat_repr___closed__11));
-v___x_134_ = lean_unsigned_to_nat(1024u);
-v___x_135_ = l_Float_Model_UnpackedFloat_instReprSign_repr(v_sign_130_, v___x_134_);
-v___x_136_ = lean_alloc_ctor(5, 2, 0);
-lean_ctor_set(v___x_136_, 0, v___x_133_);
-lean_ctor_set(v___x_136_, 1, v___x_135_);
-lean_inc(v___y_132_);
-v___x_137_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_137_, 0, v___y_132_);
-lean_ctor_set(v___x_137_, 1, v___x_136_);
-v___x_138_ = 0;
-v___x_139_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_139_, 0, v___x_137_);
-lean_ctor_set_uint8(v___x_139_, sizeof(void*)*1, v___x_138_);
-v___x_140_ = l_Repr_addAppParen(v___x_139_, v_prec_90_);
-return v___x_140_;
+lean_object* v___x_120_; lean_object* v___x_121_; lean_object* v___x_122_; lean_object* v___x_123_; lean_object* v___x_124_; uint8_t v___x_125_; lean_object* v___x_126_; lean_object* v___x_127_; 
+v___x_120_ = ((lean_object*)(l_Float_Model_instReprUnpackedFloat_repr___closed__9));
+v___x_121_ = lean_unsigned_to_nat(1024u);
+v___x_122_ = l_Float_Model_UnpackedFloat_instReprSign_repr(v_sign_117_, v___x_121_);
+v___x_123_ = lean_alloc_ctor(5, 2, 0);
+lean_ctor_set(v___x_123_, 0, v___x_120_);
+lean_ctor_set(v___x_123_, 1, v___x_122_);
+lean_inc(v___y_119_);
+v___x_124_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_124_, 0, v___y_119_);
+lean_ctor_set(v___x_124_, 1, v___x_123_);
+v___x_125_ = 0;
+v___x_126_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_126_, 0, v___x_124_);
+lean_ctor_set_uint8(v___x_126_, sizeof(void*)*1, v___x_125_);
+v___x_127_ = l_Repr_addAppParen(v___x_126_, v_prec_90_);
+return v___x_127_;
 }
 }
 default: 
 {
-uint8_t v_sign_145_; lean_object* v_mantissa_146_; lean_object* v_exponent_147_; lean_object* v___y_149_; lean_object* v___x_167_; uint8_t v___x_168_; 
-v_sign_145_ = lean_ctor_get_uint8(v_x_89_, sizeof(void*)*2);
-v_mantissa_146_ = lean_ctor_get(v_x_89_, 0);
-lean_inc(v_mantissa_146_);
-v_exponent_147_ = lean_ctor_get(v_x_89_, 1);
-lean_inc(v_exponent_147_);
+uint8_t v_sign_132_; lean_object* v_mantissa_133_; lean_object* v_exponent_134_; lean_object* v___y_136_; lean_object* v___y_137_; lean_object* v___y_138_; lean_object* v___y_139_; lean_object* v___y_149_; lean_object* v___x_167_; uint8_t v___x_168_; 
+v_sign_132_ = lean_ctor_get_uint8(v_x_89_, sizeof(void*)*2);
+v_mantissa_133_ = lean_ctor_get(v_x_89_, 0);
+lean_inc(v_mantissa_133_);
+v_exponent_134_ = lean_ctor_get(v_x_89_, 1);
+lean_inc(v_exponent_134_);
 lean_dec_ref_known(v_x_89_, 2);
 v___x_167_ = lean_unsigned_to_nat(1024u);
 v___x_168_ = lean_nat_dec_le(v___x_167_, v_prec_90_);
 if (v___x_168_ == 0)
 {
 lean_object* v___x_169_; 
-v___x_169_ = lean_obj_once(&l_Float_Model_instReprUnpackedFloat_repr___closed__7, &l_Float_Model_instReprUnpackedFloat_repr___closed__7_once, _init_l_Float_Model_instReprUnpackedFloat_repr___closed__7);
+v___x_169_ = lean_obj_once(&l_Float_Model_instReprUnpackedFloat_repr___closed__3, &l_Float_Model_instReprUnpackedFloat_repr___closed__3_once, _init_l_Float_Model_instReprUnpackedFloat_repr___closed__3);
 v___y_149_ = v___x_169_;
 goto v___jp_148_;
 }
 else
 {
 lean_object* v___x_170_; 
-v___x_170_ = lean_obj_once(&l_Float_Model_instReprUnpackedFloat_repr___closed__8, &l_Float_Model_instReprUnpackedFloat_repr___closed__8_once, _init_l_Float_Model_instReprUnpackedFloat_repr___closed__8);
+v___x_170_ = lean_obj_once(&l_Float_Model_instReprUnpackedFloat_repr___closed__4, &l_Float_Model_instReprUnpackedFloat_repr___closed__4_once, _init_l_Float_Model_instReprUnpackedFloat_repr___closed__4);
 v___y_149_ = v___x_170_;
 goto v___jp_148_;
+}
+v___jp_135_:
+{
+lean_object* v___x_140_; lean_object* v___x_141_; lean_object* v___x_142_; lean_object* v___x_143_; lean_object* v___x_144_; uint8_t v___x_145_; lean_object* v___x_146_; lean_object* v___x_147_; 
+v___x_140_ = lean_alloc_ctor(5, 2, 0);
+lean_ctor_set(v___x_140_, 0, v___y_136_);
+lean_ctor_set(v___x_140_, 1, v___y_139_);
+lean_inc(v___y_138_);
+v___x_141_ = lean_alloc_ctor(5, 2, 0);
+lean_ctor_set(v___x_141_, 0, v___x_140_);
+lean_ctor_set(v___x_141_, 1, v___y_138_);
+v___x_142_ = ((lean_object*)(l_Float_Model_instReprUnpackedFloat_repr___closed__11));
+v___x_143_ = lean_alloc_ctor(5, 2, 0);
+lean_ctor_set(v___x_143_, 0, v___x_141_);
+lean_ctor_set(v___x_143_, 1, v___x_142_);
+lean_inc(v___y_137_);
+v___x_144_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_144_, 0, v___y_137_);
+lean_ctor_set(v___x_144_, 1, v___x_143_);
+v___x_145_ = 0;
+v___x_146_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_146_, 0, v___x_144_);
+lean_ctor_set_uint8(v___x_146_, sizeof(void*)*1, v___x_145_);
+v___x_147_ = l_Repr_addAppParen(v___x_146_, v_prec_90_);
+return v___x_147_;
 }
 v___jp_148_:
 {
@@ -378,14 +417,14 @@ lean_object* v___x_150_; lean_object* v___x_151_; lean_object* v___x_152_; lean_
 v___x_150_ = lean_box(1);
 v___x_151_ = ((lean_object*)(l_Float_Model_instReprUnpackedFloat_repr___closed__14));
 v___x_152_ = lean_unsigned_to_nat(1024u);
-v___x_153_ = l_Float_Model_UnpackedFloat_instReprSign_repr(v_sign_145_, v___x_152_);
+v___x_153_ = l_Float_Model_UnpackedFloat_instReprSign_repr(v_sign_132_, v___x_152_);
 v___x_154_ = lean_alloc_ctor(5, 2, 0);
 lean_ctor_set(v___x_154_, 0, v___x_151_);
 lean_ctor_set(v___x_154_, 1, v___x_153_);
 v___x_155_ = lean_alloc_ctor(5, 2, 0);
 lean_ctor_set(v___x_155_, 0, v___x_154_);
 lean_ctor_set(v___x_155_, 1, v___x_150_);
-v___x_156_ = l_Nat_reprFast(v_mantissa_146_);
+v___x_156_ = l_Nat_reprFast(v_mantissa_133_);
 v___x_157_ = lean_alloc_ctor(3, 1, 0);
 lean_ctor_set(v___x_157_, 0, v___x_156_);
 v___x_158_ = lean_alloc_ctor(5, 2, 0);
@@ -395,76 +434,36 @@ v___x_159_ = lean_alloc_ctor(5, 2, 0);
 lean_ctor_set(v___x_159_, 0, v___x_158_);
 lean_ctor_set(v___x_159_, 1, v___x_150_);
 v___x_160_ = lean_obj_once(&l_Float_Model_instReprUnpackedFloat_repr___closed__15, &l_Float_Model_instReprUnpackedFloat_repr___closed__15_once, _init_l_Float_Model_instReprUnpackedFloat_repr___closed__15);
-v___x_161_ = lean_int_dec_lt(v_exponent_147_, v___x_160_);
+v___x_161_ = lean_int_dec_lt(v_exponent_134_, v___x_160_);
 if (v___x_161_ == 0)
 {
 lean_object* v___x_162_; lean_object* v___x_163_; 
-v___x_162_ = l_Int_repr(v_exponent_147_);
-lean_dec(v_exponent_147_);
+v___x_162_ = l_Int_repr(v_exponent_134_);
+lean_dec(v_exponent_134_);
 v___x_163_ = lean_alloc_ctor(3, 1, 0);
 lean_ctor_set(v___x_163_, 0, v___x_162_);
-v___y_92_ = v___x_159_;
-v___y_93_ = v___y_149_;
-v___y_94_ = v___x_150_;
-v___y_95_ = v___x_163_;
-goto v___jp_91_;
+v___y_136_ = v___x_159_;
+v___y_137_ = v___y_149_;
+v___y_138_ = v___x_150_;
+v___y_139_ = v___x_163_;
+goto v___jp_135_;
 }
 else
 {
 lean_object* v___x_164_; lean_object* v___x_165_; lean_object* v___x_166_; 
-v___x_164_ = l_Int_repr(v_exponent_147_);
-lean_dec(v_exponent_147_);
+v___x_164_ = l_Int_repr(v_exponent_134_);
+lean_dec(v_exponent_134_);
 v___x_165_ = lean_alloc_ctor(3, 1, 0);
 lean_ctor_set(v___x_165_, 0, v___x_164_);
 v___x_166_ = l_Repr_addAppParen(v___x_165_, v___x_152_);
-v___y_92_ = v___x_159_;
-v___y_93_ = v___y_149_;
-v___y_94_ = v___x_150_;
-v___y_95_ = v___x_166_;
-goto v___jp_91_;
+v___y_136_ = v___x_159_;
+v___y_137_ = v___y_149_;
+v___y_138_ = v___x_150_;
+v___y_139_ = v___x_166_;
+goto v___jp_135_;
 }
 }
 }
-}
-v___jp_91_:
-{
-lean_object* v___x_96_; lean_object* v___x_97_; lean_object* v___x_98_; lean_object* v___x_99_; lean_object* v___x_100_; uint8_t v___x_101_; lean_object* v___x_102_; lean_object* v___x_103_; 
-v___x_96_ = lean_alloc_ctor(5, 2, 0);
-lean_ctor_set(v___x_96_, 0, v___y_92_);
-lean_ctor_set(v___x_96_, 1, v___y_95_);
-lean_inc(v___y_94_);
-v___x_97_ = lean_alloc_ctor(5, 2, 0);
-lean_ctor_set(v___x_97_, 0, v___x_96_);
-lean_ctor_set(v___x_97_, 1, v___y_94_);
-v___x_98_ = ((lean_object*)(l_Float_Model_instReprUnpackedFloat_repr___closed__1));
-v___x_99_ = lean_alloc_ctor(5, 2, 0);
-lean_ctor_set(v___x_99_, 0, v___x_97_);
-lean_ctor_set(v___x_99_, 1, v___x_98_);
-lean_inc(v___y_93_);
-v___x_100_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_100_, 0, v___y_93_);
-lean_ctor_set(v___x_100_, 1, v___x_99_);
-v___x_101_ = 0;
-v___x_102_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_102_, 0, v___x_100_);
-lean_ctor_set_uint8(v___x_102_, sizeof(void*)*1, v___x_101_);
-v___x_103_ = l_Repr_addAppParen(v___x_102_, v_prec_90_);
-return v___x_103_;
-}
-v___jp_104_:
-{
-lean_object* v___x_106_; lean_object* v___x_107_; uint8_t v___x_108_; lean_object* v___x_109_; lean_object* v___x_110_; 
-v___x_106_ = ((lean_object*)(l_Float_Model_instReprUnpackedFloat_repr___closed__3));
-lean_inc(v___y_105_);
-v___x_107_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_107_, 0, v___y_105_);
-lean_ctor_set(v___x_107_, 1, v___x_106_);
-v___x_108_ = 0;
-v___x_109_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_109_, 0, v___x_107_);
-lean_ctor_set_uint8(v___x_109_, sizeof(void*)*1, v___x_108_);
-v___x_110_ = l_Repr_addAppParen(v___x_109_, v_prec_90_);
-return v___x_110_;
 }
 }
 }

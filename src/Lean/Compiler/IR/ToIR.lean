@@ -24,6 +24,8 @@ structure BuilderState where
   joinPoints : Std.HashMap FVarId JoinPointId := {}
   nextVarId : Nat := 1
   nextJpId : Nat := 1
+  /-- Variables of `struct` type, which are lowered to constructor objects with boxed fields. -/
+  structVars : Std.HashSet FVarId := {}
 
 abbrev M := StateRefT BuilderState CoreM
 
@@ -47,6 +49,9 @@ def bindJoinPoint (fvarId : FVarId) : M JoinPointId := do
     let joinPointId := { idx := s.nextJpId }
     ⟨joinPointId, { s with joinPoints := s.joinPoints.insertIfNew fvarId joinPointId,
                            nextJpId := s.nextJpId + 1 }⟩
+
+def mkFreshVar : M VarId := do
+  modifyGet fun s => ⟨{ idx := s.nextVarId }, { s with nextVarId := s.nextVarId + 1 }⟩
 
 def bindErased (fvarId : FVarId) : M Unit := do
   modify fun s => { s with vars := s.vars.insertIfNew fvarId .erased }
@@ -133,20 +138,46 @@ partial def lowerLet (decl : LCNF.LetDecl .impure) (k : LCNF.Code .impure) : M F
   let continueLet (e : Expr) : M FnBody := do
     let letVar ← bindVar decl.fvarId
     return .vdecl letVar type e (← lowerCode k)
+  if decl.type.isAppOf `struct then
+    modify fun s => { s with structVars := s.structVars.insert decl.fvarId }
   match decl.value with
   | .lit litValue =>
     let ⟨litValue, _⟩ := lowerLitValue litValue
     continueLet (.lit litValue)
-  | .oproj i var _ =>
-    withGetFVarValue var fun var =>
-      continueLet (.proj i var)
+  | .oproj i var' _ =>
+    withGetFVarValue var' fun var => do
+      if (← get).structVars.contains var' && type.isScalar then
+        let tmp ← mkFreshVar
+        return .vdecl tmp .object (.proj i var) (← continueLet (.unbox tmp))
+      else
+        continueLet (.proj i var)
   | .uproj i var _ =>
     withGetFVarValue var fun var =>
       continueLet (.uproj i var)
   | .sproj i offset var _ =>
     withGetFVarValue var fun var =>
       continueLet (.sproj i offset var)
-  | .ctor info args _ => continueLet (.ctor (lowerCtorInfo info) (← args.mapM lowerArg))
+  | .ctor info args _ =>
+    if decl.type.isAppOf `struct then
+      let tys := decl.type.getAppArgs
+      let mut boxes := #[]
+      let mut irArgs := #[]
+      for arg in args, ty in tys do
+        let irArg ← lowerArg arg
+        let irTy := toIRType ty
+        match irArg with
+        | .var x =>
+          if irTy.isScalar then
+            let b ← mkFreshVar
+            boxes := boxes.push (b, irTy, x)
+            irArgs := irArgs.push (.var b)
+          else
+            irArgs := irArgs.push irArg
+        | .erased => irArgs := irArgs.push irArg
+      let body ← continueLet (.ctor ⟨info.name, 0, tys.size, 0, 0⟩ irArgs)
+      return boxes.foldr (init := body) fun (b, irTy, x) body => .vdecl b .object (.box irTy x) body
+    else
+      continueLet (.ctor (lowerCtorInfo info) (← args.mapM lowerArg))
   | .fap fn args => continueLet (.fap fn (← args.mapM lowerArg))
   | .pap fn args => continueLet (.pap fn (← args.mapM lowerArg))
   | .fvar fvarId args =>
@@ -161,8 +192,13 @@ partial def lowerLet (decl : LCNF.LetDecl .impure) (k : LCNF.Code .impure) : M F
       let irArgs ← args.mapM lowerArg
       continueLet (.reuse var (lowerCtorInfo i) updateHeader irArgs)
   | .box ty var =>
-    withGetFVarValue var fun var => do
-      continueLet (.box (toIRType ty) var)
+    if ty.isAppOf `struct then
+      -- A `struct` is already represented as an object.
+      modify fun s => { s with vars := s.vars.insert decl.fvarId (s.vars.get! var) }
+      lowerCode k
+    else
+      withGetFVarValue var fun var => do
+        continueLet (.box (toIRType ty) var)
   | .unbox var =>
     withGetFVarValue var fun var => do
       continueLet (.unbox var)

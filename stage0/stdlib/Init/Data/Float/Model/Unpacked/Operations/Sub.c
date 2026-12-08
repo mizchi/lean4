@@ -46,8 +46,6 @@ switch(lean_obj_tag(v_x_10_))
 {
 case 0:
 {
-uint8_t v_sign_16_; uint8_t v___y_18_; 
-v_sign_16_ = lean_ctor_get_uint8(v_x_10_, 0);
 switch(lean_obj_tag(v_x_11_))
 {
 case 1:
@@ -57,49 +55,50 @@ return v_x_11_;
 }
 case 0:
 {
-uint8_t v_sign_25_; 
-v_sign_25_ = lean_ctor_get_uint8(v_x_11_, 0);
+uint8_t v_sign_16_; uint8_t v_sign_17_; uint8_t v___y_19_; 
+v_sign_16_ = lean_ctor_get_uint8(v_x_10_, 0);
+v_sign_17_ = lean_ctor_get_uint8(v_x_11_, 0);
 lean_dec_ref_known(v_x_11_, 0);
-if (v_sign_25_ == 0)
+if (v_sign_17_ == 0)
 {
 uint8_t v___x_26_; 
 v___x_26_ = 1;
-v___y_18_ = v___x_26_;
-goto v___jp_17_;
+v___y_19_ = v___x_26_;
+goto v___jp_18_;
 }
 else
 {
 uint8_t v___x_27_; 
 v___x_27_ = 0;
-v___y_18_ = v___x_27_;
-goto v___jp_17_;
+v___y_19_ = v___x_27_;
+goto v___jp_18_;
+}
+v___jp_18_:
+{
+lean_object* v___x_20_; lean_object* v___x_21_; lean_object* v___x_22_; lean_object* v___x_23_; uint8_t v___x_24_; 
+v___x_20_ = lean_box(v_sign_16_);
+v___x_21_ = lean_obj_tag_nat(v___x_20_);
+lean_dec(v___x_20_);
+v___x_22_ = lean_box(v___y_19_);
+v___x_23_ = lean_obj_tag_nat(v___x_22_);
+lean_dec(v___x_22_);
+v___x_24_ = lean_nat_dec_eq(v___x_21_, v___x_23_);
+if (v___x_24_ == 0)
+{
+lean_object* v___x_25_; 
+lean_dec_ref_known(v_x_10_, 0);
+v___x_25_ = lean_box(1);
+return v___x_25_;
+}
+else
+{
+return v_x_10_;
+}
 }
 }
 default: 
 {
 lean_dec(v_x_11_);
-return v_x_10_;
-}
-}
-v___jp_17_:
-{
-lean_object* v___x_19_; lean_object* v___x_20_; lean_object* v___x_21_; lean_object* v___x_22_; uint8_t v___x_23_; 
-v___x_19_ = lean_box(v_sign_16_);
-v___x_20_ = lean_obj_tag_nat(v___x_19_);
-lean_dec(v___x_19_);
-v___x_21_ = lean_box(v___y_18_);
-v___x_22_ = lean_obj_tag_nat(v___x_21_);
-lean_dec(v___x_21_);
-v___x_23_ = lean_nat_dec_eq(v___x_20_, v___x_22_);
-if (v___x_23_ == 0)
-{
-lean_object* v___x_24_; 
-lean_dec_ref_known(v_x_10_, 0);
-v___x_24_ = lean_box(1);
-return v___x_24_;
-}
-else
-{
 return v_x_10_;
 }
 }
@@ -111,17 +110,15 @@ return v_x_10_;
 }
 case 2:
 {
-uint8_t v_sign_28_; uint8_t v___y_30_; 
-v_sign_28_ = lean_ctor_get_uint8(v_x_10_, 0);
 switch(lean_obj_tag(v_x_11_))
 {
 case 0:
 {
-uint8_t v_sign_37_; 
+uint8_t v_sign_28_; 
 lean_dec_ref_known(v_x_10_, 0);
-v_sign_37_ = lean_ctor_get_uint8(v_x_11_, 0);
+v_sign_28_ = lean_ctor_get_uint8(v_x_11_, 0);
 lean_dec_ref_known(v_x_11_, 0);
-v_s_13_ = v_sign_37_;
+v_s_13_ = v_sign_28_;
 goto v___jp_12_;
 }
 case 1:
@@ -131,22 +128,45 @@ return v_x_11_;
 }
 case 2:
 {
-uint8_t v_sign_38_; 
-v_sign_38_ = lean_ctor_get_uint8(v_x_11_, 0);
+uint8_t v_sign_29_; uint8_t v_sign_30_; uint8_t v___y_32_; 
+v_sign_29_ = lean_ctor_get_uint8(v_x_10_, 0);
+v_sign_30_ = lean_ctor_get_uint8(v_x_11_, 0);
 lean_dec_ref_known(v_x_11_, 0);
-if (v_sign_38_ == 0)
+if (v_sign_30_ == 0)
 {
 uint8_t v___x_39_; 
 v___x_39_ = 1;
-v___y_30_ = v___x_39_;
-goto v___jp_29_;
+v___y_32_ = v___x_39_;
+goto v___jp_31_;
 }
 else
 {
 uint8_t v___x_40_; 
 v___x_40_ = 0;
-v___y_30_ = v___x_40_;
-goto v___jp_29_;
+v___y_32_ = v___x_40_;
+goto v___jp_31_;
+}
+v___jp_31_:
+{
+lean_object* v___x_33_; lean_object* v___x_34_; lean_object* v___x_35_; lean_object* v___x_36_; uint8_t v___x_37_; 
+v___x_33_ = lean_box(v_sign_29_);
+v___x_34_ = lean_obj_tag_nat(v___x_33_);
+lean_dec(v___x_33_);
+v___x_35_ = lean_box(v___y_32_);
+v___x_36_ = lean_obj_tag_nat(v___x_35_);
+lean_dec(v___x_35_);
+v___x_37_ = lean_nat_dec_eq(v___x_34_, v___x_36_);
+if (v___x_37_ == 0)
+{
+lean_object* v___x_38_; 
+lean_dec_ref_known(v_x_10_, 0);
+v___x_38_ = ((lean_object*)(l_Float_Model_UnpackedFloat_sub___closed__2));
+return v___x_38_;
+}
+else
+{
+return v_x_10_;
+}
 }
 }
 default: 
@@ -246,28 +266,6 @@ return v___x_59_;
 }
 }
 }
-}
-}
-v___jp_29_:
-{
-lean_object* v___x_31_; lean_object* v___x_32_; lean_object* v___x_33_; lean_object* v___x_34_; uint8_t v___x_35_; 
-v___x_31_ = lean_box(v_sign_28_);
-v___x_32_ = lean_obj_tag_nat(v___x_31_);
-lean_dec(v___x_31_);
-v___x_33_ = lean_box(v___y_30_);
-v___x_34_ = lean_obj_tag_nat(v___x_33_);
-lean_dec(v___x_33_);
-v___x_35_ = lean_nat_dec_eq(v___x_32_, v___x_34_);
-if (v___x_35_ == 0)
-{
-lean_object* v___x_36_; 
-lean_dec_ref_known(v_x_10_, 0);
-v___x_36_ = ((lean_object*)(l_Float_Model_UnpackedFloat_sub___closed__2));
-return v___x_36_;
-}
-else
-{
-return v_x_10_;
 }
 }
 }

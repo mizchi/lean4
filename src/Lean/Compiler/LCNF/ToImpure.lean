@@ -9,6 +9,9 @@ prelude
 import Lean.Compiler.LCNF.ToImpureType
 public import Lean.Compiler.LCNF.PassManager
 import Lean.Compiler.LCNF.PhaseExt
+import Lean.Compiler.LCNF.BaseTypes
+import Lean.Compiler.LCNF.MonoTypes
+import Lean.Compiler.LCNF.Util
 import Init.Data.Format.Macro
 
 namespace Lean.Compiler.LCNF
@@ -22,6 +25,144 @@ This information is used to optimize reference counting in the compiler.
 @[builtin_doc]
 builtin_initialize taggedReturnAttr : TagAttribute ←
   registerTagAttribute `tagged_return "mark extern definition to always return tagged values"
+
+/--
+A structure that a function returns as an unboxed `struct` from its worker `f._unboxed`. The
+function itself becomes a wrapper that boxes the worker's result. Fields that are themselves such
+structures are flattened into the `struct` as well, so the `struct` holds the leaves of a tree of
+constructors.
+-/
+structure StructRet where
+  ctorName : Name
+  numParams : Nat
+  /-- The mono types of the constructor fields. -/
+  fieldTypes : Array Expr
+  /-- For each constructor field that is a leaf, its index in `type`. -/
+  fieldIdx : Array (Option Nat)
+  /-- For each constructor field that is flattened, its layout. -/
+  nested : Array (Option StructRet)
+  /-- The `struct` type of the whole tree. -/
+  type : Expr
+
+instance : Inhabited StructRet :=
+  ⟨{ ctorName := .anonymous, numParams := 0, fieldTypes := #[], fieldIdx := #[], nested := #[],
+     type := default }⟩
+
+def mkUnboxedName (declName : Name) : Name :=
+  .str declName "_unboxed"
+
+def StructRet.ctorInfo (st : StructRet) : CtorInfo :=
+  { name := st.ctorName, cidx := 0, size := st.type.structFields.size, usize := 0, ssize := 0 }
+
+/-- The constructor and its parameter count and field types if `type` can be part of a `struct`. -/
+def structCtorOfType? (type : Expr) : CoreM (Option (Name × Nat × Array Expr)) := do
+  let .const typeName _ := type.getAppFn | return none
+  if isRuntimeBuiltinType typeName then return none
+  let some (.inductInfo { ctors := [ctorName], numIndices := 0, isRec := false, numParams, .. }) :=
+    (← getEnv).find? typeName | return none
+  if (← hasTrivialImpureStructure? typeName).isSome then return none
+  unless (← nameToImpureType typeName) == ImpureType.object do return none
+  let args := type.getAppArgs
+  unless args.size == numParams do return none
+  -- The field types can mention private types of another module.
+  try
+    let ctorType ← getOtherDeclBaseType ctorName []
+    return some (ctorName, numParams, ← (getParamTypes (← instantiateForall ctorType args)).mapM toMonoType)
+  catch _ => return none
+
+/--
+Lays out the fields of `type` as leaves after `tys`, flattening fields that are structures whose
+type constructor is not in `avoid` if `flatten` is set. Returns `none` if `type` cannot be part of a
+`struct`.
+-/
+partial def structNodeOfType? (type : Expr) (flatten : Bool) (avoid : Array Name) (tys : Array Expr)
+    (fuel : Nat := 4) : CoreM (Option (StructRet × Array Expr)) := do
+  let some (ctorName, numParams, fieldTypes) ← structCtorOfType? type | return none
+  let mut tys := tys
+  let mut fieldIdx := #[]
+  let mut nested := #[]
+  for fieldType in fieldTypes do
+    let ty ← toImpureType fieldType
+    if ty.isErased || ty.isVoid then
+      fieldIdx := fieldIdx.push none
+      nested := nested.push none
+      continue
+    if flatten && fuel > 0 && !fieldType.getAppFn.constName?.any avoid.contains then
+      if let some (sub, tys') ← structNodeOfType? fieldType flatten avoid tys (fuel - 1) then
+        fieldIdx := fieldIdx.push none
+        nested := nested.push (some sub)
+        tys := tys'
+        continue
+    fieldIdx := fieldIdx.push (some tys.size)
+    nested := nested.push none
+    tys := tys.push ty
+  return some ({ ctorName, numParams, fieldTypes, fieldIdx, nested, type := default }, tys)
+
+partial def StructRet.setType (st : StructRet) (type : Expr) : StructRet :=
+  { st with type, nested := st.nested.map (·.map (·.setType type)) }
+
+/--
+Returns the unboxed representation of the mono type `type` if it is a structure with between two
+and eight relevant leaves, one of which is a scalar. Structures of the same type constructor as one
+of `paramTypes`, the parameter types of the function returning `type`, are kept boxed: the function
+can reuse the memory of such a parameter for the result, and such a value is often passed through to
+the next call.
+-/
+def structRetOfType? (type : Expr) (paramTypes : Array Expr) : CoreM (Option StructRet) := do
+  let avoid := paramTypes.filterMap (·.getAppFn.constName?)
+  if type.getAppFn.constName?.any avoid.contains then return none
+  let ok (tys : Array Expr) := 2 ≤ tys.size && tys.size ≤ 8 && tys.any (·.isScalar)
+  if let some (st, tys) ← structNodeOfType? type (flatten := true) avoid #[] then
+    if ok tys then return some (st.setType (ImpureType.struct tys))
+  if let some (st, tys) ← structNodeOfType? type (flatten := false) avoid #[] then
+    if ok tys then return some (st.setType (ImpureType.struct tys))
+  return none
+
+/-- Uses of the variables of a declaration that decide whether a structure needs to be boxed. -/
+structure UseInfo where
+  /-- Variables used other than as a projection or `cases` discriminant or as a returned value. -/
+  escaping : FVarIdHashSet := {}
+  returned : FVarIdHashSet := {}
+  /-- Variables that are projected from or used as a `cases` discriminant. -/
+  destructed : FVarIdHashSet := {}
+  /-- The variables bound to the fields of a variable by projections and `cases`. -/
+  children : Std.HashMap FVarId (Array (Nat × FVarId)) := {}
+  /-- The number of occurrences of each variable. -/
+  numUses : Std.HashMap FVarId Nat := {}
+  /-- Constructor applications. -/
+  ctors : Std.HashMap FVarId (Name × Array (Arg .pure)) := {}
+
+partial def collectUseInfo (code : Code .pure) (info : UseInfo := {}) : UseInfo :=
+  match code with
+  | .let decl k =>
+    let info := match decl.value with
+      | .proj _ i x =>
+        let info := addChild (use info x) x i decl.fvarId
+        { info with destructed := info.destructed.insert x }
+      | .const n _ args => { addArgs info args with ctors := info.ctors.insert decl.fvarId (n, args) }
+      | .fvar f args => addArgs { (use info f) with escaping := info.escaping.insert f } args
+      | .lit .. | .erased => info
+    collectUseInfo k info
+  | .jp decl k | .fun decl k _ => collectUseInfo k (collectUseInfo decl.value info)
+  | .jmp _ args => addArgs info args
+  | .cases c =>
+    let info := { (use info c.discr) with destructed := info.destructed.insert c.discr }
+    let info := match c.alts with
+      | #[.alt _ ps _] => ps.zipIdx.foldl (init := info) fun info (p, i) => addChild info c.discr i p.fvarId
+      | _ => info
+    c.alts.foldl (init := info) fun info alt => collectUseInfo alt.getCode info
+  | .return x => { (use info x) with returned := info.returned.insert x }
+  | .unreach .. => info
+where
+  use (info : UseInfo) (x : FVarId) : UseInfo :=
+    { info with numUses := info.numUses.insert x (info.numUses.getD x 0 + 1) }
+  addChild (info : UseInfo) (x : FVarId) (i : Nat) (y : FVarId) : UseInfo :=
+    { info with children := info.children.insert x ((info.children.getD x #[]).push (i, y)) }
+  addArgs (info : UseInfo) (args : Array (Arg .pure)) : UseInfo :=
+    args.foldl (init := info) fun info arg =>
+      match arg with
+      | .fvar x => { (use info x) with escaping := info.escaping.insert x }
+      | .erased | .type .. => info
 
 structure BuilderState where
   /--
@@ -38,6 +179,23 @@ structure BuilderState where
   For each join point, tracks which parameters are computationally relevant (i.e. not void or erased).
   -/
   jpParamMask : Std.HashMap FVarId (Array Bool) := {}
+  /-- The declarations of the current batch that get a worker, with their arity. -/
+  workers : Std.HashMap Name (StructRet × Nat) := {}
+  uses : UseInfo := {}
+  /-- The structure returned unboxed by the worker being lowered. -/
+  retStruct? : Option StructRet := none
+  /--
+  Results of worker calls, which are `struct` values, and the variables bound to their flattened
+  fields, which are not bound in the impure code. Maps each to its `struct` variable and layout.
+  -/
+  structResults : Std.HashMap FVarId (FVarId × StructRet) := {}
+  /--
+  Constructor applications that are only returned by the worker, possibly as flattened fields of
+  each other, with their layouts.
+  -/
+  virtualCtors : Std.HashMap FVarId StructRet := {}
+  /-- The leaves of the lowered `virtualCtors`, with their indices in the `struct`. -/
+  retCtors : Std.HashMap FVarId (Array (Nat × Arg .impure)) := {}
 
 abbrev ToImpureM := StateRefT BuilderState CompilerM
 
@@ -114,6 +272,163 @@ where resultTypeForArity (type : Lean.Expr) (arity : Nat) : Expr :=
     | .const ``lcErased _ => mkConst ``lcErased
     | _ => panic! "invalid arity"
 
+/--
+Returns the structure returned by the worker of `declName`, if it has one, and its arity.
+`resultType` is the mono type of the result of a call to `declName`.
+-/
+def getStructWorker? (declName : Name) (resultType : Expr) : ToImpureM (Option (StructRet × Nat)) := do
+  if let some w := (← get).workers[declName]? then return some w
+  let some sig ← getImpureSignature? (mkUnboxedName declName) | return none
+  let paramTypes? ← do
+    if let some decl ← getMonoDecl? declName then
+      pure (some (decl.params.map (·.type)))
+    else
+      try pure (some ((getParamTypes (← getOtherDeclMonoType declName)).extract 0 sig.params.size))
+      catch _ => pure none
+  let some paramTypes := paramTypes? | return none
+  let some st ← structRetOfType? resultType paramTypes | return none
+  unless st.type == sig.type do return none
+  return some (st, sig.params.size)
+
+/-- Whether the result `x` of a call returning `st` can stay an unboxed `struct`. -/
+def isStructUse (x : FVarId) (st : StructRet) : ToImpureM Bool := do
+  let s ← get
+  if s.uses.escaping.contains x then return false
+  if s.uses.returned.contains x then
+    return s.retStruct?.any (·.type == st.type)
+  return true
+
+/--
+Whether the variable `y` bound to a flattened field of a `struct` is only destructed, so that it
+does not need to be materialized as a constructor object.
+-/
+def isViewUse (y : FVarId) : ToImpureM Bool := do
+  let uses := (← get).uses
+  return !uses.escaping.contains y && !uses.returned.contains y
+
+/--
+Marks `x` and the constructor applications that are only used as its flattened fields as virtual
+if `x` is a constructor application laid out as `st`.
+-/
+partial def markVirtualCtors (uses : UseInfo) (x : FVarId) (st : StructRet)
+    (acc : Std.HashMap FVarId StructRet) : Std.HashMap FVarId StructRet := Id.run do
+  let some (n, args) := uses.ctors[x]? | return acc
+  unless n == st.ctorName && args.size == st.numParams + st.fieldIdx.size
+      && !uses.destructed.contains x do
+    return acc
+  let mut acc := acc.insert x st
+  for h : i in 0...st.nested.size do
+    if let (some sub, .fvar a) := (st.nested[i], args[st.numParams + i]!) then
+      if uses.numUses.getD a 0 == 1 then
+        acc := markVirtualCtors uses a sub acc
+  return acc
+
+/-- Projects the leaves of the constructor object `x` laid out as `st`. -/
+partial def projectLeaves (x : FVarId) (st : StructRet) :
+    CompilerM (Array (LetDecl .impure) × Array (Nat × Arg .impure)) := do
+  let ⟨ctorInfo, fields⟩ ← getCtorLayout st.ctorName
+  let spills ← lowerSpillObjs x (fields.foldl (max · ·.spillDepth) 0)
+  let mut decls := spills
+  let mut leaves := #[]
+  for field in fields, idx? in st.fieldIdx, sub? in st.nested do
+    if let some idx := idx? then
+      let ⟨value, type⟩ := lowerProj x spills ctorInfo field
+      let decl ← mkLetDecl `_f type value
+      decls := decls.push decl
+      leaves := leaves.push (idx, .fvar decl.fvarId)
+    else if let some sub := sub? then
+      let ⟨value, type⟩ := lowerProj x spills ctorInfo field
+      let decl ← mkLetDecl `_n type value
+      let (subDecls, subLeaves) ← projectLeaves decl.fvarId sub
+      decls := decls.push decl ++ subDecls
+      leaves := leaves ++ subLeaves
+  return (decls, leaves)
+
+def mkStructReturn (st : StructRet) (leaves : Array (Nat × Arg .impure)) : CompilerM (Code .impure) := do
+  let mut args := .replicate st.type.structFields.size .erased
+  for (idx, arg) in leaves do
+    args := args.set! idx arg
+  let decl ← mkLetDecl `_s st.type (.ctor st.ctorInfo args)
+  return .let decl (.return decl.fvarId)
+
+/-- Returns `x` from the worker returning `st`. -/
+def lowerStructReturn (st : StructRet) (x : FVarId) : ToImpureM (Code .impure) := do
+  let .fvar x ← normFVar x | return .unreach st.type
+  if let some leaves := (← get).retCtors[x]? then
+    mkStructReturn st leaves
+  else if (← get).structResults.contains x then
+    return .return x
+  else
+    let (decls, leaves) ← projectLeaves x st
+    return attachLetDecls decls (← mkStructReturn st leaves)
+
+/-- Binds `fvarId` to the constructor application `ctorVal irArgs`, followed by `k`. -/
+partial def lowerCtorAs (fvarId : FVarId) (binderName : Name) (ctorVal : ConstructorVal)
+    (irArgs : Array (Arg .impure)) (k : ToImpureM (Code .impure)) : ToImpureM (Code .impure) := do
+  let name := ctorVal.name
+  let type ← nameToImpureType ctorVal.induct
+  if type.isScalar then
+    let decl := ⟨fvarId, binderName, type, .lit (.impureTypeScalarNumLit type ctorVal.cidx)⟩
+    modifyLCtx fun lctx => lctx.addLetDecl decl
+    return .let decl (← k)
+
+  let ⟨ctorInfo, fields⟩ ← getCtorLayout name
+  let irArgs := irArgs.extract (start := ctorVal.numParams)
+  if irArgs.size != fields.size then
+    -- An overapplied constructor arises from compiler
+    -- transformations on unreachable code
+    return .unreach (ImpureType.tobject) -- TODO: need a more precise type for this
+
+  let objArgs : Array (Arg .impure) ← do
+    let mut result : Array (Arg .impure) := #[]
+    for h : i in *...fields.size do
+      match fields[i] with
+      | .object .. | .spilled .. =>
+        result := result.push irArgs[i]!
+      | .usize .. | .scalar .. | .erased | .void => pure ()
+    pure result
+  let (spills, objArgs) ← mkSpillObjs name objArgs
+  let rec lowerNonObjectFields : ToImpureM (Code .impure) :=
+    let rec loop (i : Nat) : ToImpureM (Code .impure) := do
+      match irArgs[i]? with
+      | some (.fvar arg) =>
+        match fields[i]! with
+        | .usize usizeIdx =>
+          let k ← loop (i + 1)
+          return .uset fvarId usizeIdx arg k
+        | .scalar _ offset argType =>
+          let k ← loop (i + 1)
+          return .sset fvarId (ctorInfo.size + ctorInfo.usize) offset arg argType k
+        | .object .. | .spilled .. | .erased | .void => loop (i + 1)
+      | some .erased => loop (i + 1)
+      | none => k
+    loop 0
+  let decl := ⟨fvarId, binderName, ctorInfo.type, .ctor ctorInfo objArgs⟩
+  modifyLCtx fun lctx => lctx.addLetDecl decl
+  return attachLetDecls spills (.let decl (← lowerNonObjectFields))
+
+/--
+Binds `y` to a constructor object holding the flattened fields of the `struct` `s` laid out as
+`st`, followed by `k`.
+-/
+partial def materializeStruct (y : FVarId) (binderName : Name) (s : FVarId) (st : StructRet)
+    (k : ToImpureM (Code .impure)) : ToImpureM (Code .impure) := do
+  let ctorVal ← getConstInfoCtor st.ctorName
+  go ctorVal 0 (.replicate st.numParams .erased)
+where
+  go (ctorVal : ConstructorVal) (i : Nat) (args : Array (Arg .impure)) : ToImpureM (Code .impure) := do
+    if h : i < st.fieldIdx.size then
+      match st.fieldIdx[i], st.nested[i]! with
+      | some idx, _ =>
+        let decl ← mkLetDecl `_f st.type.structFields[idx]! (.oproj idx s)
+        return .let decl (← go ctorVal (i + 1) (args.push (.fvar decl.fvarId)))
+      | none, some sub =>
+        let z ← mkFreshFVarId
+        materializeStruct z `_n s sub (go ctorVal (i + 1) (args.push (.fvar z)))
+      | none, none => go ctorVal (i + 1) (args.push .erased)
+    else
+      lowerCtorAs y binderName ctorVal args k
+
 def litValueImpureType (v : LCNF.LitValue) : Expr :=
   match v with
   | .nat n =>
@@ -135,7 +450,18 @@ partial def lowerLet (decl : LetDecl .pure) (k : Code .pure) : ToImpureM (Code .
     let decl := ⟨decl.fvarId, decl.binderName, type, .lit litValue⟩
     continueLet decl
   | .proj typeName i fvarId =>
-    if let some info ← hasTrivialImpureStructure? typeName then
+    if let some (s, st) := (← get).structResults[fvarId]? then
+      match st.fieldIdx[i]!, st.nested[i]! with
+      | some idx, _ =>
+        continueLet ⟨decl.fvarId, decl.binderName, st.type.structFields[idx]!, .oproj idx s⟩
+      | none, some sub =>
+        if (← isViewUse decl.fvarId) then
+          modify fun b => { b with structResults := b.structResults.insert decl.fvarId (s, sub) }
+          k.toImpure
+        else
+          materializeStruct decl.fvarId decl.binderName s sub k.toImpure
+      | none, none => continueErased decl.fvarId
+    else if let some info ← hasTrivialImpureStructure? typeName then
       if info.fieldIdx == i then
         addSubst decl.fvarId (.fvar fvarId)
       else
@@ -157,6 +483,10 @@ partial def lowerLet (decl : LetDecl .pure) (k : Code .pure) : ToImpureM (Code .
         k.toImpure
   | .const name _ args =>
     let irArgs ← args.mapM (·.toImpure)
+    if let some (st, arity) ← getStructWorker? name decl.type then
+      if irArgs.size == arity && (← isStructUse decl.fvarId st) then
+        modify fun s => { s with structResults := s.structResults.insert decl.fvarId (decl.fvarId, st) }
+        return (← continueLet ⟨decl.fvarId, decl.binderName, st.type, .fap (mkUnboxedName name) irArgs⟩)
     if let some sig ← getImpureSignature? name then
       return (← mkApplication name sig.params.size irArgs)
     if let some decl ← getMonoDecl? name then
@@ -169,47 +499,25 @@ partial def lowerLet (decl : LetDecl .pure) (k : Code .pure) : ToImpureM (Code .
         let arg := args[info.numParams + info.fieldIdx]!
         LCNF.addSubst decl.fvarId arg
         k.toImpure
+      else if let some st := (← get).virtualCtors[decl.fvarId]? then
+        let mut decls := #[]
+        let mut leaves := #[]
+        for h : i in 0...st.fieldIdx.size do
+          let arg := irArgs[st.numParams + i]!
+          if let some idx := st.fieldIdx[i] then
+            leaves := leaves.push (idx, arg)
+          else if let some sub := st.nested[i]! then
+            let .fvar a := arg | throwError "ToImpure: erased flattened field"
+            if let some subLeaves := (← get).retCtors[a]? then
+              leaves := leaves ++ subLeaves
+            else
+              let (subDecls, subLeaves) ← projectLeaves a sub
+              decls := decls ++ subDecls
+              leaves := leaves ++ subLeaves
+        modify fun s => { s with retCtors := s.retCtors.insert decl.fvarId leaves }
+        return attachLetDecls decls (← k.toImpure)
       else
-        let type ← nameToImpureType ctorVal.induct
-        if type.isScalar then
-          let decl := ⟨decl.fvarId, decl.binderName, type, .lit (.impureTypeScalarNumLit type ctorVal.cidx)⟩
-          let res ← continueLet decl
-          return res
-
-        let ⟨ctorInfo, fields⟩ ← getCtorLayout name
-        let irArgs := irArgs.extract (start := ctorVal.numParams)
-        if irArgs.size != fields.size then
-          -- An overapplied constructor arises from compiler
-          -- transformations on unreachable code
-          return .unreach (ImpureType.tobject) -- TODO: need a more precise type for this
-
-        let objArgs : Array (Arg .impure) ← do
-          let mut result : Array (Arg .impure) := #[]
-          for h : i in *...fields.size do
-            match fields[i] with
-            | .object .. | .spilled .. =>
-              result := result.push irArgs[i]!
-            | .usize .. | .scalar .. | .erased | .void => pure ()
-          pure result
-        let (spills, objArgs) ← mkSpillObjs name objArgs
-        let rec lowerNonObjectFields : ToImpureM (Code .impure) :=
-          let rec loop (i : Nat) : ToImpureM (Code .impure) := do
-            match irArgs[i]? with
-            | some (.fvar fvarId) =>
-              match fields[i]! with
-              | .usize usizeIdx =>
-                let k ← loop (i + 1)
-                return .uset decl.fvarId usizeIdx fvarId k
-              | .scalar _ offset argType =>
-                let k ← loop (i + 1)
-                return .sset decl.fvarId (ctorInfo.size + ctorInfo.usize) offset fvarId argType k
-              | .object .. | .spilled .. | .erased | .void => loop (i + 1)
-            | some .erased => loop (i + 1)
-            | none => k.toImpure
-          loop 0
-        let decl := ⟨decl.fvarId, decl.binderName, ctorInfo.type, .ctor ctorInfo objArgs⟩
-        modifyLCtx fun lctx => lctx.addLetDecl decl
-        return attachLetDecls spills (.let decl (← lowerNonObjectFields))
+        lowerCtor ctorVal irArgs
     | some (.defnInfo ..) | some (.opaqueInfo ..) => mkFap name irArgs
     | some (.axiomInfo ..) | .some (.quotInfo ..) | .some (.inductInfo ..) | .some (.thmInfo ..) =>
       -- Should have been caught by `ToLCNF`
@@ -225,6 +533,9 @@ partial def lowerLet (decl : LetDecl .pure) (k : Code .pure) : ToImpureM (Code .
   | .erased =>
     continueErased decl.fvarId
 where
+  lowerCtor (ctorVal : ConstructorVal) (irArgs : Array (Arg .impure)) : ToImpureM (Code .impure) :=
+    lowerCtorAs decl.fvarId decl.binderName ctorVal irArgs k.toImpure
+
   continueLet (decl : LetDecl .impure) : ToImpureM (Code .impure) := do
     modifyLCtx fun lctx => lctx.addLetDecl decl
     let k ← k.toImpure
@@ -281,7 +592,29 @@ partial def Code.toImpure (c : Code .pure) : ToImpureM (Code .impure) := do
       if keep then return acc.push (← a.toImpure) else return acc
     return .jmp fvarId filteredArgs
   | .cases c =>
-    if let some info ← hasTrivialImpureStructure? c.typeName then
+    if let some (s, st) := (← get).structResults[c.discr]? then
+      match c.alts with
+      | #[.alt _ params k] =>
+        let rec loop (i : Nat) : ToImpureM (Code .impure) := do
+          let some param := params[i]? | k.toImpure
+          match st.fieldIdx[i]!, st.nested[i]! with
+          | some idx, _ =>
+            let decl := ⟨param.fvarId, param.binderName, st.type.structFields[idx]!, .oproj idx s⟩
+            modifyLCtx fun lctx => lctx.addLetDecl decl
+            return .let decl (← loop (i + 1))
+          | none, some sub =>
+            if (← isViewUse param.fvarId) then
+              modify fun b => { b with structResults := b.structResults.insert param.fvarId (s, sub) }
+              loop (i + 1)
+            else
+              materializeStruct param.fvarId param.binderName s sub (loop (i + 1))
+          | none, none =>
+            addSubst param.fvarId .erased
+            loop (i + 1)
+        loop 0
+      | #[.default k] => k.toImpure
+      | _ => panic! "invalid cases on a structure"
+    else if let some info ← hasTrivialImpureStructure? c.typeName then
       assert! c.alts.size == 1
       let .alt ctorName ps k := c.alts[0]! | unreachable!
       assert! ctorName == info.ctorName
@@ -300,8 +633,11 @@ partial def Code.toImpure (c : Code .pure) : ToImpureM (Code .impure) := do
         let alts ← c.alts.mapM (·.toImpure discr)
         return .cases ⟨(← nameToImpureType c.typeName).getAppFn.constName!, resultType, discr, alts⟩
   | .return fvarId =>
-    withNormFVarResult (← normFVar fvarId) fun fvarId => do
-      return .return fvarId
+    if let some st := (← get).retStruct? then
+      lowerStructReturn st fvarId
+    else
+      withNormFVarResult (← normFVar fvarId) fun fvarId => do
+        return .return fvarId
   | .unreach type => return .unreach (← toImpureType type)
   | .fun .. => panic! "all local functions should be λ-lifted"
 
@@ -333,13 +669,83 @@ partial def Alt.toImpure (discr : FVarId) (alt : Alt .pure) : ToImpureM (Alt .im
 
 end
 
-def Decl.toImpure (decl : Decl .pure) : CompilerM (Decl .impure) := do
-  go |>.run' {}
-where
-  go : ToImpureM (Decl .impure) := do
-    let decl ← lowerDecl
+/-- Returns the structure that `decl` returns, if it should get a worker returning it unboxed. -/
+def workerStructRet? (decl : Decl .pure) : CoreM (Option StructRet) := do
+  let .code _ := decl.value | return none
+  if decl.params.isEmpty || decl.inlineAttr || decl.alwaysInlineAttr then return none
+  structRetOfType? (lowerResultType.resultTypeForArity decl.type decl.params.size)
+    (decl.params.map (·.type))
+
+def lowerCode (code : Code .pure) : ToImpureM (Code .impure) := do
+  let uses := collectUseInfo code
+  let mut virtualCtors := {}
+  if let some st := (← get).retStruct? then
+    virtualCtors := uses.returned.fold (init := virtualCtors) fun acc x =>
+      if uses.escaping.contains x then acc else markVirtualCtors uses x st acc
+  modify fun s => { s with uses, virtualCtors }
+  code.toImpure
+
+mutual
+
+/-- `cases x | C.mk fs => k (C.mk fs)`, rebuilding the flattened fields of `x` first. -/
+partial def rebuildStruct (st : StructRet) (type : Expr) (x : FVarId)
+    (k : FVarId → CompilerM (Code .pure)) : CompilerM (Code .pure) := do
+  let fs ← st.fieldTypes.mapM fun type => mkParam (pu := .pure) `_f type false
+  let body ← rebuildFields st type fs 0 #[] k
+  return .cases ⟨type.getAppFn.constName!, type, x, #[.alt st.ctorName fs body]⟩
+
+partial def rebuildFields (st : StructRet) (type : Expr) (fs : Array (Param .pure)) (i : Nat)
+    (args : Array (Arg .pure)) (k : FVarId → CompilerM (Code .pure)) : CompilerM (Code .pure) := do
+  if h : i < fs.size then
+    if let some sub := st.nested[i]! then
+      rebuildStruct sub st.fieldTypes[i]! fs[i].fvarId fun y =>
+        rebuildFields st type fs (i + 1) (args.push (.fvar y)) k
+    else
+      rebuildFields st type fs (i + 1) (args.push (.fvar fs[i].fvarId)) k
+  else
+    let y ← mkLetDecl `_y type (.const st.ctorName [] (.replicate st.numParams .erased ++ args))
+    return .let y (← k y.fvarId)
+
+end
+
+/--
+Lowers `decl`. If `workers` contains it, returns its worker, which returns the structure unboxed,
+and a wrapper that boxes the result of the worker.
+-/
+def Decl.toImpure (decl : Decl .pure) (workers : Std.HashMap Name (StructRet × Nat) := {}) :
+    CompilerM (Array (Decl .impure)) := do
+  if let some (st, _) := workers[decl.name]? then
+    let worker ← lowerWorker st |>.run' { workers, retStruct? := some st }
+    worker.saveImpure
+    let wrapper ← lowerWrapper st |>.run' { workers }
+    wrapper.saveImpure
+    return #[worker, wrapper]
+  else
+    let decl ← lowerDecl |>.run' { workers }
     decl.saveImpure
-    return decl
+    return #[decl]
+where
+  lowerWorker (st : StructRet) : ToImpureM (Decl .impure) := do
+    let params ← decl.params.mapM (·.toImpure)
+    let .code code := decl.value | unreachable!
+    let value ← lowerCode code
+    return { decl with name := mkUnboxedName decl.name, type := st.type, params, value := .code value }
+
+  /--
+  `fun ps => let r := decl ps; cases r | C.mk fs => C.mk fs`, where `r` stays unboxed and flattened
+  fields are rebuilt the same way.
+  -/
+  lowerWrapper (st : StructRet) : ToImpureM (Decl .impure) := do
+    let ps ← decl.params.mapM fun p => mkParam (pu := .pure) p.binderName p.type p.borrow
+    let resultType := lowerResultType.resultTypeForArity decl.type decl.params.size
+    let r ← mkLetDecl `_r resultType
+      (.const decl.name (decl.levelParams.map mkLevelParam) (ps.map (.fvar ·.fvarId)))
+    let body ← rebuildStruct st resultType r.fvarId fun y => return .return y
+    let code : Code .pure := .let r body
+    let params ← ps.mapM (·.toImpure)
+    let value ← lowerCode code
+    let type ← lowerResultType decl.type decl.params.size
+    return { decl with type, params, value := .code value }
 
   lowerDecl : ToImpureM (Decl .impure) := do
     let params ← decl.params.mapM (·.toImpure)
@@ -349,7 +755,7 @@ where
     | .code code =>
       if taggedReturn then
         throwError m!"Error while compiling function '{decl.name}': @[tagged_return] is only valid for extern declarations"
-      let value ← code.toImpure
+      let value ← lowerCode code
       return { decl with type := resultType, params, value := .code value }
     | .extern externAttrData =>
       if taggedReturn then
@@ -362,7 +768,11 @@ where
 
 public def toImpure : Pass where
   name     := `toImpure
-  run      := (·.mapM (·.toImpure))
+  run      := fun decls => do
+    let workers ← decls.foldlM (init := {}) fun workers decl => do
+      let some st ← workerStructRet? decl | return workers
+      return workers.insert decl.name (st, decl.params.size)
+    decls.flatMapM (·.toImpure workers)
   phase    := .mono
   phaseOut := .impure
   shouldAlwaysRunCheck := true

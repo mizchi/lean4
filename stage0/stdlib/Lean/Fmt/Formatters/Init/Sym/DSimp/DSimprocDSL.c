@@ -1247,6 +1247,7 @@ lean_ctor_set_uint8(v___x_423_, 1, v___x_422_);
 lean_ctor_set_uint8(v___x_423_, 2, v___x_422_);
 lean_ctor_set_uint8(v___x_423_, 3, v___x_422_);
 v___x_424_ = l_Lean_Fmt_Layouts_pseudoApplication(v___x_421_, v___x_423_);
+lean_dec_ref_known(v___x_423_, 0);
 v___x_425_ = l_Lean_Fmt_Layouts_lines(v_a_414_);
 lean_dec(v_a_414_);
 v___x_426_ = lean_alloc_ctor(0, 0, 2);

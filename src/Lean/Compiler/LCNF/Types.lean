@@ -447,6 +447,20 @@ to be passed around etc. at this point in the pipeline.
 def void : Expr := .const ``lcVoid []
 
 /--
+`struct tys` is an unboxed aggregate of values of the (scalar or object) types `tys`. It is only
+used for the results of functions that return a structure in registers. Reference counting treats
+it like an object that owns its fields: `oproj` borrows a field and `inc`/`dec` apply to all object
+fields. It is never stored in another value.
+-/
+@[inline, expose]
+def struct (tys : Array Expr) : Expr := mkAppN (.const `struct []) tys
+
+def Lean.Expr.isStruct (type : Expr) : Bool := type.isAppOf `struct
+
+/-- The field types of a `struct` type. -/
+def Lean.Expr.structFields (type : Expr) : Array Expr := type.getAppArgs
+
+/--
 Whether the type is a scalar as opposed to a pointer (or a value disguised as a pointer).
 -/
 def Lean.Expr.isScalar : Expr → Bool
@@ -474,7 +488,8 @@ Whether the type might be an actual pointer (crucially this excludes `tagged`).
 -/
 def Lean.Expr.isPossibleRef : Expr → Bool
   | ImpureType.object | ImpureType.tobject => true
-  | _ => false
+  -- The interpreter represents a `struct` as an object even if none of its fields is.
+  | type => Lean.Expr.isStruct type
 
 /--
 Whether the type is a pointer for sure.
@@ -490,7 +505,7 @@ def Lean.Expr.boxed : Expr → Expr
   | ImpureType.object | ImpureType.float | ImpureType.float32 | ImpureType.uint64 =>
     ImpureType.object
   | ImpureType.void | ImpureType.tagged | ImpureType.uint8 | ImpureType.uint16 => ImpureType.tagged
-  | _ => ImpureType.tobject
+  | type => if Lean.Expr.isStruct type then ImpureType.object else ImpureType.tobject
 
 end ImpureType
 

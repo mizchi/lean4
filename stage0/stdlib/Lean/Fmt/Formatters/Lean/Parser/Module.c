@@ -358,6 +358,7 @@ lean_ctor_set_uint8(v___x_79_, 1, v___x_78_);
 lean_ctor_set_uint8(v___x_79_, 2, v___x_78_);
 lean_ctor_set_uint8(v___x_79_, 3, v___x_78_);
 v___x_80_ = l_Lean_Fmt_Layouts_pseudoApplication(v___x_77_, v___x_79_);
+lean_dec_ref_known(v___x_79_, 0);
 if (v_isShared_68_ == 0)
 {
 lean_ctor_set(v___x_67_, 0, v___x_80_);

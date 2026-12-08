@@ -2027,16 +2027,16 @@ return v_res_493_;
 LEAN_EXPORT lean_object* l_Lean_Meta_Grind_forallImpAnd_x3f(lean_object* v_e_494_, lean_object* v_a_495_, lean_object* v_a_496_, lean_object* v_a_497_, lean_object* v_a_498_){
 _start:
 {
-uint8_t v___x_503_; 
-v___x_503_ = l___private_Lean_Meta_Tactic_Grind_ForallAnd_0__Lean_Meta_Grind_forallImpAnd_x3f_isCandidate(v_e_494_);
-if (v___x_503_ == 0)
+uint8_t v___x_500_; 
+v___x_500_ = l___private_Lean_Meta_Tactic_Grind_ForallAnd_0__Lean_Meta_Grind_forallImpAnd_x3f_isCandidate(v_e_494_);
+if (v___x_500_ == 0)
 {
-lean_object* v___x_504_; lean_object* v___x_505_; 
+lean_object* v___x_501_; lean_object* v___x_502_; 
 lean_dec_ref(v_e_494_);
-v___x_504_ = lean_box(0);
-v___x_505_ = lean_alloc_ctor(0, 1, 0);
-lean_ctor_set(v___x_505_, 0, v___x_504_);
-return v___x_505_;
+v___x_501_ = lean_box(0);
+v___x_502_ = lean_alloc_ctor(0, 1, 0);
+lean_ctor_set(v___x_502_, 0, v___x_501_);
+return v___x_502_;
 }
 else
 {
@@ -2260,14 +2260,14 @@ lean_dec(v_snd_513_);
 lean_dec(v_snd_512_);
 lean_dec(v_val_511_);
 lean_del_object(v___x_509_);
-goto v___jp_500_;
+goto v___jp_503_;
 }
 }
 else
 {
 lean_del_object(v___x_509_);
 lean_dec(v_a_507_);
-goto v___jp_500_;
+goto v___jp_503_;
 }
 }
 }
@@ -2312,14 +2312,14 @@ return v___x_556_;
 }
 }
 }
-}
-v___jp_500_:
+v___jp_503_:
 {
-lean_object* v___x_501_; lean_object* v___x_502_; 
-v___x_501_ = lean_box(0);
-v___x_502_ = lean_alloc_ctor(0, 1, 0);
-lean_ctor_set(v___x_502_, 0, v___x_501_);
-return v___x_502_;
+lean_object* v___x_504_; lean_object* v___x_505_; 
+v___x_504_ = lean_box(0);
+v___x_505_ = lean_alloc_ctor(0, 1, 0);
+lean_ctor_set(v___x_505_, 0, v___x_504_);
+return v___x_505_;
+}
 }
 }
 }

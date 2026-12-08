@@ -13,12 +13,13 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+typedef struct lean_struct_o_u8_u8_o { lean_object* f0; uint8_t f1; uint8_t f2; lean_object* f3; } lean_struct_o_u8_u8_o;
 uint64_t lean_int64_of_nat(lean_object*);
 uint64_t lean_int64_neg(uint64_t);
 lean_object* lean_int64_to_int_sint(uint64_t);
 lean_object* lean_nat_to_int(lean_object*);
 lean_object* l_Float_Model_UnpackedFloat_decreaseExponent(lean_object*, lean_object*, lean_object*);
-lean_object* l_Float_Model_UnpackedFloat_shiftToExponent(lean_object*, lean_object*, lean_object*, lean_object*);
+lean_struct_o_u8_u8_o l_Float_Model_UnpackedFloat_shiftToExponent___unboxed(lean_object*, lean_object*, lean_object*, lean_object*);
 lean_object* l_Float_Model_UnpackedFloat_Sign_apply(uint8_t, lean_object*);
 uint64_t l_Int64_ofIntClamp(lean_object*);
 extern lean_object* l_System_Platform_numBits;
@@ -181,7 +182,7 @@ return v___x_4_;
 LEAN_EXPORT lean_object* l_Float_Model_UnpackedFloat_roundToInt(uint8_t v_sign_5_, lean_object* v_mantissa_6_, lean_object* v_exponent_7_){
 _start:
 {
-lean_object* v___x_8_; lean_object* v___x_9_; lean_object* v_fst_10_; lean_object* v_snd_11_; lean_object* v___x_12_; lean_object* v___x_13_; lean_object* v_fst_14_; lean_object* v_mantissa_15_; lean_object* v___x_16_; lean_object* v___x_17_; 
+lean_object* v___x_8_; lean_object* v___x_9_; lean_object* v_fst_10_; lean_object* v_snd_11_; lean_object* v___x_12_; lean_struct_o_u8_u8_o v___x_13_; lean_object* v_mantissa_14_; lean_object* v___f_15_; lean_object* v___x_16_; lean_object* v___x_17_; 
 v___x_8_ = lean_obj_once(&l_Float_Model_UnpackedFloat_roundToInt___closed__0, &l_Float_Model_UnpackedFloat_roundToInt___closed__0_once, _init_l_Float_Model_UnpackedFloat_roundToInt___closed__0);
 v___x_9_ = l_Float_Model_UnpackedFloat_decreaseExponent(v_mantissa_6_, v_exponent_7_, v___x_8_);
 v_fst_10_ = lean_ctor_get(v___x_9_, 0);
@@ -190,15 +191,12 @@ v_snd_11_ = lean_ctor_get(v___x_9_, 1);
 lean_inc(v_snd_11_);
 lean_dec_ref(v___x_9_);
 v___x_12_ = lean_box(0);
-v___x_13_ = l_Float_Model_UnpackedFloat_shiftToExponent(v_fst_10_, v_snd_11_, v___x_12_, v___x_8_);
+v___x_13_ = l_Float_Model_UnpackedFloat_shiftToExponent___unboxed(v_fst_10_, v_snd_11_, v___x_12_, v___x_8_);
 lean_dec(v_snd_11_);
-v_fst_14_ = lean_ctor_get(v___x_13_, 0);
-lean_inc(v_fst_14_);
-lean_dec_ref(v___x_13_);
-v_mantissa_15_ = lean_ctor_get(v_fst_14_, 0);
-lean_inc(v_mantissa_15_);
-lean_dec(v_fst_14_);
-v___x_16_ = lean_nat_to_int(v_mantissa_15_);
+v_mantissa_14_ = v___x_13_.f0;
+v___f_15_ = v___x_13_.f3;
+lean_dec(v___f_15_);
+v___x_16_ = lean_nat_to_int(v_mantissa_14_);
 v___x_17_ = l_Float_Model_UnpackedFloat_Sign_apply(v_sign_5_, v___x_16_);
 lean_dec(v___x_16_);
 return v___x_17_;

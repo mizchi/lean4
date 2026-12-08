@@ -16,7 +16,7 @@ extern "C" {
 lean_object* lean_array_fget_borrowed(lean_object*, lean_object*);
 uint8_t l___private_Init_Data_Nat_Lemmas_0__Nat_allLTTR_loop(lean_object*, lean_object*, lean_object*, lean_object*);
 uint8_t l___private_Init_Data_Nat_Lemmas_0__Nat_anyLTTR_loop(lean_object*, lean_object*, lean_object*, lean_object*);
-uint8_t l_Array_contains___redArg(lean_object*, lean_object*, lean_object*);
+uint8_t l_Vector_contains___redArg(lean_object*, lean_object*, lean_object*);
 LEAN_EXPORT uint8_t l_Vector_instDecidableForallForallMemOfDecidablePred___redArg___lam__0(lean_object*, lean_object*, lean_object*, lean_object*);
 LEAN_EXPORT lean_object* l_Vector_instDecidableForallForallMemOfDecidablePred___redArg___lam__0___boxed(lean_object*, lean_object*, lean_object*, lean_object*);
 LEAN_EXPORT uint8_t l_Vector_instDecidableForallForallMemOfDecidablePred___redArg(lean_object*, lean_object*, lean_object*);
@@ -151,7 +151,7 @@ LEAN_EXPORT uint8_t l_Vector_instDecidableMemOfLawfulBEq___redArg(lean_object* v
 _start:
 {
 uint8_t v___x_63_; 
-v___x_63_ = l_Array_contains___redArg(v_inst_60_, v_as_62_, v_a_61_);
+v___x_63_ = l_Vector_contains___redArg(v_inst_60_, v_as_62_, v_a_61_);
 return v___x_63_;
 }
 }
@@ -168,7 +168,7 @@ LEAN_EXPORT uint8_t l_Vector_instDecidableMemOfLawfulBEq(lean_object* v_00_u03b1
 _start:
 {
 uint8_t v___x_75_; 
-v___x_75_ = l_Array_contains___redArg(v_inst_71_, v_as_74_, v_a_73_);
+v___x_75_ = l_Vector_contains___redArg(v_inst_71_, v_as_74_, v_a_73_);
 return v___x_75_;
 }
 }

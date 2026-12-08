@@ -113,6 +113,35 @@ trace: [Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compile
               | ST.Out.mk val.16 state.17 =>
                 let _x.18 := @EST.Out.ok ◾ ◾ ◾ _x.9 state.17;
                 return _x.18
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `ST.Out.mk 0
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `State.mk 0
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `ST.Out.mk 0
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `State.mk 0
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `ST.Out.mk 0
+[Compiler.floatLetIn] size: 21
+    def test @&a a.1 : EST.Out IO.Error lcAny Nat :=
+      let _x.2 := 0;
+      let _x.3 := @ST.Prim.Ref.get ◾ ◾ a a.1;
+      cases _x.3 : EST.Out IO.Error lcAny Nat
+      | ST.Out.mk val.4 state.5 =>
+        cases val.4 : EST.Out IO.Error lcAny Nat
+        | State.mk a b =>
+          let _x.6 := Array.size ◾ b;
+          let _x.7 := 1;
+          let _x.8 := Nat.sub _x.6 _x.7;
+          let _x.9 := Array.get!Internal ◾ _x.2 b _x.8;
+          let _x.10 := @ST.Prim.Ref.take ◾ ◾ a state.5;
+          cases _x.10 : EST.Out IO.Error lcAny Nat
+          | ST.Out.mk val.11 state.12 =>
+            cases val.11 : EST.Out IO.Error lcAny Nat
+            | State.mk a b =>
+              let _x.13 := Array.pop ◾ b;
+              let _x.14 := State.mk a _x.13;
+              let _x.15 := @ST.Prim.Ref.put ◾ ◾ a _x.14 state.12;
+              cases _x.15 : EST.Out IO.Error lcAny Nat
+              | ST.Out.mk val.16 state.17 =>
+                let _x.18 := @EST.Out.ok ◾ ◾ ◾ _x.9 state.17;
+                return _x.18
 -/
 #guard_msgs in
 set_option trace.Compiler.floatLetIn true in
@@ -154,6 +183,39 @@ trace: [Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compile
       | EST.Out.error a.22 a.23 =>
         let _x.24 := @EST.Out.error _ _ _ a.22 a.23;
         return _x.24
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `EST.Out.ok 0
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `State.mk 0
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `ST.Out.mk 0
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `State.mk 0
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `ST.Out.mk 0
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `EST.Out.error 0
+[Compiler.floatLetIn] size: 23
+    def testOpaqueGet @&a a.1 : EST.Out IO.Error lcAny Nat :=
+      let _x.2 := 0;
+      let _x.3 := getState a a.1;
+      cases _x.3 : EST.Out IO.Error lcAny Nat
+      | EST.Out.ok a.4 a.5 =>
+        cases a.4 : EST.Out IO.Error lcAny Nat
+        | State.mk a b =>
+          let _x.6 := Array.size ◾ b;
+          let _x.7 := 1;
+          let _x.8 := Nat.sub _x.6 _x.7;
+          let _x.9 := Array.get!Internal ◾ _x.2 b _x.8;
+          let _x.10 := @ST.Prim.Ref.take ◾ ◾ a a.5;
+          cases _x.10 : EST.Out IO.Error lcAny Nat
+          | ST.Out.mk val.11 state.12 =>
+            cases val.11 : EST.Out IO.Error lcAny Nat
+            | State.mk a b =>
+              let _x.13 := Array.pop ◾ b;
+              let _x.14 := State.mk a _x.13;
+              let _x.15 := @ST.Prim.Ref.put ◾ ◾ a _x.14 state.12;
+              cases _x.15 : EST.Out IO.Error lcAny Nat
+              | ST.Out.mk val.16 state.17 =>
+                let _x.18 := @EST.Out.ok ◾ ◾ ◾ _x.9 state.17;
+                return _x.18
+      | EST.Out.error a.19 a.20 =>
+        let _x.21 := @EST.Out.error ◾ ◾ ◾ a.19 a.20;
+        return _x.21
 [Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `EST.Out.ok 0
 [Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `State.mk 0
 [Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `ST.Out.mk 0
@@ -301,6 +363,30 @@ trace: [Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compile
           | EST.Out.error a.14 a.15 =>
             let _x.16 := @EST.Out.error ◾ ◾ ◾ a.14 a.15;
             return _x.16
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `ST.Out.mk 0
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `State.mk 0
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `EST.Out.ok 0
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `EST.Out.error 0
+[Compiler.floatLetIn] size: 16
+    def testOpaqueModify @&a a.1 : EST.Out IO.Error lcAny Nat :=
+      let _x.2 := 0;
+      let _x.3 := @ST.Prim.Ref.get ◾ ◾ a a.1;
+      cases _x.3 : EST.Out IO.Error lcAny Nat
+      | ST.Out.mk val.4 state.5 =>
+        cases val.4 : EST.Out IO.Error lcAny Nat
+        | State.mk a b =>
+          let _x.6 := Array.size ◾ b;
+          let _x.7 := 1;
+          let _x.8 := Nat.sub _x.6 _x.7;
+          let _x.9 := Array.get!Internal ◾ _x.2 b _x.8;
+          let _x.10 := popBack a state.5;
+          cases _x.10 : EST.Out IO.Error lcAny Nat
+          | EST.Out.ok a.11 a.12 =>
+            let _x.13 := @EST.Out.ok ◾ ◾ ◾ _x.9 a.12;
+            return _x.13
+          | EST.Out.error a.14 a.15 =>
+            let _x.16 := @EST.Out.error ◾ ◾ ◾ a.14 a.15;
+            return _x.16
 -/
 #guard_msgs in
 set_option trace.Compiler.floatLetIn true in
@@ -338,6 +424,34 @@ trace: [Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compile
       | EST.Out.error a.18 a.19 =>
         let _x.20 := @EST.Out.error _ _ _ a.18 a.19;
         return _x.20
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `EST.Out.ok 0
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `State.mk 0
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `EST.Out.ok 0
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `EST.Out.error 0
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `EST.Out.error 0
+[Compiler.floatLetIn] size: 18
+    def testOpaqueBoth @&a a.1 : EST.Out IO.Error lcAny Nat :=
+      let _x.2 := 0;
+      let _x.3 := getState a a.1;
+      cases _x.3 : EST.Out IO.Error lcAny Nat
+      | EST.Out.ok a.4 a.5 =>
+        cases a.4 : EST.Out IO.Error lcAny Nat
+        | State.mk a b =>
+          let _x.6 := Array.size ◾ b;
+          let _x.7 := 1;
+          let _x.8 := Nat.sub _x.6 _x.7;
+          let _x.9 := Array.get!Internal ◾ _x.2 b _x.8;
+          let _x.10 := popBack a a.5;
+          cases _x.10 : EST.Out IO.Error lcAny Nat
+          | EST.Out.ok a.11 a.12 =>
+            let _x.13 := @EST.Out.ok ◾ ◾ ◾ _x.9 a.12;
+            return _x.13
+          | EST.Out.error a.14 a.15 =>
+            let _x.16 := @EST.Out.error ◾ ◾ ◾ a.14 a.15;
+            return _x.16
+      | EST.Out.error a.17 a.18 =>
+        let _x.19 := @EST.Out.error ◾ ◾ ◾ a.17 a.18;
+        return _x.19
 [Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `EST.Out.ok 0
 [Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `State.mk 0
 [Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `EST.Out.ok 0
@@ -439,6 +553,43 @@ trace: [Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compile
         | EST.Out.error a.25 a.26 =>
           let _x.27 := @EST.Out.error _ _ _ a.25 a.26;
           return _x.27
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `ST.Out.mk 0
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `State.mk 0
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `EST.Out.ok 0
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `ST.Out.mk 0
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `State.mk 0
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `ST.Out.mk 0
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `EST.Out.error 0
+[Compiler.floatLetIn] size: 26
+    def testIOInBetween @&a a.1 : EST.Out IO.Error lcAny Nat :=
+      let _x.2 := 0;
+      let _x.3 := @ST.Prim.Ref.get ◾ ◾ a a.1;
+      cases _x.3 : EST.Out IO.Error lcAny Nat
+      | ST.Out.mk val.4 state.5 =>
+        cases val.4 : EST.Out IO.Error lcAny Nat
+        | State.mk a b =>
+          let _x.6 := Array.size ◾ b;
+          let _x.7 := 1;
+          let _x.8 := Nat.sub _x.6 _x.7;
+          let _x.9 := Array.get!Internal ◾ _x.2 b _x.8;
+          let _x.10 := sideEffect state.5;
+          cases _x.10 : EST.Out IO.Error lcAny Nat
+          | EST.Out.ok a.11 a.12 =>
+            let _x.13 := @ST.Prim.Ref.take ◾ ◾ a a.12;
+            cases _x.13 : EST.Out IO.Error lcAny Nat
+            | ST.Out.mk val.14 state.15 =>
+              cases val.14 : EST.Out IO.Error lcAny Nat
+              | State.mk a b =>
+                let _x.16 := Array.pop ◾ b;
+                let _x.17 := State.mk a _x.16;
+                let _x.18 := @ST.Prim.Ref.put ◾ ◾ a _x.17 state.15;
+                cases _x.18 : EST.Out IO.Error lcAny Nat
+                | ST.Out.mk val.19 state.20 =>
+                  let _x.21 := @EST.Out.ok ◾ ◾ ◾ _x.9 state.20;
+                  return _x.21
+          | EST.Out.error a.22 a.23 =>
+            let _x.24 := @EST.Out.error ◾ ◾ ◾ a.22 a.23;
+            return _x.24
 [Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `ST.Out.mk 0
 [Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `State.mk 0
 [Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `EST.Out.ok 0
@@ -633,6 +784,43 @@ trace: [Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compile
         | Option.some val.20 =>
           let _x.21 := @EST.Out.ok ◾ ◾ ◾ val.20 state.5;
           return _x.21
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `ST.Out.mk 0
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `Option.none 0
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `State.mk 0
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `ST.Out.mk 0
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `State.mk 0
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `ST.Out.mk 0
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `Option.some 0
+[Compiler.floatLetIn] size: 26
+    def test' n @&a a.1 : EST.Out IO.Error lcAny Nat :=
+      let _x.2 := 0;
+      let _x.3 := @ST.Prim.Ref.get ◾ ◾ a a.1;
+      cases _x.3 : EST.Out IO.Error lcAny Nat
+      | ST.Out.mk val.4 state.5 =>
+        let _x.6 := testing n;
+        cases _x.6 : EST.Out IO.Error lcAny Nat
+        | Option.none =>
+          cases val.4 : EST.Out IO.Error lcAny Nat
+          | State.mk a b =>
+            let _x.7 := Array.size ◾ b;
+            let _x.8 := 1;
+            let _x.9 := Nat.sub _x.7 _x.8;
+            let _x.10 := Array.get!Internal ◾ _x.2 b _x.9;
+            let _x.11 := @ST.Prim.Ref.take ◾ ◾ a state.5;
+            cases _x.11 : EST.Out IO.Error lcAny Nat
+            | ST.Out.mk val.12 state.13 =>
+              cases val.12 : EST.Out IO.Error lcAny Nat
+              | State.mk a b =>
+                let _x.14 := Array.pop ◾ b;
+                let _x.15 := State.mk a _x.14;
+                let _x.16 := @ST.Prim.Ref.put ◾ ◾ a _x.15 state.13;
+                cases _x.16 : EST.Out IO.Error lcAny Nat
+                | ST.Out.mk val.17 state.18 =>
+                  let _x.19 := @EST.Out.ok ◾ ◾ ◾ _x.10 state.18;
+                  return _x.19
+        | Option.some val.20 =>
+          let _x.21 := @EST.Out.ok ◾ ◾ ◾ val.20 state.5;
+          return _x.21
 -/
 #guard_msgs in
 set_option trace.Compiler.floatLetIn true in
@@ -664,6 +852,21 @@ trace: [Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compile
       | Option.some val.6 =>
         return val.6
 [Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `Option.none 1
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `Option.some 0
+[Compiler.floatLetIn] size: 9
+    def testPureMatch n xs : Nat :=
+      let _x.1 := testing n;
+      cases _x.1 : Nat
+      | Option.none =>
+        let _x.2 := 0;
+        let _x.3 := Array.size ◾ xs;
+        let _x.4 := 1;
+        let _x.5 := Nat.sub _x.3 _x.4;
+        let foo := Array.get!Internal ◾ _x.2 xs _x.5;
+        return foo
+      | Option.some val.6 =>
+        return val.6
+[Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `Option.none 0
 [Compiler.floatLetIn] Size of code that was pushed into arm: Lean.Compiler.LCNF.FloatLetIn.Decision.arm `Option.some 0
 [Compiler.floatLetIn] size: 9
     def testPureMatch n xs : Nat :=

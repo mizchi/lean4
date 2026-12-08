@@ -43,11 +43,11 @@ size_t lean_usize_of_nat(lean_object*);
 lean_object* l___private_Init_Data_Array_Basic_0__Array_foldlMUnsafe_fold(lean_object*, lean_object*, lean_object*, lean_object*, lean_object*, lean_object*, size_t, size_t, lean_object*);
 extern lean_object* l_Std_Http_Header_Name_transferEncoding;
 lean_object* lean_obj_tag_nat(lean_object*);
+uint8_t l_Std_Http_instBEqMethod_beq(uint8_t, uint8_t);
 lean_object* l_Std_Http_Protocol_H1_Message_Head_getSize(uint8_t, lean_object*, uint8_t);
-lean_object* l_Std_Http_Header_TransferEncoding_finalCodingIsChunked_x3f(lean_object*);
 uint8_t l_Std_Http_Protocol_H1_Message_Head_version(uint8_t, lean_object*);
 uint8_t l_Std_Http_instBEqVersion_beq(uint8_t, uint8_t);
-uint8_t l_Std_Http_instBEqMethod_beq(uint8_t, uint8_t);
+lean_object* l_Std_Http_Header_TransferEncoding_finalCodingIsChunked_x3f(lean_object*);
 uint16_t l_Std_Http_Status_toCode(lean_object*);
 lean_object* lean_uint16_to_nat(uint16_t);
 uint8_t lean_uint16_dec_le(uint16_t, uint16_t);
@@ -139,8 +139,10 @@ LEAN_EXPORT uint8_t l_Std_Http_Protocol_H1_Rules_startsTunnel(uint8_t, lean_obje
 LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_startsTunnel___boxed(lean_object*, lean_object*);
 LEAN_EXPORT uint8_t l_Std_Http_Protocol_H1_Rules_hasFramingHeaders___lam__0(lean_object*);
 LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_hasFramingHeaders___lam__0___boxed(lean_object*);
-static const lean_closure_object l_Std_Http_Protocol_H1_Rules_hasFramingHeaders___closed__0_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_closure_object) + sizeof(void*)*0, .m_other = 0, .m_tag = 245}, .m_fun = (void*)l_Std_Http_Protocol_H1_Rules_hasFramingHeaders___lam__0___boxed, .m_arity = 1, .m_num_fixed = 0, .m_objs = {} };
-static const lean_object* l_Std_Http_Protocol_H1_Rules_hasFramingHeaders___closed__0 = (const lean_object*)&l_Std_Http_Protocol_H1_Rules_hasFramingHeaders___closed__0_value;
+static const lean_closure_object l_Std_Http_Protocol_H1_Rules_hasFramingHeaders___cold___closed__0_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_closure_object) + sizeof(void*)*0, .m_other = 0, .m_tag = 245}, .m_fun = (void*)l_Std_Http_Protocol_H1_Rules_hasFramingHeaders___lam__0___boxed, .m_arity = 1, .m_num_fixed = 0, .m_objs = {} };
+static const lean_object* l_Std_Http_Protocol_H1_Rules_hasFramingHeaders___cold___closed__0 = (const lean_object*)&l_Std_Http_Protocol_H1_Rules_hasFramingHeaders___cold___closed__0_value;
+LEAN_EXPORT uint8_t l_Std_Http_Protocol_H1_Rules_hasFramingHeaders___cold(uint8_t, lean_object*);
+LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_hasFramingHeaders___cold___boxed(lean_object*, lean_object*);
 LEAN_EXPORT uint8_t l_Std_Http_Protocol_H1_Rules_hasFramingHeaders(uint8_t, lean_object*);
 LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_hasFramingHeaders___boxed(lean_object*, lean_object*);
 LEAN_EXPORT uint8_t l_instBEqOption_beq___at___00Std_Http_Protocol_H1_Rules_hasCloseDelimitedCoding_spec__0(lean_object*, lean_object*);
@@ -151,11 +153,11 @@ LEAN_EXPORT uint8_t l_Std_Http_Protocol_H1_Rules_hasCloseDelimitedCoding(lean_ob
 LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_hasCloseDelimitedCoding___boxed(lean_object*);
 LEAN_EXPORT uint8_t l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_checkSendingMessageHead_spec__0(lean_object*, size_t, size_t);
 LEAN_EXPORT lean_object* l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_checkSendingMessageHead_spec__0___boxed(lean_object*, lean_object*, lean_object*);
-static const lean_ctor_object l_Std_Http_Protocol_H1_Rules_checkSendingMessageHead___closed__0_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 1}, .m_objs = {((lean_object*)(((size_t)(2) << 1) | 1))}};
+static const lean_ctor_object l_Std_Http_Protocol_H1_Rules_checkSendingMessageHead___closed__0_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 0}, .m_objs = {((lean_object*)(((size_t)(0) << 1) | 1))}};
 static const lean_object* l_Std_Http_Protocol_H1_Rules_checkSendingMessageHead___closed__0 = (const lean_object*)&l_Std_Http_Protocol_H1_Rules_checkSendingMessageHead___closed__0_value;
-static const lean_ctor_object l_Std_Http_Protocol_H1_Rules_checkSendingMessageHead___closed__1_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 0}, .m_objs = {((lean_object*)(((size_t)(0) << 1) | 1))}};
+static const lean_ctor_object l_Std_Http_Protocol_H1_Rules_checkSendingMessageHead___closed__1_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 1}, .m_objs = {((lean_object*)&l_Std_Http_Protocol_H1_Rules_checkSendingMessageHead___closed__0_value)}};
 static const lean_object* l_Std_Http_Protocol_H1_Rules_checkSendingMessageHead___closed__1 = (const lean_object*)&l_Std_Http_Protocol_H1_Rules_checkSendingMessageHead___closed__1_value;
-static const lean_ctor_object l_Std_Http_Protocol_H1_Rules_checkSendingMessageHead___closed__2_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 1}, .m_objs = {((lean_object*)&l_Std_Http_Protocol_H1_Rules_checkSendingMessageHead___closed__1_value)}};
+static const lean_ctor_object l_Std_Http_Protocol_H1_Rules_checkSendingMessageHead___closed__2_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 1}, .m_objs = {((lean_object*)(((size_t)(2) << 1) | 1))}};
 static const lean_object* l_Std_Http_Protocol_H1_Rules_checkSendingMessageHead___closed__2 = (const lean_object*)&l_Std_Http_Protocol_H1_Rules_checkSendingMessageHead___closed__2_value;
 LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_checkSendingMessageHead(uint8_t, lean_object*);
 LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_checkSendingMessageHead___boxed(lean_object*, lean_object*);
@@ -888,42 +890,42 @@ return v_r_193_;
 LEAN_EXPORT lean_object* l___private_Init_Data_Array_Basic_0__Array_foldlMUnsafe_fold___at___00Std_Http_Protocol_H1_Rules_checkReceivingMessageHead_spec__3(lean_object* v_as_194_, size_t v_i_195_, size_t v_stop_196_, lean_object* v_b_197_){
 _start:
 {
-lean_object* v___y_199_; uint8_t v___x_203_; 
-v___x_203_ = lean_usize_dec_eq(v_i_195_, v_stop_196_);
-if (v___x_203_ == 0)
+uint8_t v___x_198_; 
+v___x_198_ = lean_usize_dec_eq(v_i_195_, v_stop_196_);
+if (v___x_198_ == 0)
 {
-lean_object* v___x_204_; lean_object* v_fst_205_; lean_object* v_snd_206_; lean_object* v___x_207_; uint8_t v___x_208_; 
-v___x_204_ = lean_array_uget_borrowed(v_as_194_, v_i_195_);
-v_fst_205_ = lean_ctor_get(v___x_204_, 0);
-v_snd_206_ = lean_ctor_get(v___x_204_, 1);
+lean_object* v___x_199_; lean_object* v_fst_200_; lean_object* v_snd_201_; lean_object* v___y_203_; lean_object* v___x_207_; uint8_t v___x_208_; 
+v___x_199_ = lean_array_uget_borrowed(v_as_194_, v_i_195_);
+v_fst_200_ = lean_ctor_get(v___x_199_, 0);
+v_snd_201_ = lean_ctor_get(v___x_199_, 1);
 v___x_207_ = l_Std_Http_Header_Name_transferEncoding;
-v___x_208_ = lean_string_dec_eq(v_fst_205_, v___x_207_);
+v___x_208_ = lean_string_dec_eq(v_fst_200_, v___x_207_);
 if (v___x_208_ == 0)
 {
-v___y_199_ = v_b_197_;
-goto v___jp_198_;
+v___y_203_ = v_b_197_;
+goto v___jp_202_;
 }
 else
 {
 lean_object* v___x_209_; 
-lean_inc(v_snd_206_);
-v___x_209_ = lean_array_push(v_b_197_, v_snd_206_);
-v___y_199_ = v___x_209_;
-goto v___jp_198_;
+lean_inc(v_snd_201_);
+v___x_209_ = lean_array_push(v_b_197_, v_snd_201_);
+v___y_203_ = v___x_209_;
+goto v___jp_202_;
+}
+v___jp_202_:
+{
+size_t v___x_204_; size_t v___x_205_; 
+v___x_204_ = ((size_t)1ULL);
+v___x_205_ = lean_usize_add(v_i_195_, v___x_204_);
+v_i_195_ = v___x_205_;
+v_b_197_ = v___y_203_;
+goto _start;
 }
 }
 else
 {
 return v_b_197_;
-}
-v___jp_198_:
-{
-size_t v___x_200_; size_t v___x_201_; 
-v___x_200_ = ((size_t)1ULL);
-v___x_201_ = lean_usize_add(v_i_195_, v___x_200_);
-v_i_195_ = v___x_201_;
-v_b_197_ = v___y_199_;
-goto _start;
 }
 }
 }
@@ -990,42 +992,42 @@ return v_r_235_;
 LEAN_EXPORT lean_object* l___private_Init_Data_Array_Basic_0__Array_foldlMUnsafe_fold___at___00Std_Http_Protocol_H1_Rules_checkReceivingMessageHead_spec__4(lean_object* v_as_236_, size_t v_i_237_, size_t v_stop_238_, lean_object* v_b_239_){
 _start:
 {
-lean_object* v___y_241_; uint8_t v___x_245_; 
-v___x_245_ = lean_usize_dec_eq(v_i_237_, v_stop_238_);
-if (v___x_245_ == 0)
+uint8_t v___x_240_; 
+v___x_240_ = lean_usize_dec_eq(v_i_237_, v_stop_238_);
+if (v___x_240_ == 0)
 {
-lean_object* v___x_246_; lean_object* v_fst_247_; lean_object* v_snd_248_; lean_object* v___x_249_; uint8_t v___x_250_; 
-v___x_246_ = lean_array_uget_borrowed(v_as_236_, v_i_237_);
-v_fst_247_ = lean_ctor_get(v___x_246_, 0);
-v_snd_248_ = lean_ctor_get(v___x_246_, 1);
+lean_object* v___x_241_; lean_object* v_fst_242_; lean_object* v_snd_243_; lean_object* v___y_245_; lean_object* v___x_249_; uint8_t v___x_250_; 
+v___x_241_ = lean_array_uget_borrowed(v_as_236_, v_i_237_);
+v_fst_242_ = lean_ctor_get(v___x_241_, 0);
+v_snd_243_ = lean_ctor_get(v___x_241_, 1);
 v___x_249_ = l_Std_Http_Header_Name_host;
-v___x_250_ = lean_string_dec_eq(v_fst_247_, v___x_249_);
+v___x_250_ = lean_string_dec_eq(v_fst_242_, v___x_249_);
 if (v___x_250_ == 0)
 {
-v___y_241_ = v_b_239_;
-goto v___jp_240_;
+v___y_245_ = v_b_239_;
+goto v___jp_244_;
 }
 else
 {
 lean_object* v___x_251_; 
-lean_inc(v_snd_248_);
-v___x_251_ = lean_array_push(v_b_239_, v_snd_248_);
-v___y_241_ = v___x_251_;
-goto v___jp_240_;
+lean_inc(v_snd_243_);
+v___x_251_ = lean_array_push(v_b_239_, v_snd_243_);
+v___y_245_ = v___x_251_;
+goto v___jp_244_;
+}
+v___jp_244_:
+{
+size_t v___x_246_; size_t v___x_247_; 
+v___x_246_ = ((size_t)1ULL);
+v___x_247_ = lean_usize_add(v_i_237_, v___x_246_);
+v_i_237_ = v___x_247_;
+v_b_239_ = v___y_245_;
+goto _start;
 }
 }
 else
 {
 return v_b_239_;
-}
-v___jp_240_:
-{
-size_t v___x_242_; size_t v___x_243_; 
-v___x_242_ = ((size_t)1ULL);
-v___x_243_ = lean_usize_add(v_i_237_, v___x_242_);
-v_i_237_ = v___x_243_;
-v_b_239_ = v___y_241_;
-goto _start;
 }
 }
 }
@@ -1045,19 +1047,19 @@ return v_res_258_;
 LEAN_EXPORT lean_object* l_String_mapAux___at___00Std_Http_Protocol_H1_Rules_checkReceivingMessageHead_spec__0(lean_object* v_s_259_, lean_object* v_p_260_){
 _start:
 {
-lean_object* v___y_262_; lean_object* v___y_263_; uint32_t v___y_267_; lean_object* v___x_279_; uint8_t v_decide_280_; 
-v___x_279_ = lean_string_utf8_byte_size(v_s_259_);
-v_decide_280_ = lean_nat_dec_eq(v_p_260_, v___x_279_);
-if (v_decide_280_ == 0)
+lean_object* v___x_261_; uint8_t v_decide_262_; 
+v___x_261_ = lean_string_utf8_byte_size(v_s_259_);
+v_decide_262_ = lean_nat_dec_eq(v_p_260_, v___x_261_);
+if (v_decide_262_ == 0)
 {
-uint32_t v___x_281_; uint32_t v___x_282_; uint8_t v___x_283_; 
+lean_object* v___y_264_; lean_object* v___y_265_; uint32_t v___y_269_; uint32_t v___x_281_; uint32_t v___x_282_; uint8_t v___x_283_; 
 v___x_281_ = lean_string_utf8_get_fast(v_s_259_, v_p_260_);
 v___x_282_ = 65;
 v___x_283_ = lean_uint32_dec_le(v___x_282_, v___x_281_);
 if (v___x_283_ == 0)
 {
-v___y_267_ = v___x_281_;
-goto v___jp_266_;
+v___y_269_ = v___x_281_;
+goto v___jp_268_;
 }
 else
 {
@@ -1066,16 +1068,77 @@ v___x_284_ = 90;
 v___x_285_ = lean_uint32_dec_le(v___x_281_, v___x_284_);
 if (v___x_285_ == 0)
 {
-v___y_267_ = v___x_281_;
-goto v___jp_266_;
+v___y_269_ = v___x_281_;
+goto v___jp_268_;
 }
 else
 {
 uint32_t v___x_286_; uint32_t v___x_287_; 
 v___x_286_ = 32;
 v___x_287_ = lean_uint32_add(v___x_281_, v___x_286_);
-v___y_267_ = v___x_287_;
-goto v___jp_266_;
+v___y_269_ = v___x_287_;
+goto v___jp_268_;
+}
+}
+v___jp_263_:
+{
+lean_object* v___x_266_; 
+v___x_266_ = lean_nat_add(v_p_260_, v___y_265_);
+lean_dec(v_p_260_);
+v_s_259_ = v___y_264_;
+v_p_260_ = v___x_266_;
+goto _start;
+}
+v___jp_268_:
+{
+lean_object* v___x_270_; uint32_t v___x_271_; uint8_t v___x_272_; 
+lean_inc(v_p_260_);
+v___x_270_ = lean_string_utf8_set(v_s_259_, v_p_260_, v___y_269_);
+v___x_271_ = 127;
+v___x_272_ = lean_uint32_dec_le(v___y_269_, v___x_271_);
+if (v___x_272_ == 0)
+{
+uint32_t v___x_273_; uint8_t v___x_274_; 
+v___x_273_ = 2047;
+v___x_274_ = lean_uint32_dec_le(v___y_269_, v___x_273_);
+if (v___x_274_ == 0)
+{
+uint32_t v___x_275_; uint8_t v___x_276_; 
+v___x_275_ = 65535;
+v___x_276_ = lean_uint32_dec_le(v___y_269_, v___x_275_);
+if (v___x_276_ == 0)
+{
+lean_object* v___x_277_; 
+v___x_277_ = lean_unsigned_to_nat(4u);
+v___y_264_ = v___x_270_;
+v___y_265_ = v___x_277_;
+goto v___jp_263_;
+}
+else
+{
+lean_object* v___x_278_; 
+v___x_278_ = lean_unsigned_to_nat(3u);
+v___y_264_ = v___x_270_;
+v___y_265_ = v___x_278_;
+goto v___jp_263_;
+}
+}
+else
+{
+lean_object* v___x_279_; 
+v___x_279_ = lean_unsigned_to_nat(2u);
+v___y_264_ = v___x_270_;
+v___y_265_ = v___x_279_;
+goto v___jp_263_;
+}
+}
+else
+{
+lean_object* v___x_280_; 
+v___x_280_ = lean_unsigned_to_nat(1u);
+v___y_264_ = v___x_270_;
+v___y_265_ = v___x_280_;
+goto v___jp_263_;
 }
 }
 }
@@ -1083,67 +1146,6 @@ else
 {
 lean_dec(v_p_260_);
 return v_s_259_;
-}
-v___jp_261_:
-{
-lean_object* v___x_264_; 
-v___x_264_ = lean_nat_add(v_p_260_, v___y_263_);
-lean_dec(v_p_260_);
-v_s_259_ = v___y_262_;
-v_p_260_ = v___x_264_;
-goto _start;
-}
-v___jp_266_:
-{
-lean_object* v___x_268_; uint32_t v___x_269_; uint8_t v___x_270_; 
-lean_inc(v_p_260_);
-v___x_268_ = lean_string_utf8_set(v_s_259_, v_p_260_, v___y_267_);
-v___x_269_ = 127;
-v___x_270_ = lean_uint32_dec_le(v___y_267_, v___x_269_);
-if (v___x_270_ == 0)
-{
-uint32_t v___x_271_; uint8_t v___x_272_; 
-v___x_271_ = 2047;
-v___x_272_ = lean_uint32_dec_le(v___y_267_, v___x_271_);
-if (v___x_272_ == 0)
-{
-uint32_t v___x_273_; uint8_t v___x_274_; 
-v___x_273_ = 65535;
-v___x_274_ = lean_uint32_dec_le(v___y_267_, v___x_273_);
-if (v___x_274_ == 0)
-{
-lean_object* v___x_275_; 
-v___x_275_ = lean_unsigned_to_nat(4u);
-v___y_262_ = v___x_268_;
-v___y_263_ = v___x_275_;
-goto v___jp_261_;
-}
-else
-{
-lean_object* v___x_276_; 
-v___x_276_ = lean_unsigned_to_nat(3u);
-v___y_262_ = v___x_268_;
-v___y_263_ = v___x_276_;
-goto v___jp_261_;
-}
-}
-else
-{
-lean_object* v___x_277_; 
-v___x_277_ = lean_unsigned_to_nat(2u);
-v___y_262_ = v___x_268_;
-v___y_263_ = v___x_277_;
-goto v___jp_261_;
-}
-}
-else
-{
-lean_object* v___x_278_; 
-v___x_278_ = lean_unsigned_to_nat(1u);
-v___y_262_ = v___x_268_;
-v___y_263_ = v___x_278_;
-goto v___jp_261_;
-}
 }
 }
 }
@@ -1200,16 +1202,18 @@ return v_r_308_;
 LEAN_EXPORT uint8_t l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_checkReceivingMessageHead_spec__2(lean_object* v_config_309_, uint8_t v___y_310_, lean_object* v_as_311_, size_t v_i_312_, size_t v_stop_313_){
 _start:
 {
-uint8_t v___x_318_; 
-v___x_318_ = lean_usize_dec_eq(v_i_312_, v_stop_313_);
-if (v___x_318_ == 0)
+uint8_t v___x_314_; 
+v___x_314_ = lean_usize_dec_eq(v_i_312_, v_stop_313_);
+if (v___x_314_ == 0)
 {
-lean_object* v_acceptedTransferCodings_319_; uint8_t v___x_320_; uint8_t v___y_322_; lean_object* v___x_323_; lean_object* v___x_324_; uint8_t v___x_325_; 
-v_acceptedTransferCodings_319_ = lean_ctor_get(v_config_309_, 21);
+lean_object* v_acceptedTransferCodings_315_; uint8_t v___x_320_; uint8_t v___y_322_; lean_object* v___x_323_; lean_object* v___x_324_; uint8_t v___x_325_; 
+v_acceptedTransferCodings_315_ = lean_ctor_get(v_config_309_, 21);
 v___x_320_ = 1;
 v___x_323_ = lean_unsigned_to_nat(0u);
-v___x_324_ = lean_array_get_size(v_acceptedTransferCodings_319_);
+v___x_324_ = lean_array_get_size(v_acceptedTransferCodings_315_);
 v___x_325_ = lean_nat_dec_lt(v___x_323_, v___x_324_);
+if (v___x_325_ == 0)
+{
 if (v___x_325_ == 0)
 {
 v___y_322_ = v___y_310_;
@@ -1228,7 +1232,7 @@ lean_object* v___x_326_; size_t v___x_327_; size_t v___x_328_; uint8_t v___x_329
 v___x_326_ = lean_array_uget_borrowed(v_as_311_, v_i_312_);
 v___x_327_ = ((size_t)0ULL);
 v___x_328_ = lean_usize_of_nat(v___x_324_);
-v___x_329_ = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_checkReceivingMessageHead_spec__1(v___x_326_, v_acceptedTransferCodings_319_, v___x_327_, v___x_328_);
+v___x_329_ = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_checkReceivingMessageHead_spec__1(v___x_326_, v_acceptedTransferCodings_315_, v___x_327_, v___x_328_);
 if (v___x_329_ == 0)
 {
 v___y_322_ = v___y_310_;
@@ -1236,15 +1240,41 @@ goto v___jp_321_;
 }
 else
 {
-goto v___jp_314_;
+goto v___jp_316_;
 }
 }
+}
+}
+else
+{
+lean_object* v___x_330_; size_t v___x_331_; size_t v___x_332_; uint8_t v___x_333_; 
+v___x_330_ = lean_array_uget_borrowed(v_as_311_, v_i_312_);
+v___x_331_ = ((size_t)0ULL);
+v___x_332_ = lean_usize_of_nat(v___x_324_);
+v___x_333_ = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_checkReceivingMessageHead_spec__1(v___x_330_, v_acceptedTransferCodings_315_, v___x_331_, v___x_332_);
+if (v___x_333_ == 0)
+{
+v___y_322_ = v___y_310_;
+goto v___jp_321_;
+}
+else
+{
+goto v___jp_316_;
+}
+}
+v___jp_316_:
+{
+size_t v___x_317_; size_t v___x_318_; 
+v___x_317_ = ((size_t)1ULL);
+v___x_318_ = lean_usize_add(v_i_312_, v___x_317_);
+v_i_312_ = v___x_318_;
+goto _start;
 }
 v___jp_321_:
 {
 if (v___y_322_ == 0)
 {
-goto v___jp_314_;
+goto v___jp_316_;
 }
 else
 {
@@ -1254,2011 +1284,2063 @@ return v___x_320_;
 }
 else
 {
-uint8_t v___x_330_; 
-v___x_330_ = 0;
-return v___x_330_;
-}
-v___jp_314_:
-{
-size_t v___x_315_; size_t v___x_316_; 
-v___x_315_ = ((size_t)1ULL);
-v___x_316_ = lean_usize_add(v_i_312_, v___x_315_);
-v_i_312_ = v___x_316_;
-goto _start;
+uint8_t v___x_334_; 
+v___x_334_ = 0;
+return v___x_334_;
 }
 }
 }
-LEAN_EXPORT lean_object* l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_checkReceivingMessageHead_spec__2___boxed(lean_object* v_config_331_, lean_object* v___y_332_, lean_object* v_as_333_, lean_object* v_i_334_, lean_object* v_stop_335_){
+LEAN_EXPORT lean_object* l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_checkReceivingMessageHead_spec__2___boxed(lean_object* v_config_335_, lean_object* v___y_336_, lean_object* v_as_337_, lean_object* v_i_338_, lean_object* v_stop_339_){
 _start:
 {
-uint8_t v___y_3584__boxed_336_; size_t v_i_boxed_337_; size_t v_stop_boxed_338_; uint8_t v_res_339_; lean_object* v_r_340_; 
-v___y_3584__boxed_336_ = lean_unbox(v___y_332_);
-v_i_boxed_337_ = lean_unbox_usize(v_i_334_);
-lean_dec(v_i_334_);
-v_stop_boxed_338_ = lean_unbox_usize(v_stop_335_);
-lean_dec(v_stop_335_);
-v_res_339_ = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_checkReceivingMessageHead_spec__2(v_config_331_, v___y_3584__boxed_336_, v_as_333_, v_i_boxed_337_, v_stop_boxed_338_);
-lean_dec_ref(v_as_333_);
-lean_dec_ref(v_config_331_);
-v_r_340_ = lean_box(v_res_339_);
-return v_r_340_;
+uint8_t v___y_3601__boxed_340_; size_t v_i_boxed_341_; size_t v_stop_boxed_342_; uint8_t v_res_343_; lean_object* v_r_344_; 
+v___y_3601__boxed_340_ = lean_unbox(v___y_336_);
+v_i_boxed_341_ = lean_unbox_usize(v_i_338_);
+lean_dec(v_i_338_);
+v_stop_boxed_342_ = lean_unbox_usize(v_stop_339_);
+lean_dec(v_stop_339_);
+v_res_343_ = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_checkReceivingMessageHead_spec__2(v_config_335_, v___y_3601__boxed_340_, v_as_337_, v_i_boxed_341_, v_stop_boxed_342_);
+lean_dec_ref(v_as_337_);
+lean_dec_ref(v_config_335_);
+v_r_344_ = lean_box(v_res_343_);
+return v_r_344_;
 }
 }
-LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_checkReceivingMessageHead(lean_object* v_config_349_, lean_object* v_message_350_){
+LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_checkReceivingMessageHead(lean_object* v_config_353_, lean_object* v_message_354_){
 _start:
 {
-uint8_t v___y_358_; lean_object* v___y_359_; uint8_t v___y_373_; uint8_t v___y_402_; lean_object* v_authority_403_; uint8_t v_method_409_; lean_object* v_uri_410_; uint8_t v___y_412_; uint8_t v___y_421_; uint8_t v___y_422_; uint8_t v___y_424_; lean_object* v___y_425_; uint8_t v___y_450_; uint8_t v___y_461_; 
-v_method_409_ = lean_ctor_get_uint8(v_message_350_, sizeof(void*)*2);
-v_uri_410_ = lean_ctor_get(v_message_350_, 0);
-switch(v_method_409_)
+uint8_t v_method_355_; lean_object* v_uri_356_; uint8_t v___y_364_; lean_object* v___y_365_; uint8_t v___y_383_; uint8_t v___y_412_; lean_object* v_authority_413_; uint8_t v___y_420_; uint8_t v___y_429_; uint8_t v___y_430_; uint8_t v___y_432_; lean_object* v___y_433_; uint8_t v___y_458_; uint8_t v___y_469_; 
+v_method_355_ = lean_ctor_get_uint8(v_message_354_, sizeof(void*)*2);
+v_uri_356_ = lean_ctor_get(v_message_354_, 0);
+switch(v_method_355_)
 {
 case 5:
 {
-if (lean_obj_tag(v_uri_410_) == 2)
+if (lean_obj_tag(v_uri_356_) == 2)
 {
-uint8_t v___x_473_; 
-v___x_473_ = 1;
-v___y_461_ = v___x_473_;
-goto v___jp_460_;
+uint8_t v___x_481_; 
+v___x_481_ = 1;
+v___y_469_ = v___x_481_;
+goto v___jp_468_;
 }
 else
 {
-goto v___jp_407_;
+goto v___jp_417_;
 }
 }
 case 20:
 {
-if (lean_obj_tag(v_uri_410_) == 2)
+if (lean_obj_tag(v_uri_356_) == 2)
 {
-goto v___jp_407_;
+goto v___jp_417_;
 }
 else
 {
-uint8_t v___x_474_; 
-v___x_474_ = 1;
-v___y_461_ = v___x_474_;
-goto v___jp_460_;
+uint8_t v___x_482_; 
+v___x_482_ = 1;
+v___y_469_ = v___x_482_;
+goto v___jp_468_;
 }
 }
 default: 
 {
-switch(lean_obj_tag(v_uri_410_))
+switch(lean_obj_tag(v_uri_356_))
 {
 case 2:
 {
-goto v___jp_407_;
+goto v___jp_417_;
 }
 case 3:
 {
-goto v___jp_407_;
+goto v___jp_417_;
 }
 default: 
 {
-uint8_t v___x_475_; 
-v___x_475_ = 1;
-v___y_461_ = v___x_475_;
-goto v___jp_460_;
+uint8_t v___x_483_; 
+v___x_483_ = 1;
+v___y_469_ = v___x_483_;
+goto v___jp_468_;
 }
 }
 }
-}
-v___jp_351_:
-{
-lean_object* v___x_352_; 
-v___x_352_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_checkReceivingMessageHead___closed__0));
-return v___x_352_;
-}
-v___jp_353_:
-{
-lean_object* v___x_354_; 
-v___x_354_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_checkReceivingMessageHead___closed__0));
-return v___x_354_;
-}
-v___jp_355_:
-{
-lean_object* v___x_356_; 
-v___x_356_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_checkReceivingMessageHead___closed__1));
-return v___x_356_;
 }
 v___jp_357_:
 {
-lean_object* v___x_360_; lean_object* v___x_361_; uint8_t v___x_362_; 
-v___x_360_ = lean_array_get_size(v___y_359_);
-v___x_361_ = lean_unsigned_to_nat(0u);
-v___x_362_ = lean_nat_dec_eq(v___x_360_, v___x_361_);
-if (v___x_362_ == 0)
+lean_object* v___x_358_; 
+v___x_358_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_checkReceivingMessageHead___closed__0));
+return v___x_358_;
+}
+v___jp_359_:
 {
-lean_object* v___x_363_; 
-v___x_363_ = l_Std_Http_Header_TransferEncoding_parseFieldLines_x3f(v___y_359_);
-lean_dec_ref(v___y_359_);
-if (lean_obj_tag(v___x_363_) == 0)
+lean_object* v___x_360_; 
+v___x_360_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_checkReceivingMessageHead___closed__0));
+return v___x_360_;
+}
+v___jp_361_:
 {
-goto v___jp_353_;
+lean_object* v___x_362_; 
+v___x_362_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_checkReceivingMessageHead___closed__1));
+return v___x_362_;
+}
+v___jp_363_:
+{
+lean_object* v___x_366_; lean_object* v___x_367_; uint8_t v___x_368_; 
+v___x_366_ = lean_array_get_size(v___y_365_);
+v___x_367_ = lean_unsigned_to_nat(0u);
+v___x_368_ = lean_nat_dec_eq(v___x_366_, v___x_367_);
+if (v___x_368_ == 0)
+{
+lean_object* v___x_369_; 
+v___x_369_ = l_Std_Http_Header_TransferEncoding_parseFieldLines_x3f(v___y_365_);
+lean_dec_ref(v___y_365_);
+if (lean_obj_tag(v___x_369_) == 0)
+{
+goto v___jp_359_;
 }
 else
 {
-lean_object* v_val_364_; lean_object* v___x_365_; lean_object* v___x_366_; uint8_t v___x_367_; 
-v_val_364_ = lean_ctor_get(v___x_363_, 0);
-lean_inc(v_val_364_);
-lean_dec_ref_known(v___x_363_, 1);
-v___x_365_ = lean_array_pop(v_val_364_);
-v___x_366_ = lean_array_get_size(v___x_365_);
-v___x_367_ = lean_nat_dec_lt(v___x_361_, v___x_366_);
-if (v___x_367_ == 0)
+lean_object* v_val_370_; lean_object* v___x_371_; lean_object* v___x_372_; uint8_t v___x_373_; 
+v_val_370_ = lean_ctor_get(v___x_369_, 0);
+lean_inc(v_val_370_);
+lean_dec_ref_known(v___x_369_, 1);
+v___x_371_ = lean_array_pop(v_val_370_);
+v___x_372_ = lean_array_get_size(v___x_371_);
+v___x_373_ = lean_nat_dec_lt(v___x_367_, v___x_372_);
+if (v___x_373_ == 0)
 {
-lean_dec_ref(v___x_365_);
-goto v___jp_355_;
+if (v___x_373_ == 0)
+{
+lean_dec_ref(v___x_371_);
+goto v___jp_361_;
 }
 else
 {
-if (v___x_367_ == 0)
+if (v___x_373_ == 0)
 {
-lean_dec_ref(v___x_365_);
-goto v___jp_355_;
+lean_dec_ref(v___x_371_);
+goto v___jp_361_;
 }
 else
 {
-size_t v___x_368_; size_t v___x_369_; uint8_t v___x_370_; 
-v___x_368_ = ((size_t)0ULL);
-v___x_369_ = lean_usize_of_nat(v___x_366_);
-v___x_370_ = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_checkReceivingMessageHead_spec__2(v_config_349_, v___y_358_, v___x_365_, v___x_368_, v___x_369_);
-lean_dec_ref(v___x_365_);
-if (v___x_370_ == 0)
+size_t v___x_374_; size_t v___x_375_; uint8_t v___x_376_; 
+v___x_374_ = ((size_t)0ULL);
+v___x_375_ = lean_usize_of_nat(v___x_372_);
+v___x_376_ = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_checkReceivingMessageHead_spec__2(v_config_353_, v___y_364_, v___x_371_, v___x_374_, v___x_375_);
+lean_dec_ref(v___x_371_);
+if (v___x_376_ == 0)
 {
-goto v___jp_355_;
+goto v___jp_361_;
 }
 else
 {
-lean_object* v___x_371_; 
-v___x_371_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_checkReceivingMessageHead___closed__2));
-return v___x_371_;
+lean_object* v___x_377_; 
+v___x_377_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_checkReceivingMessageHead___closed__2));
+return v___x_377_;
 }
 }
-}
-}
-}
-else
-{
-lean_dec_ref(v___y_359_);
-goto v___jp_353_;
-}
-}
-v___jp_372_:
-{
-uint8_t v___x_374_; lean_object* v___x_375_; 
-v___x_374_ = 0;
-v___x_375_ = l_Std_Http_Protocol_H1_Message_Head_getSize(v___x_374_, v_message_350_, v___y_373_);
-if (lean_obj_tag(v___x_375_) == 0)
-{
-lean_object* v___x_376_; 
-v___x_376_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_checkReceivingMessageHead___closed__0));
-return v___x_376_;
-}
-else
-{
-lean_object* v_val_377_; lean_object* v___x_379_; uint8_t v_isShared_380_; uint8_t v_isSharedCheck_400_; 
-v_val_377_ = lean_ctor_get(v___x_375_, 0);
-v_isSharedCheck_400_ = !lean_is_exclusive(v___x_375_);
-if (v_isSharedCheck_400_ == 0)
-{
-v___x_379_ = v___x_375_;
-v_isShared_380_ = v_isSharedCheck_400_;
-goto v_resetjp_378_;
-}
-else
-{
-lean_inc(v_val_377_);
-lean_dec(v___x_375_);
-v___x_379_ = lean_box(0);
-v_isShared_380_ = v_isSharedCheck_400_;
-goto v_resetjp_378_;
-}
-v_resetjp_378_:
-{
-if (lean_obj_tag(v_val_377_) == 0)
-{
-lean_object* v___x_381_; lean_object* v___x_382_; lean_object* v___x_383_; lean_object* v___x_384_; uint8_t v___x_385_; 
-lean_del_object(v___x_379_);
-v___x_381_ = l_Std_Http_Protocol_H1_Message_Head_headers(v___x_374_, v_message_350_);
-v___x_382_ = lean_unsigned_to_nat(0u);
-v___x_383_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_hasSingleAcceptedHostHeader___closed__0));
-v___x_384_ = lean_array_get_size(v___x_381_);
-v___x_385_ = lean_nat_dec_lt(v___x_382_, v___x_384_);
-if (v___x_385_ == 0)
-{
-lean_dec_ref(v___x_381_);
-v___y_358_ = v___y_373_;
-v___y_359_ = v___x_383_;
-goto v___jp_357_;
-}
-else
-{
-size_t v___x_386_; size_t v___x_387_; lean_object* v___x_388_; 
-v___x_386_ = ((size_t)0ULL);
-v___x_387_ = lean_usize_of_nat(v___x_384_);
-v___x_388_ = l___private_Init_Data_Array_Basic_0__Array_foldlMUnsafe_fold___at___00Std_Http_Protocol_H1_Rules_checkReceivingMessageHead_spec__3(v___x_381_, v___x_386_, v___x_387_, v___x_383_);
-lean_dec_ref(v___x_381_);
-v___y_358_ = v___y_373_;
-v___y_359_ = v___x_388_;
-goto v___jp_357_;
 }
 }
 else
 {
-lean_object* v_n_389_; lean_object* v___x_391_; uint8_t v_isShared_392_; uint8_t v_isSharedCheck_399_; 
-v_n_389_ = lean_ctor_get(v_val_377_, 0);
-v_isSharedCheck_399_ = !lean_is_exclusive(v_val_377_);
-if (v_isSharedCheck_399_ == 0)
+size_t v___x_378_; size_t v___x_379_; uint8_t v___x_380_; 
+v___x_378_ = ((size_t)0ULL);
+v___x_379_ = lean_usize_of_nat(v___x_372_);
+v___x_380_ = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_checkReceivingMessageHead_spec__2(v_config_353_, v___y_364_, v___x_371_, v___x_378_, v___x_379_);
+lean_dec_ref(v___x_371_);
+if (v___x_380_ == 0)
 {
-v___x_391_ = v_val_377_;
-v_isShared_392_ = v_isSharedCheck_399_;
-goto v_resetjp_390_;
+goto v___jp_361_;
 }
 else
 {
-lean_inc(v_n_389_);
-lean_dec(v_val_377_);
-v___x_391_ = lean_box(0);
-v_isShared_392_ = v_isSharedCheck_399_;
-goto v_resetjp_390_;
+lean_object* v___x_381_; 
+v___x_381_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_checkReceivingMessageHead___closed__2));
+return v___x_381_;
 }
-v_resetjp_390_:
-{
-lean_object* v___x_394_; 
-if (v_isShared_392_ == 0)
-{
-lean_ctor_set_tag(v___x_391_, 0);
-v___x_394_ = v___x_391_;
-goto v_reusejp_393_;
+}
+}
 }
 else
 {
-lean_object* v_reuseFailAlloc_398_; 
-v_reuseFailAlloc_398_ = lean_alloc_ctor(0, 1, 0);
-lean_ctor_set(v_reuseFailAlloc_398_, 0, v_n_389_);
-v___x_394_ = v_reuseFailAlloc_398_;
-goto v_reusejp_393_;
+lean_dec_ref(v___y_365_);
+goto v___jp_359_;
 }
-v_reusejp_393_:
+}
+v___jp_382_:
 {
-lean_object* v___x_396_; 
-if (v_isShared_380_ == 0)
+uint8_t v___x_384_; lean_object* v___x_385_; 
+v___x_384_ = 0;
+v___x_385_ = l_Std_Http_Protocol_H1_Message_Head_getSize(v___x_384_, v_message_354_, v___y_383_);
+if (lean_obj_tag(v___x_385_) == 0)
 {
-lean_ctor_set(v___x_379_, 0, v___x_394_);
-v___x_396_ = v___x_379_;
-goto v_reusejp_395_;
+lean_object* v___x_386_; 
+v___x_386_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_checkReceivingMessageHead___closed__0));
+return v___x_386_;
 }
 else
 {
-lean_object* v_reuseFailAlloc_397_; 
-v_reuseFailAlloc_397_ = lean_alloc_ctor(1, 1, 0);
-lean_ctor_set(v_reuseFailAlloc_397_, 0, v___x_394_);
-v___x_396_ = v_reuseFailAlloc_397_;
-goto v_reusejp_395_;
-}
-v_reusejp_395_:
+lean_object* v_val_387_; lean_object* v___x_389_; uint8_t v_isShared_390_; uint8_t v_isSharedCheck_410_; 
+v_val_387_ = lean_ctor_get(v___x_385_, 0);
+v_isSharedCheck_410_ = !lean_is_exclusive(v___x_385_);
+if (v_isSharedCheck_410_ == 0)
 {
-return v___x_396_;
-}
-}
-}
-}
-}
-}
-}
-v___jp_401_:
-{
-if (lean_obj_tag(v_authority_403_) == 0)
-{
-v___y_373_ = v___y_402_;
-goto v___jp_372_;
+v___x_389_ = v___x_385_;
+v_isShared_390_ = v_isSharedCheck_410_;
+goto v_resetjp_388_;
 }
 else
 {
-lean_object* v_val_404_; lean_object* v_userInfo_405_; 
-v_val_404_ = lean_ctor_get(v_authority_403_, 0);
-v_userInfo_405_ = lean_ctor_get(v_val_404_, 0);
-if (lean_obj_tag(v_userInfo_405_) == 0)
+lean_inc(v_val_387_);
+lean_dec(v___x_385_);
+v___x_389_ = lean_box(0);
+v_isShared_390_ = v_isSharedCheck_410_;
+goto v_resetjp_388_;
+}
+v_resetjp_388_:
 {
-v___y_373_ = v___y_402_;
-goto v___jp_372_;
+if (lean_obj_tag(v_val_387_) == 0)
+{
+lean_object* v___x_391_; lean_object* v___x_392_; lean_object* v___x_393_; lean_object* v___x_394_; uint8_t v___x_395_; 
+lean_del_object(v___x_389_);
+v___x_391_ = l_Std_Http_Protocol_H1_Message_Head_headers(v___x_384_, v_message_354_);
+v___x_392_ = lean_unsigned_to_nat(0u);
+v___x_393_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_hasSingleAcceptedHostHeader___closed__0));
+v___x_394_ = lean_array_get_size(v___x_391_);
+v___x_395_ = lean_nat_dec_lt(v___x_392_, v___x_394_);
+if (v___x_395_ == 0)
+{
+lean_dec_ref(v___x_391_);
+v___y_364_ = v___y_383_;
+v___y_365_ = v___x_393_;
+goto v___jp_363_;
 }
 else
+{
+size_t v___x_396_; size_t v___x_397_; lean_object* v___x_398_; 
+v___x_396_ = ((size_t)0ULL);
+v___x_397_ = lean_usize_of_nat(v___x_394_);
+v___x_398_ = l___private_Init_Data_Array_Basic_0__Array_foldlMUnsafe_fold___at___00Std_Http_Protocol_H1_Rules_checkReceivingMessageHead_spec__3(v___x_391_, v___x_396_, v___x_397_, v___x_393_);
+lean_dec_ref(v___x_391_);
+v___y_364_ = v___y_383_;
+v___y_365_ = v___x_398_;
+goto v___jp_363_;
+}
+}
+else
+{
+lean_object* v_n_399_; lean_object* v___x_401_; uint8_t v_isShared_402_; uint8_t v_isSharedCheck_409_; 
+v_n_399_ = lean_ctor_get(v_val_387_, 0);
+v_isSharedCheck_409_ = !lean_is_exclusive(v_val_387_);
+if (v_isSharedCheck_409_ == 0)
+{
+v___x_401_ = v_val_387_;
+v_isShared_402_ = v_isSharedCheck_409_;
+goto v_resetjp_400_;
+}
+else
+{
+lean_inc(v_n_399_);
+lean_dec(v_val_387_);
+v___x_401_ = lean_box(0);
+v_isShared_402_ = v_isSharedCheck_409_;
+goto v_resetjp_400_;
+}
+v_resetjp_400_:
+{
+lean_object* v___x_404_; 
+if (v_isShared_402_ == 0)
+{
+lean_ctor_set_tag(v___x_401_, 0);
+v___x_404_ = v___x_401_;
+goto v_reusejp_403_;
+}
+else
+{
+lean_object* v_reuseFailAlloc_408_; 
+v_reuseFailAlloc_408_ = lean_alloc_ctor(0, 1, 0);
+lean_ctor_set(v_reuseFailAlloc_408_, 0, v_n_399_);
+v___x_404_ = v_reuseFailAlloc_408_;
+goto v_reusejp_403_;
+}
+v_reusejp_403_:
 {
 lean_object* v___x_406_; 
-v___x_406_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_checkReceivingMessageHead___closed__0));
+if (v_isShared_390_ == 0)
+{
+lean_ctor_set(v___x_389_, 0, v___x_404_);
+v___x_406_ = v___x_389_;
+goto v_reusejp_405_;
+}
+else
+{
+lean_object* v_reuseFailAlloc_407_; 
+v_reuseFailAlloc_407_ = lean_alloc_ctor(1, 1, 0);
+lean_ctor_set(v_reuseFailAlloc_407_, 0, v___x_404_);
+v___x_406_ = v_reuseFailAlloc_407_;
+goto v_reusejp_405_;
+}
+v_reusejp_405_:
+{
 return v___x_406_;
 }
 }
 }
-v___jp_407_:
-{
-lean_object* v___x_408_; 
-v___x_408_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_checkReceivingMessageHead___closed__0));
-return v___x_408_;
+}
+}
+}
 }
 v___jp_411_:
 {
-if (lean_obj_tag(v_uri_410_) == 1)
+if (lean_obj_tag(v_authority_413_) == 0)
 {
-lean_object* v_uri_413_; lean_object* v_scheme_414_; lean_object* v_authority_415_; lean_object* v___x_416_; uint8_t v___x_417_; 
-v_uri_413_ = lean_ctor_get(v_uri_410_, 0);
-v_scheme_414_ = lean_ctor_get(v_uri_413_, 0);
-v_authority_415_ = lean_ctor_get(v_uri_413_, 1);
-v___x_416_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_checkReceivingMessageHead___closed__3));
-v___x_417_ = lean_string_dec_eq(v_scheme_414_, v___x_416_);
-if (v___x_417_ == 0)
-{
-lean_object* v___x_418_; uint8_t v___x_419_; 
-v___x_418_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_checkReceivingMessageHead___closed__4));
-v___x_419_ = lean_string_dec_eq(v_scheme_414_, v___x_418_);
-if (v___x_419_ == 0)
-{
-v___y_373_ = v___y_412_;
-goto v___jp_372_;
+v___y_383_ = v___y_412_;
+goto v___jp_382_;
 }
 else
 {
-v___y_402_ = v___y_412_;
-v_authority_403_ = v_authority_415_;
-goto v___jp_401_;
-}
-}
-else
+lean_object* v_val_414_; lean_object* v_userInfo_415_; 
+v_val_414_ = lean_ctor_get(v_authority_413_, 0);
+v_userInfo_415_ = lean_ctor_get(v_val_414_, 0);
+if (lean_obj_tag(v_userInfo_415_) == 0)
 {
-v___y_402_ = v___y_412_;
-v_authority_403_ = v_authority_415_;
-goto v___jp_401_;
-}
+v___y_383_ = v___y_412_;
+goto v___jp_382_;
 }
 else
 {
-v___y_373_ = v___y_412_;
-goto v___jp_372_;
+lean_object* v___x_416_; 
+v___x_416_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_checkReceivingMessageHead___closed__0));
+return v___x_416_;
 }
 }
-v___jp_420_:
-{
-if (v___y_422_ == 0)
-{
-goto v___jp_351_;
 }
-else
+v___jp_417_:
 {
-v___y_412_ = v___y_421_;
-goto v___jp_411_;
+lean_object* v___x_418_; 
+v___x_418_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_checkReceivingMessageHead___closed__0));
+return v___x_418_;
 }
-}
-v___jp_423_:
+v___jp_419_:
 {
-lean_object* v___x_426_; lean_object* v___x_427_; uint8_t v___x_428_; 
-v___x_426_ = lean_array_get_size(v___y_425_);
-v___x_427_ = lean_unsigned_to_nat(0u);
-v___x_428_ = lean_nat_dec_eq(v___x_426_, v___x_427_);
-if (v___x_428_ == 0)
+if (lean_obj_tag(v_uri_356_) == 1)
 {
-lean_object* v___x_429_; uint8_t v___x_430_; 
-v___x_429_ = lean_unsigned_to_nat(1u);
-v___x_430_ = lean_nat_dec_eq(v___x_426_, v___x_429_);
-if (v___x_430_ == 0)
+lean_object* v_uri_421_; lean_object* v_scheme_422_; lean_object* v_authority_423_; lean_object* v___x_424_; uint8_t v___x_425_; 
+v_uri_421_ = lean_ctor_get(v_uri_356_, 0);
+v_scheme_422_ = lean_ctor_get(v_uri_421_, 0);
+v_authority_423_ = lean_ctor_get(v_uri_421_, 1);
+v___x_424_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_checkReceivingMessageHead___closed__3));
+v___x_425_ = lean_string_dec_eq(v_scheme_422_, v___x_424_);
+if (v___x_425_ == 0)
 {
-lean_dec_ref(v___y_425_);
-goto v___jp_351_;
-}
-else
+lean_object* v___x_426_; uint8_t v___x_427_; 
+v___x_426_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_checkReceivingMessageHead___closed__4));
+v___x_427_ = lean_string_dec_eq(v_scheme_422_, v___x_426_);
+if (v___x_427_ == 0)
 {
-lean_object* v___x_431_; 
-v___x_431_ = lean_array_fget(v___y_425_, v___x_427_);
-lean_dec_ref(v___y_425_);
-if (lean_obj_tag(v_uri_410_) == 2)
-{
-lean_object* v_authority_432_; lean_object* v___x_433_; 
-v_authority_432_ = lean_ctor_get(v_uri_410_, 0);
-v___x_433_ = l_Std_Http_Header_Host_parse(v___x_431_);
-if (lean_obj_tag(v___x_433_) == 0)
-{
-goto v___jp_351_;
+v___y_383_ = v___y_420_;
+goto v___jp_382_;
 }
 else
 {
-lean_object* v_val_434_; lean_object* v_host_435_; lean_object* v_port_436_; lean_object* v_host_437_; lean_object* v_port_438_; uint8_t v___x_439_; 
-v_val_434_ = lean_ctor_get(v___x_433_, 0);
-lean_inc(v_val_434_);
-lean_dec_ref_known(v___x_433_, 1);
-v_host_435_ = lean_ctor_get(v_authority_432_, 1);
-v_port_436_ = lean_ctor_get(v_authority_432_, 2);
-v_host_437_ = lean_ctor_get(v_val_434_, 0);
-lean_inc(v_host_437_);
-v_port_438_ = lean_ctor_get(v_val_434_, 1);
-lean_inc(v_port_438_);
-lean_dec(v_val_434_);
-v___x_439_ = l_Std_Http_URI_instBEqHost_beq(v_host_435_, v_host_437_);
-lean_dec(v_host_437_);
-if (v___x_439_ == 0)
-{
-lean_dec(v_port_438_);
-goto v___jp_351_;
-}
-else
-{
-uint8_t v___x_440_; 
-v___x_440_ = l_Std_Http_URI_instDecidableEqPort_decEq(v_port_436_, v_port_438_);
-if (v___x_440_ == 0)
-{
-if (lean_obj_tag(v_port_436_) == 2)
-{
-if (lean_obj_tag(v_port_438_) == 0)
-{
-uint16_t v_port_441_; uint16_t v___x_442_; uint8_t v___x_443_; 
-v_port_441_ = lean_ctor_get_uint16(v_port_436_, 0);
-v___x_442_ = 80;
-v___x_443_ = lean_uint16_dec_eq(v_port_441_, v___x_442_);
-if (v___x_443_ == 0)
-{
-uint16_t v___x_444_; uint8_t v___x_445_; 
-v___x_444_ = 443;
-v___x_445_ = lean_uint16_dec_eq(v_port_441_, v___x_444_);
-v___y_421_ = v___y_424_;
-v___y_422_ = v___x_445_;
-goto v___jp_420_;
-}
-else
-{
-v___y_412_ = v___y_424_;
+v___y_412_ = v___y_420_;
+v_authority_413_ = v_authority_423_;
 goto v___jp_411_;
 }
 }
 else
 {
-lean_dec(v_port_438_);
-goto v___jp_351_;
-}
-}
-else
-{
-lean_dec(v_port_438_);
-goto v___jp_351_;
-}
-}
-else
-{
-lean_dec(v_port_438_);
-v___y_412_ = v___y_424_;
+v___y_412_ = v___y_420_;
+v_authority_413_ = v_authority_423_;
 goto v___jp_411_;
 }
 }
+else
+{
+v___y_383_ = v___y_420_;
+goto v___jp_382_;
 }
+}
+v___jp_428_:
+{
+if (v___y_430_ == 0)
+{
+goto v___jp_357_;
 }
 else
 {
-lean_object* v___x_446_; uint8_t v___x_447_; 
-v___x_446_ = lean_string_utf8_byte_size(v___x_431_);
-v___x_447_ = lean_nat_dec_eq(v___x_446_, v___x_427_);
+v___y_420_ = v___y_429_;
+goto v___jp_419_;
+}
+}
+v___jp_431_:
+{
+lean_object* v___x_434_; lean_object* v___x_435_; uint8_t v___x_436_; 
+v___x_434_ = lean_array_get_size(v___y_433_);
+v___x_435_ = lean_unsigned_to_nat(0u);
+v___x_436_ = lean_nat_dec_eq(v___x_434_, v___x_435_);
+if (v___x_436_ == 0)
+{
+lean_object* v___x_437_; uint8_t v___x_438_; 
+v___x_437_ = lean_unsigned_to_nat(1u);
+v___x_438_ = lean_nat_dec_eq(v___x_434_, v___x_437_);
+if (v___x_438_ == 0)
+{
+lean_dec_ref(v___y_433_);
+goto v___jp_357_;
+}
+else
+{
+lean_object* v___x_439_; 
+v___x_439_ = lean_array_fget(v___y_433_, v___x_435_);
+lean_dec_ref(v___y_433_);
+if (lean_obj_tag(v_uri_356_) == 2)
+{
+lean_object* v_authority_440_; lean_object* v___x_441_; 
+v_authority_440_ = lean_ctor_get(v_uri_356_, 0);
+v___x_441_ = l_Std_Http_Header_Host_parse(v___x_439_);
+if (lean_obj_tag(v___x_441_) == 0)
+{
+goto v___jp_357_;
+}
+else
+{
+lean_object* v_val_442_; lean_object* v_host_443_; lean_object* v_port_444_; lean_object* v_host_445_; lean_object* v_port_446_; uint8_t v___x_447_; 
+v_val_442_ = lean_ctor_get(v___x_441_, 0);
+lean_inc(v_val_442_);
+lean_dec_ref_known(v___x_441_, 1);
+v_host_443_ = lean_ctor_get(v_authority_440_, 1);
+v_port_444_ = lean_ctor_get(v_authority_440_, 2);
+v_host_445_ = lean_ctor_get(v_val_442_, 0);
+lean_inc(v_host_445_);
+v_port_446_ = lean_ctor_get(v_val_442_, 1);
+lean_inc(v_port_446_);
+lean_dec(v_val_442_);
+v___x_447_ = l_Std_Http_URI_instBEqHost_beq(v_host_443_, v_host_445_);
+lean_dec(v_host_445_);
 if (v___x_447_ == 0)
 {
+lean_dec(v_port_446_);
+goto v___jp_357_;
+}
+else
+{
 uint8_t v___x_448_; 
-v___x_448_ = l_Std_Http_Protocol_H1_Host_isValid(v___x_431_);
-v___y_421_ = v___y_424_;
-v___y_422_ = v___x_448_;
-goto v___jp_420_;
+v___x_448_ = l_Std_Http_URI_instDecidableEqPort_decEq(v_port_444_, v_port_446_);
+if (v___x_448_ == 0)
+{
+if (lean_obj_tag(v_port_444_) == 2)
+{
+if (lean_obj_tag(v_port_446_) == 0)
+{
+uint16_t v_port_449_; uint16_t v___x_450_; uint8_t v___x_451_; 
+v_port_449_ = lean_ctor_get_uint16(v_port_444_, 0);
+v___x_450_ = 80;
+v___x_451_ = lean_uint16_dec_eq(v_port_449_, v___x_450_);
+if (v___x_451_ == 0)
+{
+uint16_t v___x_452_; uint8_t v___x_453_; 
+v___x_452_ = 443;
+v___x_453_ = lean_uint16_dec_eq(v_port_449_, v___x_452_);
+v___y_429_ = v___y_432_;
+v___y_430_ = v___x_453_;
+goto v___jp_428_;
 }
 else
 {
-lean_dec(v___x_431_);
-v___y_412_ = v___y_424_;
-goto v___jp_411_;
-}
-}
+v___y_420_ = v___y_432_;
+goto v___jp_419_;
 }
 }
 else
 {
-lean_dec_ref(v___y_425_);
-goto v___jp_351_;
+lean_dec(v_port_446_);
+goto v___jp_357_;
 }
-}
-v___jp_449_:
-{
-uint8_t v___x_451_; lean_object* v___x_452_; lean_object* v___x_453_; lean_object* v___x_454_; lean_object* v___x_455_; uint8_t v___x_456_; 
-v___x_451_ = 0;
-v___x_452_ = l_Std_Http_Protocol_H1_Message_Head_headers(v___x_451_, v_message_350_);
-v___x_453_ = lean_unsigned_to_nat(0u);
-v___x_454_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_hasSingleAcceptedHostHeader___closed__0));
-v___x_455_ = lean_array_get_size(v___x_452_);
-v___x_456_ = lean_nat_dec_lt(v___x_453_, v___x_455_);
-if (v___x_456_ == 0)
-{
-lean_dec_ref(v___x_452_);
-v___y_424_ = v___y_450_;
-v___y_425_ = v___x_454_;
-goto v___jp_423_;
 }
 else
 {
-size_t v___x_457_; size_t v___x_458_; lean_object* v___x_459_; 
-v___x_457_ = ((size_t)0ULL);
-v___x_458_ = lean_usize_of_nat(v___x_455_);
-v___x_459_ = l___private_Init_Data_Array_Basic_0__Array_foldlMUnsafe_fold___at___00Std_Http_Protocol_H1_Rules_checkReceivingMessageHead_spec__4(v___x_452_, v___x_457_, v___x_458_, v___x_454_);
-lean_dec_ref(v___x_452_);
-v___y_424_ = v___y_450_;
-v___y_425_ = v___x_459_;
-goto v___jp_423_;
+lean_dec(v_port_446_);
+goto v___jp_357_;
 }
-}
-v___jp_460_:
-{
-uint8_t v___x_462_; uint8_t v___x_463_; uint8_t v___x_464_; uint8_t v___x_465_; 
-v___x_462_ = 0;
-v___x_463_ = l_Std_Http_Protocol_H1_Message_Head_version(v___x_462_, v_message_350_);
-v___x_464_ = 1;
-v___x_465_ = l_Std_Http_instBEqVersion_beq(v___x_463_, v___x_464_);
-if (v___x_465_ == 0)
-{
-lean_object* v___x_466_; lean_object* v___x_467_; lean_object* v___x_468_; uint8_t v___x_469_; 
-v___x_466_ = l_Std_Http_Protocol_H1_Message_Head_headers(v___x_462_, v_message_350_);
-v___x_467_ = lean_unsigned_to_nat(0u);
-v___x_468_ = lean_array_get_size(v___x_466_);
-v___x_469_ = lean_nat_dec_lt(v___x_467_, v___x_468_);
-if (v___x_469_ == 0)
-{
-lean_dec_ref(v___x_466_);
-v___y_412_ = v___y_461_;
-goto v___jp_411_;
 }
 else
 {
-size_t v___x_470_; size_t v___x_471_; uint8_t v___x_472_; 
-v___x_470_ = ((size_t)0ULL);
-v___x_471_ = lean_usize_of_nat(v___x_468_);
-v___x_472_ = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_checkReceivingMessageHead_spec__5(v___x_466_, v___x_470_, v___x_471_);
-lean_dec_ref(v___x_466_);
-if (v___x_472_ == 0)
-{
-v___y_412_ = v___y_461_;
-goto v___jp_411_;
+lean_dec(v_port_446_);
+v___y_420_ = v___y_432_;
+goto v___jp_419_;
 }
-else
-{
-v___y_450_ = v___y_461_;
-goto v___jp_449_;
 }
 }
 }
 else
 {
-v___y_450_ = v___y_461_;
-goto v___jp_449_;
+lean_object* v___x_454_; uint8_t v___x_455_; 
+v___x_454_ = lean_string_utf8_byte_size(v___x_439_);
+v___x_455_ = lean_nat_dec_eq(v___x_454_, v___x_435_);
+if (v___x_455_ == 0)
+{
+uint8_t v___x_456_; 
+v___x_456_ = l_Std_Http_Protocol_H1_Host_isValid(v___x_439_);
+v___y_429_ = v___y_432_;
+v___y_430_ = v___x_456_;
+goto v___jp_428_;
+}
+else
+{
+lean_dec(v___x_439_);
+v___y_420_ = v___y_432_;
+goto v___jp_419_;
 }
 }
 }
 }
-LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_checkReceivingMessageHead___boxed(lean_object* v_config_476_, lean_object* v_message_477_){
+else
+{
+lean_dec_ref(v___y_433_);
+goto v___jp_357_;
+}
+}
+v___jp_457_:
+{
+uint8_t v___x_459_; lean_object* v___x_460_; lean_object* v___x_461_; lean_object* v___x_462_; lean_object* v___x_463_; uint8_t v___x_464_; 
+v___x_459_ = 0;
+v___x_460_ = l_Std_Http_Protocol_H1_Message_Head_headers(v___x_459_, v_message_354_);
+v___x_461_ = lean_unsigned_to_nat(0u);
+v___x_462_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_hasSingleAcceptedHostHeader___closed__0));
+v___x_463_ = lean_array_get_size(v___x_460_);
+v___x_464_ = lean_nat_dec_lt(v___x_461_, v___x_463_);
+if (v___x_464_ == 0)
+{
+lean_dec_ref(v___x_460_);
+v___y_432_ = v___y_458_;
+v___y_433_ = v___x_462_;
+goto v___jp_431_;
+}
+else
+{
+size_t v___x_465_; size_t v___x_466_; lean_object* v___x_467_; 
+v___x_465_ = ((size_t)0ULL);
+v___x_466_ = lean_usize_of_nat(v___x_463_);
+v___x_467_ = l___private_Init_Data_Array_Basic_0__Array_foldlMUnsafe_fold___at___00Std_Http_Protocol_H1_Rules_checkReceivingMessageHead_spec__4(v___x_460_, v___x_465_, v___x_466_, v___x_462_);
+lean_dec_ref(v___x_460_);
+v___y_432_ = v___y_458_;
+v___y_433_ = v___x_467_;
+goto v___jp_431_;
+}
+}
+v___jp_468_:
+{
+uint8_t v___x_470_; uint8_t v___x_471_; uint8_t v___x_472_; uint8_t v___x_473_; 
+v___x_470_ = 0;
+v___x_471_ = l_Std_Http_Protocol_H1_Message_Head_version(v___x_470_, v_message_354_);
+v___x_472_ = 1;
+v___x_473_ = l_Std_Http_instBEqVersion_beq(v___x_471_, v___x_472_);
+if (v___x_473_ == 0)
+{
+lean_object* v___x_474_; lean_object* v___x_475_; lean_object* v___x_476_; uint8_t v___x_477_; 
+v___x_474_ = l_Std_Http_Protocol_H1_Message_Head_headers(v___x_470_, v_message_354_);
+v___x_475_ = lean_unsigned_to_nat(0u);
+v___x_476_ = lean_array_get_size(v___x_474_);
+v___x_477_ = lean_nat_dec_lt(v___x_475_, v___x_476_);
+if (v___x_477_ == 0)
+{
+lean_dec_ref(v___x_474_);
+v___y_420_ = v___y_469_;
+goto v___jp_419_;
+}
+else
+{
+size_t v___x_478_; size_t v___x_479_; uint8_t v___x_480_; 
+v___x_478_ = ((size_t)0ULL);
+v___x_479_ = lean_usize_of_nat(v___x_476_);
+v___x_480_ = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_checkReceivingMessageHead_spec__5(v___x_474_, v___x_478_, v___x_479_);
+lean_dec_ref(v___x_474_);
+if (v___x_480_ == 0)
+{
+v___y_420_ = v___y_469_;
+goto v___jp_419_;
+}
+else
+{
+v___y_458_ = v___y_469_;
+goto v___jp_457_;
+}
+}
+}
+else
+{
+v___y_458_ = v___y_469_;
+goto v___jp_457_;
+}
+}
+}
+}
+LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_checkReceivingMessageHead___boxed(lean_object* v_config_484_, lean_object* v_message_485_){
 _start:
 {
-lean_object* v_res_478_; 
-v_res_478_ = l_Std_Http_Protocol_H1_Rules_checkReceivingMessageHead(v_config_476_, v_message_477_);
-lean_dec_ref(v_message_477_);
-lean_dec_ref(v_config_476_);
-return v_res_478_;
+lean_object* v_res_486_; 
+v_res_486_ = l_Std_Http_Protocol_H1_Rules_checkReceivingMessageHead(v_config_484_, v_message_485_);
+lean_dec_ref(v_message_485_);
+lean_dec_ref(v_config_484_);
+return v_res_486_;
 }
 }
-LEAN_EXPORT uint8_t l_Std_Http_Protocol_H1_Rules_startsTunnel(uint8_t v_method_479_, lean_object* v_status_480_){
+LEAN_EXPORT uint8_t l_Std_Http_Protocol_H1_Rules_startsTunnel(uint8_t v_method_487_, lean_object* v_status_488_){
 _start:
 {
-uint8_t v___x_481_; uint8_t v___x_482_; 
-v___x_481_ = 5;
-v___x_482_ = l_Std_Http_instBEqMethod_beq(v_method_479_, v___x_481_);
-if (v___x_482_ == 0)
+uint8_t v___x_489_; uint8_t v___x_490_; 
+v___x_489_ = 5;
+v___x_490_ = l_Std_Http_instBEqMethod_beq(v_method_487_, v___x_489_);
+if (v___x_490_ == 0)
 {
-return v___x_482_;
+return v___x_490_;
 }
 else
 {
-uint16_t v___x_483_; uint16_t v___x_484_; uint8_t v___x_485_; 
-v___x_483_ = 200;
-v___x_484_ = l_Std_Http_Status_toCode(v_status_480_);
-v___x_485_ = lean_uint16_dec_le(v___x_483_, v___x_484_);
-if (v___x_485_ == 0)
+uint16_t v___x_491_; uint16_t v___x_492_; uint8_t v___x_493_; 
+v___x_491_ = 200;
+v___x_492_ = l_Std_Http_Status_toCode(v_status_488_);
+v___x_493_ = lean_uint16_dec_le(v___x_491_, v___x_492_);
+if (v___x_493_ == 0)
 {
-return v___x_485_;
+return v___x_493_;
 }
 else
 {
-uint16_t v___x_486_; uint8_t v___x_487_; 
-v___x_486_ = 300;
-v___x_487_ = lean_uint16_dec_lt(v___x_484_, v___x_486_);
-return v___x_487_;
+uint16_t v___x_494_; uint8_t v___x_495_; 
+v___x_494_ = 300;
+v___x_495_ = lean_uint16_dec_lt(v___x_492_, v___x_494_);
+return v___x_495_;
 }
 }
 }
 }
-LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_startsTunnel___boxed(lean_object* v_method_488_, lean_object* v_status_489_){
+LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_startsTunnel___boxed(lean_object* v_method_496_, lean_object* v_status_497_){
 _start:
 {
-uint8_t v_method_boxed_490_; uint8_t v_res_491_; lean_object* v_r_492_; 
-v_method_boxed_490_ = lean_unbox(v_method_488_);
-v_res_491_ = l_Std_Http_Protocol_H1_Rules_startsTunnel(v_method_boxed_490_, v_status_489_);
-lean_dec(v_status_489_);
-v_r_492_ = lean_box(v_res_491_);
-return v_r_492_;
+uint8_t v_method_boxed_498_; uint8_t v_res_499_; lean_object* v_r_500_; 
+v_method_boxed_498_ = lean_unbox(v_method_496_);
+v_res_499_ = l_Std_Http_Protocol_H1_Rules_startsTunnel(v_method_boxed_498_, v_status_497_);
+lean_dec(v_status_497_);
+v_r_500_ = lean_box(v_res_499_);
+return v_r_500_;
 }
 }
-LEAN_EXPORT uint8_t l_Std_Http_Protocol_H1_Rules_hasFramingHeaders___lam__0(lean_object* v_x_493_){
+LEAN_EXPORT uint8_t l_Std_Http_Protocol_H1_Rules_hasFramingHeaders___lam__0(lean_object* v_x_501_){
 _start:
 {
-lean_object* v_fst_494_; lean_object* v___x_495_; uint8_t v___x_496_; 
-v_fst_494_ = lean_ctor_get(v_x_493_, 0);
-v___x_495_ = l_Std_Http_Header_Name_contentLength;
-v___x_496_ = lean_string_dec_eq(v_fst_494_, v___x_495_);
-if (v___x_496_ == 0)
+lean_object* v_fst_502_; lean_object* v___x_503_; uint8_t v___x_504_; 
+v_fst_502_ = lean_ctor_get(v_x_501_, 0);
+v___x_503_ = l_Std_Http_Header_Name_contentLength;
+v___x_504_ = lean_string_dec_eq(v_fst_502_, v___x_503_);
+if (v___x_504_ == 0)
 {
-lean_object* v___x_497_; uint8_t v___x_498_; 
-v___x_497_ = l_Std_Http_Header_Name_transferEncoding;
-v___x_498_ = lean_string_dec_eq(v_fst_494_, v___x_497_);
-return v___x_498_;
+lean_object* v___x_505_; uint8_t v___x_506_; 
+v___x_505_ = l_Std_Http_Header_Name_transferEncoding;
+v___x_506_ = lean_string_dec_eq(v_fst_502_, v___x_505_);
+return v___x_506_;
 }
 else
 {
-return v___x_496_;
+return v___x_504_;
 }
 }
 }
-LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_hasFramingHeaders___lam__0___boxed(lean_object* v_x_499_){
+LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_hasFramingHeaders___lam__0___boxed(lean_object* v_x_507_){
 _start:
 {
-uint8_t v_res_500_; lean_object* v_r_501_; 
-v_res_500_ = l_Std_Http_Protocol_H1_Rules_hasFramingHeaders___lam__0(v_x_499_);
-lean_dec_ref(v_x_499_);
-v_r_501_ = lean_box(v_res_500_);
-return v_r_501_;
+uint8_t v_res_508_; lean_object* v_r_509_; 
+v_res_508_ = l_Std_Http_Protocol_H1_Rules_hasFramingHeaders___lam__0(v_x_507_);
+lean_dec_ref(v_x_507_);
+v_r_509_ = lean_box(v_res_508_);
+return v_r_509_;
 }
 }
-LEAN_EXPORT uint8_t l_Std_Http_Protocol_H1_Rules_hasFramingHeaders(uint8_t v_dir_503_, lean_object* v_message_504_){
+LEAN_EXPORT uint8_t l_Std_Http_Protocol_H1_Rules_hasFramingHeaders___cold(uint8_t v_dir_511_, lean_object* v_message_512_){
 _start:
 {
-lean_object* v___x_505_; lean_object* v___x_506_; lean_object* v___x_507_; lean_object* v___x_508_; uint8_t v___x_509_; 
-v___x_505_ = l_Std_Http_Protocol_H1_Message_Head_headers(v_dir_503_, v_message_504_);
-v___x_506_ = lean_unsigned_to_nat(0u);
-v___x_507_ = lean_array_get_size(v___x_505_);
-v___x_508_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_hasSingleAcceptedHostHeader___closed__10));
-v___x_509_ = lean_nat_dec_lt(v___x_506_, v___x_507_);
-if (v___x_509_ == 0)
+lean_object* v___x_513_; lean_object* v___x_514_; lean_object* v___x_515_; lean_object* v___x_516_; uint8_t v___x_517_; 
+v___x_513_ = l_Std_Http_Protocol_H1_Message_Head_headers(v_dir_511_, v_message_512_);
+v___x_514_ = lean_unsigned_to_nat(0u);
+v___x_515_ = lean_array_get_size(v___x_513_);
+v___x_516_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_hasSingleAcceptedHostHeader___closed__10));
+v___x_517_ = lean_nat_dec_lt(v___x_514_, v___x_515_);
+if (v___x_517_ == 0)
 {
-lean_dec_ref(v___x_505_);
-return v___x_509_;
+lean_dec_ref(v___x_513_);
+return v___x_517_;
 }
 else
 {
-if (v___x_509_ == 0)
+if (v___x_517_ == 0)
 {
-lean_dec_ref(v___x_505_);
-return v___x_509_;
+lean_dec_ref(v___x_513_);
+return v___x_517_;
 }
 else
 {
-lean_object* v___f_510_; size_t v___x_511_; size_t v___x_512_; lean_object* v___x_513_; uint8_t v___x_514_; 
-v___f_510_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_hasFramingHeaders___closed__0));
-v___x_511_ = ((size_t)0ULL);
-v___x_512_ = lean_usize_of_nat(v___x_507_);
-v___x_513_ = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any(lean_box(0), lean_box(0), v___x_508_, v___f_510_, v___x_505_, v___x_511_, v___x_512_);
-v___x_514_ = lean_unbox(v___x_513_);
-lean_dec(v___x_513_);
-return v___x_514_;
-}
-}
-}
-}
-LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_hasFramingHeaders___boxed(lean_object* v_dir_515_, lean_object* v_message_516_){
-_start:
-{
-uint8_t v_dir_boxed_517_; uint8_t v_res_518_; lean_object* v_r_519_; 
-v_dir_boxed_517_ = lean_unbox(v_dir_515_);
-v_res_518_ = l_Std_Http_Protocol_H1_Rules_hasFramingHeaders(v_dir_boxed_517_, v_message_516_);
-lean_dec(v_message_516_);
-v_r_519_ = lean_box(v_res_518_);
-return v_r_519_;
-}
-}
-LEAN_EXPORT uint8_t l_instBEqOption_beq___at___00Std_Http_Protocol_H1_Rules_hasCloseDelimitedCoding_spec__0(lean_object* v_x_520_, lean_object* v_x_521_){
-_start:
-{
-if (lean_obj_tag(v_x_520_) == 0)
-{
-if (lean_obj_tag(v_x_521_) == 0)
-{
-uint8_t v___x_522_; 
-v___x_522_ = 1;
+lean_object* v___f_518_; size_t v___x_519_; size_t v___x_520_; lean_object* v___x_521_; uint8_t v___x_522_; 
+v___f_518_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_hasFramingHeaders___cold___closed__0));
+v___x_519_ = ((size_t)0ULL);
+v___x_520_ = lean_usize_of_nat(v___x_515_);
+v___x_521_ = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any(lean_box(0), lean_box(0), v___x_516_, v___f_518_, v___x_513_, v___x_519_, v___x_520_);
+v___x_522_ = lean_unbox(v___x_521_);
+lean_dec(v___x_521_);
 return v___x_522_;
 }
-else
-{
-uint8_t v___x_523_; 
-v___x_523_ = 0;
-return v___x_523_;
-}
-}
-else
-{
-if (lean_obj_tag(v_x_521_) == 0)
-{
-uint8_t v___x_524_; 
-v___x_524_ = 0;
-return v___x_524_;
-}
-else
-{
-lean_object* v_val_525_; uint8_t v___x_526_; 
-v_val_525_ = lean_ctor_get(v_x_521_, 0);
-v___x_526_ = lean_unbox(v_val_525_);
-if (v___x_526_ == 0)
-{
-lean_object* v_val_527_; uint8_t v___x_528_; 
-v_val_527_ = lean_ctor_get(v_x_520_, 0);
-v___x_528_ = lean_unbox(v_val_527_);
-if (v___x_528_ == 0)
-{
-uint8_t v___x_529_; 
-v___x_529_ = 1;
-return v___x_529_;
-}
-else
-{
-uint8_t v___x_530_; 
-v___x_530_ = lean_unbox(v_val_525_);
-return v___x_530_;
-}
-}
-else
-{
-lean_object* v_val_531_; uint8_t v___x_532_; 
-v_val_531_ = lean_ctor_get(v_x_520_, 0);
-v___x_532_ = lean_unbox(v_val_531_);
-return v___x_532_;
 }
 }
 }
-}
-}
-LEAN_EXPORT lean_object* l_instBEqOption_beq___at___00Std_Http_Protocol_H1_Rules_hasCloseDelimitedCoding_spec__0___boxed(lean_object* v_x_533_, lean_object* v_x_534_){
+LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_hasFramingHeaders___cold___boxed(lean_object* v_dir_523_, lean_object* v_message_524_){
 _start:
 {
-uint8_t v_res_535_; lean_object* v_r_536_; 
-v_res_535_ = l_instBEqOption_beq___at___00Std_Http_Protocol_H1_Rules_hasCloseDelimitedCoding_spec__0(v_x_533_, v_x_534_);
-lean_dec(v_x_534_);
-lean_dec(v_x_533_);
-v_r_536_ = lean_box(v_res_535_);
-return v_r_536_;
+uint8_t v_dir_boxed_525_; uint8_t v_res_526_; lean_object* v_r_527_; 
+v_dir_boxed_525_ = lean_unbox(v_dir_523_);
+v_res_526_ = l_Std_Http_Protocol_H1_Rules_hasFramingHeaders___cold(v_dir_boxed_525_, v_message_524_);
+lean_dec(v_message_524_);
+v_r_527_ = lean_box(v_res_526_);
+return v_r_527_;
 }
 }
-LEAN_EXPORT uint8_t l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_hasCloseDelimitedCoding_spec__1(lean_object* v_as_537_, size_t v_i_538_, size_t v_stop_539_){
+LEAN_EXPORT uint8_t l_Std_Http_Protocol_H1_Rules_hasFramingHeaders(uint8_t v_dir_528_, lean_object* v_message_529_){
 _start:
 {
-uint8_t v___x_540_; 
-v___x_540_ = lean_usize_dec_eq(v_i_538_, v_stop_539_);
-if (v___x_540_ == 0)
+lean_object* v___x_530_; lean_object* v___x_531_; lean_object* v___x_532_; lean_object* v___x_533_; uint8_t v___x_534_; 
+v___x_530_ = l_Std_Http_Protocol_H1_Message_Head_headers(v_dir_528_, v_message_529_);
+v___x_531_ = lean_unsigned_to_nat(0u);
+v___x_532_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_hasSingleAcceptedHostHeader___closed__10));
+v___x_533_ = lean_array_get_size(v___x_530_);
+v___x_534_ = lean_nat_dec_lt(v___x_531_, v___x_533_);
+if (v___x_534_ == 0)
 {
-lean_object* v___x_541_; lean_object* v_fst_542_; lean_object* v___x_543_; uint8_t v___x_544_; 
-v___x_541_ = lean_array_uget_borrowed(v_as_537_, v_i_538_);
-v_fst_542_ = lean_ctor_get(v___x_541_, 0);
-v___x_543_ = l_Std_Http_Header_Name_contentLength;
-v___x_544_ = lean_string_dec_eq(v_fst_542_, v___x_543_);
-if (v___x_544_ == 0)
-{
-size_t v___x_545_; size_t v___x_546_; 
-v___x_545_ = ((size_t)1ULL);
-v___x_546_ = lean_usize_add(v_i_538_, v___x_545_);
-v_i_538_ = v___x_546_;
-goto _start;
+uint8_t v___x_535_; 
+lean_dec_ref(v___x_530_);
+v___x_535_ = l_Std_Http_Protocol_H1_Rules_hasFramingHeaders___cold(v_dir_528_, v_message_529_);
+return v___x_535_;
 }
 else
 {
-return v___x_544_;
+lean_object* v___f_536_; size_t v___x_537_; size_t v___x_538_; lean_object* v___x_539_; uint8_t v___x_540_; 
+v___f_536_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_hasFramingHeaders___cold___closed__0));
+v___x_537_ = ((size_t)0ULL);
+v___x_538_ = lean_usize_of_nat(v___x_533_);
+v___x_539_ = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any(lean_box(0), lean_box(0), v___x_532_, v___f_536_, v___x_530_, v___x_537_, v___x_538_);
+v___x_540_ = lean_unbox(v___x_539_);
+lean_dec(v___x_539_);
+return v___x_540_;
 }
 }
-else
+}
+LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_hasFramingHeaders___boxed(lean_object* v_dir_541_, lean_object* v_message_542_){
+_start:
+{
+uint8_t v_dir_boxed_543_; uint8_t v_res_544_; lean_object* v_r_545_; 
+v_dir_boxed_543_ = lean_unbox(v_dir_541_);
+v_res_544_ = l_Std_Http_Protocol_H1_Rules_hasFramingHeaders(v_dir_boxed_543_, v_message_542_);
+lean_dec(v_message_542_);
+v_r_545_ = lean_box(v_res_544_);
+return v_r_545_;
+}
+}
+LEAN_EXPORT uint8_t l_instBEqOption_beq___at___00Std_Http_Protocol_H1_Rules_hasCloseDelimitedCoding_spec__0(lean_object* v_x_546_, lean_object* v_x_547_){
+_start:
+{
+if (lean_obj_tag(v_x_546_) == 0)
+{
+if (lean_obj_tag(v_x_547_) == 0)
 {
 uint8_t v___x_548_; 
-v___x_548_ = 0;
+v___x_548_ = 1;
 return v___x_548_;
 }
+else
+{
+uint8_t v___x_549_; 
+v___x_549_ = 0;
+return v___x_549_;
 }
 }
-LEAN_EXPORT lean_object* l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_hasCloseDelimitedCoding_spec__1___boxed(lean_object* v_as_549_, lean_object* v_i_550_, lean_object* v_stop_551_){
+else
+{
+if (lean_obj_tag(v_x_547_) == 0)
+{
+uint8_t v___x_550_; 
+v___x_550_ = 0;
+return v___x_550_;
+}
+else
+{
+lean_object* v_val_551_; uint8_t v___x_552_; 
+v_val_551_ = lean_ctor_get(v_x_547_, 0);
+v___x_552_ = lean_unbox(v_val_551_);
+if (v___x_552_ == 0)
+{
+lean_object* v_val_553_; uint8_t v___x_554_; 
+v_val_553_ = lean_ctor_get(v_x_546_, 0);
+v___x_554_ = lean_unbox(v_val_553_);
+if (v___x_554_ == 0)
+{
+uint8_t v___x_555_; 
+v___x_555_ = 1;
+return v___x_555_;
+}
+else
+{
+uint8_t v___x_556_; 
+v___x_556_ = lean_unbox(v_val_551_);
+return v___x_556_;
+}
+}
+else
+{
+lean_object* v_val_557_; uint8_t v___x_558_; 
+v_val_557_ = lean_ctor_get(v_x_546_, 0);
+v___x_558_ = lean_unbox(v_val_557_);
+return v___x_558_;
+}
+}
+}
+}
+}
+LEAN_EXPORT lean_object* l_instBEqOption_beq___at___00Std_Http_Protocol_H1_Rules_hasCloseDelimitedCoding_spec__0___boxed(lean_object* v_x_559_, lean_object* v_x_560_){
 _start:
 {
-size_t v_i_boxed_552_; size_t v_stop_boxed_553_; uint8_t v_res_554_; lean_object* v_r_555_; 
-v_i_boxed_552_ = lean_unbox_usize(v_i_550_);
-lean_dec(v_i_550_);
-v_stop_boxed_553_ = lean_unbox_usize(v_stop_551_);
-lean_dec(v_stop_551_);
-v_res_554_ = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_hasCloseDelimitedCoding_spec__1(v_as_549_, v_i_boxed_552_, v_stop_boxed_553_);
-lean_dec_ref(v_as_549_);
-v_r_555_ = lean_box(v_res_554_);
-return v_r_555_;
+uint8_t v_res_561_; lean_object* v_r_562_; 
+v_res_561_ = l_instBEqOption_beq___at___00Std_Http_Protocol_H1_Rules_hasCloseDelimitedCoding_spec__0(v_x_559_, v_x_560_);
+lean_dec(v_x_560_);
+lean_dec(v_x_559_);
+v_r_562_ = lean_box(v_res_561_);
+return v_r_562_;
 }
 }
-LEAN_EXPORT uint8_t l_Std_Http_Protocol_H1_Rules_hasCloseDelimitedCoding(lean_object* v_message_556_){
+LEAN_EXPORT uint8_t l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_hasCloseDelimitedCoding_spec__1(lean_object* v_as_563_, size_t v_i_564_, size_t v_stop_565_){
 _start:
-{
-lean_object* v___y_558_; uint8_t v___x_577_; uint8_t v___x_578_; uint8_t v___x_579_; uint8_t v___x_580_; 
-v___x_577_ = 1;
-v___x_578_ = l_Std_Http_Protocol_H1_Message_Head_version(v___x_577_, v_message_556_);
-v___x_579_ = 1;
-v___x_580_ = l_Std_Http_instBEqVersion_beq(v___x_578_, v___x_579_);
-if (v___x_580_ == 0)
-{
-return v___x_580_;
-}
-else
-{
-lean_object* v___x_581_; lean_object* v___x_582_; lean_object* v___x_583_; uint8_t v___x_584_; 
-v___x_581_ = l_Std_Http_Protocol_H1_Message_Head_headers(v___x_577_, v_message_556_);
-v___x_582_ = lean_unsigned_to_nat(0u);
-v___x_583_ = lean_array_get_size(v___x_581_);
-v___x_584_ = lean_nat_dec_lt(v___x_582_, v___x_583_);
-if (v___x_584_ == 0)
-{
-lean_dec_ref(v___x_581_);
-goto v___jp_567_;
-}
-else
-{
-size_t v___x_585_; size_t v___x_586_; uint8_t v___x_587_; 
-v___x_585_ = ((size_t)0ULL);
-v___x_586_ = lean_usize_of_nat(v___x_583_);
-v___x_587_ = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_hasCloseDelimitedCoding_spec__1(v___x_581_, v___x_585_, v___x_586_);
-lean_dec_ref(v___x_581_);
-if (v___x_587_ == 0)
-{
-goto v___jp_567_;
-}
-else
-{
-uint8_t v___x_588_; 
-v___x_588_ = 0;
-return v___x_588_;
-}
-}
-}
-v___jp_557_:
-{
-lean_object* v___x_559_; lean_object* v___x_560_; uint8_t v___x_561_; 
-v___x_559_ = lean_array_get_size(v___y_558_);
-v___x_560_ = lean_unsigned_to_nat(0u);
-v___x_561_ = lean_nat_dec_eq(v___x_559_, v___x_560_);
-if (v___x_561_ == 0)
-{
-lean_object* v___x_562_; lean_object* v___x_563_; lean_object* v___x_564_; uint8_t v___x_565_; 
-v___x_562_ = l_Std_Http_Header_TransferEncoding_finalCodingIsChunked_x3f(v___y_558_);
-lean_dec_ref(v___y_558_);
-v___x_563_ = lean_box(v___x_561_);
-v___x_564_ = lean_alloc_ctor(1, 1, 0);
-lean_ctor_set(v___x_564_, 0, v___x_563_);
-v___x_565_ = l_instBEqOption_beq___at___00Std_Http_Protocol_H1_Rules_hasCloseDelimitedCoding_spec__0(v___x_562_, v___x_564_);
-lean_dec_ref_known(v___x_564_, 1);
-lean_dec(v___x_562_);
-return v___x_565_;
-}
-else
 {
 uint8_t v___x_566_; 
-lean_dec_ref(v___y_558_);
-v___x_566_ = 0;
-return v___x_566_;
-}
-}
-v___jp_567_:
+v___x_566_ = lean_usize_dec_eq(v_i_564_, v_stop_565_);
+if (v___x_566_ == 0)
 {
-uint8_t v___x_568_; lean_object* v___x_569_; lean_object* v___x_570_; lean_object* v___x_571_; lean_object* v___x_572_; uint8_t v___x_573_; 
-v___x_568_ = 1;
-v___x_569_ = l_Std_Http_Protocol_H1_Message_Head_headers(v___x_568_, v_message_556_);
-v___x_570_ = lean_unsigned_to_nat(0u);
-v___x_571_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_hasSingleAcceptedHostHeader___closed__0));
-v___x_572_ = lean_array_get_size(v___x_569_);
-v___x_573_ = lean_nat_dec_lt(v___x_570_, v___x_572_);
-if (v___x_573_ == 0)
+lean_object* v___x_567_; lean_object* v_fst_568_; lean_object* v___x_569_; uint8_t v___x_570_; 
+v___x_567_ = lean_array_uget_borrowed(v_as_563_, v_i_564_);
+v_fst_568_ = lean_ctor_get(v___x_567_, 0);
+v___x_569_ = l_Std_Http_Header_Name_contentLength;
+v___x_570_ = lean_string_dec_eq(v_fst_568_, v___x_569_);
+if (v___x_570_ == 0)
 {
-lean_dec_ref(v___x_569_);
-v___y_558_ = v___x_571_;
-goto v___jp_557_;
-}
-else
-{
-size_t v___x_574_; size_t v___x_575_; lean_object* v___x_576_; 
-v___x_574_ = ((size_t)0ULL);
-v___x_575_ = lean_usize_of_nat(v___x_572_);
-v___x_576_ = l___private_Init_Data_Array_Basic_0__Array_foldlMUnsafe_fold___at___00Std_Http_Protocol_H1_Rules_checkReceivingMessageHead_spec__3(v___x_569_, v___x_574_, v___x_575_, v___x_571_);
-lean_dec_ref(v___x_569_);
-v___y_558_ = v___x_576_;
-goto v___jp_557_;
-}
-}
-}
-}
-LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_hasCloseDelimitedCoding___boxed(lean_object* v_message_589_){
-_start:
-{
-uint8_t v_res_590_; lean_object* v_r_591_; 
-v_res_590_ = l_Std_Http_Protocol_H1_Rules_hasCloseDelimitedCoding(v_message_589_);
-lean_dec_ref(v_message_589_);
-v_r_591_ = lean_box(v_res_590_);
-return v_r_591_;
-}
-}
-LEAN_EXPORT uint8_t l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_checkSendingMessageHead_spec__0(lean_object* v_as_592_, size_t v_i_593_, size_t v_stop_594_){
-_start:
-{
-uint8_t v___x_595_; 
-v___x_595_ = lean_usize_dec_eq(v_i_593_, v_stop_594_);
-if (v___x_595_ == 0)
-{
-lean_object* v___x_596_; lean_object* v_fst_597_; uint8_t v___x_598_; lean_object* v___x_599_; uint8_t v___x_600_; 
-v___x_596_ = lean_array_uget_borrowed(v_as_592_, v_i_593_);
-v_fst_597_ = lean_ctor_get(v___x_596_, 0);
-v___x_598_ = 1;
-v___x_599_ = l_Std_Http_Header_Name_contentLength;
-v___x_600_ = lean_string_dec_eq(v_fst_597_, v___x_599_);
-if (v___x_600_ == 0)
-{
-lean_object* v___x_601_; uint8_t v___x_602_; 
-v___x_601_ = l_Std_Http_Header_Name_transferEncoding;
-v___x_602_ = lean_string_dec_eq(v_fst_597_, v___x_601_);
-if (v___x_602_ == 0)
-{
-size_t v___x_603_; size_t v___x_604_; 
-v___x_603_ = ((size_t)1ULL);
-v___x_604_ = lean_usize_add(v_i_593_, v___x_603_);
-v_i_593_ = v___x_604_;
+size_t v___x_571_; size_t v___x_572_; 
+v___x_571_ = ((size_t)1ULL);
+v___x_572_ = lean_usize_add(v_i_564_, v___x_571_);
+v_i_564_ = v___x_572_;
 goto _start;
 }
 else
 {
-return v___x_598_;
+return v___x_570_;
 }
 }
 else
 {
-return v___x_598_;
-}
-}
-else
-{
-uint8_t v___x_606_; 
-v___x_606_ = 0;
-return v___x_606_;
+uint8_t v___x_574_; 
+v___x_574_ = 0;
+return v___x_574_;
 }
 }
 }
-LEAN_EXPORT lean_object* l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_checkSendingMessageHead_spec__0___boxed(lean_object* v_as_607_, lean_object* v_i_608_, lean_object* v_stop_609_){
+LEAN_EXPORT lean_object* l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_hasCloseDelimitedCoding_spec__1___boxed(lean_object* v_as_575_, lean_object* v_i_576_, lean_object* v_stop_577_){
 _start:
 {
-size_t v_i_boxed_610_; size_t v_stop_boxed_611_; uint8_t v_res_612_; lean_object* v_r_613_; 
-v_i_boxed_610_ = lean_unbox_usize(v_i_608_);
-lean_dec(v_i_608_);
-v_stop_boxed_611_ = lean_unbox_usize(v_stop_609_);
-lean_dec(v_stop_609_);
-v_res_612_ = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_checkSendingMessageHead_spec__0(v_as_607_, v_i_boxed_610_, v_stop_boxed_611_);
-lean_dec_ref(v_as_607_);
-v_r_613_ = lean_box(v_res_612_);
-return v_r_613_;
+size_t v_i_boxed_578_; size_t v_stop_boxed_579_; uint8_t v_res_580_; lean_object* v_r_581_; 
+v_i_boxed_578_ = lean_unbox_usize(v_i_576_);
+lean_dec(v_i_576_);
+v_stop_boxed_579_ = lean_unbox_usize(v_stop_577_);
+lean_dec(v_stop_577_);
+v_res_580_ = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_hasCloseDelimitedCoding_spec__1(v_as_575_, v_i_boxed_578_, v_stop_boxed_579_);
+lean_dec_ref(v_as_575_);
+v_r_581_ = lean_box(v_res_580_);
+return v_r_581_;
 }
 }
-LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_checkSendingMessageHead(uint8_t v_requestMethod_620_, lean_object* v_message_621_){
+LEAN_EXPORT uint8_t l_Std_Http_Protocol_H1_Rules_hasCloseDelimitedCoding(lean_object* v_message_582_){
 _start:
 {
-uint8_t v___y_625_; uint8_t v___x_656_; uint8_t v___x_657_; 
-v___x_656_ = 9;
-v___x_657_ = l_Std_Http_instBEqMethod_beq(v_requestMethod_620_, v___x_656_);
-if (v___x_657_ == 0)
+uint8_t v___x_583_; uint8_t v___x_584_; uint8_t v___x_585_; uint8_t v___x_586_; 
+v___x_583_ = 1;
+v___x_584_ = l_Std_Http_Protocol_H1_Message_Head_version(v___x_583_, v_message_582_);
+v___x_585_ = 1;
+v___x_586_ = l_Std_Http_instBEqVersion_beq(v___x_584_, v___x_585_);
+if (v___x_586_ == 0)
 {
-lean_object* v_status_658_; uint16_t v___x_659_; lean_object* v_code_660_; lean_object* v___x_672_; uint8_t v___x_673_; 
-v_status_658_ = lean_ctor_get(v_message_621_, 0);
-v___x_659_ = l_Std_Http_Status_toCode(v_status_658_);
-v_code_660_ = lean_uint16_to_nat(v___x_659_);
-v___x_672_ = lean_unsigned_to_nat(100u);
-v___x_673_ = lean_nat_dec_le(v___x_672_, v_code_660_);
-if (v___x_673_ == 0)
-{
-goto v___jp_661_;
+return v___x_586_;
 }
 else
 {
-lean_object* v___x_674_; uint8_t v___x_675_; 
-v___x_674_ = lean_unsigned_to_nat(200u);
-v___x_675_ = lean_nat_dec_lt(v_code_660_, v___x_674_);
-if (v___x_675_ == 0)
+lean_object* v___y_588_; lean_object* v___x_606_; lean_object* v___x_607_; lean_object* v___x_608_; uint8_t v___x_609_; 
+v___x_606_ = l_Std_Http_Protocol_H1_Message_Head_headers(v___x_583_, v_message_582_);
+v___x_607_ = lean_unsigned_to_nat(0u);
+v___x_608_ = lean_array_get_size(v___x_606_);
+v___x_609_ = lean_nat_dec_lt(v___x_607_, v___x_608_);
+if (v___x_609_ == 0)
 {
-goto v___jp_661_;
+lean_dec_ref(v___x_606_);
+goto v___jp_597_;
 }
 else
 {
-goto v___jp_654_;
-}
-}
-v___jp_661_:
+size_t v___x_610_; size_t v___x_611_; uint8_t v___x_612_; 
+v___x_610_ = ((size_t)0ULL);
+v___x_611_ = lean_usize_of_nat(v___x_608_);
+v___x_612_ = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_hasCloseDelimitedCoding_spec__1(v___x_606_, v___x_610_, v___x_611_);
+lean_dec_ref(v___x_606_);
+if (v___x_612_ == 0)
 {
-lean_object* v___x_662_; uint8_t v___x_663_; 
-v___x_662_ = lean_unsigned_to_nat(204u);
-v___x_663_ = lean_nat_dec_eq(v_code_660_, v___x_662_);
-if (v___x_663_ == 0)
-{
-lean_object* v___x_664_; uint8_t v___x_665_; 
-v___x_664_ = lean_unsigned_to_nat(304u);
-v___x_665_ = lean_nat_dec_eq(v_code_660_, v___x_664_);
-if (v___x_665_ == 0)
-{
-uint8_t v___x_666_; uint8_t v___x_667_; 
-v___x_666_ = 5;
-v___x_667_ = l_Std_Http_instBEqMethod_beq(v_requestMethod_620_, v___x_666_);
-if (v___x_667_ == 0)
-{
-v___y_625_ = v___x_667_;
-goto v___jp_624_;
+goto v___jp_597_;
 }
 else
 {
-uint16_t v___x_668_; uint8_t v___x_669_; 
-v___x_668_ = 200;
-v___x_669_ = lean_uint16_dec_le(v___x_668_, v___x_659_);
-if (v___x_669_ == 0)
+uint8_t v___x_613_; 
+v___x_613_ = 0;
+return v___x_613_;
+}
+}
+v___jp_587_:
 {
-v___y_625_ = v___x_669_;
-goto v___jp_624_;
+lean_object* v___x_589_; lean_object* v___x_590_; uint8_t v___x_591_; 
+v___x_589_ = lean_array_get_size(v___y_588_);
+v___x_590_ = lean_unsigned_to_nat(0u);
+v___x_591_ = lean_nat_dec_eq(v___x_589_, v___x_590_);
+if (v___x_591_ == 0)
+{
+lean_object* v___x_592_; lean_object* v___x_593_; lean_object* v___x_594_; uint8_t v___x_595_; 
+v___x_592_ = l_Std_Http_Header_TransferEncoding_finalCodingIsChunked_x3f(v___y_588_);
+lean_dec_ref(v___y_588_);
+v___x_593_ = lean_box(v___x_591_);
+v___x_594_ = lean_alloc_ctor(1, 1, 0);
+lean_ctor_set(v___x_594_, 0, v___x_593_);
+v___x_595_ = l_instBEqOption_beq___at___00Std_Http_Protocol_H1_Rules_hasCloseDelimitedCoding_spec__0(v___x_592_, v___x_594_);
+lean_dec_ref_known(v___x_594_, 1);
+lean_dec(v___x_592_);
+return v___x_595_;
 }
 else
 {
-uint16_t v___x_670_; uint8_t v___x_671_; 
-v___x_670_ = 300;
-v___x_671_ = lean_uint16_dec_lt(v___x_659_, v___x_670_);
-if (v___x_671_ == 0)
+uint8_t v___x_596_; 
+lean_dec_ref(v___y_588_);
+v___x_596_ = 0;
+return v___x_596_;
+}
+}
+v___jp_597_:
 {
-v___y_625_ = v___x_671_;
-goto v___jp_624_;
+lean_object* v___x_598_; lean_object* v___x_599_; lean_object* v___x_600_; lean_object* v___x_601_; uint8_t v___x_602_; 
+v___x_598_ = l_Std_Http_Protocol_H1_Message_Head_headers(v___x_583_, v_message_582_);
+v___x_599_ = lean_unsigned_to_nat(0u);
+v___x_600_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_hasSingleAcceptedHostHeader___closed__0));
+v___x_601_ = lean_array_get_size(v___x_598_);
+v___x_602_ = lean_nat_dec_lt(v___x_599_, v___x_601_);
+if (v___x_602_ == 0)
+{
+lean_dec_ref(v___x_598_);
+v___y_588_ = v___x_600_;
+goto v___jp_587_;
 }
 else
 {
-goto v___jp_654_;
+size_t v___x_603_; size_t v___x_604_; lean_object* v___x_605_; 
+v___x_603_ = ((size_t)0ULL);
+v___x_604_ = lean_usize_of_nat(v___x_601_);
+v___x_605_ = l___private_Init_Data_Array_Basic_0__Array_foldlMUnsafe_fold___at___00Std_Http_Protocol_H1_Rules_checkReceivingMessageHead_spec__3(v___x_598_, v___x_603_, v___x_604_, v___x_600_);
+lean_dec_ref(v___x_598_);
+v___y_588_ = v___x_605_;
+goto v___jp_587_;
 }
 }
 }
+}
+}
+LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_hasCloseDelimitedCoding___boxed(lean_object* v_message_614_){
+_start:
+{
+uint8_t v_res_615_; lean_object* v_r_616_; 
+v_res_615_ = l_Std_Http_Protocol_H1_Rules_hasCloseDelimitedCoding(v_message_614_);
+lean_dec_ref(v_message_614_);
+v_r_616_ = lean_box(v_res_615_);
+return v_r_616_;
+}
+}
+LEAN_EXPORT uint8_t l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_checkSendingMessageHead_spec__0(lean_object* v_as_617_, size_t v_i_618_, size_t v_stop_619_){
+_start:
+{
+uint8_t v___x_620_; 
+v___x_620_ = lean_usize_dec_eq(v_i_618_, v_stop_619_);
+if (v___x_620_ == 0)
+{
+lean_object* v___x_621_; lean_object* v_fst_622_; uint8_t v___x_623_; lean_object* v___x_624_; uint8_t v___x_625_; 
+v___x_621_ = lean_array_uget_borrowed(v_as_617_, v_i_618_);
+v_fst_622_ = lean_ctor_get(v___x_621_, 0);
+v___x_623_ = 1;
+v___x_624_ = l_Std_Http_Header_Name_contentLength;
+v___x_625_ = lean_string_dec_eq(v_fst_622_, v___x_624_);
+if (v___x_625_ == 0)
+{
+lean_object* v___x_626_; uint8_t v___x_627_; 
+v___x_626_ = l_Std_Http_Header_Name_transferEncoding;
+v___x_627_ = lean_string_dec_eq(v_fst_622_, v___x_626_);
+if (v___x_627_ == 0)
+{
+size_t v___x_628_; size_t v___x_629_; 
+v___x_628_ = ((size_t)1ULL);
+v___x_629_ = lean_usize_add(v_i_618_, v___x_628_);
+v_i_618_ = v___x_629_;
+goto _start;
 }
 else
 {
-goto v___jp_654_;
-}
-}
-else
-{
-goto v___jp_654_;
-}
-}
-}
-else
-{
-goto v___jp_654_;
-}
-v___jp_622_:
-{
-lean_object* v___x_623_; 
-v___x_623_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_checkSendingMessageHead___closed__0));
 return v___x_623_;
 }
-v___jp_624_:
-{
-uint8_t v___x_626_; lean_object* v___x_627_; 
-v___x_626_ = 1;
-v___x_627_ = l_Std_Http_Protocol_H1_Message_Head_getSize(v___x_626_, v_message_621_, v___y_625_);
-if (lean_obj_tag(v___x_627_) == 0)
-{
-lean_object* v___x_628_; lean_object* v___x_629_; lean_object* v___x_630_; uint8_t v___x_631_; 
-v___x_628_ = l_Std_Http_Protocol_H1_Message_Head_headers(v___x_626_, v_message_621_);
-v___x_629_ = lean_unsigned_to_nat(0u);
-v___x_630_ = lean_array_get_size(v___x_628_);
-v___x_631_ = lean_nat_dec_lt(v___x_629_, v___x_630_);
-if (v___x_631_ == 0)
-{
-lean_dec_ref(v___x_628_);
-goto v___jp_622_;
 }
 else
 {
-size_t v___x_632_; size_t v___x_633_; uint8_t v___x_634_; 
-v___x_632_ = ((size_t)0ULL);
-v___x_633_ = lean_usize_of_nat(v___x_630_);
-v___x_634_ = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_checkSendingMessageHead_spec__0(v___x_628_, v___x_632_, v___x_633_);
-lean_dec_ref(v___x_628_);
-if (v___x_634_ == 0)
-{
-goto v___jp_622_;
-}
-else
-{
-if (v___y_625_ == 0)
-{
-uint8_t v___x_635_; 
-v___x_635_ = l_Std_Http_Protocol_H1_Rules_hasCloseDelimitedCoding(v_message_621_);
-if (v___x_635_ == 0)
-{
-lean_object* v___x_636_; 
-v___x_636_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_checkReceivingMessageHead___closed__0));
-return v___x_636_;
-}
-else
-{
-goto v___jp_622_;
+return v___x_623_;
 }
 }
 else
 {
-goto v___jp_622_;
+uint8_t v___x_631_; 
+v___x_631_ = 0;
+return v___x_631_;
 }
 }
 }
+LEAN_EXPORT lean_object* l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_checkSendingMessageHead_spec__0___boxed(lean_object* v_as_632_, lean_object* v_i_633_, lean_object* v_stop_634_){
+_start:
+{
+size_t v_i_boxed_635_; size_t v_stop_boxed_636_; uint8_t v_res_637_; lean_object* v_r_638_; 
+v_i_boxed_635_ = lean_unbox_usize(v_i_633_);
+lean_dec(v_i_633_);
+v_stop_boxed_636_ = lean_unbox_usize(v_stop_634_);
+lean_dec(v_stop_634_);
+v_res_637_ = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_checkSendingMessageHead_spec__0(v_as_632_, v_i_boxed_635_, v_stop_boxed_636_);
+lean_dec_ref(v_as_632_);
+v_r_638_ = lean_box(v_res_637_);
+return v_r_638_;
+}
+}
+LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_checkSendingMessageHead(uint8_t v_requestMethod_645_, lean_object* v_message_646_){
+_start:
+{
+uint8_t v___x_649_; uint8_t v___x_650_; 
+v___x_649_ = 9;
+v___x_650_ = l_Std_Http_instBEqMethod_beq(v_requestMethod_645_, v___x_649_);
+if (v___x_650_ == 0)
+{
+lean_object* v_status_651_; uint8_t v___y_655_; uint16_t v___x_684_; lean_object* v_code_685_; lean_object* v___x_697_; uint8_t v___x_698_; 
+v_status_651_ = lean_ctor_get(v_message_646_, 0);
+v___x_684_ = l_Std_Http_Status_toCode(v_status_651_);
+v_code_685_ = lean_uint16_to_nat(v___x_684_);
+v___x_697_ = lean_unsigned_to_nat(100u);
+v___x_698_ = lean_nat_dec_le(v___x_697_, v_code_685_);
+if (v___x_698_ == 0)
+{
+goto v___jp_686_;
 }
 else
 {
-lean_object* v_val_637_; lean_object* v___x_639_; uint8_t v_isShared_640_; uint8_t v_isSharedCheck_653_; 
-v_val_637_ = lean_ctor_get(v___x_627_, 0);
-v_isSharedCheck_653_ = !lean_is_exclusive(v___x_627_);
-if (v_isSharedCheck_653_ == 0)
+lean_object* v___x_699_; uint8_t v___x_700_; 
+v___x_699_ = lean_unsigned_to_nat(200u);
+v___x_700_ = lean_nat_dec_lt(v_code_685_, v___x_699_);
+if (v___x_700_ == 0)
 {
-v___x_639_ = v___x_627_;
-v_isShared_640_ = v_isSharedCheck_653_;
-goto v_resetjp_638_;
+goto v___jp_686_;
 }
 else
 {
-lean_inc(v_val_637_);
-lean_dec(v___x_627_);
-v___x_639_ = lean_box(0);
-v_isShared_640_ = v_isSharedCheck_653_;
-goto v_resetjp_638_;
+goto v___jp_647_;
 }
-v_resetjp_638_:
+}
+v___jp_652_:
 {
-if (lean_obj_tag(v_val_637_) == 0)
-{
-lean_object* v___x_641_; 
-lean_del_object(v___x_639_);
-v___x_641_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_checkReceivingMessageHead___closed__1));
-return v___x_641_;
-}
-else
-{
-lean_object* v_n_642_; lean_object* v___x_644_; uint8_t v_isShared_645_; uint8_t v_isSharedCheck_652_; 
-v_n_642_ = lean_ctor_get(v_val_637_, 0);
-v_isSharedCheck_652_ = !lean_is_exclusive(v_val_637_);
-if (v_isSharedCheck_652_ == 0)
-{
-v___x_644_ = v_val_637_;
-v_isShared_645_ = v_isSharedCheck_652_;
-goto v_resetjp_643_;
-}
-else
-{
-lean_inc(v_n_642_);
-lean_dec(v_val_637_);
-v___x_644_ = lean_box(0);
-v_isShared_645_ = v_isSharedCheck_652_;
-goto v_resetjp_643_;
-}
-v_resetjp_643_:
-{
-lean_object* v___x_647_; 
-if (v_isShared_645_ == 0)
-{
-lean_ctor_set_tag(v___x_644_, 0);
-v___x_647_ = v___x_644_;
-goto v_reusejp_646_;
-}
-else
-{
-lean_object* v_reuseFailAlloc_651_; 
-v_reuseFailAlloc_651_ = lean_alloc_ctor(0, 1, 0);
-lean_ctor_set(v_reuseFailAlloc_651_, 0, v_n_642_);
-v___x_647_ = v_reuseFailAlloc_651_;
-goto v_reusejp_646_;
-}
-v_reusejp_646_:
-{
-lean_object* v___x_649_; 
-if (v_isShared_640_ == 0)
-{
-lean_ctor_set(v___x_639_, 0, v___x_647_);
-v___x_649_ = v___x_639_;
-goto v_reusejp_648_;
-}
-else
-{
-lean_object* v_reuseFailAlloc_650_; 
-v_reuseFailAlloc_650_ = lean_alloc_ctor(1, 1, 0);
-lean_ctor_set(v_reuseFailAlloc_650_, 0, v___x_647_);
-v___x_649_ = v_reuseFailAlloc_650_;
-goto v_reusejp_648_;
-}
-v_reusejp_648_:
-{
-return v___x_649_;
-}
-}
-}
-}
-}
-}
+lean_object* v___x_653_; 
+v___x_653_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_checkSendingMessageHead___closed__2));
+return v___x_653_;
 }
 v___jp_654_:
 {
-lean_object* v___x_655_; 
-v___x_655_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_checkSendingMessageHead___closed__2));
-return v___x_655_;
+uint8_t v___x_656_; lean_object* v___x_657_; 
+v___x_656_ = 1;
+v___x_657_ = l_Std_Http_Protocol_H1_Message_Head_getSize(v___x_656_, v_message_646_, v___y_655_);
+if (lean_obj_tag(v___x_657_) == 0)
+{
+lean_object* v___x_658_; lean_object* v___x_659_; lean_object* v___x_660_; uint8_t v___x_661_; 
+v___x_658_ = l_Std_Http_Protocol_H1_Message_Head_headers(v___x_656_, v_message_646_);
+v___x_659_ = lean_unsigned_to_nat(0u);
+v___x_660_ = lean_array_get_size(v___x_658_);
+v___x_661_ = lean_nat_dec_lt(v___x_659_, v___x_660_);
+if (v___x_661_ == 0)
+{
+lean_dec_ref(v___x_658_);
+goto v___jp_652_;
+}
+else
+{
+size_t v___x_662_; size_t v___x_663_; uint8_t v___x_664_; 
+v___x_662_ = ((size_t)0ULL);
+v___x_663_ = lean_usize_of_nat(v___x_660_);
+v___x_664_ = l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Std_Http_Protocol_H1_Rules_checkSendingMessageHead_spec__0(v___x_658_, v___x_662_, v___x_663_);
+lean_dec_ref(v___x_658_);
+if (v___x_664_ == 0)
+{
+goto v___jp_652_;
+}
+else
+{
+if (v___y_655_ == 0)
+{
+uint8_t v___x_665_; 
+v___x_665_ = l_Std_Http_Protocol_H1_Rules_hasCloseDelimitedCoding(v_message_646_);
+if (v___x_665_ == 0)
+{
+lean_object* v___x_666_; 
+v___x_666_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_checkReceivingMessageHead___closed__0));
+return v___x_666_;
+}
+else
+{
+goto v___jp_652_;
+}
+}
+else
+{
+goto v___jp_652_;
 }
 }
 }
-LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_checkSendingMessageHead___boxed(lean_object* v_requestMethod_676_, lean_object* v_message_677_){
+}
+else
+{
+lean_object* v_val_667_; lean_object* v___x_669_; uint8_t v_isShared_670_; uint8_t v_isSharedCheck_683_; 
+v_val_667_ = lean_ctor_get(v___x_657_, 0);
+v_isSharedCheck_683_ = !lean_is_exclusive(v___x_657_);
+if (v_isSharedCheck_683_ == 0)
+{
+v___x_669_ = v___x_657_;
+v_isShared_670_ = v_isSharedCheck_683_;
+goto v_resetjp_668_;
+}
+else
+{
+lean_inc(v_val_667_);
+lean_dec(v___x_657_);
+v___x_669_ = lean_box(0);
+v_isShared_670_ = v_isSharedCheck_683_;
+goto v_resetjp_668_;
+}
+v_resetjp_668_:
+{
+if (lean_obj_tag(v_val_667_) == 0)
+{
+lean_object* v___x_671_; 
+lean_del_object(v___x_669_);
+v___x_671_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_checkReceivingMessageHead___closed__1));
+return v___x_671_;
+}
+else
+{
+lean_object* v_n_672_; lean_object* v___x_674_; uint8_t v_isShared_675_; uint8_t v_isSharedCheck_682_; 
+v_n_672_ = lean_ctor_get(v_val_667_, 0);
+v_isSharedCheck_682_ = !lean_is_exclusive(v_val_667_);
+if (v_isSharedCheck_682_ == 0)
+{
+v___x_674_ = v_val_667_;
+v_isShared_675_ = v_isSharedCheck_682_;
+goto v_resetjp_673_;
+}
+else
+{
+lean_inc(v_n_672_);
+lean_dec(v_val_667_);
+v___x_674_ = lean_box(0);
+v_isShared_675_ = v_isSharedCheck_682_;
+goto v_resetjp_673_;
+}
+v_resetjp_673_:
+{
+lean_object* v___x_677_; 
+if (v_isShared_675_ == 0)
+{
+lean_ctor_set_tag(v___x_674_, 0);
+v___x_677_ = v___x_674_;
+goto v_reusejp_676_;
+}
+else
+{
+lean_object* v_reuseFailAlloc_681_; 
+v_reuseFailAlloc_681_ = lean_alloc_ctor(0, 1, 0);
+lean_ctor_set(v_reuseFailAlloc_681_, 0, v_n_672_);
+v___x_677_ = v_reuseFailAlloc_681_;
+goto v_reusejp_676_;
+}
+v_reusejp_676_:
+{
+lean_object* v___x_679_; 
+if (v_isShared_670_ == 0)
+{
+lean_ctor_set(v___x_669_, 0, v___x_677_);
+v___x_679_ = v___x_669_;
+goto v_reusejp_678_;
+}
+else
+{
+lean_object* v_reuseFailAlloc_680_; 
+v_reuseFailAlloc_680_ = lean_alloc_ctor(1, 1, 0);
+lean_ctor_set(v_reuseFailAlloc_680_, 0, v___x_677_);
+v___x_679_ = v_reuseFailAlloc_680_;
+goto v_reusejp_678_;
+}
+v_reusejp_678_:
+{
+return v___x_679_;
+}
+}
+}
+}
+}
+}
+}
+v___jp_686_:
+{
+lean_object* v___x_687_; uint8_t v___x_688_; 
+v___x_687_ = lean_unsigned_to_nat(204u);
+v___x_688_ = lean_nat_dec_eq(v_code_685_, v___x_687_);
+if (v___x_688_ == 0)
+{
+lean_object* v___x_689_; uint8_t v___x_690_; 
+v___x_689_ = lean_unsigned_to_nat(304u);
+v___x_690_ = lean_nat_dec_eq(v_code_685_, v___x_689_);
+if (v___x_690_ == 0)
+{
+uint8_t v___x_691_; uint8_t v___x_692_; 
+v___x_691_ = 5;
+v___x_692_ = l_Std_Http_instBEqMethod_beq(v_requestMethod_645_, v___x_691_);
+if (v___x_692_ == 0)
+{
+v___y_655_ = v___x_692_;
+goto v___jp_654_;
+}
+else
+{
+uint16_t v___x_693_; uint8_t v___x_694_; 
+v___x_693_ = 200;
+v___x_694_ = lean_uint16_dec_le(v___x_693_, v___x_684_);
+if (v___x_694_ == 0)
+{
+v___y_655_ = v___x_694_;
+goto v___jp_654_;
+}
+else
+{
+uint16_t v___x_695_; uint8_t v___x_696_; 
+v___x_695_ = 300;
+v___x_696_ = lean_uint16_dec_lt(v___x_684_, v___x_695_);
+if (v___x_696_ == 0)
+{
+v___y_655_ = v___x_696_;
+goto v___jp_654_;
+}
+else
+{
+goto v___jp_647_;
+}
+}
+}
+}
+else
+{
+goto v___jp_647_;
+}
+}
+else
+{
+goto v___jp_647_;
+}
+}
+}
+else
+{
+goto v___jp_647_;
+}
+v___jp_647_:
+{
+lean_object* v___x_648_; 
+v___x_648_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_checkSendingMessageHead___closed__1));
+return v___x_648_;
+}
+}
+}
+LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_checkSendingMessageHead___boxed(lean_object* v_requestMethod_701_, lean_object* v_message_702_){
 _start:
 {
-uint8_t v_requestMethod_boxed_678_; lean_object* v_res_679_; 
-v_requestMethod_boxed_678_ = lean_unbox(v_requestMethod_676_);
-v_res_679_ = l_Std_Http_Protocol_H1_Rules_checkSendingMessageHead(v_requestMethod_boxed_678_, v_message_677_);
-lean_dec_ref(v_message_677_);
-return v_res_679_;
+uint8_t v_requestMethod_boxed_703_; lean_object* v_res_704_; 
+v_requestMethod_boxed_703_ = lean_unbox(v_requestMethod_701_);
+v_res_704_ = l_Std_Http_Protocol_H1_Rules_checkSendingMessageHead(v_requestMethod_boxed_703_, v_message_702_);
+lean_dec_ref(v_message_702_);
+return v_res_704_;
 }
 }
-LEAN_EXPORT uint8_t l_Std_Http_Protocol_H1_Rules_responseForbidsFramingHeaders(lean_object* v_status_680_){
+LEAN_EXPORT uint8_t l_Std_Http_Protocol_H1_Rules_responseForbidsFramingHeaders(lean_object* v_status_705_){
 _start:
 {
-uint16_t v___x_681_; lean_object* v_code_682_; lean_object* v___x_686_; uint8_t v___x_687_; 
-v___x_681_ = l_Std_Http_Status_toCode(v_status_680_);
-v_code_682_ = lean_uint16_to_nat(v___x_681_);
-v___x_686_ = lean_unsigned_to_nat(100u);
-v___x_687_ = lean_nat_dec_le(v___x_686_, v_code_682_);
-if (v___x_687_ == 0)
+uint16_t v___x_706_; lean_object* v_code_707_; lean_object* v___x_711_; uint8_t v___x_712_; 
+v___x_706_ = l_Std_Http_Status_toCode(v_status_705_);
+v_code_707_ = lean_uint16_to_nat(v___x_706_);
+v___x_711_ = lean_unsigned_to_nat(100u);
+v___x_712_ = lean_nat_dec_le(v___x_711_, v_code_707_);
+if (v___x_712_ == 0)
 {
-goto v___jp_683_;
+goto v___jp_708_;
 }
 else
 {
-lean_object* v___x_688_; uint8_t v___x_689_; 
-v___x_688_ = lean_unsigned_to_nat(200u);
-v___x_689_ = lean_nat_dec_lt(v_code_682_, v___x_688_);
-if (v___x_689_ == 0)
+lean_object* v___x_713_; uint8_t v___x_714_; 
+v___x_713_ = lean_unsigned_to_nat(200u);
+v___x_714_ = lean_nat_dec_lt(v_code_707_, v___x_713_);
+if (v___x_714_ == 0)
 {
-goto v___jp_683_;
+goto v___jp_708_;
 }
 else
 {
-return v___x_689_;
+return v___x_714_;
 }
 }
-v___jp_683_:
+v___jp_708_:
 {
-lean_object* v___x_684_; uint8_t v___x_685_; 
-v___x_684_ = lean_unsigned_to_nat(204u);
-v___x_685_ = lean_nat_dec_eq(v_code_682_, v___x_684_);
-return v___x_685_;
+lean_object* v___x_709_; uint8_t v___x_710_; 
+v___x_709_ = lean_unsigned_to_nat(204u);
+v___x_710_ = lean_nat_dec_eq(v_code_707_, v___x_709_);
+return v___x_710_;
 }
 }
 }
-LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_responseForbidsFramingHeaders___boxed(lean_object* v_status_690_){
+LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_responseForbidsFramingHeaders___boxed(lean_object* v_status_715_){
 _start:
 {
-uint8_t v_res_691_; lean_object* v_r_692_; 
-v_res_691_ = l_Std_Http_Protocol_H1_Rules_responseForbidsFramingHeaders(v_status_690_);
-lean_dec(v_status_690_);
-v_r_692_ = lean_box(v_res_691_);
-return v_r_692_;
+uint8_t v_res_716_; lean_object* v_r_717_; 
+v_res_716_ = l_Std_Http_Protocol_H1_Rules_responseForbidsFramingHeaders(v_status_715_);
+lean_dec(v_status_715_);
+v_r_717_ = lean_box(v_res_716_);
+return v_r_717_;
 }
 }
-LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f(lean_object* v_head_753_){
+LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f(lean_object* v_head_778_){
 _start:
 {
-lean_object* v___y_755_; lean_object* v___y_756_; uint8_t v___y_757_; lean_object* v___y_766_; lean_object* v___y_767_; lean_object* v___y_815_; lean_object* v___y_816_; uint8_t v___y_817_; uint8_t v___x_822_; lean_object* v___y_824_; lean_object* v___y_825_; lean_object* v___y_833_; lean_object* v___x_837_; lean_object* v___x_838_; lean_object* v___x_839_; lean_object* v___x_840_; uint8_t v___x_841_; 
-v___x_822_ = 0;
-v___x_837_ = l_Std_Http_Protocol_H1_Message_Head_headers(v___x_822_, v_head_753_);
-v___x_838_ = lean_unsigned_to_nat(0u);
-v___x_839_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_hasSingleAcceptedHostHeader___closed__0));
-v___x_840_ = lean_array_get_size(v___x_837_);
-v___x_841_ = lean_nat_dec_lt(v___x_838_, v___x_840_);
-if (v___x_841_ == 0)
+lean_object* v___y_780_; lean_object* v___y_781_; uint8_t v___y_782_; lean_object* v___y_791_; lean_object* v___y_792_; lean_object* v___y_840_; lean_object* v___y_841_; uint8_t v___y_842_; uint8_t v___x_847_; lean_object* v___y_849_; lean_object* v___y_850_; lean_object* v___y_858_; lean_object* v___x_862_; lean_object* v___x_863_; lean_object* v___x_864_; lean_object* v___x_865_; uint8_t v___x_866_; 
+v___x_847_ = 0;
+v___x_862_ = l_Std_Http_Protocol_H1_Message_Head_headers(v___x_847_, v_head_778_);
+v___x_863_ = lean_unsigned_to_nat(0u);
+v___x_864_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_hasSingleAcceptedHostHeader___closed__0));
+v___x_865_ = lean_array_get_size(v___x_862_);
+v___x_866_ = lean_nat_dec_lt(v___x_863_, v___x_865_);
+if (v___x_866_ == 0)
 {
-lean_dec_ref(v___x_837_);
-v___y_833_ = v___x_839_;
-goto v___jp_832_;
+lean_dec_ref(v___x_862_);
+v___y_858_ = v___x_864_;
+goto v___jp_857_;
 }
 else
 {
-size_t v___x_842_; size_t v___x_843_; lean_object* v___x_844_; 
-v___x_842_ = ((size_t)0ULL);
-v___x_843_ = lean_usize_of_nat(v___x_840_);
-v___x_844_ = l___private_Init_Data_Array_Basic_0__Array_foldlMUnsafe_fold___at___00Std_Http_Protocol_H1_Rules_checkReceivingMessageHead_spec__4(v___x_837_, v___x_842_, v___x_843_, v___x_839_);
-lean_dec_ref(v___x_837_);
-v___y_833_ = v___x_844_;
-goto v___jp_832_;
+size_t v___x_867_; size_t v___x_868_; lean_object* v___x_869_; 
+v___x_867_ = ((size_t)0ULL);
+v___x_868_ = lean_usize_of_nat(v___x_865_);
+v___x_869_ = l___private_Init_Data_Array_Basic_0__Array_foldlMUnsafe_fold___at___00Std_Http_Protocol_H1_Rules_checkReceivingMessageHead_spec__4(v___x_862_, v___x_867_, v___x_868_, v___x_864_);
+lean_dec_ref(v___x_862_);
+v___y_858_ = v___x_869_;
+goto v___jp_857_;
 }
-v___jp_754_:
+v___jp_779_:
 {
-lean_object* v___x_758_; uint8_t v___x_759_; 
-v___x_758_ = lean_unsigned_to_nat(1u);
-v___x_759_ = lean_nat_dec_lt(v___x_758_, v___y_755_);
-if (v___x_759_ == 0)
+lean_object* v___x_783_; uint8_t v___x_784_; 
+v___x_783_ = lean_unsigned_to_nat(1u);
+v___x_784_ = lean_nat_dec_lt(v___x_783_, v___y_780_);
+if (v___x_784_ == 0)
 {
-uint8_t v___x_760_; 
-v___x_760_ = lean_nat_dec_eq(v___y_755_, v___y_756_);
-lean_dec(v___y_756_);
-lean_dec(v___y_755_);
-if (v___x_760_ == 0)
+uint8_t v___x_785_; 
+v___x_785_ = lean_nat_dec_eq(v___y_780_, v___y_781_);
+lean_dec(v___y_781_);
+lean_dec(v___y_780_);
+if (v___x_785_ == 0)
 {
-lean_object* v___x_761_; 
-v___x_761_ = lean_box(0);
-return v___x_761_;
-}
-else
-{
-if (v___y_757_ == 0)
-{
-lean_object* v___x_762_; 
-v___x_762_ = lean_box(0);
-return v___x_762_;
+lean_object* v___x_786_; 
+v___x_786_ = lean_box(0);
+return v___x_786_;
 }
 else
 {
-lean_object* v___x_763_; 
-v___x_763_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__2));
-return v___x_763_;
+if (v___y_782_ == 0)
+{
+lean_object* v___x_787_; 
+v___x_787_ = lean_box(0);
+return v___x_787_;
+}
+else
+{
+lean_object* v___x_788_; 
+v___x_788_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__2));
+return v___x_788_;
 }
 }
 }
 else
 {
-lean_object* v___x_764_; 
-lean_dec(v___y_756_);
-lean_dec(v___y_755_);
-v___x_764_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__5));
-return v___x_764_;
+lean_object* v___x_789_; 
+lean_dec(v___y_781_);
+lean_dec(v___y_780_);
+v___x_789_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__5));
+return v___x_789_;
 }
 }
-v___jp_765_:
+v___jp_790_:
 {
-lean_object* v___x_768_; lean_object* v___x_769_; lean_object* v___x_770_; 
-lean_inc_ref(v___y_766_);
-v___x_768_ = lean_string_append(v___y_766_, v___y_767_);
-v___x_769_ = lean_alloc_ctor(13, 1, 0);
-lean_ctor_set(v___x_769_, 0, v___x_768_);
-v___x_770_ = lean_alloc_ctor(1, 1, 0);
-lean_ctor_set(v___x_770_, 0, v___x_769_);
-return v___x_770_;
+lean_object* v___x_793_; lean_object* v___x_794_; lean_object* v___x_795_; 
+lean_inc_ref(v___y_791_);
+v___x_793_ = lean_string_append(v___y_791_, v___y_792_);
+v___x_794_ = lean_alloc_ctor(13, 1, 0);
+lean_ctor_set(v___x_794_, 0, v___x_793_);
+v___x_795_ = lean_alloc_ctor(1, 1, 0);
+lean_ctor_set(v___x_795_, 0, v___x_794_);
+return v___x_795_;
 }
-v___jp_771_:
+v___jp_796_:
 {
-uint8_t v_method_772_; lean_object* v___x_773_; 
-v_method_772_ = lean_ctor_get_uint8(v_head_753_, sizeof(void*)*2);
-v___x_773_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__6));
-switch(v_method_772_)
+uint8_t v_method_797_; lean_object* v___x_798_; 
+v_method_797_ = lean_ctor_get_uint8(v_head_778_, sizeof(void*)*2);
+v___x_798_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__6));
+switch(v_method_797_)
 {
 case 0:
 {
-lean_object* v___x_774_; 
-v___x_774_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__7));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_774_;
-goto v___jp_765_;
+lean_object* v___x_799_; 
+v___x_799_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__7));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_799_;
+goto v___jp_790_;
 }
 case 1:
 {
-lean_object* v___x_775_; 
-v___x_775_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__8));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_775_;
-goto v___jp_765_;
+lean_object* v___x_800_; 
+v___x_800_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__8));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_800_;
+goto v___jp_790_;
 }
 case 2:
 {
-lean_object* v___x_776_; 
-v___x_776_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__9));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_776_;
-goto v___jp_765_;
+lean_object* v___x_801_; 
+v___x_801_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__9));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_801_;
+goto v___jp_790_;
 }
 case 3:
 {
-lean_object* v___x_777_; 
-v___x_777_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__10));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_777_;
-goto v___jp_765_;
+lean_object* v___x_802_; 
+v___x_802_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__10));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_802_;
+goto v___jp_790_;
 }
 case 4:
 {
-lean_object* v___x_778_; 
-v___x_778_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__11));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_778_;
-goto v___jp_765_;
+lean_object* v___x_803_; 
+v___x_803_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__11));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_803_;
+goto v___jp_790_;
 }
 case 5:
 {
-lean_object* v___x_779_; 
-v___x_779_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__12));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_779_;
-goto v___jp_765_;
+lean_object* v___x_804_; 
+v___x_804_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__12));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_804_;
+goto v___jp_790_;
 }
 case 6:
 {
-lean_object* v___x_780_; 
-v___x_780_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__13));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_780_;
-goto v___jp_765_;
+lean_object* v___x_805_; 
+v___x_805_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__13));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_805_;
+goto v___jp_790_;
 }
 case 7:
 {
-lean_object* v___x_781_; 
-v___x_781_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__14));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_781_;
-goto v___jp_765_;
+lean_object* v___x_806_; 
+v___x_806_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__14));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_806_;
+goto v___jp_790_;
 }
 case 8:
 {
-lean_object* v___x_782_; 
-v___x_782_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__15));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_782_;
-goto v___jp_765_;
+lean_object* v___x_807_; 
+v___x_807_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__15));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_807_;
+goto v___jp_790_;
 }
 case 9:
 {
-lean_object* v___x_783_; 
-v___x_783_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__16));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_783_;
-goto v___jp_765_;
+lean_object* v___x_808_; 
+v___x_808_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__16));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_808_;
+goto v___jp_790_;
 }
 case 10:
 {
-lean_object* v___x_784_; 
-v___x_784_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__17));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_784_;
-goto v___jp_765_;
+lean_object* v___x_809_; 
+v___x_809_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__17));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_809_;
+goto v___jp_790_;
 }
 case 11:
 {
-lean_object* v___x_785_; 
-v___x_785_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__18));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_785_;
-goto v___jp_765_;
+lean_object* v___x_810_; 
+v___x_810_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__18));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_810_;
+goto v___jp_790_;
 }
 case 12:
 {
-lean_object* v___x_786_; 
-v___x_786_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__19));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_786_;
-goto v___jp_765_;
+lean_object* v___x_811_; 
+v___x_811_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__19));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_811_;
+goto v___jp_790_;
 }
 case 13:
 {
-lean_object* v___x_787_; 
-v___x_787_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__20));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_787_;
-goto v___jp_765_;
+lean_object* v___x_812_; 
+v___x_812_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__20));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_812_;
+goto v___jp_790_;
 }
 case 14:
 {
-lean_object* v___x_788_; 
-v___x_788_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__21));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_788_;
-goto v___jp_765_;
+lean_object* v___x_813_; 
+v___x_813_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__21));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_813_;
+goto v___jp_790_;
 }
 case 15:
 {
-lean_object* v___x_789_; 
-v___x_789_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__22));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_789_;
-goto v___jp_765_;
+lean_object* v___x_814_; 
+v___x_814_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__22));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_814_;
+goto v___jp_790_;
 }
 case 16:
 {
-lean_object* v___x_790_; 
-v___x_790_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__23));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_790_;
-goto v___jp_765_;
+lean_object* v___x_815_; 
+v___x_815_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__23));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_815_;
+goto v___jp_790_;
 }
 case 17:
 {
-lean_object* v___x_791_; 
-v___x_791_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__24));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_791_;
-goto v___jp_765_;
+lean_object* v___x_816_; 
+v___x_816_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__24));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_816_;
+goto v___jp_790_;
 }
 case 18:
 {
-lean_object* v___x_792_; 
-v___x_792_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__25));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_792_;
-goto v___jp_765_;
+lean_object* v___x_817_; 
+v___x_817_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__25));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_817_;
+goto v___jp_790_;
 }
 case 19:
 {
-lean_object* v___x_793_; 
-v___x_793_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__26));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_793_;
-goto v___jp_765_;
+lean_object* v___x_818_; 
+v___x_818_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__26));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_818_;
+goto v___jp_790_;
 }
 case 20:
 {
-lean_object* v___x_794_; 
-v___x_794_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__27));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_794_;
-goto v___jp_765_;
+lean_object* v___x_819_; 
+v___x_819_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__27));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_819_;
+goto v___jp_790_;
 }
 case 21:
 {
-lean_object* v___x_795_; 
-v___x_795_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__28));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_795_;
-goto v___jp_765_;
+lean_object* v___x_820_; 
+v___x_820_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__28));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_820_;
+goto v___jp_790_;
 }
 case 22:
 {
-lean_object* v___x_796_; 
-v___x_796_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__29));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_796_;
-goto v___jp_765_;
+lean_object* v___x_821_; 
+v___x_821_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__29));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_821_;
+goto v___jp_790_;
 }
 case 23:
 {
-lean_object* v___x_797_; 
-v___x_797_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__30));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_797_;
-goto v___jp_765_;
+lean_object* v___x_822_; 
+v___x_822_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__30));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_822_;
+goto v___jp_790_;
 }
 case 24:
 {
-lean_object* v___x_798_; 
-v___x_798_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__31));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_798_;
-goto v___jp_765_;
+lean_object* v___x_823_; 
+v___x_823_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__31));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_823_;
+goto v___jp_790_;
 }
 case 25:
 {
-lean_object* v___x_799_; 
-v___x_799_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__32));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_799_;
-goto v___jp_765_;
+lean_object* v___x_824_; 
+v___x_824_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__32));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_824_;
+goto v___jp_790_;
 }
 case 26:
 {
-lean_object* v___x_800_; 
-v___x_800_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__33));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_800_;
-goto v___jp_765_;
+lean_object* v___x_825_; 
+v___x_825_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__33));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_825_;
+goto v___jp_790_;
 }
 case 27:
 {
-lean_object* v___x_801_; 
-v___x_801_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__34));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_801_;
-goto v___jp_765_;
+lean_object* v___x_826_; 
+v___x_826_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__34));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_826_;
+goto v___jp_790_;
 }
 case 28:
 {
-lean_object* v___x_802_; 
-v___x_802_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__35));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_802_;
-goto v___jp_765_;
+lean_object* v___x_827_; 
+v___x_827_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__35));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_827_;
+goto v___jp_790_;
 }
 case 29:
 {
-lean_object* v___x_803_; 
-v___x_803_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__36));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_803_;
-goto v___jp_765_;
+lean_object* v___x_828_; 
+v___x_828_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__36));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_828_;
+goto v___jp_790_;
 }
 case 30:
 {
-lean_object* v___x_804_; 
-v___x_804_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__37));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_804_;
-goto v___jp_765_;
+lean_object* v___x_829_; 
+v___x_829_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__37));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_829_;
+goto v___jp_790_;
 }
 case 31:
 {
-lean_object* v___x_805_; 
-v___x_805_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__38));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_805_;
-goto v___jp_765_;
+lean_object* v___x_830_; 
+v___x_830_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__38));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_830_;
+goto v___jp_790_;
 }
 case 32:
 {
-lean_object* v___x_806_; 
-v___x_806_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__39));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_806_;
-goto v___jp_765_;
+lean_object* v___x_831_; 
+v___x_831_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__39));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_831_;
+goto v___jp_790_;
 }
 case 33:
 {
-lean_object* v___x_807_; 
-v___x_807_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__40));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_807_;
-goto v___jp_765_;
+lean_object* v___x_832_; 
+v___x_832_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__40));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_832_;
+goto v___jp_790_;
 }
 case 34:
 {
-lean_object* v___x_808_; 
-v___x_808_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__41));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_808_;
-goto v___jp_765_;
+lean_object* v___x_833_; 
+v___x_833_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__41));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_833_;
+goto v___jp_790_;
 }
 case 35:
 {
-lean_object* v___x_809_; 
-v___x_809_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__42));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_809_;
-goto v___jp_765_;
+lean_object* v___x_834_; 
+v___x_834_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__42));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_834_;
+goto v___jp_790_;
 }
 case 36:
 {
-lean_object* v___x_810_; 
-v___x_810_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__43));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_810_;
-goto v___jp_765_;
+lean_object* v___x_835_; 
+v___x_835_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__43));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_835_;
+goto v___jp_790_;
 }
 case 37:
 {
-lean_object* v___x_811_; 
-v___x_811_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__44));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_811_;
-goto v___jp_765_;
+lean_object* v___x_836_; 
+v___x_836_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__44));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_836_;
+goto v___jp_790_;
 }
 case 38:
 {
-lean_object* v___x_812_; 
-v___x_812_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__45));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_812_;
-goto v___jp_765_;
+lean_object* v___x_837_; 
+v___x_837_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__45));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_837_;
+goto v___jp_790_;
 }
 default: 
 {
-lean_object* v___x_813_; 
-v___x_813_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__46));
-v___y_766_ = v___x_773_;
-v___y_767_ = v___x_813_;
-goto v___jp_765_;
+lean_object* v___x_838_; 
+v___x_838_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__46));
+v___y_791_ = v___x_798_;
+v___y_792_ = v___x_838_;
+goto v___jp_790_;
 }
 }
 }
-v___jp_814_:
+v___jp_839_:
 {
-uint8_t v_method_818_; 
-v_method_818_ = lean_ctor_get_uint8(v_head_753_, sizeof(void*)*2);
-switch(v_method_818_)
+uint8_t v_method_843_; 
+v_method_843_ = lean_ctor_get_uint8(v_head_778_, sizeof(void*)*2);
+switch(v_method_843_)
 {
 case 5:
 {
-lean_object* v_uri_819_; 
-v_uri_819_ = lean_ctor_get(v_head_753_, 0);
-if (lean_obj_tag(v_uri_819_) == 2)
+lean_object* v_uri_844_; 
+v_uri_844_ = lean_ctor_get(v_head_778_, 0);
+if (lean_obj_tag(v_uri_844_) == 2)
 {
-v___y_755_ = v___y_815_;
-v___y_756_ = v___y_816_;
-v___y_757_ = v___y_817_;
-goto v___jp_754_;
+v___y_780_ = v___y_840_;
+v___y_781_ = v___y_841_;
+v___y_782_ = v___y_842_;
+goto v___jp_779_;
 }
 else
 {
-lean_dec(v___y_816_);
-lean_dec(v___y_815_);
-goto v___jp_771_;
+lean_dec(v___y_841_);
+lean_dec(v___y_840_);
+goto v___jp_796_;
 }
 }
 case 20:
 {
-lean_object* v_uri_820_; 
-v_uri_820_ = lean_ctor_get(v_head_753_, 0);
-if (lean_obj_tag(v_uri_820_) == 2)
+lean_object* v_uri_845_; 
+v_uri_845_ = lean_ctor_get(v_head_778_, 0);
+if (lean_obj_tag(v_uri_845_) == 2)
 {
-lean_dec(v___y_816_);
-lean_dec(v___y_815_);
-goto v___jp_771_;
+lean_dec(v___y_841_);
+lean_dec(v___y_840_);
+goto v___jp_796_;
 }
 else
 {
-v___y_755_ = v___y_815_;
-v___y_756_ = v___y_816_;
-v___y_757_ = v___y_817_;
-goto v___jp_754_;
+v___y_780_ = v___y_840_;
+v___y_781_ = v___y_841_;
+v___y_782_ = v___y_842_;
+goto v___jp_779_;
 }
 }
 default: 
 {
-lean_object* v_uri_821_; 
-v_uri_821_ = lean_ctor_get(v_head_753_, 0);
-switch(lean_obj_tag(v_uri_821_))
+lean_object* v_uri_846_; 
+v_uri_846_ = lean_ctor_get(v_head_778_, 0);
+switch(lean_obj_tag(v_uri_846_))
 {
 case 2:
 {
-lean_dec(v___y_816_);
-lean_dec(v___y_815_);
-goto v___jp_771_;
+lean_dec(v___y_841_);
+lean_dec(v___y_840_);
+goto v___jp_796_;
 }
 case 3:
 {
-lean_dec(v___y_816_);
-lean_dec(v___y_815_);
-goto v___jp_771_;
+lean_dec(v___y_841_);
+lean_dec(v___y_840_);
+goto v___jp_796_;
 }
 default: 
 {
-v___y_755_ = v___y_815_;
-v___y_756_ = v___y_816_;
-v___y_757_ = v___y_817_;
-goto v___jp_754_;
+v___y_780_ = v___y_840_;
+v___y_781_ = v___y_841_;
+v___y_782_ = v___y_842_;
+goto v___jp_779_;
 }
 }
 }
 }
 }
-v___jp_823_:
+v___jp_848_:
 {
-uint8_t v___x_826_; uint8_t v___x_827_; uint8_t v___x_828_; 
-v___x_826_ = l_Std_Http_Protocol_H1_Message_Head_version(v___x_822_, v_head_753_);
-v___x_827_ = 1;
-v___x_828_ = l_Std_Http_instBEqVersion_beq(v___x_826_, v___x_827_);
-if (v___x_828_ == 0)
+uint8_t v___x_851_; uint8_t v___x_852_; uint8_t v___x_853_; 
+v___x_851_ = l_Std_Http_Protocol_H1_Message_Head_version(v___x_847_, v_head_778_);
+v___x_852_ = 1;
+v___x_853_ = l_Std_Http_instBEqVersion_beq(v___x_851_, v___x_852_);
+if (v___x_853_ == 0)
 {
-uint8_t v___x_829_; uint8_t v___x_830_; 
-v___x_829_ = 0;
-v___x_830_ = l_Std_Http_instBEqVersion_beq(v___x_826_, v___x_829_);
-if (v___x_830_ == 0)
+uint8_t v___x_854_; uint8_t v___x_855_; 
+v___x_854_ = 0;
+v___x_855_ = l_Std_Http_instBEqVersion_beq(v___x_851_, v___x_854_);
+if (v___x_855_ == 0)
 {
-lean_object* v___x_831_; 
-lean_dec(v___y_825_);
-lean_dec(v___y_824_);
-v___x_831_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__49));
-return v___x_831_;
+lean_object* v___x_856_; 
+lean_dec(v___y_850_);
+lean_dec(v___y_849_);
+v___x_856_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___closed__49));
+return v___x_856_;
 }
 else
 {
-v___y_815_ = v___y_825_;
-v___y_816_ = v___y_824_;
-v___y_817_ = v___x_828_;
-goto v___jp_814_;
-}
-}
-else
-{
-v___y_815_ = v___y_825_;
-v___y_816_ = v___y_824_;
-v___y_817_ = v___x_828_;
-goto v___jp_814_;
-}
-}
-v___jp_832_:
-{
-lean_object* v___x_834_; lean_object* v___x_835_; uint8_t v___x_836_; 
-v___x_834_ = lean_array_get_size(v___y_833_);
-lean_dec_ref(v___y_833_);
-v___x_835_ = lean_unsigned_to_nat(0u);
-v___x_836_ = lean_nat_dec_eq(v___x_834_, v___x_835_);
-if (v___x_836_ == 0)
-{
-v___y_824_ = v___x_835_;
-v___y_825_ = v___x_834_;
-goto v___jp_823_;
-}
-else
-{
-v___y_824_ = v___x_835_;
-v___y_825_ = v___x_835_;
-goto v___jp_823_;
-}
-}
-}
-}
-LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___boxed(lean_object* v_head_845_){
-_start:
-{
-lean_object* v_res_846_; 
-v_res_846_ = l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f(v_head_845_);
-lean_dec_ref(v_head_845_);
-return v_res_846_;
-}
-}
-LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_errorResponseStatus(lean_object* v_error_847_){
-_start:
-{
-switch(lean_obj_tag(v_error_847_))
-{
-case 5:
-{
-lean_object* v___x_848_; 
-v___x_848_ = lean_box(57);
-return v___x_848_;
-}
-case 6:
-{
-lean_object* v___x_849_; 
-v___x_849_ = lean_box(53);
-return v___x_849_;
-}
-case 7:
-{
-lean_object* v___x_850_; 
-v___x_850_ = lean_box(53);
-return v___x_850_;
-}
-case 3:
-{
-lean_object* v___x_851_; 
-v___x_851_ = lean_box(36);
-return v___x_851_;
-}
-case 4:
-{
-lean_object* v___x_852_; 
-v___x_852_ = lean_box(37);
-return v___x_852_;
-}
-case 11:
-{
-lean_object* v___x_853_; 
-v___x_853_ = lean_box(50);
-return v___x_853_;
-}
-case 12:
-{
-lean_object* v___x_854_; 
-v___x_854_ = lean_box(50);
-return v___x_854_;
-}
-default: 
-{
-lean_object* v___x_855_; 
-v___x_855_ = lean_box(23);
-return v___x_855_;
-}
-}
-}
-}
-LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_errorResponseStatus___boxed(lean_object* v_error_856_){
-_start:
-{
-lean_object* v_res_857_; 
-v_res_857_ = l_Std_Http_Protocol_H1_Rules_errorResponseStatus(v_error_856_);
-lean_dec(v_error_856_);
-return v_res_857_;
-}
-}
-LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_classifyStartLineHardError(lean_object* v_x_860_){
-_start:
-{
-if (lean_obj_tag(v_x_860_) == 1)
-{
-lean_object* v_s_861_; lean_object* v___x_862_; uint8_t v___x_863_; 
-v_s_861_ = lean_ctor_get(v_x_860_, 0);
-v___x_862_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_classifyStartLineHardError___closed__0));
-v___x_863_ = lean_string_dec_eq(v_s_861_, v___x_862_);
-if (v___x_863_ == 0)
-{
-lean_object* v___x_864_; uint8_t v___x_865_; 
-v___x_864_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_classifyStartLineHardError___closed__1));
-v___x_865_ = lean_string_dec_eq(v_s_861_, v___x_864_);
-if (v___x_865_ == 0)
-{
-lean_object* v___x_866_; 
-v___x_866_ = lean_box(10);
-return v___x_866_;
-}
-else
-{
-lean_object* v___x_867_; 
-v___x_867_ = lean_box(7);
-return v___x_867_;
+v___y_840_ = v___y_850_;
+v___y_841_ = v___y_849_;
+v___y_842_ = v___x_853_;
+goto v___jp_839_;
 }
 }
 else
 {
-lean_object* v___x_868_; 
-v___x_868_ = lean_box(4);
-return v___x_868_;
+v___y_840_ = v___y_850_;
+v___y_841_ = v___y_849_;
+v___y_842_ = v___x_853_;
+goto v___jp_839_;
 }
+}
+v___jp_857_:
+{
+lean_object* v___x_859_; lean_object* v___x_860_; uint8_t v___x_861_; 
+v___x_859_ = lean_array_get_size(v___y_858_);
+lean_dec_ref(v___y_858_);
+v___x_860_ = lean_unsigned_to_nat(0u);
+v___x_861_ = lean_nat_dec_eq(v___x_859_, v___x_860_);
+if (v___x_861_ == 0)
+{
+v___y_849_ = v___x_860_;
+v___y_850_ = v___x_859_;
+goto v___jp_848_;
 }
 else
 {
-lean_object* v___x_869_; 
-v___x_869_ = lean_box(10);
-return v___x_869_;
+v___y_849_ = v___x_860_;
+v___y_850_ = v___x_860_;
+goto v___jp_848_;
 }
 }
 }
-LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_classifyStartLineHardError___boxed(lean_object* v_x_870_){
+}
+LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f___boxed(lean_object* v_head_870_){
 _start:
 {
 lean_object* v_res_871_; 
-v_res_871_ = l_Std_Http_Protocol_H1_Rules_classifyStartLineHardError(v_x_870_);
-lean_dec(v_x_870_);
+v_res_871_ = l_Std_Http_Protocol_H1_Rules_requestHeadError_x3f(v_head_870_);
+lean_dec_ref(v_head_870_);
 return v_res_871_;
 }
 }
-LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_classifyFieldLineHardError(lean_object* v_x_874_){
+LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_errorResponseStatus(lean_object* v_error_872_){
 _start:
 {
-if (lean_obj_tag(v_x_874_) == 1)
+switch(lean_obj_tag(v_error_872_))
 {
-lean_object* v_s_875_; lean_object* v___x_876_; uint8_t v___x_877_; 
-v_s_875_ = lean_ctor_get(v_x_874_, 0);
-v___x_876_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_classifyFieldLineHardError___closed__0));
-v___x_877_ = lean_string_dec_eq(v_s_875_, v___x_876_);
-if (v___x_877_ == 0)
+case 5:
 {
-lean_object* v___x_878_; uint8_t v___x_879_; 
-v___x_878_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_classifyFieldLineHardError___closed__1));
-v___x_879_ = lean_string_dec_eq(v_s_875_, v___x_878_);
-if (v___x_879_ == 0)
+lean_object* v___x_873_; 
+v___x_873_ = lean_box(57);
+return v___x_873_;
+}
+case 6:
+{
+lean_object* v___x_874_; 
+v___x_874_ = lean_box(53);
+return v___x_874_;
+}
+case 7:
+{
+lean_object* v___x_875_; 
+v___x_875_ = lean_box(53);
+return v___x_875_;
+}
+case 3:
+{
+lean_object* v___x_876_; 
+v___x_876_ = lean_box(36);
+return v___x_876_;
+}
+case 4:
+{
+lean_object* v___x_877_; 
+v___x_877_ = lean_box(37);
+return v___x_877_;
+}
+case 11:
+{
+lean_object* v___x_878_; 
+v___x_878_ = lean_box(50);
+return v___x_878_;
+}
+case 12:
+{
+lean_object* v___x_879_; 
+v___x_879_ = lean_box(50);
+return v___x_879_;
+}
+default: 
 {
 lean_object* v___x_880_; 
-v___x_880_ = lean_box(10);
+v___x_880_ = lean_box(23);
 return v___x_880_;
 }
-else
-{
-lean_object* v___x_881_; 
-v___x_881_ = lean_box(12);
-return v___x_881_;
-}
-}
-else
-{
-lean_object* v___x_882_; 
-v___x_882_ = lean_box(12);
-return v___x_882_;
-}
-}
-else
-{
-lean_object* v___x_883_; 
-v___x_883_ = lean_box(10);
-return v___x_883_;
 }
 }
 }
-LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_classifyFieldLineHardError___boxed(lean_object* v_x_884_){
+LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_errorResponseStatus___boxed(lean_object* v_error_881_){
 _start:
 {
-lean_object* v_res_885_; 
-v_res_885_ = l_Std_Http_Protocol_H1_Rules_classifyFieldLineHardError(v_x_884_);
-lean_dec(v_x_884_);
-return v_res_885_;
+lean_object* v_res_882_; 
+v_res_882_ = l_Std_Http_Protocol_H1_Rules_errorResponseStatus(v_error_881_);
+lean_dec(v_error_881_);
+return v_res_882_;
+}
+}
+LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_classifyStartLineHardError(lean_object* v_x_885_){
+_start:
+{
+if (lean_obj_tag(v_x_885_) == 1)
+{
+lean_object* v_s_886_; lean_object* v___x_887_; uint8_t v___x_888_; 
+v_s_886_ = lean_ctor_get(v_x_885_, 0);
+v___x_887_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_classifyStartLineHardError___closed__0));
+v___x_888_ = lean_string_dec_eq(v_s_886_, v___x_887_);
+if (v___x_888_ == 0)
+{
+lean_object* v___x_889_; uint8_t v___x_890_; 
+v___x_889_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_classifyStartLineHardError___closed__1));
+v___x_890_ = lean_string_dec_eq(v_s_886_, v___x_889_);
+if (v___x_890_ == 0)
+{
+lean_object* v___x_891_; 
+v___x_891_ = lean_box(10);
+return v___x_891_;
+}
+else
+{
+lean_object* v___x_892_; 
+v___x_892_ = lean_box(7);
+return v___x_892_;
+}
+}
+else
+{
+lean_object* v___x_893_; 
+v___x_893_ = lean_box(4);
+return v___x_893_;
+}
+}
+else
+{
+lean_object* v___x_894_; 
+v___x_894_ = lean_box(10);
+return v___x_894_;
+}
+}
+}
+LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_classifyStartLineHardError___boxed(lean_object* v_x_895_){
+_start:
+{
+lean_object* v_res_896_; 
+v_res_896_ = l_Std_Http_Protocol_H1_Rules_classifyStartLineHardError(v_x_895_);
+lean_dec(v_x_895_);
+return v_res_896_;
+}
+}
+LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_classifyFieldLineHardError(lean_object* v_x_899_){
+_start:
+{
+if (lean_obj_tag(v_x_899_) == 1)
+{
+lean_object* v_s_900_; lean_object* v___x_901_; uint8_t v___x_902_; 
+v_s_900_ = lean_ctor_get(v_x_899_, 0);
+v___x_901_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_classifyFieldLineHardError___closed__0));
+v___x_902_ = lean_string_dec_eq(v_s_900_, v___x_901_);
+if (v___x_902_ == 0)
+{
+lean_object* v___x_903_; uint8_t v___x_904_; 
+v___x_903_ = ((lean_object*)(l_Std_Http_Protocol_H1_Rules_classifyFieldLineHardError___closed__1));
+v___x_904_ = lean_string_dec_eq(v_s_900_, v___x_903_);
+if (v___x_904_ == 0)
+{
+lean_object* v___x_905_; 
+v___x_905_ = lean_box(10);
+return v___x_905_;
+}
+else
+{
+lean_object* v___x_906_; 
+v___x_906_ = lean_box(12);
+return v___x_906_;
+}
+}
+else
+{
+lean_object* v___x_907_; 
+v___x_907_ = lean_box(12);
+return v___x_907_;
+}
+}
+else
+{
+lean_object* v___x_908_; 
+v___x_908_ = lean_box(10);
+return v___x_908_;
+}
+}
+}
+LEAN_EXPORT lean_object* l_Std_Http_Protocol_H1_Rules_classifyFieldLineHardError___boxed(lean_object* v_x_909_){
+_start:
+{
+lean_object* v_res_910_; 
+v_res_910_ = l_Std_Http_Protocol_H1_Rules_classifyFieldLineHardError(v_x_909_);
+lean_dec(v_x_909_);
+return v_res_910_;
 }
 }
 lean_object* runtime_initialize_Init_Data_Array(uint8_t builtin);

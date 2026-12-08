@@ -278,7 +278,6 @@ lean_ctor_set_uint8(v___x_45_, 0, v___x_14_);
 lean_ctor_set_uint8(v___x_45_, 1, v___x_44_);
 lean_ctor_set_uint8(v___x_45_, 2, v___x_44_);
 lean_ctor_set_uint8(v___x_45_, 3, v___x_44_);
-lean_inc_ref_n(v___x_45_, 2);
 v___x_46_ = l_Lean_Fmt_Layouts_pseudoApplication(v___x_43_, v___x_45_);
 v___x_47_ = lean_array_push(v___x_37_, v___y_23_);
 v___x_48_ = lean_array_push(v___x_47_, v___y_29_);
@@ -291,6 +290,7 @@ v___x_52_ = l_Lean_Fmt_Layouts_pseudoApplication(v___x_51_, v___x_45_);
 v___x_53_ = lean_array_push(v___x_37_, v___x_46_);
 v___x_54_ = lean_array_push(v___x_53_, v___x_52_);
 v___x_55_ = l_Lean_Fmt_Layouts_pseudoApplication(v___x_54_, v___x_45_);
+lean_dec_ref_known(v___x_45_, 0);
 if (v_isShared_36_ == 0)
 {
 lean_ctor_set(v___x_35_, 0, v___x_55_);
@@ -708,12 +708,12 @@ lean_ctor_set_uint8(v___x_206_, 0, v___x_170_);
 lean_ctor_set_uint8(v___x_206_, 1, v___x_205_);
 lean_ctor_set_uint8(v___x_206_, 2, v___x_205_);
 lean_ctor_set_uint8(v___x_206_, 3, v___x_205_);
-lean_inc_ref(v___x_206_);
 v___x_207_ = l_Lean_Fmt_Layouts_pseudoApplication(v___x_204_, v___x_206_);
 v___x_208_ = lean_array_push(v___x_202_, v___x_207_);
 v___x_209_ = l_Array_append___redArg(v___x_208_, v_a_193_);
 lean_dec(v_a_193_);
 v___x_210_ = l_Lean_Fmt_Layouts_pseudoApplication(v___x_209_, v___x_206_);
+lean_dec_ref_known(v___x_206_, 0);
 if (v_isShared_197_ == 0)
 {
 lean_ctor_set(v___x_196_, 0, v___x_210_);
@@ -963,6 +963,7 @@ lean_ctor_set_uint8(v___x_289_, 1, v___x_288_);
 lean_ctor_set_uint8(v___x_289_, 2, v___x_288_);
 lean_ctor_set_uint8(v___x_289_, 3, v___x_288_);
 v___x_290_ = l_Lean_Fmt_Layouts_pseudoApplication(v___x_287_, v___x_289_);
+lean_dec_ref_known(v___x_289_, 0);
 if (v_isShared_280_ == 0)
 {
 lean_ctor_set(v___x_279_, 0, v___x_290_);
@@ -1220,6 +1221,7 @@ lean_ctor_set_uint8(v___x_368_, 1, v___x_367_);
 lean_ctor_set_uint8(v___x_368_, 2, v___x_367_);
 lean_ctor_set_uint8(v___x_368_, 3, v___x_367_);
 v___x_369_ = l_Lean_Fmt_Layouts_pseudoApplication(v___x_366_, v___x_368_);
+lean_dec_ref_known(v___x_368_, 0);
 if (v_isShared_358_ == 0)
 {
 lean_ctor_set(v___x_357_, 0, v___x_369_);

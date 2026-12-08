@@ -13,17 +13,18 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+typedef struct lean_struct_o_u8 { lean_object* f0; uint8_t f1; } lean_struct_o_u8;
 uint8_t lean_nat_dec_le(lean_object*, lean_object*);
 lean_object* lean_nat_to_int(lean_object*);
-uint8_t lean_int_dec_lt(lean_object*, lean_object*);
-lean_object* lean_obj_tag_nat(lean_object*);
-uint8_t lean_nat_dec_eq(lean_object*, lean_object*);
-lean_object* lean_int_add(lean_object*, lean_object*);
-lean_object* lean_int_sub(lean_object*, lean_object*);
-lean_object* lean_int_emod(lean_object*, lean_object*);
 uint8_t lean_int_dec_eq(lean_object*, lean_object*);
 uint8_t lean_int_dec_le(lean_object*, lean_object*);
 lean_object* lean_int_neg(lean_object*);
+lean_object* lean_int_add(lean_object*, lean_object*);
+uint8_t lean_int_dec_lt(lean_object*, lean_object*);
+lean_object* lean_obj_tag_nat(lean_object*);
+uint8_t lean_nat_dec_eq(lean_object*, lean_object*);
+lean_object* lean_int_sub(lean_object*, lean_object*);
+lean_object* lean_int_emod(lean_object*, lean_object*);
 lean_object* l_Repr_addAppParen(lean_object*, lean_object*);
 uint8_t lean_nat_dec_le(lean_object*, lean_object*);
 LEAN_EXPORT lean_object* l_Std_Time_HourMarker_ctorIdx___impl(uint8_t);
@@ -44,14 +45,14 @@ static const lean_string_object l_Std_Time_instReprHourMarker_repr___closed__0_v
 static const lean_object* l_Std_Time_instReprHourMarker_repr___closed__0 = (const lean_object*)&l_Std_Time_instReprHourMarker_repr___closed__0_value;
 static const lean_ctor_object l_Std_Time_instReprHourMarker_repr___closed__1_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Time_instReprHourMarker_repr___closed__0_value)}};
 static const lean_object* l_Std_Time_instReprHourMarker_repr___closed__1 = (const lean_object*)&l_Std_Time_instReprHourMarker_repr___closed__1_value;
-static const lean_string_object l_Std_Time_instReprHourMarker_repr___closed__2_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 23, .m_capacity = 23, .m_length = 22, .m_data = "Std.Time.HourMarker.pm"};
-static const lean_object* l_Std_Time_instReprHourMarker_repr___closed__2 = (const lean_object*)&l_Std_Time_instReprHourMarker_repr___closed__2_value;
-static const lean_ctor_object l_Std_Time_instReprHourMarker_repr___closed__3_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Time_instReprHourMarker_repr___closed__2_value)}};
-static const lean_object* l_Std_Time_instReprHourMarker_repr___closed__3 = (const lean_object*)&l_Std_Time_instReprHourMarker_repr___closed__3_value;
-static lean_once_cell_t l_Std_Time_instReprHourMarker_repr___closed__4_once = LEAN_ONCE_CELL_INITIALIZER;
-static lean_object* l_Std_Time_instReprHourMarker_repr___closed__4;
-static lean_once_cell_t l_Std_Time_instReprHourMarker_repr___closed__5_once = LEAN_ONCE_CELL_INITIALIZER;
-static lean_object* l_Std_Time_instReprHourMarker_repr___closed__5;
+static lean_once_cell_t l_Std_Time_instReprHourMarker_repr___closed__2_once = LEAN_ONCE_CELL_INITIALIZER;
+static lean_object* l_Std_Time_instReprHourMarker_repr___closed__2;
+static lean_once_cell_t l_Std_Time_instReprHourMarker_repr___closed__3_once = LEAN_ONCE_CELL_INITIALIZER;
+static lean_object* l_Std_Time_instReprHourMarker_repr___closed__3;
+static const lean_string_object l_Std_Time_instReprHourMarker_repr___closed__4_value = {.m_header = {.m_rc = 0, .m_cs_sz = 0, .m_other = 0, .m_tag = 249}, .m_size = 23, .m_capacity = 23, .m_length = 22, .m_data = "Std.Time.HourMarker.pm"};
+static const lean_object* l_Std_Time_instReprHourMarker_repr___closed__4 = (const lean_object*)&l_Std_Time_instReprHourMarker_repr___closed__4_value;
+static const lean_ctor_object l_Std_Time_instReprHourMarker_repr___closed__5_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_ctor_object) + sizeof(void*)*1 + 0, .m_other = 1, .m_tag = 3}, .m_objs = {((lean_object*)&l_Std_Time_instReprHourMarker_repr___closed__4_value)}};
+static const lean_object* l_Std_Time_instReprHourMarker_repr___closed__5 = (const lean_object*)&l_Std_Time_instReprHourMarker_repr___closed__5_value;
 LEAN_EXPORT lean_object* l_Std_Time_instReprHourMarker_repr(uint8_t, lean_object*);
 LEAN_EXPORT lean_object* l_Std_Time_instReprHourMarker_repr___boxed(lean_object*, lean_object*);
 static const lean_closure_object l_Std_Time_instReprHourMarker___closed__0_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_closure_object) + sizeof(void*)*0, .m_other = 0, .m_tag = 245}, .m_fun = (void*)l_Std_Time_instReprHourMarker_repr___boxed, .m_arity = 2, .m_num_fixed = 0, .m_objs = {} };
@@ -109,8 +110,12 @@ LEAN_EXPORT lean_object* l_Or_by__cases___at___00Std_Time_HourMarker_toRelative_
 LEAN_EXPORT lean_object* l_Or_by__cases___at___00Std_Time_HourMarker_toRelative_spec__0___redArg___boxed(lean_object*, lean_object*, lean_object*);
 LEAN_EXPORT lean_object* l_Or_by__cases___at___00Std_Time_HourMarker_toRelative_spec__0(lean_object*, lean_object*, lean_object*, lean_object*, lean_object*, lean_object*, lean_object*);
 LEAN_EXPORT lean_object* l_Or_by__cases___at___00Std_Time_HourMarker_toRelative_spec__0___boxed(lean_object*, lean_object*, lean_object*, lean_object*, lean_object*, lean_object*, lean_object*);
+LEAN_EXPORT lean_struct_o_u8 l_Std_Time_HourMarker_toRelative___lam__0___unboxed(lean_object*);
 LEAN_EXPORT lean_object* l_Std_Time_HourMarker_toRelative___lam__0(lean_object*);
+LEAN_EXPORT lean_object* l_Std_Time_HourMarker_toRelative___lam__0___unboxed___boxed(lean_object*);
+LEAN_EXPORT lean_struct_o_u8 l_Std_Time_HourMarker_toRelative___lam__1___unboxed(lean_object*, lean_object*);
 LEAN_EXPORT lean_object* l_Std_Time_HourMarker_toRelative___lam__1(lean_object*, lean_object*);
+LEAN_EXPORT lean_object* l_Std_Time_HourMarker_toRelative___lam__1___unboxed___boxed(lean_object*, lean_object*);
 static lean_once_cell_t l_Std_Time_HourMarker_toRelative___closed__0_once = LEAN_ONCE_CELL_INITIALIZER;
 static lean_object* l_Std_Time_HourMarker_toRelative___closed__0;
 static const lean_closure_object l_Std_Time_HourMarker_toRelative___closed__1_value = {.m_header = {.m_rc = 0, .m_cs_sz = sizeof(lean_closure_object) + sizeof(void*)*0, .m_other = 0, .m_tag = 245}, .m_fun = (void*)l_Std_Time_HourMarker_toRelative___lam__0, .m_arity = 1, .m_num_fixed = 0, .m_objs = {} };
@@ -119,7 +124,9 @@ static lean_once_cell_t l_Std_Time_HourMarker_toRelative___closed__2_once = LEAN
 static lean_object* l_Std_Time_HourMarker_toRelative___closed__2;
 static lean_once_cell_t l_Std_Time_HourMarker_toRelative___closed__3_once = LEAN_ONCE_CELL_INITIALIZER;
 static lean_object* l_Std_Time_HourMarker_toRelative___closed__3;
+LEAN_EXPORT lean_struct_o_u8 l_Std_Time_HourMarker_toRelative___unboxed(lean_object*);
 LEAN_EXPORT lean_object* l_Std_Time_HourMarker_toRelative(lean_object*);
+LEAN_EXPORT lean_object* l_Std_Time_HourMarker_toRelative___unboxed___boxed(lean_object*);
 LEAN_EXPORT lean_object* l_Std_Time_HourMarker_ctorIdx___impl(uint8_t v_x_1_){
 _start:
 {
@@ -239,67 +246,45 @@ lean_dec(v_pm_45_);
 return v_res_47_;
 }
 }
-static lean_object* _init_l_Std_Time_instReprHourMarker_repr___closed__4(void){
+static lean_object* _init_l_Std_Time_instReprHourMarker_repr___closed__2(void){
 _start:
 {
-lean_object* v___x_54_; lean_object* v___x_55_; 
-v___x_54_ = lean_unsigned_to_nat(2u);
-v___x_55_ = lean_nat_to_int(v___x_54_);
-return v___x_55_;
+lean_object* v___x_51_; lean_object* v___x_52_; 
+v___x_51_ = lean_unsigned_to_nat(2u);
+v___x_52_ = lean_nat_to_int(v___x_51_);
+return v___x_52_;
 }
 }
-static lean_object* _init_l_Std_Time_instReprHourMarker_repr___closed__5(void){
+static lean_object* _init_l_Std_Time_instReprHourMarker_repr___closed__3(void){
 _start:
 {
-lean_object* v___x_56_; lean_object* v___x_57_; 
-v___x_56_ = lean_unsigned_to_nat(1u);
-v___x_57_ = lean_nat_to_int(v___x_56_);
-return v___x_57_;
+lean_object* v___x_53_; lean_object* v___x_54_; 
+v___x_53_ = lean_unsigned_to_nat(1u);
+v___x_54_ = lean_nat_to_int(v___x_53_);
+return v___x_54_;
 }
 }
 LEAN_EXPORT lean_object* l_Std_Time_instReprHourMarker_repr(uint8_t v_x_58_, lean_object* v_prec_59_){
 _start:
 {
-lean_object* v___y_61_; lean_object* v___y_68_; 
 if (v_x_58_ == 0)
 {
-lean_object* v___x_74_; uint8_t v___x_75_; 
-v___x_74_ = lean_unsigned_to_nat(1024u);
-v___x_75_ = lean_nat_dec_le(v___x_74_, v_prec_59_);
-if (v___x_75_ == 0)
+lean_object* v___y_61_; lean_object* v___x_67_; uint8_t v___x_68_; 
+v___x_67_ = lean_unsigned_to_nat(1024u);
+v___x_68_ = lean_nat_dec_le(v___x_67_, v_prec_59_);
+if (v___x_68_ == 0)
 {
-lean_object* v___x_76_; 
-v___x_76_ = lean_obj_once(&l_Std_Time_instReprHourMarker_repr___closed__4, &l_Std_Time_instReprHourMarker_repr___closed__4_once, _init_l_Std_Time_instReprHourMarker_repr___closed__4);
-v___y_61_ = v___x_76_;
+lean_object* v___x_69_; 
+v___x_69_ = lean_obj_once(&l_Std_Time_instReprHourMarker_repr___closed__2, &l_Std_Time_instReprHourMarker_repr___closed__2_once, _init_l_Std_Time_instReprHourMarker_repr___closed__2);
+v___y_61_ = v___x_69_;
 goto v___jp_60_;
 }
 else
 {
-lean_object* v___x_77_; 
-v___x_77_ = lean_obj_once(&l_Std_Time_instReprHourMarker_repr___closed__5, &l_Std_Time_instReprHourMarker_repr___closed__5_once, _init_l_Std_Time_instReprHourMarker_repr___closed__5);
-v___y_61_ = v___x_77_;
+lean_object* v___x_70_; 
+v___x_70_ = lean_obj_once(&l_Std_Time_instReprHourMarker_repr___closed__3, &l_Std_Time_instReprHourMarker_repr___closed__3_once, _init_l_Std_Time_instReprHourMarker_repr___closed__3);
+v___y_61_ = v___x_70_;
 goto v___jp_60_;
-}
-}
-else
-{
-lean_object* v___x_78_; uint8_t v___x_79_; 
-v___x_78_ = lean_unsigned_to_nat(1024u);
-v___x_79_ = lean_nat_dec_le(v___x_78_, v_prec_59_);
-if (v___x_79_ == 0)
-{
-lean_object* v___x_80_; 
-v___x_80_ = lean_obj_once(&l_Std_Time_instReprHourMarker_repr___closed__4, &l_Std_Time_instReprHourMarker_repr___closed__4_once, _init_l_Std_Time_instReprHourMarker_repr___closed__4);
-v___y_68_ = v___x_80_;
-goto v___jp_67_;
-}
-else
-{
-lean_object* v___x_81_; 
-v___x_81_ = lean_obj_once(&l_Std_Time_instReprHourMarker_repr___closed__5, &l_Std_Time_instReprHourMarker_repr___closed__5_once, _init_l_Std_Time_instReprHourMarker_repr___closed__5);
-v___y_68_ = v___x_81_;
-goto v___jp_67_;
-}
 }
 v___jp_60_:
 {
@@ -316,20 +301,41 @@ lean_ctor_set_uint8(v___x_65_, sizeof(void*)*1, v___x_64_);
 v___x_66_ = l_Repr_addAppParen(v___x_65_, v_prec_59_);
 return v___x_66_;
 }
-v___jp_67_:
+}
+else
 {
-lean_object* v___x_69_; lean_object* v___x_70_; uint8_t v___x_71_; lean_object* v___x_72_; lean_object* v___x_73_; 
-v___x_69_ = ((lean_object*)(l_Std_Time_instReprHourMarker_repr___closed__3));
-lean_inc(v___y_68_);
-v___x_70_ = lean_alloc_ctor(4, 2, 0);
-lean_ctor_set(v___x_70_, 0, v___y_68_);
-lean_ctor_set(v___x_70_, 1, v___x_69_);
-v___x_71_ = 0;
-v___x_72_ = lean_alloc_ctor(6, 1, 1);
-lean_ctor_set(v___x_72_, 0, v___x_70_);
-lean_ctor_set_uint8(v___x_72_, sizeof(void*)*1, v___x_71_);
-v___x_73_ = l_Repr_addAppParen(v___x_72_, v_prec_59_);
-return v___x_73_;
+lean_object* v___y_72_; lean_object* v___x_78_; uint8_t v___x_79_; 
+v___x_78_ = lean_unsigned_to_nat(1024u);
+v___x_79_ = lean_nat_dec_le(v___x_78_, v_prec_59_);
+if (v___x_79_ == 0)
+{
+lean_object* v___x_80_; 
+v___x_80_ = lean_obj_once(&l_Std_Time_instReprHourMarker_repr___closed__2, &l_Std_Time_instReprHourMarker_repr___closed__2_once, _init_l_Std_Time_instReprHourMarker_repr___closed__2);
+v___y_72_ = v___x_80_;
+goto v___jp_71_;
+}
+else
+{
+lean_object* v___x_81_; 
+v___x_81_ = lean_obj_once(&l_Std_Time_instReprHourMarker_repr___closed__3, &l_Std_Time_instReprHourMarker_repr___closed__3_once, _init_l_Std_Time_instReprHourMarker_repr___closed__3);
+v___y_72_ = v___x_81_;
+goto v___jp_71_;
+}
+v___jp_71_:
+{
+lean_object* v___x_73_; lean_object* v___x_74_; uint8_t v___x_75_; lean_object* v___x_76_; lean_object* v___x_77_; 
+v___x_73_ = ((lean_object*)(l_Std_Time_instReprHourMarker_repr___closed__5));
+lean_inc(v___y_72_);
+v___x_74_ = lean_alloc_ctor(4, 2, 0);
+lean_ctor_set(v___x_74_, 0, v___y_72_);
+lean_ctor_set(v___x_74_, 1, v___x_73_);
+v___x_75_ = 0;
+v___x_76_ = lean_alloc_ctor(6, 1, 1);
+lean_ctor_set(v___x_76_, 0, v___x_74_);
+lean_ctor_set_uint8(v___x_76_, sizeof(void*)*1, v___x_75_);
+v___x_77_ = l_Repr_addAppParen(v___x_76_, v_prec_59_);
+return v___x_77_;
+}
 }
 }
 }
@@ -533,7 +539,7 @@ static lean_object* _init_l_Std_Time_HourMarker_toAbsolute___closed__4(void){
 _start:
 {
 lean_object* v___x_145_; lean_object* v___x_146_; lean_object* v_range_147_; 
-v___x_145_ = lean_obj_once(&l_Std_Time_instReprHourMarker_repr___closed__5, &l_Std_Time_instReprHourMarker_repr___closed__5_once, _init_l_Std_Time_instReprHourMarker_repr___closed__5);
+v___x_145_ = lean_obj_once(&l_Std_Time_instReprHourMarker_repr___closed__3, &l_Std_Time_instReprHourMarker_repr___closed__3_once, _init_l_Std_Time_instReprHourMarker_repr___closed__3);
 v___x_146_ = lean_obj_once(&l_Std_Time_HourMarker_toAbsolute___closed__3, &l_Std_Time_HourMarker_toAbsolute___closed__3_once, _init_l_Std_Time_HourMarker_toAbsolute___closed__3);
 v_range_147_ = lean_int_add(v___x_146_, v___x_145_);
 return v_range_147_;
@@ -748,114 +754,206 @@ lean_dec(v___x_213_);
 return v_res_220_;
 }
 }
-LEAN_EXPORT lean_object* l_Std_Time_HourMarker_toRelative___lam__0(lean_object* v_x_221_){
+LEAN_EXPORT lean_struct_o_u8 l_Std_Time_HourMarker_toRelative___lam__0___unboxed(lean_object* v_x_221_){
 _start:
 {
 lean_internal_panic_unreachable();
 }
 }
-LEAN_EXPORT lean_object* l_Std_Time_HourMarker_toRelative___lam__1(lean_object* v_hour_222_, lean_object* v_x_223_){
+LEAN_EXPORT lean_object* l_Std_Time_HourMarker_toRelative___lam__0(lean_object* v_x_222_){
 _start:
 {
-uint8_t v___x_224_; lean_object* v___x_225_; lean_object* v___x_226_; 
-v___x_224_ = 0;
-v___x_225_ = lean_box(v___x_224_);
-v___x_226_ = lean_alloc_ctor(0, 2, 0);
-lean_ctor_set(v___x_226_, 0, v_hour_222_);
-lean_ctor_set(v___x_226_, 1, v___x_225_);
-return v___x_226_;
+lean_struct_o_u8 v___r_223_; lean_object* v___f_224_; uint8_t v___f_225_; lean_object* v___x_226_; lean_object* v___y_227_; 
+v___r_223_ = l_Std_Time_HourMarker_toRelative___lam__0___unboxed(lean_box(0));
+v___f_224_ = v___r_223_.f0;
+v___f_225_ = v___r_223_.f1;
+v___x_226_ = lean_box(v___f_225_);
+v___y_227_ = lean_alloc_ctor(0, 2, 0);
+lean_ctor_set(v___y_227_, 0, v___f_224_);
+lean_ctor_set(v___y_227_, 1, v___x_226_);
+return v___y_227_;
+}
+}
+LEAN_EXPORT lean_object* l_Std_Time_HourMarker_toRelative___lam__0___unboxed___boxed(lean_object* v_x_228_){
+_start:
+{
+lean_struct_o_u8 v_res_229_; lean_object* v_r_230_; 
+v_res_229_ = l_Std_Time_HourMarker_toRelative___lam__0___unboxed(v_x_228_);
+v_r_230_ = lean_alloc_ctor(0, 2, 0);
+lean_ctor_set(v_r_230_, 0, v_res_229_.f0);
+lean_ctor_set(v_r_230_, 1, lean_box(v_res_229_.f1));
+return v_r_230_;
+}
+}
+LEAN_EXPORT lean_struct_o_u8 l_Std_Time_HourMarker_toRelative___lam__1___unboxed(lean_object* v_hour_231_, lean_object* v_x_232_){
+_start:
+{
+uint8_t v___x_233_; lean_struct_o_u8 v___s_234_; 
+v___x_233_ = 0;
+v___s_234_.f0 = v_hour_231_;
+v___s_234_.f1 = v___x_233_;
+return v___s_234_;
+}
+}
+LEAN_EXPORT lean_object* l_Std_Time_HourMarker_toRelative___lam__1(lean_object* v_hour_235_, lean_object* v_x_236_){
+_start:
+{
+lean_struct_o_u8 v___r_237_; lean_object* v___f_238_; uint8_t v___f_239_; lean_object* v___x_240_; lean_object* v___y_241_; 
+v___r_237_ = l_Std_Time_HourMarker_toRelative___lam__1___unboxed(v_hour_235_, lean_box(0));
+v___f_238_ = v___r_237_.f0;
+v___f_239_ = v___r_237_.f1;
+v___x_240_ = lean_box(v___f_239_);
+v___y_241_ = lean_alloc_ctor(0, 2, 0);
+lean_ctor_set(v___y_241_, 0, v___f_238_);
+lean_ctor_set(v___y_241_, 1, v___x_240_);
+return v___y_241_;
+}
+}
+LEAN_EXPORT lean_object* l_Std_Time_HourMarker_toRelative___lam__1___unboxed___boxed(lean_object* v_hour_242_, lean_object* v_x_243_){
+_start:
+{
+lean_struct_o_u8 v_res_244_; lean_object* v_r_245_; 
+v_res_244_ = l_Std_Time_HourMarker_toRelative___lam__1___unboxed(v_hour_242_, v_x_243_);
+v_r_245_ = lean_alloc_ctor(0, 2, 0);
+lean_ctor_set(v_r_245_, 0, v_res_244_.f0);
+lean_ctor_set(v_r_245_, 1, lean_box(v_res_244_.f1));
+return v_r_245_;
 }
 }
 static lean_object* _init_l_Std_Time_HourMarker_toRelative___closed__0(void){
 _start:
 {
-lean_object* v___x_227_; lean_object* v___x_228_; 
-v___x_227_ = lean_obj_once(&l_Std_Time_HourMarker_ofOrdinal___closed__0, &l_Std_Time_HourMarker_ofOrdinal___closed__0_once, _init_l_Std_Time_HourMarker_ofOrdinal___closed__0);
-v___x_228_ = lean_int_neg(v___x_227_);
-return v___x_228_;
+lean_object* v___x_246_; lean_object* v___x_247_; 
+v___x_246_ = lean_obj_once(&l_Std_Time_HourMarker_ofOrdinal___closed__0, &l_Std_Time_HourMarker_ofOrdinal___closed__0_once, _init_l_Std_Time_HourMarker_ofOrdinal___closed__0);
+v___x_247_ = lean_int_neg(v___x_246_);
+return v___x_247_;
 }
 }
 static lean_object* _init_l_Std_Time_HourMarker_toRelative___closed__2(void){
 _start:
 {
-uint8_t v___x_230_; lean_object* v___x_231_; lean_object* v___x_232_; lean_object* v___x_233_; 
-v___x_230_ = 1;
-v___x_231_ = lean_obj_once(&l_Std_Time_HourMarker_ofOrdinal___closed__0, &l_Std_Time_HourMarker_ofOrdinal___closed__0_once, _init_l_Std_Time_HourMarker_ofOrdinal___closed__0);
-v___x_232_ = lean_box(v___x_230_);
-v___x_233_ = lean_alloc_ctor(0, 2, 0);
-lean_ctor_set(v___x_233_, 0, v___x_231_);
-lean_ctor_set(v___x_233_, 1, v___x_232_);
-return v___x_233_;
+uint8_t v___x_249_; lean_object* v___x_250_; lean_object* v___x_251_; lean_object* v___x_252_; 
+v___x_249_ = 1;
+v___x_250_ = lean_obj_once(&l_Std_Time_HourMarker_ofOrdinal___closed__0, &l_Std_Time_HourMarker_ofOrdinal___closed__0_once, _init_l_Std_Time_HourMarker_ofOrdinal___closed__0);
+v___x_251_ = lean_box(v___x_249_);
+v___x_252_ = lean_alloc_ctor(0, 2, 0);
+lean_ctor_set(v___x_252_, 0, v___x_250_);
+lean_ctor_set(v___x_252_, 1, v___x_251_);
+return v___x_252_;
 }
 }
 static lean_object* _init_l_Std_Time_HourMarker_toRelative___closed__3(void){
 _start:
 {
-uint8_t v___x_234_; lean_object* v___x_235_; lean_object* v___x_236_; lean_object* v___x_237_; 
-v___x_234_ = 0;
-v___x_235_ = lean_obj_once(&l_Std_Time_HourMarker_ofOrdinal___closed__0, &l_Std_Time_HourMarker_ofOrdinal___closed__0_once, _init_l_Std_Time_HourMarker_ofOrdinal___closed__0);
-v___x_236_ = lean_box(v___x_234_);
-v___x_237_ = lean_alloc_ctor(0, 2, 0);
-lean_ctor_set(v___x_237_, 0, v___x_235_);
-lean_ctor_set(v___x_237_, 1, v___x_236_);
-return v___x_237_;
+uint8_t v___x_253_; lean_object* v___x_254_; lean_object* v___x_255_; lean_object* v___x_256_; 
+v___x_253_ = 0;
+v___x_254_ = lean_obj_once(&l_Std_Time_HourMarker_ofOrdinal___closed__0, &l_Std_Time_HourMarker_ofOrdinal___closed__0_once, _init_l_Std_Time_HourMarker_ofOrdinal___closed__0);
+v___x_255_ = lean_box(v___x_253_);
+v___x_256_ = lean_alloc_ctor(0, 2, 0);
+lean_ctor_set(v___x_256_, 0, v___x_254_);
+lean_ctor_set(v___x_256_, 1, v___x_255_);
+return v___x_256_;
 }
 }
-LEAN_EXPORT lean_object* l_Std_Time_HourMarker_toRelative(lean_object* v_hour_238_){
+LEAN_EXPORT lean_struct_o_u8 l_Std_Time_HourMarker_toRelative___unboxed(lean_object* v_hour_257_){
 _start:
 {
-lean_object* v___x_239_; uint8_t v___x_240_; 
-v___x_239_ = lean_obj_once(&l_Std_Time_HourMarker_toAbsolute___closed__0, &l_Std_Time_HourMarker_toAbsolute___closed__0_once, _init_l_Std_Time_HourMarker_toAbsolute___closed__0);
-v___x_240_ = lean_int_dec_eq(v_hour_238_, v___x_239_);
-if (v___x_240_ == 0)
+lean_object* v___x_258_; uint8_t v___x_259_; 
+v___x_258_ = lean_obj_once(&l_Std_Time_HourMarker_toAbsolute___closed__0, &l_Std_Time_HourMarker_toAbsolute___closed__0_once, _init_l_Std_Time_HourMarker_toAbsolute___closed__0);
+v___x_259_ = lean_int_dec_eq(v_hour_257_, v___x_258_);
+if (v___x_259_ == 0)
 {
-lean_object* v___x_241_; uint8_t v___x_242_; 
-v___x_241_ = lean_obj_once(&l_Std_Time_HourMarker_ofOrdinal___closed__0, &l_Std_Time_HourMarker_ofOrdinal___closed__0_once, _init_l_Std_Time_HourMarker_ofOrdinal___closed__0);
-v___x_242_ = lean_int_dec_le(v_hour_238_, v___x_241_);
-if (v___x_242_ == 0)
+lean_object* v___x_260_; uint8_t v___x_261_; 
+v___x_260_ = lean_obj_once(&l_Std_Time_HourMarker_ofOrdinal___closed__0, &l_Std_Time_HourMarker_ofOrdinal___closed__0_once, _init_l_Std_Time_HourMarker_ofOrdinal___closed__0);
+v___x_261_ = lean_int_dec_le(v_hour_257_, v___x_260_);
+if (v___x_261_ == 0)
 {
-lean_object* v___x_243_; lean_object* v___x_244_; uint8_t v___x_245_; lean_object* v___x_246_; lean_object* v___x_247_; 
-v___x_243_ = lean_obj_once(&l_Std_Time_HourMarker_toRelative___closed__0, &l_Std_Time_HourMarker_toRelative___closed__0_once, _init_l_Std_Time_HourMarker_toRelative___closed__0);
-v___x_244_ = lean_int_add(v_hour_238_, v___x_243_);
-lean_dec(v_hour_238_);
-v___x_245_ = 1;
-v___x_246_ = lean_box(v___x_245_);
-v___x_247_ = lean_alloc_ctor(0, 2, 0);
-lean_ctor_set(v___x_247_, 0, v___x_244_);
-lean_ctor_set(v___x_247_, 1, v___x_246_);
-return v___x_247_;
+lean_object* v___x_262_; lean_object* v___x_263_; uint8_t v___x_264_; lean_struct_o_u8 v___s_265_; 
+v___x_262_ = lean_obj_once(&l_Std_Time_HourMarker_toRelative___closed__0, &l_Std_Time_HourMarker_toRelative___closed__0_once, _init_l_Std_Time_HourMarker_toRelative___closed__0);
+v___x_263_ = lean_int_add(v_hour_257_, v___x_262_);
+lean_dec(v_hour_257_);
+v___x_264_ = 1;
+v___s_265_.f0 = v___x_263_;
+v___s_265_.f1 = v___x_264_;
+return v___s_265_;
 }
 else
 {
-uint8_t v___x_248_; 
-v___x_248_ = lean_int_dec_eq(v_hour_238_, v___x_241_);
-if (v___x_248_ == 0)
+uint8_t v___x_266_; 
+v___x_266_ = lean_int_dec_eq(v_hour_257_, v___x_260_);
+if (v___x_266_ == 0)
 {
-lean_object* v___f_249_; lean_object* v___f_250_; lean_object* v___x_251_; 
-v___f_249_ = ((lean_object*)(l_Std_Time_HourMarker_toRelative___closed__1));
-lean_inc(v_hour_238_);
-v___f_250_ = lean_alloc_closure((void*)(l_Std_Time_HourMarker_toRelative___lam__1), 2, 1);
-lean_closure_set(v___f_250_, 0, v_hour_238_);
-v___x_251_ = l_Or_by__cases___at___00Std_Time_HourMarker_toRelative_spec__0___redArg(v_hour_238_, v___f_249_, v___f_250_);
-lean_dec(v_hour_238_);
-return v___x_251_;
+lean_object* v___f_267_; lean_object* v___f_268_; lean_object* v___x_269_; lean_object* v___f_270_; lean_object* v___f_271_; uint8_t v___x_272_; lean_struct_o_u8 v___s_273_; 
+v___f_267_ = ((lean_object*)(l_Std_Time_HourMarker_toRelative___closed__1));
+lean_inc(v_hour_257_);
+v___f_268_ = lean_alloc_closure((void*)(l_Std_Time_HourMarker_toRelative___lam__1), 2, 1);
+lean_closure_set(v___f_268_, 0, v_hour_257_);
+v___x_269_ = l_Or_by__cases___at___00Std_Time_HourMarker_toRelative_spec__0___redArg(v_hour_257_, v___f_267_, v___f_268_);
+lean_dec(v_hour_257_);
+v___f_270_ = lean_ctor_get(v___x_269_, 0);
+lean_inc(v___f_270_);
+v___f_271_ = lean_ctor_get(v___x_269_, 1);
+lean_inc(v___f_271_);
+lean_dec(v___x_269_);
+v___x_272_ = lean_unbox(v___f_271_);
+lean_dec(v___f_271_);
+v___s_273_.f0 = v___f_270_;
+v___s_273_.f1 = v___x_272_;
+return v___s_273_;
 }
 else
 {
-lean_object* v___x_252_; 
-lean_dec(v_hour_238_);
-v___x_252_ = lean_obj_once(&l_Std_Time_HourMarker_toRelative___closed__2, &l_Std_Time_HourMarker_toRelative___closed__2_once, _init_l_Std_Time_HourMarker_toRelative___closed__2);
-return v___x_252_;
+lean_object* v___x_274_; lean_object* v___f_275_; lean_object* v___f_276_; uint8_t v___x_277_; lean_struct_o_u8 v___s_278_; 
+lean_dec(v_hour_257_);
+v___x_274_ = lean_obj_once(&l_Std_Time_HourMarker_toRelative___closed__2, &l_Std_Time_HourMarker_toRelative___closed__2_once, _init_l_Std_Time_HourMarker_toRelative___closed__2);
+v___f_275_ = lean_ctor_get(v___x_274_, 0);
+v___f_276_ = lean_ctor_get(v___x_274_, 1);
+v___x_277_ = lean_unbox(v___f_276_);
+lean_inc(v___f_275_);
+v___s_278_.f0 = v___f_275_;
+v___s_278_.f1 = v___x_277_;
+return v___s_278_;
 }
 }
 }
 else
 {
-lean_object* v___x_253_; 
-lean_dec(v_hour_238_);
-v___x_253_ = lean_obj_once(&l_Std_Time_HourMarker_toRelative___closed__3, &l_Std_Time_HourMarker_toRelative___closed__3_once, _init_l_Std_Time_HourMarker_toRelative___closed__3);
-return v___x_253_;
+lean_object* v___x_279_; lean_object* v___f_280_; lean_object* v___f_281_; uint8_t v___x_282_; lean_struct_o_u8 v___s_283_; 
+lean_dec(v_hour_257_);
+v___x_279_ = lean_obj_once(&l_Std_Time_HourMarker_toRelative___closed__3, &l_Std_Time_HourMarker_toRelative___closed__3_once, _init_l_Std_Time_HourMarker_toRelative___closed__3);
+v___f_280_ = lean_ctor_get(v___x_279_, 0);
+v___f_281_ = lean_ctor_get(v___x_279_, 1);
+v___x_282_ = lean_unbox(v___f_281_);
+lean_inc(v___f_280_);
+v___s_283_.f0 = v___f_280_;
+v___s_283_.f1 = v___x_282_;
+return v___s_283_;
 }
+}
+}
+LEAN_EXPORT lean_object* l_Std_Time_HourMarker_toRelative(lean_object* v_hour_284_){
+_start:
+{
+lean_struct_o_u8 v___r_285_; lean_object* v___f_286_; uint8_t v___f_287_; lean_object* v___x_288_; lean_object* v___y_289_; 
+v___r_285_ = l_Std_Time_HourMarker_toRelative___unboxed(v_hour_284_);
+v___f_286_ = v___r_285_.f0;
+v___f_287_ = v___r_285_.f1;
+v___x_288_ = lean_box(v___f_287_);
+v___y_289_ = lean_alloc_ctor(0, 2, 0);
+lean_ctor_set(v___y_289_, 0, v___f_286_);
+lean_ctor_set(v___y_289_, 1, v___x_288_);
+return v___y_289_;
+}
+}
+LEAN_EXPORT lean_object* l_Std_Time_HourMarker_toRelative___unboxed___boxed(lean_object* v_hour_290_){
+_start:
+{
+lean_struct_o_u8 v_res_291_; lean_object* v_r_292_; 
+v_res_291_ = l_Std_Time_HourMarker_toRelative___unboxed(v_hour_290_);
+v_r_292_ = lean_alloc_ctor(0, 2, 0);
+lean_ctor_set(v_r_292_, 0, v_res_291_.f0);
+lean_ctor_set(v_r_292_, 1, lean_box(v_res_291_.f1));
+return v_r_292_;
 }
 }
 lean_object* runtime_initialize_Std_Time_Time_Basic(uint8_t builtin);

@@ -28,6 +28,20 @@ def leanMainFn := "_lean_main"
 
 namespace ImpureType
 
+/-- The name of the C struct type that represents the `struct` type with fields `tys`. -/
+def structCName (tys : Array Expr) : String :=
+  tys.foldl (init := "lean_struct") fun acc ty => acc ++ "_" ++ code ty
+where
+  code : Expr → String
+    | float => "f64"
+    | float32 => "f32"
+    | uint8 => "u8"
+    | uint16 => "u16"
+    | uint32 => "u32"
+    | uint64 => "u64"
+    | usize => "usize"
+    | _ => "o"
+
 def Lean.Expr.toCType : Expr → String
   | float => "double"
   | float32 => "float"
@@ -41,7 +55,7 @@ def Lean.Expr.toCType : Expr → String
   | tobject => "lean_object*"
   | erased => "lean_object*"
   | void => "lean_object*"
-  | _ => unreachable!
+  | type => if Lean.Expr.isStruct type then structCName (Lean.Expr.structFields type) else unreachable!
 
 def Lean.Expr.unboxOpName (t : Expr) : String :=
   match t with
@@ -453,7 +467,22 @@ def paramsWithoutVoid (ps : Array (Param .impure)) :=
 def paramsWithoutErased (ps : Array (Param .impure)) :=
   ps.filter (!·.type.isErased)
 
+/-- Emits a typedef for each `struct` type returned by a declared function. -/
+def emitStructTypedefs : EmitM Unit := do
+  let types := (← getOtherModuleDecls).map (·.type) ++ (← getLocalDecls).map (·.type)
+  let mut seen : Std.HashSet String := {}
+  for type in types do
+    unless type.isStruct do continue
+    let name := type.toCType
+    if seen.contains name then continue
+    seen := seen.insert name
+    emit s!"typedef struct {name} \{ "
+    for ty in type.structFields, i in 0...type.structFields.size do
+      emit s!"{ty.toCType} f{i}; "
+    emitLn s!"} {name};"
+
 def emitFnDecls : EmitM Unit := do
+  emitStructTypedefs
   (← getOtherModuleDecls).forM fun sig => do
     match getExternNameFor (← getEnv) `c sig.name with
     | some externName => emitExternDecl sig externName
@@ -557,7 +586,13 @@ where
 
 def emitLetDecl (decl : LetDecl .impure) : EmitM Unit := do
   match decl.value with
-  | .ctor info args => emitCtor info args
+  | .ctor _ args =>
+    if decl.type.isStruct then
+      for arg in args, i in 0...args.size do
+        emit decl.binderName; emit s!".f{i} = "; emit arg; emitLn ";"
+    else
+      let .ctor info args := decl.value | unreachable!
+      emitCtor info args
   | .reset n fvarId => emitReset n fvarId
   | .reuse fvarId info update args => emitReuse fvarId info update args
   | .oproj i fvarId => emitOproj i fvarId
@@ -612,7 +647,10 @@ where
 
   emitOproj (i : Nat) (fvarId : FVarId) : EmitM Unit := do
     withEmitAssignment do
-      emitCApp2 "lean_ctor_get" fvarId i
+      if (← getType fvarId).isStruct then
+        emit fvarId; emit s!".f{i}"
+      else
+        emitCApp2 "lean_ctor_get" fvarId i
 
   emitUproj (i : Nat) (fvarId : FVarId) : EmitM Unit := do
     withEmitAssignment do
@@ -683,8 +721,19 @@ where
         emit s!"lean_apply_{args.size}("; emit fvarId; emit ", "; emitArgs args; emit ")"
 
   emitBox (ty : Expr) (fvarId : FVarId) : EmitM Unit := do
-    withEmitAssignment do
-      emitCApp1 ty.boxOpName fvarId
+    if ty.isStruct then
+      let tys := ty.structFields
+      withEmitAssignment do emitCApp3 "lean_alloc_ctor" 0 tys.size 0
+      for fieldTy in tys, i in 0...tys.size do
+        emit "lean_ctor_set("; emit decl.binderName; emit s!", {i}, "
+        if fieldTy.isScalar then
+          emit fieldTy.boxOpName; emit "("; emit fvarId; emit s!".f{i})"
+        else
+          emit fvarId; emit s!".f{i}"
+        emitLn ");"
+    else
+      withEmitAssignment do
+        emitCApp1 ty.boxOpName fvarId
 
   emitUnbox (fvarId : FVarId) : EmitM Unit := do
     withEmitAssignment do
@@ -815,6 +864,18 @@ partial def emitBasicBlock (code : Code .impure) : EmitM Unit := do
   | .unreach .. => emitUnreach
 where
   emitInc (fvarId : FVarId) (n : Nat) (check : Bool) : EmitM Unit := do
+    let type ← getType fvarId
+    if type.isStruct then
+      for ty in type.structFields, i in 0...type.structFields.size do
+        if ty.isPossibleRef then
+          let field := s!"{← EmitToString.toEmitString fvarId}.f{i}"
+          let check := ty != ImpureType.object
+          if n == 1 then
+            emitCApp1 (if check then "lean_inc" else "lean_inc_ref") field
+          else
+            emitCApp2 (if check then "lean_inc_n" else "lean_inc_ref_n") field n
+          emitLn ";"
+      return
     if n == 1 then
       let incFn := if check then "lean_inc" else "lean_inc_ref"
       emitCApp1 incFn fvarId
@@ -826,6 +887,14 @@ where
   emitDec (fvarId : FVarId) (n : Nat) (check : Bool) (objs? : Option Nat) : EmitM Unit := do
     -- Anything else is unsupported at the moment
     assert! n == 1
+    let type ← getType fvarId
+    if type.isStruct then
+      for ty in type.structFields, i in 0...type.structFields.size do
+        if ty.isPossibleRef then
+          let field := s!"{← EmitToString.toEmitString fvarId}.f{i}"
+          emitCApp1 (if ty != ImpureType.object then "lean_dec" else "lean_dec_ref") field
+          emitLn ";"
+      return
     match objs? with
     | some objs =>
       emitCApp2 "lean_dec_ref_known" fvarId objs

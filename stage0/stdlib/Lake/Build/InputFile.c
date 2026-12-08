@@ -1996,10 +1996,9 @@ return v_res_539_;
 LEAN_EXPORT lean_object* l_Lake_formatQuery___at___00Lake_InputDir_defaultFacetConfig_spec__0(uint8_t v_fmt_541_, lean_object* v_a_542_){
 _start:
 {
-lean_object* v___y_544_; 
 if (v_fmt_541_ == 0)
 {
-lean_object* v___x_551_; lean_object* v___x_552_; lean_object* v___x_553_; uint8_t v___x_554_; 
+lean_object* v___y_544_; lean_object* v___x_551_; lean_object* v___x_552_; lean_object* v___x_553_; uint8_t v___x_554_; 
 v___x_551_ = ((lean_object*)(l_Lake_formatQuery___at___00Lake_InputDir_defaultFacetConfig_spec__0___closed__0));
 v___x_552_ = lean_unsigned_to_nat(0u);
 v___x_553_ = lean_array_get_size(v_a_542_);
@@ -2020,14 +2019,6 @@ lean_dec_ref(v_a_542_);
 v___y_544_ = v___x_557_;
 goto v___jp_543_;
 }
-}
-else
-{
-lean_object* v___x_558_; lean_object* v___x_559_; 
-v___x_558_ = l_Lean_Array_toJson___at___00Lake_formatQuery___at___00Lake_InputDir_defaultFacetConfig_spec__0_spec__1(v_a_542_);
-v___x_559_ = l_Lean_Json_compress(v___x_558_);
-return v___x_559_;
-}
 v___jp_543_:
 {
 lean_object* v___x_545_; lean_object* v___x_546_; lean_object* v___x_547_; lean_object* v___x_548_; lean_object* v___x_549_; lean_object* v___x_550_; 
@@ -2045,6 +2036,14 @@ v___x_550_ = lean_string_utf8_extract_fast(v___y_544_, v___x_546_, v___x_549_);
 lean_dec(v___x_549_);
 lean_dec_ref(v___y_544_);
 return v___x_550_;
+}
+}
+else
+{
+lean_object* v___x_558_; lean_object* v___x_559_; 
+v___x_558_ = l_Lean_Array_toJson___at___00Lake_formatQuery___at___00Lake_InputDir_defaultFacetConfig_spec__0_spec__1(v_a_542_);
+v___x_559_ = l_Lean_Json_compress(v___x_558_);
+return v___x_559_;
 }
 }
 }
