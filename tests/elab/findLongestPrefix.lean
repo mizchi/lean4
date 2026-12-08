@@ -2,7 +2,9 @@ import Lean.Data.NameTrie
 
 /-!
 `findLongestPrefix?` returns the value of the longest key that is a prefix of the given key, also when
-the lookup leaves the trie below a node without a value.
+the lookup leaves the trie below a node without a value. The environment relies on this to find the
+declarations added while elaborating a proof asynchronously, such as `foo.go.match_1` below, when
+another declaration shares a longer prefix with them.
 -/
 
 open Lean
@@ -25,3 +27,14 @@ def trie' : PrefixTree Nat Nat compare :=
 #guard trie'.findLongestPrefix? [1, 2, 4] == some 1
 #guard trie'.findLongestPrefix? [1, 2, 3, 4] == some 2
 #guard trie'.findLongestPrefix? [2] == some 0
+
+theorem foo (n : Nat) : True := go n
+where
+  go : Nat → True
+    | 0 => trivial
+    | n + 1 => go n
+
+theorem foo.go.other : True := trivial
+
+#guard_msgs (drop info) in
+#check @foo.go.match_1
