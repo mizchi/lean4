@@ -10,6 +10,8 @@ public import Lean.Compiler.LCNF.CompilerM
 public import Lean.Compiler.Options
 public import Lean.Compiler.LCNF.LinearArith
 import Lean.Compiler.LCNF.PrettyPrinter
+import Init.Data.Array.Attach
+import Init.Data.Array.Mem
 
 public section
 
@@ -103,23 +105,54 @@ def Ineq.lt (a b : Linear) : Ineq := ⟨a - b + 1⟩
 /-- A claim that cannot be shown, for what a pass relies on but cannot state. -/
 def Ineq.never : Ineq := ⟨1⟩
 
-def natLit? (x : FVarId) : CompilerM (Option Nat) := do
-  let some (.lit (.nat n)) ← findLetValue? (pu := .pure) x | return none
-  return some n
+/-- What the checker reads from the local context. -/
+structure Lookup where
+  value? : FVarId → Option (LetValue .pure)
+  isNat : FVarId → Bool
+  /-- A bound on the length of the chains of let values that `linearize` follows. -/
+  depth : Nat
+
+def Lookup.natLit? (l : Lookup) (x : FVarId) : Option Nat :=
+  match l.value? x with
+  | some (.lit (.nat n)) => some n
+  | _ => none
+
+/-- The `Nat` variable `x` as a linear term, following at most `fuel` let values. -/
+def Lookup.linearizeWith (l : Lookup) : Nat → FVarId → Linear
+  | 0, x => .atom (.var x)
+  | fuel + 1, x =>
+    match l.value? x with
+    | some (.lit (.nat n)) => .ofNat n
+    | some (.fvar y args) => if args.isEmpty then l.linearizeWith fuel y else .atom (.var x)
+    | some (.const fn _ args) =>
+      match fn, args.toList with
+      | ``Nat.add, [.fvar a, .fvar b] => l.linearizeWith fuel a + l.linearizeWith fuel b
+      | ``Nat.mul, [.fvar a, .fvar b] =>
+        if let some n := l.natLit? a then (n : Int) * l.linearizeWith fuel b
+        else if let some n := l.natLit? b then (n : Int) * l.linearizeWith fuel a
+        else .atom (.var x)
+      | ``ByteArray.size, [.fvar arr] | ``Array.size, [_, .fvar arr] => .atom (.size arr)
+      | _, _ => .atom (.var x)
+    | _ => .atom (.var x)
+
+def Lookup.linearize (l : Lookup) (x : FVarId) : Linear :=
+  l.linearizeWith l.depth x
+
+/-- The let values and `Nat` variables of the local context. -/
+def lookup : CompilerM Lookup := do
+  let lctx := (← get).lctx
+  let pu ← getPurity
+  let type? x := (lctx.letDecls pu)[x]?.map (·.type) <|> (lctx.params pu)[x]?.map (·.type) <|>
+    (lctx.funDecls pu)[x]?.map (·.type)
+  -- The let values are acyclic, so no chain is longer than the number of let declarations.
+  return {
+    value? := fun x => (lctx.letDecls .pure)[x]?.map (·.value)
+    isNat := fun x => type? x == some (.const ``Nat [])
+    depth := (lctx.letDecls .pure).size + 1 }
 
 /-- The `Nat` variable `x` as a linear term. -/
-partial def linearize (x : FVarId) : CompilerM Linear := do
-  match ← findLetValue? (pu := .pure) x with
-  | some (.lit (.nat n)) => return .ofNat n
-  | some (.fvar y #[]) => linearize y
-  | some (.const ``Nat.add _ #[.fvar a, .fvar b]) => return (← linearize a) + (← linearize b)
-  | some (.const ``Nat.mul _ #[.fvar a, .fvar b]) =>
-    if let some n ← natLit? a then return (n : Int) * (← linearize b)
-    if let some n ← natLit? b then return (n : Int) * (← linearize a)
-    return .atom (.var x)
-  | some (.const ``ByteArray.size _ #[.fvar arr]) | some (.const ``Array.size _ #[_, .fvar arr]) =>
-    return .atom (.size arr)
-  | _ => return .atom (.var x)
+def linearize (x : FVarId) : CompilerM Linear :=
+  return (← lookup).linearize x
 
 /-- That the `Bool` variable `discr` is `value`. -/
 structure Fact where
@@ -128,22 +161,25 @@ structure Fact where
   deriving BEq
 
 /-- The inequalities that follow from `f`. -/
-def Fact.toIneqs (f : Fact) : CompilerM (Array Ineq) := do
-  let some (.const fn _ args) ← findLetValue? (pu := .pure) f.discr | return #[]
-  match fn, args, f.value with
-  | ``Nat.decLt, #[.fvar a, .fvar b], true => return #[.lt (← linearize a) (← linearize b)]
-  | ``Nat.decLt, #[.fvar a, .fvar b], false => return #[.le (← linearize b) (← linearize a)]
-  | ``Nat.decLe, #[.fvar a, .fvar b], true => return #[.le (← linearize a) (← linearize b)]
-  | ``Nat.decLe, #[.fvar a, .fvar b], false => return #[.lt (← linearize b) (← linearize a)]
-  | ``Nat.decEq, #[.fvar a, .fvar b], true =>
-    let a ← linearize a
-    let b ← linearize b
-    return #[.le a b, .le b a]
-  | ``isScalarObj, #[_, .fvar x], value =>
-    unless (← getType x) == .const ``Nat [] do return #[]
-    let x ← linearize x
-    return #[if value then .lt x scalarBound else .le scalarBound x]
-  | _, _, _ => return #[]
+def Fact.toIneqs (l : Lookup) (f : Fact) : Array Ineq :=
+  match l.value? f.discr with
+  | some (.const fn _ args) =>
+    match fn, args.toList, f.value with
+    | ``Nat.decLt, [.fvar a, .fvar b], true => #[.lt (l.linearize a) (l.linearize b)]
+    | ``Nat.decLt, [.fvar a, .fvar b], false => #[.le (l.linearize b) (l.linearize a)]
+    | ``Nat.decLe, [.fvar a, .fvar b], true => #[.le (l.linearize a) (l.linearize b)]
+    | ``Nat.decLe, [.fvar a, .fvar b], false => #[.lt (l.linearize b) (l.linearize a)]
+    | ``Nat.decEq, [.fvar a, .fvar b], true =>
+      let a := l.linearize a
+      let b := l.linearize b
+      #[.le a b, .le b a]
+    | ``isScalarObj, [_, .fvar x], value =>
+      if l.isNat x then
+        let x := l.linearize x
+        #[if value then .lt x scalarBound else .le scalarBound x]
+      else #[]
+    | _, _, _ => #[]
+  | _ => #[]
 
 /-- The atoms of `ineqs`. -/
 def atomsOf (ineqs : Array Ineq) : Std.HashSet Atom :=
@@ -252,43 +288,55 @@ partial def collect (claimsOf : LetDecl .pure → CompilerM (Array Ineq)) (code 
 structure State where
   /-- The facts known at each jump to a join point. -/
   jumps : Std.HashMap FVarId (Array (List Fact)) := {}
-  failed : FVarIdHashSet := {}
-
-abbrev CheckM := ReaderT (Claims × Array Ineq) (StateRefT State CompilerM)
+  /-- The bindings whose claims could not be shown, with these claims and the known facts. -/
+  failed : Array (LetDecl .pure × Array Ineq × Array Ineq) := #[]
 
 def intersect (factss : Array (List Fact)) : List Fact :=
   match factss[0]? with
   | none => []
   | some facts => facts.filter fun f => factss.all (·.contains f)
 
-partial def checkCode (code : Code .pure) (facts : List Fact) : CheckM Unit := do
+/-- The facts that hold in the alternative for `ctorName` of a `cases` on `discr`. -/
+def ctorFacts (discr : FVarId) (ctorName : Name) : List Fact :=
+  if ctorName == ``Bool.true then [{ discr, value := true }]
+  else if ctorName == ``Bool.false then [{ discr, value := false }]
+  else []
+
+/-- Check the claims in `code`, where `facts` hold. -/
+def checkCode (l : Lookup) (claims : Claims) (entry : Array Ineq) (code : Code .pure)
+    (facts : List Fact) (s : State) : State :=
   match code with
   | .let decl k =>
-    let (claims, entry) ← read
-    if let some cs := claims[decl.fvarId]? then
-      let known ← facts.foldlM (init := entry) fun known f => return known ++ (← f.toIneqs)
-      let unshown := cs.filter (!proves known ·)
-      unless unshown.isEmpty do
-        modify fun s => { s with failed := s.failed.insert decl.fvarId }
-        trace[Compiler.validateClaims.failed] m!"{decl.binderName} := {← ppLetValue decl.value}\n\
-          could not show {← unshown.mapM (·.lhs.toMessageData)} ≤ 0\n\
-          from {← known.mapM (·.lhs.toMessageData)} ≤ 0"
-    checkCode k facts
+    let s := match claims[decl.fvarId]? with
+      | some cs =>
+        let known := facts.foldl (init := entry) fun known f => known ++ f.toIneqs l
+        let unshown := cs.filter (!proves known ·)
+        if unshown.isEmpty then s else { s with failed := s.failed.push (decl, unshown, known) }
+      | none => s
+    checkCode l claims entry k facts s
   -- Facts about the immutable values in scope where a function is declared hold in its body.
-  | .fun decl k _ => checkCode decl.value facts; checkCode k facts
-  | .jp decl k =>
-    checkCode k facts
-    checkCode decl.value (facts ++ intersect ((← get).jumps.getD decl.fvarId #[]))
-  | .jmp fvarId _ =>
-    modify fun s =>
-      { s with jumps := s.jumps.alter fvarId fun fs? => some ((fs?.getD #[]).push facts) }
-  | .cases c =>
-    for alt in c.alts do
-      match alt with
-      | .alt ``Bool.true _ k => checkCode k ({ discr := c.discr, value := true } :: facts)
-      | .alt ``Bool.false _ k => checkCode k ({ discr := c.discr, value := false } :: facts)
-      | _ => checkCode alt.getCode facts
-  | .return .. | .unreach .. => pure ()
+  | .fun ⟨_, _, _, _, value⟩ k _ =>
+    checkCode l claims entry k facts (checkCode l claims entry value facts s)
+  | .jp ⟨fvarId, _, _, _, value⟩ k =>
+    let s := checkCode l claims entry k facts s
+    checkCode l claims entry value (facts ++ intersect (s.jumps.getD fvarId #[])) s
+  | .jmp fvarId _ => { s with jumps := s.jumps.insert fvarId ((s.jumps.getD fvarId #[]).push facts) }
+  | .cases ⟨_, _, discr, alts⟩ => alts.attach.foldl (init := s) fun s ⟨alt, h⟩ =>
+    match alt, h with
+    | .alt ctorName _ k _, h =>
+      have := Array.sizeOf_lt_of_mem h
+      checkCode l claims entry k (ctorFacts discr ctorName ++ facts) s
+    | .default k, h =>
+      have := Array.sizeOf_lt_of_mem h
+      checkCode l claims entry k facts s
+  | .return .. | .unreach .. => s
+termination_by sizeOf code
+decreasing_by
+  all_goals
+    simp only [Code.let.sizeOf_spec, Code.fun.sizeOf_spec, Code.jp.sizeOf_spec,
+      Code.cases.sizeOf_spec, FunDecl.mk.sizeOf_spec, Cases.mk.sizeOf_spec, Alt.alt.sizeOf_spec,
+      Alt.default.sizeOf_spec] at *
+    omega
 
 /--
 The variables of `claims` whose claims cannot be shown where they are bound in `code`, assuming that
@@ -297,8 +345,12 @@ The variables of `claims` whose claims cannot be shown where they are bound in `
 def check (code : Code .pure) (claims : Claims) (entry : Array Ineq := #[]) :
     CompilerM FVarIdHashSet := do
   if claims.isEmpty then return {}
-  let (_, s) ← checkCode code [] |>.run (claims, entry) |>.run {}
-  return s.failed
+  let s := checkCode (← lookup) claims entry code [] {}
+  s.failed.foldlM (init := {}) fun failed (decl, unshown, known) => do
+    trace[Compiler.validateClaims.failed] m!"{decl.binderName} := {← ppLetValue decl.value}\n\
+      could not show {← unshown.mapM (·.lhs.toMessageData)} ≤ 0\n\
+      from {← known.mapM (·.lhs.toMessageData)} ≤ 0"
+    return failed.insert decl.fvarId
 
 /--
 Report the result of checking the claims of `pass` at `numBindings` bindings of `declName`, where
