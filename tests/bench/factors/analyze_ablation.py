@@ -21,7 +21,7 @@ import statistics as st
 import sys
 
 from ablation import groups
-from common import WORK
+from common import WORK, hodges_lehmann
 
 WORKLOADS = [("App", "`Lean.Elab.App`"), ("Lemmas", "`Init.Data.List.Lemmas`")]
 
@@ -34,10 +34,6 @@ def pct(z):
 def share(z, total):
     s = 100 * z / total
     return "0 %" if abs(s) < 0.5 else f"{s:.0f} %".replace("-", "−")
-
-
-def hodges_lehmann(a, b):
-    return st.median([x - y for x in a for y in b])
 
 
 def main():

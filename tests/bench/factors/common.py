@@ -3,6 +3,7 @@ import itertools
 import os
 import re
 import shutil
+import statistics
 import subprocess
 import threading
 
@@ -23,6 +24,11 @@ OPTION_FACTORS = [("F", "compiler.flattenStructParams"), ("N", "compiler.narrowL
 FACTORS = "".join(f for f, _ in OPTION_FACTORS) + "P"
 NAMES = dict(OPTION_FACTORS, P="inline push")
 _header_lock = threading.Lock()
+
+
+def hodges_lehmann(a, b):
+    """The median of all pairwise differences: a shift estimate that is robust against outliers."""
+    return statistics.median([x - y for x in a for y in b])
 
 
 def configs():
