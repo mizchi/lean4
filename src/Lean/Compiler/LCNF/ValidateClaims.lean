@@ -8,7 +8,7 @@ module
 prelude
 public import Lean.Compiler.LCNF.CompilerM
 public import Lean.Compiler.Options
-import Lean.Compiler.LCNF.LinearArith
+public import Lean.Compiler.LCNF.LinearArith
 import Lean.Compiler.LCNF.PrettyPrinter
 
 public section
@@ -145,49 +145,60 @@ def Fact.toIneqs (f : Fact) : CompilerM (Array Ineq) := do
     return #[if value then .lt x scalarBound else .le scalarBound x]
   | _, _, _ => return #[]
 
-/-- The sum of the coefficients of each atom of `e`, without zeros. -/
-def coeffsOf (e : Linear) : Std.HashMap Atom Int :=
-  e.terms.foldl (init := {}) fun m (a, c) =>
-    m.alter a fun c? => let c := c?.getD 0 + c; if c == 0 then none else some c
+/-- The atoms of `ineqs`. -/
+def atomsOf (ineqs : Array Ineq) : Std.HashSet Atom :=
+  ineqs.foldl (init := {}) fun s i => i.lhs.terms.foldl (init := s) fun s (a, _) => s.insert a
 
-structure Normal where
-  coeffs : Std.HashMap Atom Int
-  const : Int
+/-- The runtime facts about `atoms`: sizes are scalars, and `2^31 ≤ 2^(w-1)`. -/
+def runtimeFacts (atoms : Std.HashSet Atom) : Array Ineq :=
+  let sizes := atoms.toArray.filterMap fun a =>
+    if a matches .size _ then some (Ineq.lt (.atom a) scalarBound) else none
+  if sizes.isEmpty && !atoms.contains .scalarBound then sizes
+  else sizes.push (.le (.ofNat (2^31)) scalarBound)
 
-def Ineq.normal (i : Ineq) : Normal :=
-  { coeffs := coeffsOf i.lhs, const := i.lhs.const }
-
-def atomsOf (ns : Array Normal) : Std.HashSet Atom :=
-  ns.foldl (init := {}) fun s n => n.coeffs.fold (init := s) fun s a _ => s.insert a
-
-/-- Whether `facts` and the runtime facts about their atoms imply `goal`. -/
-def proves (facts : Array Ineq) (goal : Ineq) : Bool := Id.run do
-  let goal := goal.normal
-  let mut facts := facts.map (·.normal)
-  for a in atomsOf (facts.push goal) do
-    if a matches .size _ then facts := facts.push (Ineq.lt (.atom a) scalarBound).normal
-  if (atomsOf (facts.push goal)).contains .scalarBound then
-    facts := facts.push (Ineq.le (.ofNat (2^31)) scalarBound).normal
-  -- Only the facts connected to `goal` by shared atoms matter.
+/--
+Which of `facts` share atoms with `goal`, directly or through other such facts, and the atoms of
+these facts and `goal`.
+-/
+def relevant (facts : Array Ineq) (goal : Ineq) : Array Bool × Std.HashSet Atom := Id.run do
+  let atoms := facts.map (·.lhs.terms.map (·.1))
   let mut relevant := atomsOf #[goal]
   let mut used := Array.replicate facts.size false
   for _ in *...(facts.size + 1) do
     let mut changed := false
-    for h : i in *...facts.size do
-      let f := facts[i]
-      if !used[i]! && (f.coeffs.isEmpty || f.coeffs.keys.any relevant.contains) then
+    for h : i in *...atoms.size do
+      let as := atoms[i]
+      if !used[i]! && (as.isEmpty || as.any relevant.contains) then
         used := used.set! i true
         changed := true
-        relevant := f.coeffs.fold (init := relevant) fun s a _ => s.insert a
+        relevant := as.foldl (init := relevant) fun s a => s.insert a
     unless changed do break
-  let atoms := relevant.toArray
-  let index : Std.HashMap Atom Nat := atoms.size.fold (init := {}) fun i h m => m.insert atoms[i] i
-  let dense (n : Normal) : LinearArith.Ineq := {
-    coeffs := n.coeffs.fold (init := Array.replicate atoms.size 0) fun cs a c => cs.set! index[a]! c
-    const := n.const
-  }
-  let relevantFacts := (facts.zip used).filterMap fun (f, u) => if u then some (dense f) else none
-  return LinearArith.implies atoms.size relevantFacts (dense goal)
+  return (used, relevant)
+
+/--
+The coefficients of `e` over the atoms at the positions that `index` gives, of which there are
+`size`, or `none` if `index` has no position for an atom of `e`.
+-/
+def Linear.dense? (index : Std.HashMap Atom Nat) (size : Nat) (e : Linear) :
+    Option LinearArith.Ineq :=
+  e.terms.foldlM (init := { coeffs := Array.replicate size 0, const := e.const }) fun d (a, c) => do
+    let i ← index[a]?
+    return { d with coeffs := d.coeffs.modify i (· + c) }
+
+/-- Whether `facts` and the runtime facts about their atoms imply `goal`. -/
+def proves (facts : Array Ineq) (goal : Ineq) : Bool :=
+  let facts := facts ++ runtimeFacts (atomsOf (facts.push goal))
+  -- Only the facts connected to `goal` by shared atoms matter.
+  let r := relevant facts goal
+  let atoms := r.2.toArray
+  let index : Std.HashMap Atom Nat :=
+    (Array.range atoms.size).foldl (init := {}) fun m i => m.insert atoms[i]! i
+  match goal.lhs.dense? index atoms.size with
+  | none => false
+  | some goal =>
+    let facts := (facts.zip r.1).filterMap fun (f, u) =>
+      if u then f.lhs.dense? index atoms.size else none
+    LinearArith.implies atoms.size facts goal
 
 /-- Whether `f` is a local function `fun xs i => decide (i < xs.size)`. -/
 def isInBoundsCheck (f : FVarId) : CompilerM Bool := do
