@@ -359,6 +359,17 @@ def mkBoxedName (n : Name) : Name :=
 def isBoxedName (name : Name) : Bool :=
   name matches .str _ "_boxed"
 
+/--
+The name of the interpreter-only variant of the worker `workerName`: it calls the wrapper and
+converts the result, so that the interpreter can run a worker whose native code returns a C
+`struct`.
+-/
+def mkViaWrapperName (workerName : Name) : Name :=
+  Name.mkStr workerName "_viaWrapper"
+
+def isViaWrapperName (name : Name) : Bool :=
+  name matches .str _ "_viaWrapper"
+
 namespace ImpureType
 
 /-!

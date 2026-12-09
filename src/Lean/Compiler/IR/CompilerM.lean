@@ -100,6 +100,9 @@ builtin_initialize declMapExt : SimplePersistentEnvExtension Decl DeclMap ←
           -- postponed like anyone else.
           if Compiler.LCNF.isBoxedName d.name && isExtern env d.name.getPrefix then
             return d
+          -- The interpreter runs this body in place of the native worker, which it cannot call.
+          if Compiler.LCNF.isViaWrapperName d.name then
+            return d
           -- Bodies of imported IR decls are not relevant for codegen, only interpretation
           match d with
           | .fdecl f xs ty b info =>
