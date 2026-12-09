@@ -338,6 +338,8 @@ structure BuilderState where
   uses : UseInfo := {}
   /-- The structure returned unboxed by the worker being lowered. -/
   retStruct? : Option StructRet := none
+  /-- Whether calls are lowered to the wrappers even where a worker could be called. -/
+  callWrappers : Bool := false
   /--
   Results of worker calls, which are `struct` values, and the variables bound to their flattened
   fields, which are not bound in the impure code. Maps each to its `struct` variable and layout.
@@ -452,7 +454,9 @@ Returns the structure returned by the worker of `declName`, if it has one, and i
 `resultType` is the mono type of the result of a call to `declName`.
 -/
 def getStructWorker? (declName : Name) (resultType : Expr) : ToImpureM (Option (StructRet × Nat)) := do
-  if let some w := (← get).workers[declName]? then return some w
+  let s ← get
+  if s.callWrappers then return none
+  if let some w := s.workers[declName]? then return some w
   getOtherStructWorker? declName resultType
 
 /-- Whether the result `x` of a call returning `st` can stay an unboxed `struct`. -/
@@ -1028,7 +1032,8 @@ end
 
 /--
 Lowers `decl`. If `workers` contains it, returns its worker, which returns the structure unboxed,
-and a wrapper that boxes the result of the worker.
+a wrapper that boxes the result of the worker, and the interpreter's variant of the worker, which
+unboxes the result of the wrapper (see `mkViaWrapperName`).
 -/
 def Decl.toImpure (decl : Decl .pure) (workers : Std.HashMap Name (StructRet × Nat) := {}) :
     CompilerM (Array (Decl .impure)) := do
@@ -1037,7 +1042,9 @@ def Decl.toImpure (decl : Decl .pure) (workers : Std.HashMap Name (StructRet × 
     worker.saveImpure
     let wrapper ← lowerWrapper st |>.run' { workers }
     wrapper.saveImpure
-    return #[worker, wrapper]
+    let viaWrapper ← lowerViaWrapper st |>.run' { retStruct? := some st, callWrappers := true }
+    viaWrapper.saveImpure
+    return #[worker, wrapper, viaWrapper]
   else
     let decl ← lowerDecl |>.run' { workers }
     decl.saveImpure
@@ -1050,20 +1057,28 @@ where
     return { decl with name := mkUnboxedName decl.name, type := st.type, params, value := .code value }
 
   /--
-  `fun ps => let r := decl ps; cases r | C.mk fs => C.mk fs`, where `r` stays unboxed and flattened
-  fields are rebuilt the same way.
+  `fun ps => let r := decl ps; cases r | C.mk fs => C.mk fs`, rebuilding flattened fields the same
+  way. In the wrapper `r` is the `struct` returned by the worker; in the interpreter's variant of
+  the worker, `r` comes from the wrapper and the result is returned as a `struct`.
   -/
-  lowerWrapper (st : StructRet) : ToImpureM (Decl .impure) := do
+  lowerRebuild (st : StructRet) : ToImpureM (Array (Param .impure) × Code .impure) := do
     let ps ← decl.params.mapM fun p => mkParam (pu := .pure) p.binderName p.type p.borrow
     let resultType := lowerResultType.resultTypeForArity decl.type decl.params.size
     let r ← mkLetDecl `_r resultType
       (.const decl.name (decl.levelParams.map mkLevelParam) (ps.map (.fvar ·.fvarId)))
     let body ← rebuildStruct st resultType r.fvarId fun y => return .return y
-    let code : Code .pure := .let r body
     let params ← ps.mapM (·.toImpure)
-    let value ← lowerCode code
+    return (params, ← lowerCode (.let r body))
+
+  lowerWrapper (st : StructRet) : ToImpureM (Decl .impure) := do
+    let (params, value) ← lowerRebuild st
     let type ← lowerResultType decl.type decl.params.size
     return { decl with type, params, value := .code value }
+
+  lowerViaWrapper (st : StructRet) : ToImpureM (Decl .impure) := do
+    let (params, value) ← lowerRebuild st
+    return { decl with name := mkViaWrapperName (mkUnboxedName decl.name), type := st.type, params,
+                       value := .code value }
 
   lowerDecl : ToImpureM (Decl .impure) := do
     let params ← decl.params.mapM (·.toImpure)

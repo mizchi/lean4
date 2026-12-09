@@ -68,13 +68,20 @@ trace: [Compiler.result] size: 14
       let _x.3 := box _f;
       let _y := ctor_0[Prod.mk] _x.2 _x.3;
       return _y
-[Compiler.result] size: 4
-    def iter._unboxed._boxed h x.1 : obj :=
-      let h.boxed := unbox h;
-      dec[ref] h;
-      let res := iter._unboxed h.boxed x.1;
-      let r := box res;
-      return r
+[Compiler.result] size: 11
+    def iter._unboxed._viaWrapper h x.1 : struct UInt64 UInt32 :=
+      let _r := iter h x.1;
+      let _f := oproj[0] _r;
+      inc _f;
+      let _f := oproj[1] _r;
+      inc _f;
+      dec[ref] _r;
+      let _x.2 := unbox _f;
+      dec _f;
+      let _x.3 := unbox _f;
+      dec _f;
+      let _s := ctor_0[Prod.mk] _x.2 _x.3;
+      return _s
 [Compiler.result] size: 3
     def iter._boxed h x.1 : obj :=
       let h.boxed := unbox h;
@@ -185,11 +192,20 @@ trace: [Compiler.result] size: 12
       sset _y[1, 0] := _f;
       let _y := ctor_0[Prod.mk] _f _y;
       return _y
-[Compiler.result] size: 2
-    def pushTwo._unboxed._boxed a : obj :=
-      let res := pushTwo._unboxed a;
-      let r := box res;
-      return r
+[Compiler.result] size: 11
+    def pushTwo._unboxed._viaWrapper a : struct obj tobj UInt8 :=
+      let _r := pushTwo a;
+      let _f := oproj[1] _r;
+      inc _f;
+      let _f := oproj[0] _r;
+      inc _f;
+      dec[ref] _r;
+      let _f := oproj[0] _f;
+      inc _f;
+      let _f := sproj[1, 0] _f;
+      dec _f;
+      let _s := ctor_0[Prod.mk] _f _f _f;
+      return _s
 -/
 #guard_msgs in
 set_option trace.Compiler.result true in

@@ -37,8 +37,10 @@ public def isDeclPublic (env : Environment) (declName : Name) : Bool := Id.run d
   -- The IR compiler may call the boxed variant it introduces after we do visibility inference, so
   -- use same visibility as base decl.
   let inferFor := match declName with
-    | .str n "_boxed" => n
-    | n               => n
+    | .str n "_boxed"      => n
+    -- The interpreter calls this variant in place of the worker.
+    | .str n "_viaWrapper" => n
+    | n                    => n
   -- Likewise for the worker returning an unboxed structure.
   let inferFor := match inferFor with
     | .str n "_unboxed" => n

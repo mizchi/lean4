@@ -24,7 +24,8 @@ stack metadata. The interpreted IR is taken directly from the elab_environment. 
 code by checking for the mangled symbol via dlsym/GetProcAddress, which is also how we can call external functions
 (which only works if the file declaring them has already been compiled). We always call the "boxed" versions of native
 functions, which have a (relatively) homogeneous ABI that we can use without runtime code generation; see also
-`call/lookup_symbol` below.
+`call/lookup_symbol` below. Workers that return a C struct have no boxed versions; instead we run their `_viaWrapper`
+variants from the IR, which call the native wrappers and convert the results.
 
 */
 #include <string>
@@ -437,6 +438,9 @@ struct native_symbol_cache_entry {
     // true iff we chose the boxed version of a function where the IR uses the unboxed version
     bool m_boxed;
     prim_kind m_prim = prim_kind::none;
+    // true iff the function may be a worker (see `Lean.Compiler.LCNF.mkUnboxedName`), whose native code returns a C
+    // struct that we cannot receive
+    bool m_maybe_worker = false;
 };
 
 // Caches native symbol lookup successes _and_ failures; we assume no native code is loaded or
@@ -491,6 +495,8 @@ class interpreter {
         // be backtracked, this cache needs to be local as well.
         decl m_decl;
         native_symbol_cache_entry m_native;
+        // the `_viaWrapper` variant to run in place of the native code of a worker
+        optional<decl> m_via;
     };
     // caches symbol lookup successes _and_ failures
     name_hash_map<symbol_cache_entry> m_symbol_cache;
@@ -952,15 +958,13 @@ private:
         std::shared_lock<std::shared_mutex> lock(*g_native_symbol_cache_mutex);
         auto ne = g_native_symbol_cache->find(fn);
         if (ne != g_native_symbol_cache->end()) {
-            symbol_cache_entry e_new { get_decl(fn), ne->second };
-            return m_symbol_cache.emplace(fn, std::move(e_new)).first->second;
+            return add_symbol_cache_entry(fn, get_decl(fn), ne->second);
         }
         lock.unlock();
         std::unique_lock<std::shared_mutex> unique_lock(*g_native_symbol_cache_mutex);
         ne = g_native_symbol_cache->find(fn);
         if (ne != g_native_symbol_cache->end()) {
-            symbol_cache_entry e_new { get_decl(fn), ne->second };
-            return m_symbol_cache.emplace(fn, std::move(e_new)).first->second;
+            return add_symbol_cache_entry(fn, get_decl(fn), ne->second);
         }
         symbol_cache_entry e_new { get_decl(fn), {nullptr, false} };
         if (decl_tag(e_new.m_decl) == decl_kind::Extern)
@@ -982,11 +986,43 @@ private:
                 if (void *p = lookup_symbol_in_cur_exe(mangled.data())) {
                     // if there is no boxed version, there are no unboxed parameters, so use default version
                     e_new.m_native.m_addr = p;
+                    // ...unless it is a worker, which has no boxed version
+                    e_new.m_native.m_maybe_worker =
+                        fn.is_string() && strcmp(fn.get_string().data(), "_unboxed") == 0;
                 }
             }
         }
         g_native_symbol_cache->insert({ fn, e_new.m_native });
-        return m_symbol_cache.emplace(fn, std::move(e_new)).first->second;
+        return add_symbol_cache_entry(fn, e_new.m_decl, e_new.m_native);
+    }
+
+    symbol_cache_entry const & add_symbol_cache_entry(name const & fn, decl const & d,
+                                                      native_symbol_cache_entry const & native) {
+        symbol_cache_entry e { d, native, optional<decl>() };
+        if (native.m_maybe_worker) {
+            e.m_via = find_via_wrapper_decl(fn, d);
+            if (e.m_via)
+                e.m_native.m_addr = nullptr;
+        }
+        return m_symbol_cache.emplace(fn, std::move(e)).first->second;
+    }
+
+    /** \brief The `_viaWrapper` variant of the worker `fn` (see `Lean.Compiler.LCNF.mkViaWrapperName`), if its IR is
+        available and has the signature of `d`, the IR of `fn`. */
+    optional<decl> find_via_wrapper_decl(name const & fn, decl const & d) {
+        option_ref<decl> v = find_ir_decl(m_env, name(fn, "_viaWrapper"));
+        if (!v)
+            return optional<decl>();
+        decl dv = *v.get();
+        array_ref<param> const & ps = decl_params(d);
+        array_ref<param> const & vs = decl_params(dv);
+        if (decl_tag(dv) != decl_kind::Fun || decl_type(dv) != decl_type(d) || vs.size() != ps.size())
+            return optional<decl>();
+        for (size_t i = 0; i < ps.size(); i++) {
+            if (param_type(vs[i]) != param_type(ps[i]))
+                return optional<decl>();
+        }
+        return optional<decl>(dv);
     }
 
     /** \brief Whether `fn` was imported from a module without native code. Requires `g_native_symbol_cache_mutex`. */
@@ -1142,6 +1178,30 @@ private:
                 lean_dec(o);
             } else {
                 r = o;
+            }
+        } else if (e.m_via) {
+            // Native code of `fn` returns a C struct; run its variant that calls the native wrapper instead. Borrow
+            // inference may have annotated the parameters of the variant differently.
+            decl const & d = *e.m_via;
+            array_ref<param> const & ps = decl_params(e.m_decl);
+            array_ref<param> const & vs = decl_params(d);
+            object ** to_dec = static_cast<object **>(LEAN_ALLOCA(args.size() * sizeof(object *))); // NOLINT
+            size_t num_to_dec = 0;
+            for (size_t i = 0; i < args.size(); i++) {
+                value v = eval_arg(args[i]);
+                if (!type_is_scalar(param_type(ps[i]))) {
+                    if (param_borrow(ps[i]) && !param_borrow(vs[i])) {
+                        inc(v.m_obj);
+                    } else if (!param_borrow(ps[i]) && param_borrow(vs[i])) {
+                        to_dec[num_to_dec++] = v.m_obj;
+                    }
+                }
+                m_arg_stack.push_back(v);
+            }
+            push_frame(d, old_size);
+            r = eval_decl_body(d);
+            for (size_t i = 0; i < num_to_dec; i++) {
+                dec(to_dec[i]);
             }
         } else {
             if (decl_tag(e.m_decl) == decl_kind::Extern) {

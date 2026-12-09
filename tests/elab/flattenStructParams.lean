@@ -62,14 +62,16 @@ trace: [Compiler.result] size: 15
       sset _y[1, 0] := _f;
       sset _y[1, 4] := _f;
       return _y
-[Compiler.result] size: 5
-    def countdown._flat._unboxed._boxed x y z x.1 : obj :=
-      let x.boxed := unbox x;
-      dec x;
-      let y.boxed := unbox y;
-      let res := countdown._flat._unboxed x.boxed y.boxed z x.1;
-      let r := box res;
-      return r
+[Compiler.result] size: 7
+    def countdown._flat._unboxed._viaWrapper x y z x.1 : struct UInt32 UInt8 tobj :=
+      let _r := countdown._flat x y z x.1;
+      let _f := sproj[1, 0] _r;
+      let _f := sproj[1, 4] _r;
+      let _f := oproj[0] _r;
+      inc _f;
+      dec[ref] _r;
+      let _s := ctor_0[S.mk] _f _f _f;
+      return _s
 [Compiler.result] size: 4
     def countdown._flat._boxed x y z x.1 : obj :=
       let x.boxed := unbox x;
@@ -133,6 +135,16 @@ trace: [Compiler.result] size: 22
       sset _y[1, 0] := _f;
       sset _y[1, 4] := _f;
       return _y
+[Compiler.result] size: 7
+    def fill._flat._usize._unboxed._viaWrapper x y z x.1 : struct UInt32 UInt8 tobj :=
+      let _r := fill._flat._usize x y z x.1;
+      let _f := sproj[1, 0] _r;
+      let _f := sproj[1, 4] _r;
+      let _f := oproj[0] _r;
+      inc _f;
+      dec[ref] _r;
+      let _s := ctor_0[S.mk] _f _f _f;
+      return _s
 [Compiler.result] size: 27
     def fill._flat._unboxed x y z x.1 : struct UInt32 UInt8 tobj :=
       let _x.2 := isScalarObj ◾ z;
@@ -177,15 +189,15 @@ trace: [Compiler.result] size: 22
       sset _y[1, 4] := _f;
       return _y
 [Compiler.result] size: 7
-    def fill._flat._usize._unboxed._boxed x y z x.1 : obj :=
-      let x.boxed := unbox x;
-      dec x;
-      let y.boxed := unbox y;
-      let z.boxed := unbox z;
-      dec z;
-      let res := fill._flat._usize._unboxed x.boxed y.boxed z.boxed x.1;
-      let r := box res;
-      return r
+    def fill._flat._unboxed._viaWrapper x y z x.1 : struct UInt32 UInt8 tobj :=
+      let _r := fill._flat x y z x.1;
+      let _f := sproj[1, 0] _r;
+      let _f := sproj[1, 4] _r;
+      let _f := oproj[0] _r;
+      inc _f;
+      dec[ref] _r;
+      let _s := ctor_0[S.mk] _f _f _f;
+      return _s
 [Compiler.result] size: 6
     def fill._flat._usize._boxed x y z x.1 : obj :=
       let x.boxed := unbox x;
@@ -195,14 +207,6 @@ trace: [Compiler.result] size: 22
       dec z;
       let res := fill._flat._usize x.boxed y.boxed z.boxed x.1;
       return res
-[Compiler.result] size: 5
-    def fill._flat._unboxed._boxed x y z x.1 : obj :=
-      let x.boxed := unbox x;
-      dec x;
-      let y.boxed := unbox y;
-      let res := fill._flat._unboxed x.boxed y.boxed z x.1;
-      let r := box res;
-      return r
 [Compiler.result] size: 4
     def fill._flat._boxed x y z x.1 : obj :=
       let x.boxed := unbox x;

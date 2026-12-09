@@ -57,7 +57,7 @@ def mkBoxedVersion (sig : Signature .impure) : CompilerM (Decl .impure) := do
   let appDecl ← mkLetDecl `res sig.type (.fap sig.name args)
   body := body.push <| .let appDecl
   let value ←
-    if !sig.type.isScalar && !sig.type.isStruct then
+    if !sig.type.isScalar then
       pure <| attachCodeDecls body (.return appDecl.fvarId)
     else
       let decl ← mkLetDecl `r sig.type.boxed (.box sig.type appDecl.fvarId)
@@ -79,6 +79,8 @@ For all declarations in `decls` add their `_boxed` version if required.
 -/
 public def addBoxedVersions (decls : Array (Decl .impure)) : CompilerM (Array (Decl .impure)) := do
   let boxedDecls ← decls.filterMapM fun decl => do
+    -- Workers are only called saturated, and the interpreter runs their `_viaWrapper` variants.
+    if decl.type.isStruct then return none
     if ← requiresBoxedVersion decl.toSignature then
       let boxed ← mkBoxedVersion decl.toSignature
       return some boxed
