@@ -79,6 +79,19 @@ def rangeSum (d : ByteArray) (lo hi : Nat) : UInt64 := Id.run do
     acc := acc * 7 + (d[i]?.getD 3).toUInt64
   return acc
 
+/-! `narrowLoopCounters`: decreasing counters, with subtractions that may be truncated. -/
+
+def takeBits (bits : UInt64) (n : Nat) (acc : UInt64) : UInt64 :=
+  match n with
+  | 0 => acc
+  | k + 1 => takeBits (bits >>> 1) k ((acc <<< 1) ||| (bits &&& 1))
+
+partial def skipBy (n step acc : Nat) : Nat :=
+  if n = 0 then acc else skipBy (n - step) step (acc + 1)
+
+partial def divBySub (n d q : Nat) : Nat × Nat :=
+  if n < d then (q, n) else divBySub (n - d) d (q + 1)
+
 /-! `flattenStructParams` and `unboxStructs`: loop state tuples and structure results. -/
 
 def stats (d : ByteArray) : UInt64 × UInt64 × Nat := Id.run do
@@ -137,6 +150,9 @@ def results (d : ByteArray) (off : Nat) (big : Nat) : IO (Array String) := do
     toString (countTo (2 ^ 63 - 1 - off % 50) (2 ^ 63 - 1) 0),
     toString (countTo (2 ^ 63 - 1 - off % 50) (2 ^ 63 + 3) 0),
     toString (pairs d 0 (off % 3)), toString (rangeSum d off (d.size + 1)),
+    toString (takeBits (off.toUInt64 * 0x9E3779B97F4A7C15) (off % 70) 0),
+    toString (skipBy (off * 3) (off % 4 + 1) 0), toString (skipBy big (big - off % 3) 0),
+    toString (divBySub (off * 11) (off % 7 + 1) 0), toString (divBySub big (big / 3 + 1) 0),
     toString (stats d), toString (repr (fold d (off % 4) ⟨1, false, 0⟩).a),
     toString (findByte d (off % 256).toUInt8 0),
     match decodeVarint d off 0 0 with | .ok (v, i) => s!"ok {v} {i}" | .error e => e]

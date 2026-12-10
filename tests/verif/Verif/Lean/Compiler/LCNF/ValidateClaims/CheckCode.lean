@@ -11,7 +11,8 @@ declaration's code from the comparisons that dominate each binding, is sound: in
 the code, the claims at each binding that it does not report as failed hold where the binding is
 reached (`checkCode_sound`). This covers the facts that it collects from `cases` on comparisons,
 their propagation into local functions and join points, `linearize`, `Fact.toIneqs` and the use of
-`proves`, whose soundness `Verif.Lean.Compiler.LCNF.ValidateClaims` proves.
+`Lookup.subFacts` and the use of `proves`, whose soundness `Verif.Lean.Compiler.LCNF.ValidateClaims`
+proves.
 
 An execution is modelled by `Run`: a big-step relation from the values of the variables where some
 code starts to what can happen in it, either reaching a binding or jumping to a join point. The
@@ -26,8 +27,8 @@ values are constrained only as far as the checker interprets them, and the model
 
 namespace ValidateClaimsSpec.CheckCode
 open Lean Lean.Compiler.LCNF ValidateClaims
-open ValidateClaimsSpec (eval Holds Runtime eval_add eval_mul eval_ofNat eval_atom holds_le holds_lt
-  proves_sound)
+open ValidateClaimsSpec (eval Holds Runtime eval_add eval_mul eval_ofNat eval_one eval_atom holds_le
+  holds_lt proves_sound)
 
 deriving instance ReflBEq, LawfulBEq for Fact
 
@@ -65,6 +66,7 @@ def Spec (S : Nat) (ρ : Env) (e : LetValue .pure) (v : Val) : Prop :=
     match fn, args.toList with
     | ``Nat.add, [.fvar a, .fvar b] => Nat₂ ρ a b v fun m n => .nat (m + n)
     | ``Nat.mul, [.fvar a, .fvar b] => Nat₂ ρ a b v fun m n => .nat (m * n)
+    | ``Nat.sub, [.fvar a, .fvar b] => Nat₂ ρ a b v fun m n => .nat (m - n)
     | ``Nat.decLt, [.fvar a, .fvar b] => Nat₂ ρ a b v fun m n => .bool (decide (m < n))
     | ``Nat.decLe, [.fvar a, .fvar b] => Nat₂ ρ a b v fun m n => .bool (decide (m ≤ n))
     | ``Nat.decEq, [.fvar a, .fvar b] => Nat₂ ρ a b v fun m n => .bool (decide (m = n))
@@ -352,6 +354,79 @@ theorem linearize_eval' {S : Nat} {l : Lookup} {ρ : Env} (hinv : Inv S l ρ) {x
     (hx : ρ x = some (.nat n)) : eval (vOf S ρ) (l.linearize x) = n :=
   linearize_eval hinv _ x n hx
 
+/-- The linear term of any variable is not negative, as its atoms are `Nat`s. -/
+theorem linearize_nonneg {S : Nat} {l : Lookup} {ρ : Env} :
+    ∀ fuel x, 0 ≤ eval (vOf S ρ) (l.linearizeWith fuel x) := by
+  intro fuel
+  induction fuel with
+  | zero => intro x; simp [Lookup.linearizeWith, eval_atom]
+  | succ fuel ih =>
+    intro x
+    have hatom : 0 ≤ eval (vOf S ρ) (.atom (.var x)) := by simp [eval_atom]
+    simp only [Lookup.linearizeWith]
+    split
+    · rw [eval_ofNat]; omega
+    · split
+      · exact ih _
+      · exact hatom
+    · rename_i fn us args hv
+      generalize args.toList = L
+      split
+      · rw [eval_add]; exact Int.add_nonneg (ih _) (ih _)
+      · split
+        · rw [eval_mul]; exact Int.mul_nonneg (by omega) (ih _)
+        · split
+          · rw [eval_mul]; exact Int.mul_nonneg (by omega) (ih _)
+          · exact hatom
+      · rw [eval_atom]; omega
+      · rw [eval_atom]; omega
+      · exact hatom
+    · exact hatom
+
+/-- The facts about truncated subtractions hold. -/
+theorem subFact_holds {S : Nat} {l : Lookup} {ρ : Env} (hinv : Inv S l ρ) {a : Atom} {i : Ineq}
+    (h : l.subFact? a = some i) : Holds (vOf S ρ) i := by
+  unfold Lookup.subFact? at h
+  split at h
+  · rename_i x
+    split at h
+    · rename_i us args hv
+      split at h
+      · rename_i y z hargs
+        cases h
+        rw [holds_le, eval_atom]
+        simp only [vOf]
+        split
+        · rename_i n hx
+          have hs := hinv.spec _ _ _ hx hv
+          simp only [Spec, hargs] at hs
+          obtain ⟨m, k, hy, -, hn⟩ := hs
+          cases hn
+          rw [linearize_eval' hinv hy]
+          omega
+        · have := linearize_nonneg (S := S) (ρ := ρ) (l := l) l.depth y
+          simp only [Lookup.linearize]
+          omega
+      · simp at h
+    · simp at h
+  · simp at h
+
+theorem subFacts_holds {S : Nat} {l : Lookup} {ρ : Env} (hinv : Inv S l ρ) :
+    ∀ fuel seen ineqs, ∀ i ∈ l.subFacts fuel seen ineqs, Holds (vOf S ρ) i := by
+  intro fuel
+  induction fuel with
+  | zero => intro _ _ i hi; simp [Lookup.subFacts] at hi
+  | succ fuel ih =>
+    intro seen ineqs i hi
+    unfold Lookup.subFacts at hi
+    dsimp only at hi
+    split at hi
+    · simp at hi
+    · rcases Array.mem_append.1 hi with hi | hi
+      · obtain ⟨a, -, ha⟩ := Array.mem_filterMap.1 hi
+        exact subFact_holds hinv ha
+      · exact ih _ _ i hi
+
 /-- The inequalities of a fact that holds hold. -/
 theorem toIneqs_holds {S : Nat} {l : Lookup} {ρ : Env} (hinv : Inv S l ρ) {f : Fact}
     (hf : FactHolds ρ f) : ∀ i ∈ f.toIneqs l, Holds (vOf S ρ) i := by
@@ -402,6 +477,24 @@ theorem toIneqs_holds {S : Nat} {l : Lookup} {ρ : Env} (hinv : Inv S l ρ) {f :
         omega
       · rw [holds_le, linearize_eval' hinv ha, linearize_eval' hinv hb]
         omega
+    · obtain ⟨m, k, ha, hb, hv⟩ := hs
+      have hv := of_decide_eq_false (Val.bool.inj hv).symm
+      intro i hi
+      split at hi
+      · rename_i h0
+        have := natLit_spec hinv hb h0
+        simp only [List.mem_toArray, List.mem_singleton] at hi
+        subst hi
+        rw [holds_le, eval_one, linearize_eval' hinv ha]
+        omega
+      · split at hi
+        · rename_i _ h0
+          have := natLit_spec hinv ha h0
+          simp only [List.mem_toArray, List.mem_singleton] at hi
+          subst hi
+          rw [holds_le, eval_one, linearize_eval' hinv hb]
+          omega
+        · simp at hi
     · rename_i x
       split
       · rename_i hnat
@@ -567,13 +660,16 @@ theorem checkCode_run {S : Nat} {l : Lookup} {claims : Claims} {entry : Array In
     simp only [hcs] at hnf
     split at hnf
     · rename_i hu
-      have hall : ∀ c ∈ cs, proves (facts.foldl (init := entry) fun known f => known ++ f.toIneqs l)
-          c = true := by
+      generalize hK : facts.foldl (init := entry) (fun known f => known ++ f.toIneqs l) = K at hu
+      have hall : ∀ c ∈ cs, proves (K ++ l.subFacts l.depth {} (K ++ cs)) c = true := by
         simpa [Array.isEmpty_iff, Array.filter_eq_empty_iff] using hu
       refine proves_sound _ c (hall c hc) _ (runtime_vOf hS hinv) fun i hi => ?_
-      rcases mem_known hi with hi | ⟨f, hf, hi⟩
-      · exact (hentry i hi).1
-      · exact toIneqs_holds hinv (hfacts f hf) i hi
+      rcases Array.mem_append.1 hi with hi | hi
+      · rw [← hK] at hi
+        rcases mem_known hi with hi | ⟨f, hf, hi⟩
+        · exact (hentry i hi).1
+        · exact toIneqs_holds hinv (hfacts f hf) i hi
+      · exact subFacts_holds hinv _ _ _ i hi
     · exact absurd rfl (hnf _ ((checkCode_le l claims entry k facts _).1 _ (Array.mem_push_self)))
   | let_next hb _ ih =>
     intro facts s hinv hentry hfacts

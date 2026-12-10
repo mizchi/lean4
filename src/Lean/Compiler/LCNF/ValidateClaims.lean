@@ -24,8 +24,9 @@ words where comparisons that dominate the code imply that this is correct. LCNF 
 that could show this, so these passes state what they rely on as *claims*, linear inequalities
 between `Nat`s that must hold where a variable is bound, and undo the transformations whose claims
 cannot be shown. This module shows a claim with `LinearArith` from the comparisons that dominate the
-binding, which it collects itself, from the facts that a pass assumes on entry to the code, and from
-the runtime facts below.
+binding, which it collects itself, from the facts that a pass assumes on entry to the code, from
+`x ≤ a` for the variables `x` of these inequalities that are bound to a truncated subtraction
+`a - b`, and from the runtime facts below.
 
 ## Runtime facts
 
@@ -173,6 +174,10 @@ def Fact.toIneqs (l : Lookup) (f : Fact) : Array Ineq :=
       let a := l.linearize a
       let b := l.linearize b
       #[.le a b, .le b a]
+    | ``Nat.decEq, [.fvar a, .fvar b], false =>
+      if l.natLit? b = some 0 then #[.le 1 (l.linearize a)]
+      else if l.natLit? a = some 0 then #[.le 1 (l.linearize b)]
+      else #[]
     | ``isScalarObj, [_, .fvar x], value =>
       if l.isNat x then
         let x := l.linearize x
@@ -184,6 +189,25 @@ def Fact.toIneqs (l : Lookup) (f : Fact) : Array Ineq :=
 /-- The atoms of `ineqs`. -/
 def atomsOf (ineqs : Array Ineq) : Std.HashSet Atom :=
   ineqs.foldl (init := {}) fun s i => i.lhs.terms.foldl (init := s) fun s (a, _) => s.insert a
+
+/-- `x ≤ a` if the atom is a variable `x` bound to `a - b`, which `linearize` does not express. -/
+def Lookup.subFact? (l : Lookup) : Atom → Option Ineq
+  | .var x =>
+    match l.value? x with
+    | some (.const ``Nat.sub _ args) =>
+      match args.toList with
+      | [.fvar a, .fvar _] => some (.le (.atom (.var x)) (l.linearize a))
+      | _ => none
+    | _ => none
+  | _ => none
+
+/-- The `subFact?` of the atoms of `ineqs` other than `seen`, and of the atoms of these facts. -/
+def Lookup.subFacts (l : Lookup) : Nat → Std.HashSet Atom → Array Ineq → Array Ineq
+  | 0, _, _ => #[]
+  | fuel + 1, seen, ineqs =>
+    let atoms := (atomsOf ineqs).toArray.filter (!seen.contains ·)
+    let new := atoms.filterMap l.subFact?
+    if new.isEmpty then #[] else new ++ l.subFacts fuel (atoms.foldl (·.insert ·) seen) new
 
 /-- The runtime facts about `atoms`: sizes are scalars, and `2^31 ≤ 2^(w-1)`. -/
 def runtimeFacts (atoms : Std.HashSet Atom) : Array Ineq :=
@@ -310,6 +334,7 @@ def checkCode (l : Lookup) (claims : Claims) (entry : Array Ineq) (code : Code .
     let s := match claims[decl.fvarId]? with
       | some cs =>
         let known := facts.foldl (init := entry) fun known f => known ++ f.toIneqs l
+        let known := known ++ l.subFacts l.depth {} (known ++ cs)
         let unshown := cs.filter (!proves known ·)
         if unshown.isEmpty then s else { s with failed := s.failed.push (decl, unshown, known) }
       | none => s

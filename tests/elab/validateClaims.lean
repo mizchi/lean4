@@ -85,6 +85,20 @@ partial def sumStep (d : ByteArray) (i n step : Nat) (s : UInt64) : UInt64 :=
   if i < n then sumStep d (i + step) n step (s + d[i]!.toUInt64) else s
 
 /-!
+A decreasing counter: `n - 1 ≤ n` shows that the argument of the recursive call is a scalar, and
+`n ≠ 0` that `n - 1` is computed by `USize.sub`.
+-/
+
+/--
+trace: [Compiler.validateClaims] narrowLoopCounters: countDown: showed the claims at 3 of 3 bindings
+[Compiler.validateClaims] narrowLoopCounters: countDown: showed the claims at 1 of 1 bindings
+-/
+#guard_msgs in
+set_option trace.Compiler.validateClaims true in
+def countDown (n : Nat) (acc : UInt64) : UInt64 :=
+  if n = 0 then acc else countDown (n - 1) (acc * 3 + 1)
+
+/-!
 A claim that does not follow from the dominating comparisons cannot be shown, and the original value
 is restored. Here, every checked access of `readFar` is replaced by an unchecked one, but only
 `i + 3 < a.size` is known.
