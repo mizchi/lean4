@@ -67,7 +67,10 @@ typedef object_ref ctor_info;
 
 type to_type(object * obj) {
     if (!is_scalar(obj)) throw exception("unsupported IRType");
-    else return static_cast<type>(unbox(obj));
+    // `vec128`, the constructor after `void`.
+    if (unbox(obj) > static_cast<size_t>(type::Void))
+        throw exception("the interpreter does not support SIMD vector types");
+    return static_cast<type>(unbox(obj));
 }
 type cnstr_get_type(object_ref const & o, unsigned i) { return to_type(cnstr_get(o.raw(), i)); }
 

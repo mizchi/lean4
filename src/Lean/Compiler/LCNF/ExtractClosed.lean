@@ -12,6 +12,7 @@ public import Lean.Compiler.LCNF.Internalize
 public import Lean.Compiler.LCNF.ToExpr
 import Lean.Compiler.LCNF.ElimDead
 import Lean.Compiler.LCNF.DependsOn
+import Lean.Compiler.LCNF.Util
 meta import Init.Data.FloatArray.Basic
 
 public section
@@ -173,7 +174,8 @@ partial def visitCode (code : Code .pure) : M (Code .pure) := do
         let name ← performExtraction decl
         let decl ← decl.updateValue (.const name [] #[])
         return code.updateLet! decl (← visitCode k)
-      else if (← shouldExtractLetValue true decl.value) then
+      -- Vectors have no representation in a closed term's cell.
+      else if !isVec128Type decl.type && (← shouldExtractLetValue true decl.value) then
         let name ← performExtraction decl
         let decl ← decl.updateValue (.const name [] #[])
         return code.updateLet! decl (← visitCode k)

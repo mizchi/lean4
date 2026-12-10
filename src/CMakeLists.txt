@@ -1264,7 +1264,7 @@ add_custom_target(
   COMMAND
     ${CMAKE_COMMAND} -E copy_if_different "${CMAKE_SOURCE_DIR}/include/lean/lean.h"
     "${CMAKE_SOURCE_DIR}/include/lean/lean_gmp.h" "${CMAKE_SOURCE_DIR}/include/lean/lean_libuv.h"
-    "${CMAKE_BINARY_DIR}/include/lean"
+    "${CMAKE_SOURCE_DIR}/include/lean/simd.h" "${CMAKE_BINARY_DIR}/include/lean"
 )
 
 set(LEAN_HEADER_CONSUMERS initialize leanshell make_stdlib)

@@ -35,6 +35,20 @@ def getCtorArity? (declName : Name) : CoreM (Option Nat) := do
   return val.numParams + val.numFields
 
 /--
+The types represented by 128-bit SIMD vectors. They are defined, together with their operations,
+by the prototype in `tests/compile_bench/simd.lean`, as the core library is compiled by stage0,
+which does not know this representation. The C implementations of the operations are in
+`lean/simd.h`.
+-/
+def vec128Types : Array Name := #[`Simd.U8x16]
+
+/-- Whether `type` is one of `vec128Types`. -/
+def isVec128Type (type : Expr) : Bool :=
+  match type with
+  | .const name [] => vec128Types.contains name
+  | _ => false
+
+/--
 List of types that have builtin runtime support
 -/
 def builtinRuntimeTypes : Array Name := #[
@@ -44,7 +58,7 @@ def builtinRuntimeTypes : Array Name := #[
   ``Thunk, ``Task,
   ``Array, ``ByteArray, ``FloatArray,
   ``Nat, ``Int
-]
+] ++ vec128Types
 
 private def builtinRuntimeTypeSet : Std.HashSet Name :=
   .ofList builtinRuntimeTypes.toList

@@ -390,6 +390,12 @@ def float : Expr := .const ``Float []
 def float32 : Expr := .const ``Float32 []
 
 /--
+`vec128` is a 128-bit SIMD vector, the representation of the types in `vec128Types`.
+-/
+@[inline, expose, match_pattern]
+def vec128 : Expr := .const `vec128 []
+
+/--
 `uint8` is an 8-bit unsigned integer.
 -/
 @[inline, expose, match_pattern]
@@ -477,6 +483,7 @@ Whether the type is a scalar as opposed to a pointer (or a value disguised as a 
 def Lean.Expr.isScalar : Expr → Bool
   | ImpureType.float    => true
   | ImpureType.float32  => true
+  | ImpureType.vec128   => true
   | ImpureType.uint8    => true
   | ImpureType.uint16   => true
   | ImpureType.uint32   => true
@@ -513,7 +520,8 @@ def Lean.Expr.isDefiniteRef : Expr → Bool
 The boxed version of types.
 -/
 def Lean.Expr.boxed : Expr → Expr
-  | ImpureType.object | ImpureType.float | ImpureType.float32 | ImpureType.uint64 =>
+  | ImpureType.object | ImpureType.float | ImpureType.float32 | ImpureType.uint64
+  | ImpureType.vec128 =>
     ImpureType.object
   | ImpureType.void | ImpureType.tagged | ImpureType.uint8 | ImpureType.uint16 => ImpureType.tagged
   | type => if Lean.Expr.isStruct type then ImpureType.object else ImpureType.tobject

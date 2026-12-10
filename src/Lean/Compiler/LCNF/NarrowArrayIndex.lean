@@ -37,7 +37,9 @@ def accessors : List (Name × Name × Nat) := [
   (``ByteArray.get, ``ByteArray.uget, 1),
   (``ByteArray.set, ``ByteArray.uset, 1),
   (``Array.getInternal, ``Array.uget, 2),
-  (``Array.set, ``Array.uset, 2)
+  (``Array.set, ``Array.uset, 2),
+  -- The vector load of the SIMD prototype, see `vec128Types`.
+  (`Simd.U8x16.load, `Simd.U8x16.uload, 1)
 ]
 
 def isNatArith (fn : Name) : Bool :=

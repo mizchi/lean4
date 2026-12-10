@@ -11,6 +11,7 @@ public import Lean.Compiler.LCNF.InferType
 public import Lean.Compiler.NoncomputableAttr
 public import Lean.Compiler.LCNF.MonoTypes
 import Init.While
+import Lean.Structure
 
 public section
 
@@ -266,6 +267,19 @@ partial def casesFloat32ToMono (c : Cases .pure) (_ : c.typeName == ``Float32) :
   let k ← k.toMono
   return .let decl k
 
+/-- Eliminate `cases` for a type in `vec128Types` by reading its field with its projection. -/
+partial def casesVec128ToMono (c : Cases .pure) : ToMonoM (Code .pure) := do
+  assert! c.alts.size == 1
+  let .alt _ ps k := c.alts[0]! | unreachable!
+  eraseParams ps
+  let p := ps[0]!
+  let some info := getStructureInfo? (← getEnv) c.typeName | unreachable!
+  let value := .const info.fieldInfo[0]!.projFn [] #[.fvar c.discr]
+  let decl := { fvarId := p.fvarId, binderName := p.binderName, type := anyExpr, value }
+  modifyLCtx fun lctx => lctx.addLetDecl decl
+  let k ← k.toMono
+  return .let decl k
+
 /-- Eliminate `cases` for `Thunk. -/
 partial def casesThunkToMono (c : Cases .pure) (_ : c.typeName == ``Thunk) : ToMonoM (Code .pure) := do
   assert! c.alts.size == 1
@@ -353,6 +367,8 @@ partial def Code.toMono (code : Code .pure) : ToMonoM (Code .pure) := do
       casesFloatToMono c h
     else if h : c.typeName == ``Float32 then
       casesFloat32ToMono c h
+    else if vec128Types.contains c.typeName then
+      casesVec128ToMono c
     else if h : c.typeName == ``Thunk then
       casesThunkToMono c h
     else if h : c.typeName == ``Task then

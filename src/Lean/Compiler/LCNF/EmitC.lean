@@ -40,6 +40,7 @@ where
     | uint32 => "u32"
     | uint64 => "u64"
     | usize => "usize"
+    | vec128 => "v128"
     | _ => "o"
 
 def Lean.Expr.toCType : Expr → String
@@ -50,6 +51,7 @@ def Lean.Expr.toCType : Expr → String
   | uint32 => "uint32_t"
   | uint64 => "uint64_t"
   | usize => "size_t"
+  | vec128 => "lean_v128"
   | object => "lean_object*"
   | tagged => "lean_object*"
   | tobject => "lean_object*"
@@ -64,6 +66,7 @@ def Lean.Expr.unboxOpName (t : Expr) : String :=
   | uint64 => "lean_unbox_uint64"
   | float => "lean_unbox_float"
   | float32 => "lean_unbox_float32"
+  | vec128 => "lean_unbox_v128"
   | _ => "lean_unbox"
 
 def Lean.Expr.boxOpName (t : Expr) : String :=
@@ -73,6 +76,7 @@ def Lean.Expr.boxOpName (t : Expr) : String :=
   | uint64 => "lean_box_uint64"
   | float => "lean_box_float"
   | float32 => "lean_box_float32"
+  | vec128 => "lean_box_v128"
   | _ => "lean_box"
 
 def Lean.Expr.sprojOpName (t : Expr) : String :=
@@ -83,6 +87,7 @@ def Lean.Expr.sprojOpName (t : Expr) : String :=
   | uint16 => "lean_ctor_get_uint16"
   | uint32 => "lean_ctor_get_uint32"
   | uint64 => "lean_ctor_get_uint64"
+  | vec128 => "lean_ctor_get_v128"
   | _ => unreachable!
 
 def Lean.Expr.ssetOpName (t : Expr) : String :=
@@ -93,6 +98,7 @@ def Lean.Expr.ssetOpName (t : Expr) : String :=
   | uint16 => "lean_ctor_set_uint16"
   | uint32 => "lean_ctor_set_uint32"
   | uint64 => "lean_ctor_set_uint64"
+  | vec128 => "lean_ctor_set_v128"
   | _ => unreachable!
 
 def Lean.Expr.closedTermReadOpName (t : Expr) : String :=
@@ -284,6 +290,31 @@ where
 def emitCInitName (n : Name) : EmitM Unit :=
   toCInitName n >>= emit
 
+/-- Whether `type` is `vec128` or a `struct` with a `vec128` field. -/
+def isVec128OrStruct (type : Expr) : Bool :=
+  type == vec128 || type.isStruct && type.structFields.contains vec128
+
+/-- Whether `code` binds a value of type `isVec128OrStruct`. -/
+partial def Code.bindsVec128 (code : Code .impure) : Bool :=
+  match code with
+  | .let decl k => isVec128OrStruct decl.type || k.bindsVec128
+  | .jp decl k =>
+    decl.params.any (isVec128OrStruct ·.type) || decl.value.bindsVec128 || k.bindsVec128
+  | .cases c => c.alts.any (·.getCode.bindsVec128)
+  | .del (k := k) .. | .dec (k := k) .. | .inc (k := k) .. | .setTag (k := k) ..
+  | .sset (k := k) .. | .uset (k := k) .. | .oset (k := k) .. => k.bindsVec128
+  | .return .. | .jmp .. | .unreach .. => false
+
+/-- Whether the module needs `lean/simd.h`, which defines `lean_v128` and the vector operations. -/
+def usesVec128 : EmitM Bool := do
+  let sigUses (params : Array (Param .impure)) (type : Expr) :=
+    isVec128OrStruct type || params.any (isVec128OrStruct ·.type)
+  if (← getOtherModuleDecls).any (fun sig => sigUses sig.params sig.type) then return true
+  return (← getLocalDecls).any fun decl =>
+    sigUses decl.params decl.type || match decl.value with
+      | .code code => code.bindsVec128
+      | .extern .. => false
+
 def emitFileHeader : EmitM Unit := do
   let env ← getEnv
   let modName ← getModName
@@ -293,6 +324,8 @@ def emitFileHeader : EmitM Unit := do
   env.imports.forM fun m => emit (" " ++ toString m)
   emitLn ""
   emitLn "#include <lean/lean.h>"
+  if ← usesVec128 then
+    emitLn "#include <lean/simd.h>"
   emitLns [
     "#if defined(__clang__)",
     "#pragma clang diagnostic ignored \"-Wunused-parameter\"",
