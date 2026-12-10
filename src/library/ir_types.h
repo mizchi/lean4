@@ -20,9 +20,10 @@ inductive IRType
 | vec128
 | vec256
 
-Remark: we don't create struct/union types from C++, and `to_type` rejects `vec128` and `vec256`.
+Remark: we don't create struct/union types from C++.
 */
-enum class type { Float, UInt8, UInt16, UInt32, UInt64, USize, Irrelevant, Object, TObject, Float32, Struct, Union, Tagged, Void };
+enum class type { Float, UInt8, UInt16, UInt32, UInt64, USize, Irrelevant, Object, TObject, Float32, Struct, Union, Tagged, Void,
+                  Vec128, Vec256 };
 
 typedef nat        var_id;
 typedef nat        jp_id;

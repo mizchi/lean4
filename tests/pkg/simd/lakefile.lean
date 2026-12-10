@@ -13,3 +13,6 @@ require simd from simdDir
 @[default_target]
 lean_exe simd_user where
   root := `Main
+
+/-- Interprets code with vectors when it is built. -/
+lean_lib Interp

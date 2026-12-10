@@ -58,7 +58,9 @@ attribute [extern "my_u8x16_of_vector"] U8x16.ofVector
 attribute [extern "my_u8x16_to_vector"] U8x16.toVector
 ```
 C sees a 128-bit vector as a `lean_v128` and a 256-bit one as a `lean_v256`, which `lean/simd.h`
-defines with their boxing functions. The interpreter does not support these types.
+defines with their boxing functions. The interpreter calls the `extern` functions through their
+native code, so it can only run them if the modules that define them are compiled and loaded, for
+instance with `precompileModules := true` in the Lake configuration.
 -/
 @[builtin_doc]
 builtin_initialize simdVectorAttr : ParametricAttribute Nat ← registerParametricAttribute {

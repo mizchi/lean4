@@ -27,6 +27,9 @@ functions, which have a (relatively) homogeneous ABI that we can use without run
 `call/lookup_symbol` below. Workers that return a C struct have no boxed versions; instead we run their `_viaWrapper`
 variants from the IR, which call the native wrappers and convert the results.
 
+SIMD vectors, which do not fit into a `value`, are stored in a second stack whose slots correspond to those of the
+first one, and are boxed as in `lean/simd.h` for native code.
+
 */
 #include <string>
 #include <vector>
@@ -66,10 +69,7 @@ typedef object_ref lit_val;
 typedef object_ref ctor_info;
 
 type to_type(object * obj) {
-    if (!is_scalar(obj)) throw exception("unsupported IRType");
-    // `vec128` and `vec256`, the constructors after `void`.
-    if (unbox(obj) > static_cast<size_t>(type::Void))
-        throw exception("the interpreter does not support SIMD vector types");
+    if (!is_scalar(obj) || unbox(obj) > static_cast<size_t>(type::Vec256)) throw exception("unsupported IRType");
     return static_cast<type>(unbox(obj));
 }
 type cnstr_get_type(object_ref const & o, unsigned i) { return to_type(cnstr_get(o.raw(), i)); }
@@ -240,6 +240,34 @@ static bool type_is_scalar(type t) {
             && t != type::Void;
 }
 
+static bool type_is_vec(type t) {
+    return t == type::Vec128 || t == type::Vec256;
+}
+
+static size_t vec_size(type t) {
+    return t == type::Vec128 ? 16 : 32;
+}
+
+/** \brief Storage of a SIMD vector of either width */
+struct vec_cell {
+    alignas(16) unsigned char m_bytes[32];
+};
+
+/** \brief Box a vector, as `lean_box_v128` and `lean_box_v256` do */
+static object * box_vec(vec_cell const & v, type t) {
+    object * r = alloc_cnstr(0, 0, vec_size(t));
+    memcpy(lean_ctor_scalar_cptr(r), v.m_bytes, vec_size(t));
+    return r;
+}
+
+static void unbox_vec(vec_cell & v, object * o, type t) {
+    memcpy(v.m_bytes, lean_ctor_scalar_cptr(o), vec_size(t));
+}
+
+static unsigned char * cnstr_field_ptr(object * o, size_t offset) {
+    return reinterpret_cast<unsigned char *>(lean_ctor_obj_cptr(o)) + offset;
+}
+
 extern "C" object* lean_get_regular_init_fn_name_for(object* env, object* fn);
 optional<name> get_regular_init_fn_name_for(elab_environment const & env, name const & n) {
     return to_optional<name>(lean_get_regular_init_fn_name_for(env.to_obj_arg(), n.to_obj_arg()));
@@ -278,6 +306,11 @@ union value {
     }
 };
 
+/** \brief The value of a vector variable, whose vector is stored separately */
+static value vec_value() {
+    return value(static_cast<uint64>(0));
+}
+
 object * box_t(value v, type t) {
     switch (t) {
     case type::Float:   return box_float(v.m_float);
@@ -296,6 +329,9 @@ object * box_t(value v, type t) {
     case type::Struct:
     case type::Union:
         throw exception("not implemented yet");
+    case type::Vec128:
+    case type::Vec256:
+        break;
     }
     lean_unreachable();
 }
@@ -314,6 +350,8 @@ value unbox_t(object * o, type t) {
     case type::Object:
     case type::Tagged:
     case type::TObject:
+    case type::Vec128:
+    case type::Vec256:
         break;
     case type::Struct:
     case type::Union:
@@ -328,6 +366,8 @@ void print_value(tout & ios, value const & v, type t) {
         ios << v.m_float;
     } else if (t == type::Float32) {
         ios << v.m_float32;
+    } else if (type_is_vec(t)) {
+        ios << "<vector>";
     } else if (type_is_scalar(t)) {
         ios << v.m_num;
     } else {
@@ -472,6 +512,10 @@ void reset_non_native_modules() {
 class interpreter {
     // stack of IR variable slots
     std::vector<value> m_arg_stack;
+    // the vectors of the slots of `m_arg_stack` with the same indices, only allocated as far as needed
+    std::vector<vec_cell> m_vec_stack;
+    // the vector that the last `call`, `load` or `ret` of a vector, or projection from a constructor, produced
+    vec_cell m_vec_ret;
     // stack of join points
     std::vector<fn_body const *> m_jp_stack;
     struct frame {
@@ -526,6 +570,40 @@ class interpreter {
         size_t i = get_frame().m_arg_bp + v.get_small_value() - 1;
         lean_assert(i < m_arg_stack.size());
         return m_arg_stack[i];
+    }
+
+    inline size_t var_slot(var_id const & v) {
+        return get_frame().m_arg_bp + v.get_small_value() - 1;
+    }
+
+    /** \brief Get reference to the vector of stack slot `i` */
+    vec_cell & vec_slot(size_t i) {
+        lean_assert(i < m_arg_stack.size());
+        if (i >= m_vec_stack.size())
+            m_vec_stack.resize(m_arg_stack.size());
+        return m_vec_stack[i];
+    }
+
+    /** \brief Get reference to the vector of IR variable `v` */
+    inline vec_cell & vvar(var_id const & v) {
+        return vec_slot(var_slot(v));
+    }
+
+    /** \brief Copy the vector of slot `src`, if it may hold one, to slot `dst` */
+    void copy_vec_slot(size_t dst, size_t src) {
+        if (src < m_vec_stack.size()) {
+            vec_cell v = m_vec_stack[src];
+            vec_slot(dst) = v;
+        }
+    }
+
+    /** \brief Push the value of an argument for a parameter of type `t` */
+    void push_arg(arg const & a, type t) {
+        m_arg_stack.push_back(eval_arg(a));
+        if (type_is_vec(t)) {
+            vec_cell v = vvar(arg_var_id(a));
+            vec_slot(m_arg_stack.size() - 1) = v;
+        }
     }
 
     /** \brief Get reference to stack slot of a join point */
@@ -640,6 +718,10 @@ private:
                     case type::UInt16: return cnstr_get_uint16(o, offset);
                     case type::UInt32: return cnstr_get_uint32(o, offset);
                     case type::UInt64: return cnstr_get_uint64(o, offset);
+                    case type::Vec128:
+                    case type::Vec256:
+                        memcpy(m_vec_ret.m_bytes, cnstr_field_ptr(o, offset), vec_size(t));
+                        return vec_value();
                     case type::USize:
                     case type::Irrelevant:
                     case type::Void:
@@ -687,8 +769,14 @@ private:
                 return r;
             }
             case expr_kind::Box: // box unboxed value
+                if (type_is_vec(expr_box_type(e)))
+                    return box_vec(vvar(expr_box_obj(e)), expr_box_type(e));
                 return box_t(var(expr_box_obj(e)).m_num, expr_box_type(e));
             case expr_kind::Unbox: // unbox boxed value
+                if (type_is_vec(t)) {
+                    unbox_vec(m_vec_ret, var(expr_unbox_obj(e)).m_obj, t);
+                    return vec_value();
+                }
                 return unbox_t(var(expr_unbox_obj(e)).m_obj, t);
             case expr_kind::Lit: // load numeric or string literal
                 switch (lit_val_tag(expr_lit_val(e))) {
@@ -718,6 +806,8 @@ private:
                                 break;
                             case type::Union:
                             case type::Struct:
+                            case type::Vec128:
+                            case type::Vec256:
                                 break;
                         }
                         throw exception("invalid instruction");
@@ -748,7 +838,8 @@ private:
         }
     }
 
-    value eval_body(fn_body const & b0) {
+    /** \brief Evaluate `b0`, the body of a declaration whose result has type `ret_t` */
+    value eval_body(fn_body const & b0, type ret_t) {
         check_system();
 
         // make reference reassignable...
@@ -770,10 +861,13 @@ private:
                         size_t old_size = m_arg_stack.size();
                         for (const auto & arg : args) {
                             m_arg_stack.push_back(eval_arg(arg));
+                            if (!arg_is_irrelevant(arg))
+                                copy_vec_slot(m_arg_stack.size() - 1, var_slot(arg_var_id(arg)));
                         }
                         // now copy to parameter slots
                         for (size_t i = 0; i < args.size(); i++) {
                             m_arg_stack[get_frame().m_arg_bp + i] = m_arg_stack[old_size + i];
+                            copy_vec_slot(get_frame().m_arg_bp + i, old_size + i);
                         }
                         m_arg_stack.resize(old_size);
                         b = b0;
@@ -784,6 +878,8 @@ private:
                     // NOTE: `var` must be called *after* `eval_expr` because the stack may get resized and invalidate
                     // the pointer
                     var(fn_body_vdecl_var(b)) = v;
+                    if (type_is_vec(fn_body_vdecl_type(b)))
+                        vvar(fn_body_vdecl_var(b)) = m_vec_ret;
                     DEBUG_CODE(lean_trace(*g_interpreter_step,
                                           tout() << std::string(m_call_stack.size(), ' ') << "=> x_";
                                           tout() << fn_body_vdecl_var(b).get_small_value() << " = ";
@@ -831,6 +927,11 @@ private:
                         case type::UInt16: cnstr_set_uint16(o, offset, v.m_num); break;
                         case type::UInt32: cnstr_set_uint32(o, offset, v.m_num); break;
                         case type::UInt64: cnstr_set_uint64(o, offset, v.m_num); break;
+                        case type::Vec128:
+                        case type::Vec256:
+                            memcpy(cnstr_field_ptr(o, offset), vvar(fn_body_sset_source(b)).m_bytes,
+                                   vec_size(fn_body_sset_type(b)));
+                            break;
                         case type::USize:
                         case type::Irrelevant:
                         case type::Void:
@@ -886,12 +987,21 @@ private:
                     done: break;
                 }
                 case fn_body_kind::Ret:
+                    if (type_is_vec(ret_t)) {
+                        m_vec_ret = vvar(arg_var_id(fn_body_ret_arg(b)));
+                        return vec_value();
+                    }
                     return eval_arg(fn_body_ret_arg(b));
                 case fn_body_kind::Jmp: { // jump to join-point
                     fn_body const & jp = *get_jp(fn_body_jmp_jp(b));
                     lean_assert(fn_body_jdecl_params(jp).size() == fn_body_jmp_args(b).size());
                     for (size_t i = 0; i < fn_body_jdecl_params(jp).size(); i++) {
-                        var(param_var(fn_body_jdecl_params(jp)[i])) = eval_arg(fn_body_jmp_args(b)[i]);
+                        param const & p = fn_body_jdecl_params(jp)[i];
+                        var(param_var(p)) = eval_arg(fn_body_jmp_args(b)[i]);
+                        if (type_is_vec(param_type(p))) {
+                            vec_cell v = vvar(arg_var_id(fn_body_jmp_args(b)[i]));
+                            vvar(param_var(p)) = v;
+                        }
                     }
                     b = fn_body_jdecl_body(jp);
                     break;
@@ -907,7 +1017,7 @@ private:
         fn_body const & b = decl_fun_body(d);
         m_arg_stack.resize(get_frame().m_arg_bp + decl_max_var(d).get_small_value());
         m_jp_stack.resize(get_frame().m_jp_bp + decl_max_jp(d).get_small_value());
-        return eval_body(b);
+        return eval_body(b, decl_type(d));
     }
 
     // specify argument base pointer explicitly because we've usually already pushed some function arguments
@@ -926,6 +1036,8 @@ private:
 
     void pop_frame(value DEBUG_CODE(r), type DEBUG_CODE(t)) {
         m_arg_stack.resize(get_frame().m_arg_bp);
+        if (m_vec_stack.size() > get_frame().m_arg_bp)
+            m_vec_stack.resize(get_frame().m_arg_bp);
         m_jp_stack.resize(get_frame().m_jp_bp);
         m_call_stack.pop_back();
         DEBUG_CODE({
@@ -1052,12 +1164,21 @@ private:
         auto cached_entry = m_constant_cache.find(fn);
         if (cached_entry != m_constant_cache.end()) {
             auto cached = cached_entry->second;
+            if (type_is_vec(t)) {
+                // vectors are cached boxed
+                unbox_vec(m_vec_ret, cached.m_val.m_obj, t);
+                return vec_value();
+            }
             return cached.m_val;
         }
         auto o_entry = g_init_globals->find(fn);
         if (o_entry != g_init_globals->end()) {
             // persistent, so no `inc` needed
             auto o = o_entry->second;
+            if (type_is_vec(t)) {
+                unbox_vec(m_vec_ret, o, t);
+                return vec_value();
+            }
             return type_is_scalar(t) ? unbox_t(o, t) : o;
         }
 
@@ -1074,6 +1195,10 @@ private:
                 case type::UInt32: return *static_cast<uint32 *>(e.m_native.m_addr);
                 case type::UInt64: return *static_cast<uint64 *>(e.m_native.m_addr);
                 case type::USize: return *static_cast<size_t *>(e.m_native.m_addr);
+                case type::Vec128:
+                case type::Vec256:
+                    memcpy(m_vec_ret.m_bytes, e.m_native.m_addr, vec_size(t));
+                    return vec_value();
                 case type::Object:
                 case type::Tagged:
                 case type::TObject:
@@ -1100,7 +1225,11 @@ private:
         push_frame(e.m_decl, m_arg_stack.size());
         value r = eval_decl_body(e.m_decl);
         pop_frame(r, t);
-        m_constant_cache.insert({ fn, constant_cache_entry { type_is_scalar(t), r } });
+        if (type_is_vec(t)) {
+            m_constant_cache.insert({ fn, constant_cache_entry { false, box_vec(m_vec_ret, t) } });
+        } else {
+            m_constant_cache.insert({ fn, constant_cache_entry { type_is_scalar(t), r } });
+        }
         return r;
     }
 
@@ -1160,7 +1289,7 @@ private:
             object ** args2 = static_cast<object **>(LEAN_ALLOCA(args.size() * sizeof(object *))); // NOLINT
             for (size_t i = 0; i < args.size(); i++) {
                 type t = param_type(decl_params(e.m_decl)[i]);
-                args2[i] = box_t(eval_arg(args[i]), t);
+                args2[i] = type_is_vec(t) ? box_vec(vvar(arg_var_id(args[i])), t) : box_t(eval_arg(args[i]), t);
                 if (e.m_native.m_boxed && param_borrow(decl_params(e.m_decl)[i])) {
                     // NOTE: If we chose the boxed version where the IR chose the unboxed one, we need to manually increment
                     // originally borrowed parameters because the wrapper will decrement these after the call.
@@ -1175,7 +1304,11 @@ private:
             push_frame(e.m_decl, old_size);
             lean_assert(!type_is_scalar(t) || e.m_native.m_boxed);
             object * o = curry(e.m_native.m_addr, args.size(), args2);
-            if (type_is_scalar(t)) {
+            if (type_is_vec(t)) {
+                unbox_vec(m_vec_ret, o, t);
+                lean_dec(o);
+                r = vec_value();
+            } else if (type_is_scalar(t)) {
                 // NOTE: this unboxing does not exist in the IR, so we should manually consume `o`
                 r = unbox_t(o, t);
                 lean_dec(o);
@@ -1199,7 +1332,7 @@ private:
                         to_dec[num_to_dec++] = v.m_obj;
                     }
                 }
-                m_arg_stack.push_back(v);
+                push_arg(args[i], param_type(vs[i]));
             }
             push_frame(d, old_size);
             r = eval_decl_body(d);
@@ -1216,8 +1349,8 @@ private:
                                           << "in the relevant `lean_exe` statement in your `lakefile.lean`.");
             }
             // evaluate args in old stack frame
-            for (const auto & arg : args) {
-                m_arg_stack.push_back(eval_arg(arg));
+            for (size_t i = 0; i < args.size(); i++) {
+                push_arg(args[i], param_type(decl_params(e.m_decl)[i]));
             }
             push_frame(e.m_decl, old_size);
             r = eval_decl_body(e.m_decl);
@@ -1314,9 +1447,14 @@ public:
         object * r;
         if (arity == 0) {
             type t = decl_type(e.m_decl);
-            r = box_t(load(fn, t), t);
-            if (!type_is_scalar(t)) {
-                inc(r);
+            value v = load(fn, t);
+            if (type_is_vec(t)) {
+                r = box_vec(m_vec_ret, t);
+            } else {
+                r = box_t(v, t);
+                if (!type_is_scalar(t)) {
+                    inc(r);
+                }
             }
         } else {
             // First allocate a closure with zero fixed parameters. This is slightly wasteful in the under-application

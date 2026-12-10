@@ -83,9 +83,9 @@ inductive IRType where
   -- TODO: Move this upwards after a stage0 update.
   | tagged
   | void
-  /-- A 128-bit SIMD vector, which the interpreter does not support. -/
+  /-- A 128-bit SIMD vector, `lean_v128` in C. -/
   | vec128
-  /-- A 256-bit SIMD vector, which the interpreter does not support. -/
+  /-- A 256-bit SIMD vector, `lean_v256` in C. -/
   | vec256
   deriving Inhabited, BEq, Repr
 

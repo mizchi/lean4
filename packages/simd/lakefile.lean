@@ -8,8 +8,10 @@ directory, and so do the C compilers of the packages that call the operations.
 package simd where
   moreLeancArgs := #["-I", (__dir__ / "include").toString]
 
+-- Lets the interpreter call the operations, for instance in `#eval`.
 @[default_target]
-lean_lib Simd
+lean_lib Simd where
+  precompileModules := true
 
 lean_lib SimdTest
 
