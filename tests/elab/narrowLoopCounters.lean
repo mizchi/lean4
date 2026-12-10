@@ -337,10 +337,10 @@ trace: [Compiler.saveMono] size: 7
         return _x.4
 [Compiler.saveMono] size: 8
     def countTo._usize i n : Nat :=
-      let i := USize.toNat i;
       let _x.1 := USize.decLt i n;
       cases _x.1 : Nat
       | Bool.false =>
+        let i := USize.toNat i;
         return i
       | Bool.true =>
         let _x.2 := 1;
@@ -447,11 +447,11 @@ trace: [Compiler.narrowLoopCounters.narrowed] skipBy: narrowed [n, step]
         return acc
 [Compiler.saveMono] size: 12
     def skipBy._usize n step acc : Nat :=
-      let n := USize.toNat n;
       let _x.1 := 0;
       let _x.2 := USize.decEq n _x.1;
       cases _x.2 : Nat
       | Bool.false =>
+        let n := USize.toNat n;
         let step := USize.toNat step;
         let _x.3 := Nat.sub n step;
         let _x.4 := 1;
@@ -506,7 +506,6 @@ trace: [Compiler.narrowLoopCounters.narrowed] divBySub: narrowed [n, d]
         return _x.6
 [Compiler.saveMono] size: 10
     def divBySub._usize n d q : Prod Nat Nat :=
-      let n := USize.toNat n;
       let _x.1 := USize.decLt n d;
       cases _x.1 : Prod Nat Nat
       | Bool.false =>
@@ -516,6 +515,7 @@ trace: [Compiler.narrowLoopCounters.narrowed] divBySub: narrowed [n, d]
         let _x.5 := divBySub._usize _x.2 d _x.4;
         return _x.5
       | Bool.true =>
+        let n := USize.toNat n;
         let _x.6 := Prod.mk ◾ ◾ q n;
         return _x.6
 [Compiler.saveMono] size: 13

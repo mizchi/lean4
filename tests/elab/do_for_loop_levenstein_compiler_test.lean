@@ -107,13 +107,13 @@ trace: [Compiler.saveMono] size: 13
 [Compiler.saveMono] size: 24
     def Std.Legacy.Range.forInNew'.loop._at_.Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._at_.Array.forInNew'Unsafe.loop._at_.deletions.spec_2.spec_4.spec_4._flat._redArg._usize s' as sz _x.1 start stop step i a.2 : Array
       String :=
-      let i := USize.toNat i;
       let _x.3 := USize.decLt i stop;
       cases _x.3 : Array String
       | Bool.false =>
         let _x.4 := Array.forInNew'Unsafe.loop._at_.deletions.spec_2 as sz _x.1 a.2;
         return _x.4
       | Bool.true =>
+        let i := USize.toNat i;
         let _x.5 := 1;
         let _x.6 := 0;
         let _x.7 := String.utf8ByteSize s';
@@ -167,7 +167,6 @@ trace: [Compiler.saveMono] size: 13
 [Compiler.saveMono] size: 25
     def Std.Legacy.Range.forInNew'.loop._at_.Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._at_.Array.forInNew'Unsafe.loop._at_.deletions.spec_2.spec_4.spec_4._flat._redArg._usize_step1 s' as sz _x.1 start stop step i a.2 : Array
       String :=
-      let i := USize.toNat i;
       let _x.3 := USize.decLt i stop;
       cases _x.3 : Array String
       | Bool.false =>
@@ -175,6 +174,7 @@ trace: [Compiler.saveMono] size: 13
         return _x.4
       | Bool.true =>
         let _x.5 := 1;
+        let i := USize.toNat i;
         let _x.6 := 1;
         let _x.7 := 0;
         let _x.8 := String.utf8ByteSize s';
@@ -322,13 +322,13 @@ trace: [Compiler.saveMono] size: 13
 [Compiler.saveMono] size: 24
     def Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._flat._redArg._usize s' kcontinue start stop step i a.1 : Array
       String :=
-      let i := USize.toNat i;
       let _x.2 := USize.decLt i stop;
       cases _x.2 : Array String
       | Bool.false =>
         let _x.3 := kcontinue a.1;
         return _x.3
       | Bool.true =>
+        let i := USize.toNat i;
         let _x.4 := 1;
         let _x.5 := 0;
         let _x.6 := String.utf8ByteSize s';
@@ -352,7 +352,6 @@ trace: [Compiler.saveMono] size: 13
 [Compiler.saveMono] size: 25
     def Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._flat._redArg._usize_step1 s' kcontinue start stop step i a.1 : Array
       String :=
-      let i := USize.toNat i;
       let _x.2 := USize.decLt i stop;
       cases _x.2 : Array String
       | Bool.false =>
@@ -360,6 +359,7 @@ trace: [Compiler.saveMono] size: 13
         return _x.3
       | Bool.true =>
         let _x.4 := 1;
+        let i := USize.toNat i;
         let _x.5 := 1;
         let _x.6 := 0;
         let _x.7 := String.utf8ByteSize s';

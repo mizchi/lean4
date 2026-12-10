@@ -146,3 +146,32 @@ def test4 : StateFn := fun st =>
     st.restore a c
   else
     st.restore (a + 1) (c + 2)
+
+/-!
+Scalars have no reference count, so a later owned use of `i` does not keep `n` out of the branch.
+-/
+
+set_option trace.Compiler.saveMono false in
+@[noinline] def use (n : Nat) : Nat := n + 1
+
+/--
+trace: [Compiler.saveMono] size: 10
+    def test5 i acc : Nat :=
+      let _x.1 := 1;
+      let j := USize.add i _x.1;
+      let _x.2 := 10;
+      let _x.3 := USize.decLt j _x.2;
+      cases _x.3 : Nat
+      | Bool.false =>
+        return acc
+      | Bool.true =>
+        let n := USize.toNat i;
+        let _x.4 := use n;
+        let _x.5 := Nat.add _x.4 acc;
+        return _x.5
+-/
+#guard_msgs in
+def test5 (i : USize) (acc : Nat) : Nat :=
+  let n := i.toNat
+  let j := i + 1
+  if j < 10 then use n + acc else acc
