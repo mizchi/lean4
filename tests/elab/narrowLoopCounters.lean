@@ -92,7 +92,11 @@ set_option trace.Compiler.narrowLoopCounters.narrowed true in
 partial def growingStep (i n step : Nat) : Nat :=
   if i < n then growingStep (i + step) n (step + 1) else i
 
--- Neither is a step bounded by a comparison with a bound that changes between iterations.
+-- Neither is a step bounded by a comparison with a bound that changes between iterations. The
+-- bound, which only decreases, and the step are narrowed nonetheless.
+/--
+trace: [Compiler.narrowLoopCounters.narrowed] shrinkingBound: narrowed [n, step]
+-/
 #guard_msgs in
 set_option trace.Compiler.narrowLoopCounters.narrowed true in
 partial def shrinkingBound (i n step : Nat) : Nat :=
@@ -353,3 +357,173 @@ trace: [Compiler.saveMono] size: 8
 set_option trace.Compiler.saveMono true in
 partial def countTo (i n : Nat) : Nat :=
   if i < n then countTo (i + 1) n else i
+
+-- A counter that a pattern match decreases: `n - 1 ≤ n` keeps it a scalar, and `n ≠ 0` shows that
+-- `USize.sub` computes `n - 1`. The comparison with `0` uses `USize` as well.
+/--
+trace: [Compiler.saveMono] size: 13
+    def takeBits._usize bits n acc : UInt64 :=
+      let _x.1 := 0;
+      let isZero := USize.decEq n _x.1;
+      cases isZero : UInt64
+      | Bool.true =>
+        return acc
+      | Bool.false =>
+        let _x.2 := 1;
+        let _x.3 := USize.sub n _x.2;
+        let _x.4 := 1;
+        let _x.5 := UInt64.shiftRight bits _x.4;
+        let _x.6 := UInt64.shiftLeft acc _x.4;
+        let _x.7 := UInt64.land bits _x.4;
+        let _x.8 := UInt64.lor _x.6 _x.7;
+        let _x.9 := takeBits._usize _x.5 _x.3 _x.8;
+        return _x.9
+[Compiler.saveMono] size: 19
+    def takeBits bits n acc : UInt64 :=
+      let _x.1 := @isScalarObj ◾ n;
+      cases _x.1 : UInt64
+      | Bool.false =>
+        let zero := 0;
+        let isZero := Nat.decEq n zero;
+        cases isZero : UInt64
+        | Bool.true =>
+          return acc
+        | Bool.false =>
+          let one := 1;
+          let n.2 := Nat.sub n one;
+          let _x.3 := 1;
+          let _x.4 := UInt64.shiftRight bits _x.3;
+          let _x.5 := UInt64.shiftLeft acc _x.3;
+          let _x.6 := UInt64.land bits _x.3;
+          let _x.7 := UInt64.lor _x.5 _x.6;
+          let _x.8 := takeBits _x.4 n.2 _x.7;
+          return _x.8
+      | Bool.true =>
+        let _x.9 := USize.ofNat n;
+        let _x.10 := takeBits._usize bits _x.9 acc;
+        return _x.10
+-/
+#guard_msgs in
+set_option trace.Compiler.saveMono true in
+def takeBits (bits : UInt64) (n : Nat) (acc : UInt64) : UInt64 :=
+  match n with
+  | 0 => acc
+  | k + 1 => takeBits (bits >>> 1) k ((acc <<< 1) ||| (bits &&& 1))
+
+#guard takeBits 0b1011 4 0 == 0b1101
+
+-- A subtraction that may be truncated stays on `Nat`, as `USize.sub` would wrap around.
+/--
+trace: [Compiler.narrowLoopCounters.narrowed] skipBy: narrowed [n, step]
+[Compiler.saveMono] size: 12
+    def skipBy._usize n step acc : Nat :=
+      let n := USize.toNat n;
+      let _x.1 := 0;
+      let _x.2 := USize.decEq n _x.1;
+      cases _x.2 : Nat
+      | Bool.false =>
+        let step := USize.toNat step;
+        let _x.3 := Nat.sub n step;
+        let _x.4 := 1;
+        let _x.5 := Nat.add acc _x.4;
+        let _x.6 := USize.ofNat _x.3;
+        let _x.7 := skipBy._usize _x.6 step _x.5;
+        return _x.7
+      | Bool.true =>
+        return acc
+[Compiler.saveMono] size: 22
+    def skipBy n step acc : Nat :=
+      jp _jp.1 : Nat :=
+        let _x.2 := 0;
+        let _x.3 := Nat.decEq n _x.2;
+        cases _x.3 : Nat
+        | Bool.false =>
+          let _x.4 := Nat.sub n step;
+          let _x.5 := 1;
+          let _x.6 := Nat.add acc _x.5;
+          let _x.7 := skipBy _x.4 step _x.6;
+          return _x.7
+        | Bool.true =>
+          return acc;
+      let _x.8 := @isScalarObj ◾ n;
+      cases _x.8 : Nat
+      | Bool.false =>
+        goto _jp.1
+      | Bool.true =>
+        let _x.9 := @isScalarObj ◾ step;
+        cases _x.9 : Nat
+        | Bool.false =>
+          goto _jp.1
+        | Bool.true =>
+          let _x.10 := USize.ofNat n;
+          let _x.11 := USize.ofNat step;
+          let _x.12 := skipBy._usize _x.10 _x.11 acc;
+          return _x.12
+-/
+#guard_msgs in
+set_option trace.Compiler.narrowLoopCounters.narrowed true in
+set_option trace.Compiler.saveMono true in
+partial def skipBy (n step acc : Nat) : Nat :=
+  if n = 0 then acc else skipBy (n - step) step (acc + 1)
+
+#guard skipBy 5 2 0 == 3
+
+-- `d ≤ n` shows that `USize.sub` computes `n - d`.
+/--
+trace: [Compiler.narrowLoopCounters.narrowed] divBySub: narrowed [n, d]
+[Compiler.saveMono] size: 10
+    def divBySub._usize n d q : Prod Nat Nat :=
+      let n := USize.toNat n;
+      let _x.1 := USize.decLt n d;
+      cases _x.1 : Prod Nat Nat
+      | Bool.false =>
+        let _x.2 := USize.sub n d;
+        let _x.3 := 1;
+        let _x.4 := Nat.add q _x.3;
+        let _x.5 := divBySub._usize _x.2 d _x.4;
+        return _x.5
+      | Bool.true =>
+        let _x.6 := Prod.mk ◾ ◾ q n;
+        return _x.6
+[Compiler.saveMono] size: 22
+    def divBySub n d q : Prod Nat Nat :=
+      jp _jp.1 : Prod Nat Nat :=
+        let _x.2 := Nat.decLt n d;
+        cases _x.2 : Prod Nat Nat
+        | Bool.false =>
+          let _x.3 := Nat.sub n d;
+          let _x.4 := 1;
+          let _x.5 := Nat.add q _x.4;
+          let _x.6 := divBySub _x.3 d _x.5;
+          return _x.6
+        | Bool.true =>
+          let _x.7 := Prod.mk ◾ ◾ q n;
+          return _x.7;
+      let _x.8 := @isScalarObj ◾ n;
+      cases _x.8 : Prod Nat Nat
+      | Bool.false =>
+        goto _jp.1
+      | Bool.true =>
+        let _x.9 := @isScalarObj ◾ d;
+        cases _x.9 : Prod Nat Nat
+        | Bool.false =>
+          goto _jp.1
+        | Bool.true =>
+          let _x.10 := USize.ofNat n;
+          let _x.11 := USize.ofNat d;
+          let _x.12 := divBySub._usize _x.10 _x.11 q;
+          return _x.12
+-/
+#guard_msgs in
+set_option trace.Compiler.narrowLoopCounters.narrowed true in
+set_option trace.Compiler.saveMono true in
+partial def divBySub (n d q : Nat) : Nat × Nat :=
+  if n < d then (q, n) else divBySub (n - d) d (q + 1)
+
+#guard divBySub 17 5 0 == (3, 2)
+
+-- A difference is only bounded by a narrowed minuend.
+#guard_msgs in
+set_option trace.Compiler.narrowLoopCounters.narrowed true in
+partial def subOfDouble (n : Nat) : Nat :=
+  if n = 0 then 0 else subOfDouble (n * 2 - 3)
