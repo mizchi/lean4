@@ -151,6 +151,10 @@ public def leanArgs (t : BuildType) : Array String :=
 
 end BuildType
 
+/-- The arguments to pass to `leanc` for `LeanConfig.lto`, both when compiling and when linking. -/
+public def ltoLeancArgs (lto : Bool) : Array String :=
+  if lto then #["-flto=thin"] else #[]
+
 /-- Configuration options common to targets that build modules. -/
 public configuration LeanConfig where
   /--
@@ -227,6 +231,18 @@ public configuration LeanConfig where
   They come *before* `moreLinkArgs`.
   -/
   weakLinkArgs : Array String := #[]
+  /--
+  Whether to compile the C code of modules for link-time optimization (with `-flto=thin`) and to
+  link shared libraries and executables with it, so that the C compiler optimizes across modules,
+  for example by inlining a function of one module into another.
+
+  This needs a `leanc` that uses Clang and an LTO-capable linker, as the toolchains distributed
+  by Lean do. A static library built from such objects is LLVM bitcode, which only an archiver
+  and a linker that understand it, such as `llvm-ar` and `lld`, can handle.
+
+  Defaults to `false`.
+  -/
+  lto : Bool := false
   /--
   Compiler backend that modules should be built using (e.g., `C`, `LLVM`).
   Defaults to `C`.

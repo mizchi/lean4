@@ -226,12 +226,20 @@ That is, the package's `weakLeanArgs` plus the library's  `weakLeanArgs`.
   self.pkg.weakLeanArgs ++ self.config.weakLeanArgs
 
 /--
+Whether to compile the library's modules for link-time optimization and to link its shared
+library with it. Is true if either the package or the library have `lto` set.
+-/
+@[inline] public def lto (self : LeanLib) : Bool :=
+  self.pkg.lto || self.config.lto
+
+/--
 The arguments to pass to `leanc` when compiling the library's Lean-produced C files.
-That is, the build type's `leancArgs`, the package's `moreLeancArgs`,
+That is, the build type's `leancArgs`, the flags of `lto`, the package's `moreLeancArgs`,
 and then the library's `moreLeancArgs`.
 -/
 @[inline] public def leancArgs (self : LeanLib) : Array String :=
-  self.buildType.leancArgs ++ self.pkg.moreLeancArgs ++ self.config.moreLeancArgs
+  self.buildType.leancArgs ++ ltoLeancArgs self.lto ++ self.pkg.moreLeancArgs ++
+    self.config.moreLeancArgs
 
 /--
 The arguments to weakly pass to `leanc` when compiling the library's Lean-produced C files.
@@ -256,10 +264,10 @@ That is, the package's `moreLinkLibs` plus the library's `moreLinkLibs`.
 
 /--
 The arguments to pass to `leanc` when linking the shared library.
-That is, the package's `moreLinkArgs` plus the library's `moreLinkArgs`.
+That is, the flags of `lto`, the package's `moreLinkArgs`, and the library's `moreLinkArgs`.
 -/
 @[inline] public def linkArgs (self : LeanLib) : Array String :=
-  self.pkg.moreLinkArgs ++ self.config.moreLinkArgs
+  ltoLeancArgs self.lto ++ self.pkg.moreLinkArgs ++ self.config.moreLinkArgs
 
 /--
 The arguments to weakly pass to `leanc` when linking the shared library.

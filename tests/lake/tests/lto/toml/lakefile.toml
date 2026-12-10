@@ -1,0 +1,12 @@
+name = "ltoToml"
+defaultTargets = ["ltoToml"]
+
+[[lean_lib]]
+name = "Lto"
+srcDir = ".."
+
+[[lean_exe]]
+name = "ltoToml"
+root = "Main"
+srcDir = ".."
+lto = true

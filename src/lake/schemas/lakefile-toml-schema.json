@@ -121,6 +121,11 @@
                     "default": [],
                     "description": "Additional command-line arguments to pass to `leanc` when linking (e.g., for shared libraries or binary executables). These come *after* the paths of the linked objects.\n\nUnlike `moreLinkArgs`, these arguments do not affect the trace of the build result, so they can be changed without triggering a rebuild.\nThey come *before* `moreLinkArgs`."
                 },
+                "lto": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Whether to compile the C code of modules for link-time optimization (with `-flto=thin`) and to link shared libraries and executables with it, so that the C compiler optimizes across modules, for example by inlining a function of one module into another.\n\nThis needs a `leanc` that uses Clang and an LTO-capable linker, as the toolchains distributed by Lean do. A static library built from such objects is LLVM bitcode, which only an archiver and a linker that understand it, such as `llvm-ar` and `lld`, can handle."
+                },
                 "backend": {
                     "type": "string",
                     "enum": [

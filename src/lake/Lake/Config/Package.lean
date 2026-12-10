@@ -351,6 +351,10 @@ public def id? (self : Package) : Option PkgId :=
 @[inline] public def moreLinkLibs (self : Package) : TargetArray Dynlib :=
   self.config.moreLinkLibs
 
+/-- The package's `lto` configuration. -/
+@[inline] public def lto (self : Package) : Bool :=
+  self.config.lto
+
 /-- The package's `moreLinkArgs` configuration. -/
 @[inline] public def moreLinkArgs (self : Package) : Array String :=
   self.config.moreLinkArgs

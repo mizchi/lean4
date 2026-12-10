@@ -93,14 +93,22 @@ public def exeOnlyLinkArgs (self : LeanExe) : Array String :=
     #[]
 
 /--
+Whether to link the executable with link-time optimization, and to compile its root module for
+it. Is true if either the package or the executable have `lto` set.
+-/
+@[inline] public def lto (self : LeanExe) : Bool :=
+  self.pkg.lto || self.config.lto
+
+/--
 The arguments to pass to `leanc` when linking the binary executable.
 
-By default, the package's plus the executable's `moreLinkArgs`.
+By default, the flags of `lto` and the package's plus the executable's `moreLinkArgs`.
 If `supportInterpreter := true`, Lake adds `-rdynamic` on non-Windows
 systems. On Windows, it links in a manifest for Unicode path support.
 -/
 public def linkArgs (self : LeanExe) : Array String :=
-  self.exeOnlyLinkArgs ++ self.pkg.moreLinkArgs ++ self.config.moreLinkArgs
+  self.exeOnlyLinkArgs ++ ltoLeancArgs self.lto ++ self.pkg.moreLinkArgs ++
+    self.config.moreLinkArgs
 
 /--
 Whether the Lean shared library should be dynamically linked to the executable.
