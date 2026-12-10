@@ -30,10 +30,12 @@ def loop._usize (d : ByteArray) (pos' endPos' : USize) ... :=
   let pos := USize.toNat pos'
   let endPos := USize.toNat endPos'
   if pos' + 8 ≤ endPos' then ... loop._usize d (pos' + 8) endPos' ... else ...
+def loop._nat (d : ByteArray) (pos endPos : Nat) ... := <original body calling loop._nat>
 def loop (d : ByteArray) (pos endPos : Nat) ... :=
   if isScalarObj pos && isScalarObj endPos then loop._usize d (USize.ofNat pos) (USize.ofNat endPos) ...
-  else <original body>
+  else loop._nat d pos endPos ...
 ```
+
 Soundness rests on the invariant that, in the worker, every narrowed parameter is less than
 `2^(w-1)` where `w` is the word size, i.e. that it is a scalar `Nat`. The entry check establishes it,
 and a recursive call passes either a narrowed parameter, a literal less than `2^31`, or
@@ -501,8 +503,9 @@ def Decl.narrowLoopCounters (decl : Decl .pure) : CompilerM (Array (Decl .pure))
   unless failed.isEmpty do return #[decl]
   let workerName := decl.name ++ `_usize
   let resultType ← code.inferType
-  -- Slow path for the dispatcher, made before the worker reuses the original variables.
+  -- The dispatcher and its slow path, made before the worker reuses the original variables.
   let slowDecl ← decl.internalize
+  let natDecl ← decl.internalize
   -- Worker: bind each narrowed parameter to the `Nat` value of a new `USize` parameter.
   let mut params := #[]
   let mut prefixDecls : Array (CodeDecl .pure) := #[]
@@ -536,8 +539,15 @@ def Decl.narrowLoopCounters (decl : Decl .pure) : CompilerM (Array (Decl .pure))
       unitWorker.saveMono
       pure (some unitWorker)
   -- Dispatcher: enter the worker if all narrowed arguments are scalars.
-  let .code slow := slowDecl.value | unreachable!
-  let slowJp ← mkAuxJpDecl #[] slow
+  -- The slow path is a separate declaration that calls itself, so that the dispatcher is a short
+  -- sequence of checks before a tail call.
+  let natName := decl.name ++ `_nat
+  let .code natBody := natDecl.value | unreachable!
+  let natBody ← renameCalls decl.name natName natBody
+  let natDecl := { natDecl with name := natName, value := .code natBody }
+  let slowCall ← mkLetDecl (← mkFreshBinderName `_x) resultType
+    (.const natDecl.name (decl.levelParams.map .param) (slowDecl.params.map (.fvar ·.fvarId)))
+  let slowJp ← mkAuxJpDecl #[] (.let slowCall (.return slowCall.fvarId))
   let mut args : Array (Arg .pure) := slowDecl.params.map (.fvar ·.fvarId)
   let mut convDecls : Array (CodeDecl .pure) := #[]
   for i in narrowedIdx do
@@ -592,12 +602,16 @@ def Decl.narrowLoopCounters (decl : Decl .pure) : CompilerM (Array (Decl .pure))
   ValidateClaims.report `narrowLoopCounters slowDecl.name claims.size failed
   -- The worker already uses the original variables.
   unless failed.isEmpty do return #[slowDecl]
-  let dispatcher := { slowDecl with value := .code dispatcherBody }
+  natDecl.saveMono
+  -- Inlining the dispatcher would make callers merge the results of the worker and the slow path in
+  -- a join point, which keeps them from returning structures unboxed.
+  let dispatcher := { slowDecl with
+    value := .code dispatcherBody, recursive := false, inlineAttr? := some .noinline }
   dispatcher.saveMono
   trace[Compiler.narrowLoopCounters.narrowed] "{decl.name}: narrowed {narrowedIdx.map (decl.params[·]!.binderName)}"
   unless hoisted.isEmpty do
     trace[Compiler.narrowLoopCounters.hoisted] "{decl.name}: hoisted {hoisted.size} bounds checks"
-  return #[worker] ++ unitWorker?.toArray ++ #[dispatcher]
+  return #[worker] ++ unitWorker?.toArray ++ #[natDecl, dispatcher]
 
 register_builtin_option compiler.narrowLoopCounters : Bool := {
   defValue := true
