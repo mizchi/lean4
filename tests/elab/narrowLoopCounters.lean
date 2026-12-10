@@ -106,6 +106,29 @@ partial def shrinkingBound (i n step : Nat) : Nat :=
 -- narrowed values cannot overflow, so the bounds check of `out[start + i]!` uses `USize` as well.
 /--
 trace: [Compiler.saveMono] size: 18
+    def copyFrom._nat out start i n step : ByteArray :=
+      let _x.1 := Nat.decLt i n;
+      cases _x.1 : ByteArray
+      | Bool.false =>
+        return out
+      | Bool.true =>
+        jp _jp.2 _y.3 : ByteArray :=
+          let _x.4 := ByteArray.push out _y.3;
+          let _x.5 := Nat.add i step;
+          let _x.6 := copyFrom._nat _x.4 start _x.5 n step;
+          return _x.6;
+        let _x.7 := Nat.add start i;
+        let _x.8 := ByteArray.size out;
+        let _x.9 := Nat.decLt _x.7 _x.8;
+        cases _x.9 : ByteArray
+        | Bool.false =>
+          let _x.10 := 0;
+          let _x.11 := outOfBounds._redArg _x.10;
+          goto _jp.2 _x.11
+        | Bool.true =>
+          let _x.12 := @ByteArray.get out _x.7 ◾;
+          goto _jp.2 _x.12
+[Compiler.saveMono] size: 18
     def copyFrom._usize out start i n step : ByteArray :=
       let _x.1 := USize.decLt i n;
       cases _x.1 : ByteArray
@@ -152,69 +175,52 @@ trace: [Compiler.saveMono] size: 18
         | Bool.true =>
           let _x.13 := @ByteArray.uget out _x.8 ◾;
           goto _jp.3 _x.13
-[Compiler.saveMono] size: 55
+[Compiler.saveMono] size: 37
     def copyFrom out start i n step : ByteArray :=
-      jp _jp.1 : ByteArray :=
-        let _x.2 := Nat.decLt i n;
-        cases _x.2 : ByteArray
-        | Bool.false =>
-          return out
-        | Bool.true =>
-          jp _jp.3 _y.4 : ByteArray :=
-            let _x.5 := ByteArray.push out _y.4;
-            let _x.6 := Nat.add i step;
-            let _x.7 := copyFrom _x.5 start _x.6 n step;
-            return _x.7;
-          let _x.8 := Nat.add start i;
-          let _x.9 := ByteArray.size out;
-          let _x.10 := Nat.decLt _x.8 _x.9;
-          cases _x.10 : ByteArray
-          | Bool.false =>
-            let _x.11 := 0;
-            let _x.12 := outOfBounds._redArg _x.11;
-            goto _jp.3 _x.12
-          | Bool.true =>
-            let _x.13 := @ByteArray.get out _x.8 ◾;
-            goto _jp.3 _x.13;
-      let _x.14 := @isScalarObj ◾ start;
-      cases _x.14 : ByteArray
+      let _x.1 := @isScalarObj ◾ start;
+      cases _x.1 : ByteArray
       | Bool.false =>
-        goto _jp.1
+        let _x.2 := copyFrom._nat out start i n step;
+        return _x.2
       | Bool.true =>
-        let _x.15 := @isScalarObj ◾ i;
-        cases _x.15 : ByteArray
+        let _x.3 := @isScalarObj ◾ i;
+        cases _x.3 : ByteArray
         | Bool.false =>
-          goto _jp.1
+          let _x.4 := copyFrom._nat out start i n step;
+          return _x.4
         | Bool.true =>
-          let _x.16 := @isScalarObj ◾ n;
-          cases _x.16 : ByteArray
+          let _x.5 := @isScalarObj ◾ n;
+          cases _x.5 : ByteArray
           | Bool.false =>
-            goto _jp.1
+            let _x.6 := copyFrom._nat out start i n step;
+            return _x.6
           | Bool.true =>
-            let _x.17 := @isScalarObj ◾ step;
-            cases _x.17 : ByteArray
+            let _x.7 := @isScalarObj ◾ step;
+            cases _x.7 : ByteArray
             | Bool.false =>
-              goto _jp.1
+              let _x.8 := copyFrom._nat out start i n step;
+              return _x.8
             | Bool.true =>
-              let _x.18 := Nat.add n step;
-              let _x.19 := @isScalarObj ◾ _x.18;
-              cases _x.19 : ByteArray
+              let _x.9 := Nat.add n step;
+              let _x.10 := @isScalarObj ◾ _x.9;
+              cases _x.10 : ByteArray
               | Bool.false =>
-                goto _jp.1
+                let _x.11 := copyFrom._nat out start i n step;
+                return _x.11
               | Bool.true =>
-                let _x.20 := USize.ofNat start;
-                let _x.21 := USize.ofNat i;
-                let _x.22 := USize.ofNat n;
-                let _x.23 := USize.ofNat step;
-                let _x.24 := 1;
-                let _x.25 := Nat.decEq step _x.24;
-                cases _x.25 : ByteArray
+                let _x.12 := USize.ofNat start;
+                let _x.13 := USize.ofNat i;
+                let _x.14 := USize.ofNat n;
+                let _x.15 := USize.ofNat step;
+                let _x.16 := 1;
+                let _x.17 := Nat.decEq step _x.16;
+                cases _x.17 : ByteArray
                 | Bool.false =>
-                  let _x.26 := copyFrom._usize out _x.20 _x.21 _x.22 _x.23;
-                  return _x.26
+                  let _x.18 := copyFrom._usize out _x.12 _x.13 _x.14 _x.15;
+                  return _x.18
                 | Bool.true =>
-                  let _x.27 := copyFrom._usize_step1 out _x.20 _x.21 _x.22 _x.23;
-                  return _x.27
+                  let _x.19 := copyFrom._usize_step1 out _x.12 _x.13 _x.14 _x.15;
+                  return _x.19
 -/
 #guard_msgs in
 set_option trace.Compiler.saveMono true in
@@ -239,51 +245,55 @@ trace: [Compiler.narrowLoopCounters.hoisted] xorRest: hoisted 1 bounds checks
         let _x.6 := USize.add pos _x.5;
         let _x.7 := xorRest._usize _x.4 d _x.6 endPos;
         return _x.7
-[Compiler.saveMono] size: 38
+[Compiler.saveMono] size: 19
     def xorRest h d pos endPos : UInt64 :=
-      jp _jp.1 : UInt64 :=
-        let _x.2 := Nat.decLt pos endPos;
-        cases _x.2 : UInt64
-        | Bool.false =>
-          return h
-        | Bool.true =>
-          jp _jp.3 _y.4 : UInt64 :=
-            let _x.5 := UInt8.toUInt64 _y.4;
-            let _x.6 := UInt64.xor h _x.5;
-            let _x.7 := 1;
-            let _x.8 := Nat.add pos _x.7;
-            let _x.9 := xorRest _x.6 d _x.8 endPos;
-            return _x.9;
-          let _x.10 := ByteArray.size d;
-          let _x.11 := Nat.decLt pos _x.10;
-          cases _x.11 : UInt64
-          | Bool.false =>
-            let _x.12 := 0;
-            let _x.13 := outOfBounds._redArg _x.12;
-            goto _jp.3 _x.13
-          | Bool.true =>
-            let _x.14 := @ByteArray.get d pos ◾;
-            goto _jp.3 _x.14;
-      let _x.15 := @isScalarObj ◾ pos;
-      cases _x.15 : UInt64
+      let _x.1 := @isScalarObj ◾ pos;
+      cases _x.1 : UInt64
       | Bool.false =>
-        goto _jp.1
+        let _x.2 := xorRest._nat h d pos endPos;
+        return _x.2
       | Bool.true =>
-        let _x.16 := @isScalarObj ◾ endPos;
-        cases _x.16 : UInt64
+        let _x.3 := @isScalarObj ◾ endPos;
+        cases _x.3 : UInt64
         | Bool.false =>
-          goto _jp.1
+          let _x.4 := xorRest._nat h d pos endPos;
+          return _x.4
         | Bool.true =>
-          let _x.17 := ByteArray.size d;
-          let _x.18 := Nat.decLe endPos _x.17;
-          cases _x.18 : UInt64
+          let _x.5 := ByteArray.size d;
+          let _x.6 := Nat.decLe endPos _x.5;
+          cases _x.6 : UInt64
           | Bool.false =>
-            goto _jp.1
+            let _x.7 := xorRest._nat h d pos endPos;
+            return _x.7
           | Bool.true =>
-            let _x.19 := USize.ofNat pos;
-            let _x.20 := USize.ofNat endPos;
-            let _x.21 := xorRest._usize h d _x.19 _x.20;
-            return _x.21
+            let _x.8 := USize.ofNat pos;
+            let _x.9 := USize.ofNat endPos;
+            let _x.10 := xorRest._usize h d _x.8 _x.9;
+            return _x.10
+[Compiler.saveMono] size: 19
+    def xorRest._nat h d pos endPos : UInt64 :=
+      let _x.1 := Nat.decLt pos endPos;
+      cases _x.1 : UInt64
+      | Bool.false =>
+        return h
+      | Bool.true =>
+        jp _jp.2 _y.3 : UInt64 :=
+          let _x.4 := UInt8.toUInt64 _y.3;
+          let _x.5 := UInt64.xor h _x.4;
+          let _x.6 := 1;
+          let _x.7 := Nat.add pos _x.6;
+          let _x.8 := xorRest._nat _x.5 d _x.7 endPos;
+          return _x.8;
+        let _x.9 := ByteArray.size d;
+        let _x.10 := Nat.decLt pos _x.9;
+        cases _x.10 : UInt64
+        | Bool.false =>
+          let _x.11 := 0;
+          let _x.12 := outOfBounds._redArg _x.11;
+          goto _jp.2 _x.12
+        | Bool.true =>
+          let _x.13 := @ByteArray.get d pos ◾;
+          goto _jp.2 _x.13
 -/
 #guard_msgs in
 set_option trace.Compiler.narrowLoopCounters.hoisted true in
@@ -314,7 +324,18 @@ def sumArray (a : Array Nat) (n : Nat) : Nat := Id.run do
 
 -- The worker compares and steps on `USize`, and the dispatcher checks for scalars.
 /--
-trace: [Compiler.saveMono] size: 8
+trace: [Compiler.saveMono] size: 7
+    def countTo._nat i n : Nat :=
+      let _x.1 := Nat.decLt i n;
+      cases _x.1 : Nat
+      | Bool.false =>
+        return i
+      | Bool.true =>
+        let _x.2 := 1;
+        let _x.3 := Nat.add i _x.2;
+        let _x.4 := countTo._nat _x.3 n;
+        return _x.4
+[Compiler.saveMono] size: 8
     def countTo._usize i n : Nat :=
       let i := USize.toNat i;
       let _x.1 := USize.decLt i n;
@@ -326,32 +347,24 @@ trace: [Compiler.saveMono] size: 8
         let _x.3 := USize.add i _x.2;
         let _x.4 := countTo._usize _x.3 n;
         return _x.4
-[Compiler.saveMono] size: 20
+[Compiler.saveMono] size: 13
     def countTo i n : Nat :=
-      jp _jp.1 : Nat :=
-        let _x.2 := Nat.decLt i n;
-        cases _x.2 : Nat
-        | Bool.false =>
-          return i
-        | Bool.true =>
-          let _x.3 := 1;
-          let _x.4 := Nat.add i _x.3;
-          let _x.5 := countTo _x.4 n;
-          return _x.5;
-      let _x.6 := @isScalarObj ◾ i;
-      cases _x.6 : Nat
+      let _x.1 := @isScalarObj ◾ i;
+      cases _x.1 : Nat
       | Bool.false =>
-        goto _jp.1
+        let _x.2 := countTo._nat i n;
+        return _x.2
       | Bool.true =>
-        let _x.7 := @isScalarObj ◾ n;
-        cases _x.7 : Nat
+        let _x.3 := @isScalarObj ◾ n;
+        cases _x.3 : Nat
         | Bool.false =>
-          goto _jp.1
+          let _x.4 := countTo._nat i n;
+          return _x.4
         | Bool.true =>
-          let _x.8 := USize.ofNat i;
-          let _x.9 := USize.ofNat n;
-          let _x.10 := countTo._usize _x.8 _x.9;
-          return _x.10
+          let _x.5 := USize.ofNat i;
+          let _x.6 := USize.ofNat n;
+          let _x.7 := countTo._usize _x.5 _x.6;
+          return _x.7
 -/
 #guard_msgs in
 set_option trace.Compiler.saveMono true in
@@ -361,7 +374,35 @@ partial def countTo (i n : Nat) : Nat :=
 -- A counter that a pattern match decreases: `n - 1 ≤ n` keeps it a scalar, and `n ≠ 0` shows that
 -- `USize.sub` computes `n - 1`. The comparison with `0` uses `USize` as well.
 /--
-trace: [Compiler.saveMono] size: 13
+trace: [Compiler.saveMono] size: 7
+    def takeBits bits n acc : UInt64 :=
+      let _x.1 := @isScalarObj ◾ n;
+      cases _x.1 : UInt64
+      | Bool.false =>
+        let _x.2 := takeBits._nat bits n acc;
+        return _x.2
+      | Bool.true =>
+        let _x.3 := USize.ofNat n;
+        let _x.4 := takeBits._usize bits _x.3 acc;
+        return _x.4
+[Compiler.saveMono] size: 13
+    def takeBits._nat bits n acc : UInt64 :=
+      let zero := 0;
+      let isZero := Nat.decEq n zero;
+      cases isZero : UInt64
+      | Bool.true =>
+        return acc
+      | Bool.false =>
+        let one := 1;
+        let n.1 := Nat.sub n one;
+        let _x.2 := 1;
+        let _x.3 := UInt64.shiftRight bits _x.2;
+        let _x.4 := UInt64.shiftLeft acc _x.2;
+        let _x.5 := UInt64.land bits _x.2;
+        let _x.6 := UInt64.lor _x.4 _x.5;
+        let _x.7 := takeBits._nat _x.3 n.1 _x.6;
+        return _x.7
+[Compiler.saveMono] size: 13
     def takeBits._usize bits n acc : UInt64 :=
       let _x.1 := 0;
       let isZero := USize.decEq n _x.1;
@@ -378,30 +419,6 @@ trace: [Compiler.saveMono] size: 13
         let _x.8 := UInt64.lor _x.6 _x.7;
         let _x.9 := takeBits._usize _x.5 _x.3 _x.8;
         return _x.9
-[Compiler.saveMono] size: 19
-    def takeBits bits n acc : UInt64 :=
-      let _x.1 := @isScalarObj ◾ n;
-      cases _x.1 : UInt64
-      | Bool.false =>
-        let zero := 0;
-        let isZero := Nat.decEq n zero;
-        cases isZero : UInt64
-        | Bool.true =>
-          return acc
-        | Bool.false =>
-          let one := 1;
-          let n.2 := Nat.sub n one;
-          let _x.3 := 1;
-          let _x.4 := UInt64.shiftRight bits _x.3;
-          let _x.5 := UInt64.shiftLeft acc _x.3;
-          let _x.6 := UInt64.land bits _x.3;
-          let _x.7 := UInt64.lor _x.5 _x.6;
-          let _x.8 := takeBits _x.4 n.2 _x.7;
-          return _x.8
-      | Bool.true =>
-        let _x.9 := USize.ofNat n;
-        let _x.10 := takeBits._usize bits _x.9 acc;
-        return _x.10
 -/
 #guard_msgs in
 set_option trace.Compiler.saveMono true in
@@ -415,6 +432,19 @@ def takeBits (bits : UInt64) (n : Nat) (acc : UInt64) : UInt64 :=
 -- A subtraction that may be truncated stays on `Nat`, as `USize.sub` would wrap around.
 /--
 trace: [Compiler.narrowLoopCounters.narrowed] skipBy: narrowed [n, step]
+[Compiler.saveMono] size: 9
+    def skipBy._nat n step acc : Nat :=
+      let _x.1 := 0;
+      let _x.2 := Nat.decEq n _x.1;
+      cases _x.2 : Nat
+      | Bool.false =>
+        let _x.3 := Nat.sub n step;
+        let _x.4 := 1;
+        let _x.5 := Nat.add acc _x.4;
+        let _x.6 := skipBy._nat _x.3 step _x.5;
+        return _x.6
+      | Bool.true =>
+        return acc
 [Compiler.saveMono] size: 12
     def skipBy._usize n step acc : Nat :=
       let n := USize.toNat n;
@@ -431,34 +461,24 @@ trace: [Compiler.narrowLoopCounters.narrowed] skipBy: narrowed [n, step]
         return _x.7
       | Bool.true =>
         return acc
-[Compiler.saveMono] size: 22
+[Compiler.saveMono] size: 13
     def skipBy n step acc : Nat :=
-      jp _jp.1 : Nat :=
-        let _x.2 := 0;
-        let _x.3 := Nat.decEq n _x.2;
+      let _x.1 := @isScalarObj ◾ n;
+      cases _x.1 : Nat
+      | Bool.false =>
+        let _x.2 := skipBy._nat n step acc;
+        return _x.2
+      | Bool.true =>
+        let _x.3 := @isScalarObj ◾ step;
         cases _x.3 : Nat
         | Bool.false =>
-          let _x.4 := Nat.sub n step;
-          let _x.5 := 1;
-          let _x.6 := Nat.add acc _x.5;
-          let _x.7 := skipBy _x.4 step _x.6;
+          let _x.4 := skipBy._nat n step acc;
+          return _x.4
+        | Bool.true =>
+          let _x.5 := USize.ofNat n;
+          let _x.6 := USize.ofNat step;
+          let _x.7 := skipBy._usize _x.5 _x.6 acc;
           return _x.7
-        | Bool.true =>
-          return acc;
-      let _x.8 := @isScalarObj ◾ n;
-      cases _x.8 : Nat
-      | Bool.false =>
-        goto _jp.1
-      | Bool.true =>
-        let _x.9 := @isScalarObj ◾ step;
-        cases _x.9 : Nat
-        | Bool.false =>
-          goto _jp.1
-        | Bool.true =>
-          let _x.10 := USize.ofNat n;
-          let _x.11 := USize.ofNat step;
-          let _x.12 := skipBy._usize _x.10 _x.11 acc;
-          return _x.12
 -/
 #guard_msgs in
 set_option trace.Compiler.narrowLoopCounters.narrowed true in
@@ -471,6 +491,19 @@ partial def skipBy (n step acc : Nat) : Nat :=
 -- `d ≤ n` shows that `USize.sub` computes `n - d`.
 /--
 trace: [Compiler.narrowLoopCounters.narrowed] divBySub: narrowed [n, d]
+[Compiler.saveMono] size: 9
+    def divBySub._nat n d q : Prod Nat Nat :=
+      let _x.1 := Nat.decLt n d;
+      cases _x.1 : Prod Nat Nat
+      | Bool.false =>
+        let _x.2 := Nat.sub n d;
+        let _x.3 := 1;
+        let _x.4 := Nat.add q _x.3;
+        let _x.5 := divBySub._nat _x.2 d _x.4;
+        return _x.5
+      | Bool.true =>
+        let _x.6 := Prod.mk ◾ ◾ q n;
+        return _x.6
 [Compiler.saveMono] size: 10
     def divBySub._usize n d q : Prod Nat Nat :=
       let n := USize.toNat n;
@@ -485,34 +518,24 @@ trace: [Compiler.narrowLoopCounters.narrowed] divBySub: narrowed [n, d]
       | Bool.true =>
         let _x.6 := Prod.mk ◾ ◾ q n;
         return _x.6
-[Compiler.saveMono] size: 22
+[Compiler.saveMono] size: 13
     def divBySub n d q : Prod Nat Nat :=
-      jp _jp.1 : Prod Nat Nat :=
-        let _x.2 := Nat.decLt n d;
-        cases _x.2 : Prod Nat Nat
-        | Bool.false =>
-          let _x.3 := Nat.sub n d;
-          let _x.4 := 1;
-          let _x.5 := Nat.add q _x.4;
-          let _x.6 := divBySub _x.3 d _x.5;
-          return _x.6
-        | Bool.true =>
-          let _x.7 := Prod.mk ◾ ◾ q n;
-          return _x.7;
-      let _x.8 := @isScalarObj ◾ n;
-      cases _x.8 : Prod Nat Nat
+      let _x.1 := @isScalarObj ◾ n;
+      cases _x.1 : Prod Nat Nat
       | Bool.false =>
-        goto _jp.1
+        let _x.2 := divBySub._nat n d q;
+        return _x.2
       | Bool.true =>
-        let _x.9 := @isScalarObj ◾ d;
-        cases _x.9 : Prod Nat Nat
+        let _x.3 := @isScalarObj ◾ d;
+        cases _x.3 : Prod Nat Nat
         | Bool.false =>
-          goto _jp.1
+          let _x.4 := divBySub._nat n d q;
+          return _x.4
         | Bool.true =>
-          let _x.10 := USize.ofNat n;
-          let _x.11 := USize.ofNat d;
-          let _x.12 := divBySub._usize _x.10 _x.11 q;
-          return _x.12
+          let _x.5 := USize.ofNat n;
+          let _x.6 := USize.ofNat d;
+          let _x.7 := divBySub._usize _x.5 _x.6 q;
+          return _x.7
 -/
 #guard_msgs in
 set_option trace.Compiler.narrowLoopCounters.narrowed true in

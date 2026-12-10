@@ -3,6 +3,7 @@ open Lean Compiler LCNF
 @[noinline] def double (x : Nat) := x + x
 
 set_option pp.funBinderTypes true
+set_option compiler.narrowLoopCounters false in
 set_option trace.Compiler.saveMono true in
 def g (n : Nat) (a b : α) (f : α → α) :=
   match n with

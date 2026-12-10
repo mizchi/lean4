@@ -76,6 +76,34 @@ trace: [Compiler.saveMono] size: 13
         | Bool.true =>
           let _x.12 := Array.reverse._redArg s;
           return _x.12
+[Compiler.saveMono] size: 22
+    def Std.Legacy.Range.forInNew'.loop._at_.Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._at_.Array.forInNew'Unsafe.loop._at_.deletions.spec_2.spec_4.spec_4._flat._redArg._nat s' as sz _x.1 start stop step i a.2 : Array
+      String :=
+      let _x.3 := Nat.decLt i stop;
+      cases _x.3 : Array String
+      | Bool.false =>
+        let _x.4 := Array.forInNew'Unsafe.loop._at_.deletions.spec_2 as sz _x.1 a.2;
+        return _x.4
+      | Bool.true =>
+        let _x.5 := 1;
+        let _x.6 := Nat.add i step;
+        let _x.7 := 0;
+        let _x.8 := String.utf8ByteSize s';
+        let _x.9 := String.Slice.Pos.nextn._flat s' _x.7 _x.8 _x.7 i;
+        let _x.10 := @String.extract s' _x.7 _x.9;
+        let _x.11 := Nat.add i _x.5;
+        let _x.12 := String.Slice.Pos.nextn._flat s' _x.7 _x.8 _x.7 _x.11;
+        let _x.13 := @String.extract s' _x.12 _x.8;
+        let d := String.append _x.10 _x.13;
+        let _x.14 := Array.contains._at_.deletions.spec_0 a.2 d;
+        cases _x.14 : Array String
+        | Bool.false =>
+          let out := Array.push ◾ a.2 d;
+          let _x.15 := Std.Legacy.Range.forInNew'.loop._at_.Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._at_.Array.forInNew'Unsafe.loop._at_.deletions.spec_2.spec_4.spec_4._flat._redArg._nat s' as sz _x.1 start stop step _x.6 out;
+          return _x.15
+        | Bool.true =>
+          let _x.16 := Std.Legacy.Range.forInNew'.loop._at_.Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._at_.Array.forInNew'Unsafe.loop._at_.deletions.spec_2.spec_4.spec_4._flat._redArg._nat s' as sz _x.1 start stop step _x.6 a.2;
+          return _x.16
 [Compiler.saveMono] size: 24
     def Std.Legacy.Range.forInNew'.loop._at_.Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._at_.Array.forInNew'Unsafe.loop._at_.deletions.spec_2.spec_4.spec_4._flat._redArg._usize s' as sz _x.1 start stop step i a.2 : Array
       String :=
@@ -167,76 +195,66 @@ trace: [Compiler.saveMono] size: 13
           let _x.17 := USize.add i _x.5;
           let _x.18 := Std.Legacy.Range.forInNew'.loop._at_.Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._at_.Array.forInNew'Unsafe.loop._at_.deletions.spec_2.spec_4.spec_4._flat._redArg._usize_step1 s' as sz _x.1 start stop _x.5 _x.17 a.2;
           return _x.18
-[Compiler.saveMono] size: 59
+[Compiler.saveMono] size: 37
     def Std.Legacy.Range.forInNew'.loop._at_.Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._at_.Array.forInNew'Unsafe.loop._at_.deletions.spec_2.spec_4.spec_4._flat._redArg s' as sz _x.1 start stop step i a.2 : Array
       String :=
-      jp _jp.3 : Array String :=
-        let _x.4 := Nat.decLt i stop;
-        cases _x.4 : Array String
-        | Bool.false =>
-          let _x.5 := Array.forInNew'Unsafe.loop._at_.deletions.spec_2 as sz _x.1 a.2;
-          return _x.5
-        | Bool.true =>
-          let _x.6 := 1;
-          let _x.7 := Nat.add i step;
-          let _x.8 := 0;
-          let _x.9 := String.utf8ByteSize s';
-          let _x.10 := String.Slice.Pos.nextn._flat s' _x.8 _x.9 _x.8 i;
-          let _x.11 := @String.extract s' _x.8 _x.10;
-          let _x.12 := Nat.add i _x.6;
-          let _x.13 := String.Slice.Pos.nextn._flat s' _x.8 _x.9 _x.8 _x.12;
-          let _x.14 := @String.extract s' _x.13 _x.9;
-          let d := String.append _x.11 _x.14;
-          let _x.15 := Array.contains._at_.deletions.spec_0 a.2 d;
-          cases _x.15 : Array String
-          | Bool.false =>
-            let out := Array.push ◾ a.2 d;
-            let _x.16 := Std.Legacy.Range.forInNew'.loop._at_.Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._at_.Array.forInNew'Unsafe.loop._at_.deletions.spec_2.spec_4.spec_4._flat._redArg s' as sz _x.1 start stop step _x.7 out;
-            return _x.16
-          | Bool.true =>
-            let _x.17 := Std.Legacy.Range.forInNew'.loop._at_.Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._at_.Array.forInNew'Unsafe.loop._at_.deletions.spec_2.spec_4.spec_4._flat._redArg s' as sz _x.1 start stop step _x.7 a.2;
-            return _x.17;
-      let _x.18 := @isScalarObj ◾ start;
-      cases _x.18 : Array String
+      let _x.3 := @isScalarObj ◾ start;
+      cases _x.3 : Array String
       | Bool.false =>
-        goto _jp.3
+        let _x.4 := Std.Legacy.Range.forInNew'.loop._at_.Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._at_.Array.forInNew'Unsafe.loop._at_.deletions.spec_2.spec_4.spec_4._flat._redArg._nat s' as sz _x.1 start stop step i a.2;
+        return _x.4
       | Bool.true =>
-        let _x.19 := @isScalarObj ◾ stop;
-        cases _x.19 : Array String
+        let _x.5 := @isScalarObj ◾ stop;
+        cases _x.5 : Array String
         | Bool.false =>
-          goto _jp.3
+          let _x.6 := Std.Legacy.Range.forInNew'.loop._at_.Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._at_.Array.forInNew'Unsafe.loop._at_.deletions.spec_2.spec_4.spec_4._flat._redArg._nat s' as sz _x.1 start stop step i a.2;
+          return _x.6
         | Bool.true =>
-          let _x.20 := @isScalarObj ◾ step;
-          cases _x.20 : Array String
+          let _x.7 := @isScalarObj ◾ step;
+          cases _x.7 : Array String
           | Bool.false =>
-            goto _jp.3
+            let _x.8 := Std.Legacy.Range.forInNew'.loop._at_.Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._at_.Array.forInNew'Unsafe.loop._at_.deletions.spec_2.spec_4.spec_4._flat._redArg._nat s' as sz _x.1 start stop step i a.2;
+            return _x.8
           | Bool.true =>
-            let _x.21 := @isScalarObj ◾ i;
-            cases _x.21 : Array String
+            let _x.9 := @isScalarObj ◾ i;
+            cases _x.9 : Array String
             | Bool.false =>
-              goto _jp.3
+              let _x.10 := Std.Legacy.Range.forInNew'.loop._at_.Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._at_.Array.forInNew'Unsafe.loop._at_.deletions.spec_2.spec_4.spec_4._flat._redArg._nat s' as sz _x.1 start stop step i a.2;
+              return _x.10
             | Bool.true =>
-              let _x.22 := Nat.add stop step;
-              let _x.23 := @isScalarObj ◾ _x.22;
-              cases _x.23 : Array String
+              let _x.11 := Nat.add stop step;
+              let _x.12 := @isScalarObj ◾ _x.11;
+              cases _x.12 : Array String
               | Bool.false =>
-                goto _jp.3
+                let _x.13 := Std.Legacy.Range.forInNew'.loop._at_.Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._at_.Array.forInNew'Unsafe.loop._at_.deletions.spec_2.spec_4.spec_4._flat._redArg._nat s' as sz _x.1 start stop step i a.2;
+                return _x.13
               | Bool.true =>
-                let _x.24 := USize.ofNat start;
-                let _x.25 := USize.ofNat stop;
-                let _x.26 := USize.ofNat step;
-                let _x.27 := USize.ofNat i;
-                let _x.28 := 1;
-                let _x.29 := Nat.decEq step _x.28;
-                cases _x.29 : Array String
+                let _x.14 := USize.ofNat start;
+                let _x.15 := USize.ofNat stop;
+                let _x.16 := USize.ofNat step;
+                let _x.17 := USize.ofNat i;
+                let _x.18 := 1;
+                let _x.19 := Nat.decEq step _x.18;
+                cases _x.19 : Array String
                 | Bool.false =>
-                  let _x.30 := Std.Legacy.Range.forInNew'.loop._at_.Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._at_.Array.forInNew'Unsafe.loop._at_.deletions.spec_2.spec_4.spec_4._flat._redArg._usize s' as sz _x.1 _x.24 _x.25 _x.26 _x.27 a.2;
-                  return _x.30
+                  let _x.20 := Std.Legacy.Range.forInNew'.loop._at_.Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._at_.Array.forInNew'Unsafe.loop._at_.deletions.spec_2.spec_4.spec_4._flat._redArg._usize s' as sz _x.1 _x.14 _x.15 _x.16 _x.17 a.2;
+                  return _x.20
                 | Bool.true =>
-                  let _x.31 := Std.Legacy.Range.forInNew'.loop._at_.Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._at_.Array.forInNew'Unsafe.loop._at_.deletions.spec_2.spec_4.spec_4._flat._redArg._usize_step1 s' as sz _x.1 _x.24 _x.25 _x.26 _x.27 a.2;
-                  return _x.31
-[Compiler.saveMono] size: 15
+                  let _x.21 := Std.Legacy.Range.forInNew'.loop._at_.Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._at_.Array.forInNew'Unsafe.loop._at_.deletions.spec_2.spec_4.spec_4._flat._redArg._usize_step1 s' as sz _x.1 _x.14 _x.15 _x.16 _x.17 a.2;
+                  return _x.21
+[Compiler.saveMono] size: 7
     def deletions n s : Array String :=
+      let _x.1 := @isScalarObj ◾ n;
+      cases _x.1 : Array String
+      | Bool.false =>
+        let _x.2 := deletions._nat n s;
+        return _x.2
+      | Bool.true =>
+        let _x.3 := USize.ofNat n;
+        let _x.4 := deletions._usize _x.3 s;
+        return _x.4
+[Compiler.saveMono] size: 15
+    def deletions._nat n s : Array String :=
       let zero := 0;
       let isZero := Nat.decEq n zero;
       cases isZero : Array String
@@ -249,11 +267,58 @@ trace: [Compiler.saveMono] size: 13
         let one := 1;
         let n.4 := Nat.sub n one;
         let out := Array.mkEmpty ◾ zero;
-        let _x.5 := deletions n.4 s;
+        let _x.5 := deletions._nat n.4 s;
         let sz := Array.usize ◾ _x.5;
         let _x.6 := 0;
         let _x.7 := Array.forInNew'Unsafe.loop._at_.deletions.spec_2 _x.5 sz _x.6 out;
         return _x.7
+[Compiler.saveMono] size: 15
+    def deletions._usize n s : Array String :=
+      let _x.1 := 0;
+      let isZero := USize.decEq n _x.1;
+      cases isZero : Array String
+      | Bool.true =>
+        let _x.2 := 1;
+        let _x.3 := Array.mkEmpty ◾ _x.2;
+        let _x.4 := Array.push ◾ _x.3 s;
+        return _x.4
+      | Bool.false =>
+        let _x.5 := 1;
+        let _x.6 := USize.sub n _x.5;
+        let _x.7 := 0;
+        let out := Array.mkEmpty ◾ _x.7;
+        let _x.8 := deletions._usize _x.6 s;
+        let sz := Array.usize ◾ _x.8;
+        let _x.9 := Array.forInNew'Unsafe.loop._at_.deletions.spec_2 _x.8 sz _x.1 out;
+        return _x.9
+[Compiler.saveMono] size: 22
+    def Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._flat._redArg._nat s' kcontinue start stop step i a.1 : Array
+      String :=
+      let _x.2 := Nat.decLt i stop;
+      cases _x.2 : Array String
+      | Bool.false =>
+        let _x.3 := kcontinue a.1;
+        return _x.3
+      | Bool.true =>
+        let _x.4 := 1;
+        let _x.5 := Nat.add i step;
+        let _x.6 := 0;
+        let _x.7 := String.utf8ByteSize s';
+        let _x.8 := String.Slice.Pos.nextn._flat s' _x.6 _x.7 _x.6 i;
+        let _x.9 := @String.extract s' _x.6 _x.8;
+        let _x.10 := Nat.add i _x.4;
+        let _x.11 := String.Slice.Pos.nextn._flat s' _x.6 _x.7 _x.6 _x.10;
+        let _x.12 := @String.extract s' _x.11 _x.7;
+        let d := String.append _x.9 _x.12;
+        let _x.13 := Array.contains._at_.deletions.spec_0 a.1 d;
+        cases _x.13 : Array String
+        | Bool.false =>
+          let out := Array.push ◾ a.1 d;
+          let _x.14 := Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._flat._redArg._nat s' kcontinue start stop step _x.5 out;
+          return _x.14
+        | Bool.true =>
+          let _x.15 := Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._flat._redArg._nat s' kcontinue start stop step _x.5 a.1;
+          return _x.15
 [Compiler.saveMono] size: 24
     def Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._flat._redArg._usize s' kcontinue start stop step i a.1 : Array
       String :=
@@ -315,74 +380,53 @@ trace: [Compiler.saveMono] size: 13
           let _x.16 := USize.add i _x.4;
           let _x.17 := Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._flat._redArg._usize_step1 s' kcontinue start stop _x.4 _x.16 a.1;
           return _x.17
-[Compiler.saveMono] size: 59
+[Compiler.saveMono] size: 37
     def Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._flat._redArg s' kcontinue start stop step i a.1 : Array
       String :=
-      jp _jp.2 : Array String :=
-        let _x.3 := Nat.decLt i stop;
-        cases _x.3 : Array String
-        | Bool.false =>
-          let _x.4 := kcontinue a.1;
-          return _x.4
-        | Bool.true =>
-          let _x.5 := 1;
-          let _x.6 := Nat.add i step;
-          let _x.7 := 0;
-          let _x.8 := String.utf8ByteSize s';
-          let _x.9 := String.Slice.Pos.nextn._flat s' _x.7 _x.8 _x.7 i;
-          let _x.10 := @String.extract s' _x.7 _x.9;
-          let _x.11 := Nat.add i _x.5;
-          let _x.12 := String.Slice.Pos.nextn._flat s' _x.7 _x.8 _x.7 _x.11;
-          let _x.13 := @String.extract s' _x.12 _x.8;
-          let d := String.append _x.10 _x.13;
-          let _x.14 := Array.contains._at_.deletions.spec_0 a.1 d;
-          cases _x.14 : Array String
-          | Bool.false =>
-            let out := Array.push ◾ a.1 d;
-            let _x.15 := Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._flat._redArg s' kcontinue start stop step _x.6 out;
-            return _x.15
-          | Bool.true =>
-            let _x.16 := Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._flat._redArg s' kcontinue start stop step _x.6 a.1;
-            return _x.16;
-      let _x.17 := @isScalarObj ◾ start;
-      cases _x.17 : Array String
+      let _x.2 := @isScalarObj ◾ start;
+      cases _x.2 : Array String
       | Bool.false =>
-        goto _jp.2
+        let _x.3 := Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._flat._redArg._nat s' kcontinue start stop step i a.1;
+        return _x.3
       | Bool.true =>
-        let _x.18 := @isScalarObj ◾ stop;
-        cases _x.18 : Array String
+        let _x.4 := @isScalarObj ◾ stop;
+        cases _x.4 : Array String
         | Bool.false =>
-          goto _jp.2
+          let _x.5 := Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._flat._redArg._nat s' kcontinue start stop step i a.1;
+          return _x.5
         | Bool.true =>
-          let _x.19 := @isScalarObj ◾ step;
-          cases _x.19 : Array String
+          let _x.6 := @isScalarObj ◾ step;
+          cases _x.6 : Array String
           | Bool.false =>
-            goto _jp.2
+            let _x.7 := Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._flat._redArg._nat s' kcontinue start stop step i a.1;
+            return _x.7
           | Bool.true =>
-            let _x.20 := @isScalarObj ◾ i;
-            cases _x.20 : Array String
+            let _x.8 := @isScalarObj ◾ i;
+            cases _x.8 : Array String
             | Bool.false =>
-              goto _jp.2
+              let _x.9 := Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._flat._redArg._nat s' kcontinue start stop step i a.1;
+              return _x.9
             | Bool.true =>
-              let _x.21 := Nat.add stop step;
-              let _x.22 := @isScalarObj ◾ _x.21;
-              cases _x.22 : Array String
+              let _x.10 := Nat.add stop step;
+              let _x.11 := @isScalarObj ◾ _x.10;
+              cases _x.11 : Array String
               | Bool.false =>
-                goto _jp.2
+                let _x.12 := Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._flat._redArg._nat s' kcontinue start stop step i a.1;
+                return _x.12
               | Bool.true =>
-                let _x.23 := USize.ofNat start;
-                let _x.24 := USize.ofNat stop;
-                let _x.25 := USize.ofNat step;
-                let _x.26 := USize.ofNat i;
-                let _x.27 := 1;
-                let _x.28 := Nat.decEq step _x.27;
-                cases _x.28 : Array String
+                let _x.13 := USize.ofNat start;
+                let _x.14 := USize.ofNat stop;
+                let _x.15 := USize.ofNat step;
+                let _x.16 := USize.ofNat i;
+                let _x.17 := 1;
+                let _x.18 := Nat.decEq step _x.17;
+                cases _x.18 : Array String
                 | Bool.false =>
-                  let _x.29 := Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._flat._redArg._usize s' kcontinue _x.23 _x.24 _x.25 _x.26 a.1;
-                  return _x.29
+                  let _x.19 := Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._flat._redArg._usize s' kcontinue _x.13 _x.14 _x.15 _x.16 a.1;
+                  return _x.19
                 | Bool.true =>
-                  let _x.30 := Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._flat._redArg._usize_step1 s' kcontinue _x.23 _x.24 _x.25 _x.26 a.1;
-                  return _x.30
+                  let _x.20 := Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._flat._redArg._usize_step1 s' kcontinue _x.13 _x.14 _x.15 _x.16 a.1;
+                  return _x.20
 [Compiler.saveMono] size: 1
     def Std.Legacy.Range.forInNew'.loop._at_.deletions.spec_1._flat s' kcontinue start stop step this i hs hl a.1 : Array
       String :=

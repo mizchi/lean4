@@ -90,10 +90,162 @@ trace: [Compiler.result] size: 14
       return res
 -/
 #guard_msgs in
+set_option compiler.narrowLoopCounters false in
 set_option trace.Compiler.result true in
 def iter (h : UInt64) : Nat → UInt64 × UInt32
   | 0 => (h, 7)
   | k + 1 => iter (h * 31) k
+
+/-!
+When `narrowLoopCounters` splits the loop, the dispatcher tail-calls both workers, so all of them
+return the struct unboxed.
+-/
+
+/--
+trace: [Compiler.result] size: 14
+    def iterNarrowed._nat._unboxed h x.1 : struct UInt64 UInt32 :=
+      let zero := 0;
+      let isZero := Nat.decEq x.1 zero;
+      cases isZero : struct UInt64 UInt32
+      | Bool.true =>
+        dec x.1;
+        let _x.2 := 7;
+        let _s := ctor_0[Prod.mk] h _x.2;
+        return _s
+      | Bool.false =>
+        let one := 1;
+        let n.3 := Nat.sub x.1 one;
+        dec x.1;
+        let _x.4 := 31;
+        let _x.5 := UInt64.mul h _x.4;
+        let _x.6 := iterNarrowed._nat._unboxed _x.5 n.3;
+        return _x.6
+[Compiler.result] size: 12
+    def iterNarrowed._usize._unboxed h x.1 : struct UInt64 UInt32 :=
+      let _x.2 := 0;
+      let isZero := USize.decEq x.1 _x.2;
+      cases isZero : struct UInt64 UInt32
+      | Bool.true =>
+        let _x.3 := 7;
+        let _s := ctor_0[Prod.mk] h _x.3;
+        return _s
+      | Bool.false =>
+        let _x.4 := 1;
+        let _x.5 := USize.sub x.1 _x.4;
+        let _x.6 := 31;
+        let _x.7 := UInt64.mul h _x.6;
+        let _x.8 := iterNarrowed._usize._unboxed _x.7 _x.5;
+        return _x.8
+[Compiler.result] size: 8
+    def iterNarrowed._unboxed h x.1 : struct UInt64 UInt32 :=
+      let _x.2 := isScalarObj ◾ x.1;
+      cases _x.2 : struct UInt64 UInt32
+      | Bool.false =>
+        let _x.3 := iterNarrowed._nat._unboxed h x.1;
+        return _x.3
+      | Bool.true =>
+        let _x.4 := USize.ofNat x.1;
+        dec x.1;
+        let _x.5 := iterNarrowed._usize._unboxed h _x.4;
+        return _x.5
+[Compiler.result] size: 7
+    def iterNarrowed h x.1 : obj :=
+      let _r := iterNarrowed._unboxed h x.1;
+      let _f := oproj[0] _r;
+      let _f := oproj[1] _r;
+      dec _r;
+      let _x.2 := box _f;
+      let _x.3 := box _f;
+      let _y := ctor_0[Prod.mk] _x.2 _x.3;
+      return _y
+[Compiler.result] size: 11
+    def iterNarrowed._unboxed._viaWrapper h x.1 : struct UInt64 UInt32 :=
+      let _r := iterNarrowed h x.1;
+      let _f := oproj[0] _r;
+      inc _f;
+      let _f := oproj[1] _r;
+      inc _f;
+      dec[ref] _r;
+      let _x.2 := unbox _f;
+      dec _f;
+      let _x.3 := unbox _f;
+      dec _f;
+      let _s := ctor_0[Prod.mk] _x.2 _x.3;
+      return _s
+[Compiler.result] size: 7
+    def iterNarrowed._nat h x.1 : obj :=
+      let _r := iterNarrowed._nat._unboxed h x.1;
+      let _f := oproj[0] _r;
+      let _f := oproj[1] _r;
+      dec _r;
+      let _x.2 := box _f;
+      let _x.3 := box _f;
+      let _y := ctor_0[Prod.mk] _x.2 _x.3;
+      return _y
+[Compiler.result] size: 11
+    def iterNarrowed._nat._unboxed._viaWrapper h x.1 : struct UInt64 UInt32 :=
+      let _r := iterNarrowed._nat h x.1;
+      let _f := oproj[0] _r;
+      inc _f;
+      let _f := oproj[1] _r;
+      inc _f;
+      dec[ref] _r;
+      let _x.2 := unbox _f;
+      dec _f;
+      let _x.3 := unbox _f;
+      dec _f;
+      let _s := ctor_0[Prod.mk] _x.2 _x.3;
+      return _s
+[Compiler.result] size: 7
+    def iterNarrowed._usize h x.1 : obj :=
+      let _r := iterNarrowed._usize._unboxed h x.1;
+      let _f := oproj[0] _r;
+      let _f := oproj[1] _r;
+      dec _r;
+      let _x.2 := box _f;
+      let _x.3 := box _f;
+      let _y := ctor_0[Prod.mk] _x.2 _x.3;
+      return _y
+[Compiler.result] size: 11
+    def iterNarrowed._usize._unboxed._viaWrapper h x.1 : struct UInt64 UInt32 :=
+      let _r := iterNarrowed._usize h x.1;
+      let _f := oproj[0] _r;
+      inc _f;
+      let _f := oproj[1] _r;
+      inc _f;
+      dec[ref] _r;
+      let _x.2 := unbox _f;
+      dec _f;
+      let _x.3 := unbox _f;
+      dec _f;
+      let _s := ctor_0[Prod.mk] _x.2 _x.3;
+      return _s
+[Compiler.result] size: 3
+    def iterNarrowed._boxed h x.1 : obj :=
+      let h.boxed := unbox h;
+      dec[ref] h;
+      let res := iterNarrowed h.boxed x.1;
+      return res
+[Compiler.result] size: 3
+    def iterNarrowed._nat._boxed h x.1 : obj :=
+      let h.boxed := unbox h;
+      dec[ref] h;
+      let res := iterNarrowed._nat h.boxed x.1;
+      return res
+[Compiler.result] size: 5
+    def iterNarrowed._usize._boxed h x.1 : obj :=
+      let h.boxed := unbox h;
+      dec[ref] h;
+      let x.86.boxed := unbox x.1;
+      dec x.1;
+      let res := iterNarrowed._usize h.boxed x.86.boxed;
+      return res
+-/
+#guard_msgs in
+set_option trace.Compiler.result true in
+def iterNarrowed (h : UInt64) : Nat → UInt64 × UInt32
+  | 0 => (h, 7)
+  | k + 1 => iterNarrowed (h * 31) k
 
 /-! A result that escapes is boxed by the wrapper. -/
 
