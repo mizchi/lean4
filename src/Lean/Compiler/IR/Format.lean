@@ -62,6 +62,7 @@ private partial def formatIRType : IRType → Format
   | IRType.float        => "float"
   | IRType.float32      => "float32"
   | IRType.vec128       => "v128"
+  | IRType.vec256       => "v256"
   | IRType.uint8        => "u8"
   | IRType.uint16       => "u16"
   | IRType.uint32       => "u32"

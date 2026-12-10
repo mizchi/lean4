@@ -175,7 +175,7 @@ partial def visitCode (code : Code .pure) : M (Code .pure) := do
         let decl ← decl.updateValue (.const name [] #[])
         return code.updateLet! decl (← visitCode k)
       -- Vectors have no representation in a closed term's cell.
-      else if !isVec128Type decl.type && (← shouldExtractLetValue true decl.value) then
+      else if !isVectorType decl.type && (← shouldExtractLetValue true decl.value) then
         let name ← performExtraction decl
         let decl ← decl.updateValue (.const name [] #[])
         return code.updateLet! decl (← visitCode k)

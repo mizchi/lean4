@@ -1,9 +1,9 @@
 import Lean
 
 /-!
-Tests that the compiler represents `Simd.U8x16`, the type of the SIMD prototype in
-`tests/compile_bench/simd.lean`, as an unboxed 128-bit vector: as parameters, results and
-constructor fields, boxed only at the boundary, and never extracted as a closed term.
+Tests that the compiler represents `Simd.U8x16` and `Simd.U8x32`, the types of the SIMD prototype in
+`tests/compile_bench/simd.lean`, as unboxed 128- and 256-bit vectors: as parameters, results and
+constructor fields, boxed only at the boundary, and never extracted as closed terms.
 -/
 
 namespace Simd
@@ -184,5 +184,63 @@ trace: [Compiler.result] size: 3
 #guard_msgs in
 set_option trace.Compiler.result true in
 def flip (a : U8x16) : U8x16 := a.xor (U8x16.splat 0xFF)
+
+structure U8x32 where
+  ofVector :: toVector : Vector UInt8 32
+
+attribute [extern "lean_simd_u8x32_of_vector"] U8x32.ofVector
+attribute [extern "lean_simd_u8x32_to_vector"] U8x32.toVector
+
+@[extern "lean_simd_u8x32_xor"]
+def U8x32.xor (a b : U8x32) : U8x32 := ⟨a.toVector.zipWith (· ^^^ ·) b.toVector⟩
+
+/-! Vector fields are laid out from the widest. -/
+
+structure Wide where
+  k : UInt64
+  v : U8x16
+  w : U8x32
+  n : Nat
+
+/--
+trace: [Compiler.result] size: 24
+    def Simd.mix a b : obj :=
+      let k := sproj[1, 48] a;
+      let v := sproj[1, 32] a;
+      let w := sproj[1, 0] a;
+      let n := oproj[0] a;
+      jp resetjp.1 _x.2 isShared.3 : obj :=
+        let _x.4 := 1;
+        let _x.5 := UInt64.add k _x.4;
+        let _x.6 := Simd.U8x32.xor w b;
+        jp reusejp.7 _x.8 : obj :=
+          sset _x.8[1, 48] := _x.5;
+          sset _x.8[1, 0] := _x.6;
+          return _x.8;
+        cases isShared.3 : obj
+        | Bool.false =>
+          goto reusejp.7 _x.2
+        | Bool.true =>
+          let reuseFailAlloc.9 := ctor_0.0.56[Simd.Wide.mk] n;
+          sset reuseFailAlloc.9[1, 32] := v;
+          goto reusejp.7 reuseFailAlloc.9;
+      let isSharedCheck.10 := isShared a;
+      cases isSharedCheck.10 : obj
+      | Bool.false =>
+        goto resetjp.1 a isSharedCheck.10
+      | Bool.true =>
+        inc n;
+        dec a;
+        goto resetjp.1 ◾ isSharedCheck.10
+[Compiler.result] size: 3
+    def Simd.mix._boxed a b : obj :=
+      let b.boxed := unbox b;
+      dec[ref] b;
+      let res := Simd.mix a b.boxed;
+      return res
+-/
+#guard_msgs in
+set_option trace.Compiler.result true in
+def mix (a : Wide) (b : U8x32) : Wide := { a with w := a.w.xor b, k := a.k + 1 }
 
 end Simd

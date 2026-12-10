@@ -21,6 +21,7 @@ import Init.Omega
 import Init.While
 import Lean.Compiler.LCNF.SimpCase
 import Lean.Compiler.LCNF.PrettyPrinter
+import Lean.Compiler.LCNF.Util
 
 namespace Lean.Compiler.LCNF
 
@@ -41,6 +42,7 @@ where
     | uint64 => "u64"
     | usize => "usize"
     | vec128 => "v128"
+    | vec256 => "v256"
     | _ => "o"
 
 def Lean.Expr.toCType : Expr → String
@@ -52,6 +54,7 @@ def Lean.Expr.toCType : Expr → String
   | uint64 => "uint64_t"
   | usize => "size_t"
   | vec128 => "lean_v128"
+  | vec256 => "lean_v256"
   | object => "lean_object*"
   | tagged => "lean_object*"
   | tobject => "lean_object*"
@@ -67,6 +70,7 @@ def Lean.Expr.unboxOpName (t : Expr) : String :=
   | float => "lean_unbox_float"
   | float32 => "lean_unbox_float32"
   | vec128 => "lean_unbox_v128"
+  | vec256 => "lean_unbox_v256"
   | _ => "lean_unbox"
 
 def Lean.Expr.boxOpName (t : Expr) : String :=
@@ -77,6 +81,7 @@ def Lean.Expr.boxOpName (t : Expr) : String :=
   | float => "lean_box_float"
   | float32 => "lean_box_float32"
   | vec128 => "lean_box_v128"
+  | vec256 => "lean_box_v256"
   | _ => "lean_box"
 
 def Lean.Expr.sprojOpName (t : Expr) : String :=
@@ -88,6 +93,7 @@ def Lean.Expr.sprojOpName (t : Expr) : String :=
   | uint32 => "lean_ctor_get_uint32"
   | uint64 => "lean_ctor_get_uint64"
   | vec128 => "lean_ctor_get_v128"
+  | vec256 => "lean_ctor_get_v256"
   | _ => unreachable!
 
 def Lean.Expr.ssetOpName (t : Expr) : String :=
@@ -99,6 +105,7 @@ def Lean.Expr.ssetOpName (t : Expr) : String :=
   | uint32 => "lean_ctor_set_uint32"
   | uint64 => "lean_ctor_set_uint64"
   | vec128 => "lean_ctor_set_v128"
+  | vec256 => "lean_ctor_set_v256"
   | _ => unreachable!
 
 def Lean.Expr.closedTermReadOpName (t : Expr) : String :=
@@ -290,29 +297,67 @@ where
 def emitCInitName (n : Name) : EmitM Unit :=
   toCInitName n >>= emit
 
-/-- Whether `type` is `vec128` or a `struct` with a `vec128` field. -/
-def isVec128OrStruct (type : Expr) : Bool :=
-  type == vec128 || type.isStruct && type.structFields.contains vec128
+/-- Whether `type` is a SIMD vector or a `struct` with a SIMD vector field. -/
+def isVectorOrStruct (type : Expr) : Bool :=
+  let isVector (type : Expr) := type == vec128 || type == vec256
+  isVector type || type.isStruct && type.structFields.any isVector
 
-/-- Whether `code` binds a value of type `isVec128OrStruct`. -/
-partial def Code.bindsVec128 (code : Code .impure) : Bool :=
+/-- Whether `code` binds a value of type `isVectorOrStruct`. -/
+partial def Code.bindsVector (code : Code .impure) : Bool :=
   match code with
-  | .let decl k => isVec128OrStruct decl.type || k.bindsVec128
+  | .let decl k => isVectorOrStruct decl.type || k.bindsVector
   | .jp decl k =>
-    decl.params.any (isVec128OrStruct ·.type) || decl.value.bindsVec128 || k.bindsVec128
-  | .cases c => c.alts.any (·.getCode.bindsVec128)
+    decl.params.any (isVectorOrStruct ·.type) || decl.value.bindsVector || k.bindsVector
+  | .cases c => c.alts.any (·.getCode.bindsVector)
   | .del (k := k) .. | .dec (k := k) .. | .inc (k := k) .. | .setTag (k := k) ..
-  | .sset (k := k) .. | .uset (k := k) .. | .oset (k := k) .. => k.bindsVec128
+  | .sset (k := k) .. | .uset (k := k) .. | .oset (k := k) .. => k.bindsVector
   | .return .. | .jmp .. | .unreach .. => false
 
-/-- Whether the module needs `lean/simd.h`, which defines `lean_v128` and the vector operations. -/
-def usesVec128 : EmitM Bool := do
-  let sigUses (params : Array (Param .impure)) (type : Expr) :=
-    isVec128OrStruct type || params.any (isVec128OrStruct ·.type)
-  if (← getOtherModuleDecls).any (fun sig => sigUses sig.params sig.type) then return true
+/--
+The attribute macros of the `cpuFeatureTokens` among the parameters of `name`. The variants
+`f._redArg`, `f._boxed`, `f._usize` and `f._nat` take the macros of `f`, whose token they may have
+dropped: only `f` and its callers, which hold the token, call them. Other auxiliary declarations,
+such as closed terms and lifted lambdas, take none: the compiler shares them between declarations,
+and closed terms may be initialized with the module.
+-/
+partial def targetMacros (env : Environment) (name : Name) : Array String :=
+  match env.find? name with
+  | some info => go info.type #[]
+  | none =>
+    match name with
+    | .str p s =>
+      if #["_redArg", "_boxed", "_usize", "_usize_step1", "_nat"].contains s then
+        targetMacros env p
+      else #[]
+    | _ => #[]
+where
+  go (type : Expr) (acc : Array String) : Array String :=
+    match type with
+    | .forallE _ (.const token []) body _ =>
+      match cpuFeatureTokens.find? (·.1 == token) with
+      | some (_, m) => go body (if acc.contains m then acc else acc.push m)
+      | none => go body acc
+    | .forallE _ _ body _ => go body acc
+    | _ => acc
+
+/-- Emits the attribute macros of `targetMacros`. -/
+def emitTargetMacros (name : Name) : EmitM Unit := do
+  for m in targetMacros (← getEnv) name do
+    emit m; emit " "
+
+/--
+Whether the module needs `lean/simd.h`, which defines the vector types, their operations and the
+attribute macros of `targetMacros`.
+-/
+def usesSimd : EmitM Bool := do
+  let env ← getEnv
+  let sigUses (sig : Signature .impure) :=
+    isVectorOrStruct sig.type || sig.params.any (isVectorOrStruct ·.type) ||
+      !(targetMacros env sig.name).isEmpty
+  if (← getOtherModuleDecls).any sigUses then return true
   return (← getLocalDecls).any fun decl =>
-    sigUses decl.params decl.type || match decl.value with
-      | .code code => code.bindsVec128
+    sigUses decl.toSignature || match decl.value with
+      | .code code => code.bindsVector
       | .extern .. => false
 
 def emitFileHeader : EmitM Unit := do
@@ -324,7 +369,7 @@ def emitFileHeader : EmitM Unit := do
   env.imports.forM fun m => emit (" " ++ toString m)
   emitLn ""
   emitLn "#include <lean/lean.h>"
-  if ← usesVec128 then
+  if ← usesSimd then
     emitLn "#include <lean/simd.h>"
   emitLns [
     "#if defined(__clang__)",
@@ -547,10 +592,10 @@ where
   emitFnDeclStandard (sig : Signature .impure) (isExternal : Bool) : EmitM Unit := do
     let env ← getEnv
     let cppBaseName ← toCName sig.name
-    emitFnDeclAux sig cppBaseName isExternal
+    emitFnDeclAux sig cppBaseName isExternal (targets := true)
 
-  emitFnDeclAux (sig : Signature .impure) (cppBaseName : String) (isExternal : Bool) :
-      EmitM Unit := do
+  emitFnDeclAux (sig : Signature .impure) (cppBaseName : String) (isExternal : Bool)
+      (targets := false) : EmitM Unit := do
     let ps := sig.params
     let env ← getEnv
 
@@ -561,6 +606,9 @@ where
         emit "LEAN_EXPORT "
     else if !isExternal then
       emit "LEAN_EXPORT "
+    -- Not for `extern` functions, which C defines without them.
+    if targets && !ps.isEmpty then
+      emitTargetMacros sig.name
     emit <| sig.type.toCType ++ " " ++ cppBaseName
     unless ps.isEmpty do
       emit "("
@@ -1040,6 +1088,7 @@ def emitDecl (decl : Decl .impure) : EmitM Unit := do
     else
       -- make the symbol visible to the interpreter for native execution
       emit "LEAN_EXPORT "
+      emitTargetMacros decl.name
 
     emit decl.type.toCType; emit " "
 

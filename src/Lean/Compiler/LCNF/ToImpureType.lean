@@ -75,7 +75,10 @@ def builtinImpureType? : Name → Option Expr
   -- but it has the same runtime representation as `Nat` and thus needs to be special-cased here.
   | ``Int => some ImpureType.tobject
   | ``lcVoid => some ImpureType.void
-  | name => if vec128Types.contains name then some ImpureType.vec128 else none
+  | name =>
+    if vec128Types.contains name then some ImpureType.vec128
+    else if vec256Types.contains name then some ImpureType.vec256
+    else none
 
 /--
 Computes the IR (impure) type of `name` from scratch by inspecting its constructors. For inductives
@@ -233,6 +236,7 @@ where
       let mut has4BScalar := false
       let mut has8BScalar := false
       let mut has16BScalar := false
+      let mut has32BScalar := false
       for field in params[ctorInfo.numParams...(ctorInfo.numParams + ctorInfo.numFields)] do
         let fieldType ← field.fvarId!.getType
         let lcnfFieldType ← LCNF.toLCNFType fieldType
@@ -267,6 +271,9 @@ where
         | ImpureType.vec128 =>
           has16BScalar := true
           .pure <| .scalar 16 0 ImpureType.vec128
+        | ImpureType.vec256 =>
+          has32BScalar := true
+          .pure <| .scalar 32 0 ImpureType.vec256
         | _ => unreachable!
         fields := fields.push ctorField
       if numSpillObjs nextIdx > 0 then
@@ -297,6 +304,8 @@ where
           | .object .. | .spilled .. | .usize _ | .erased | .void => return field
       let mut nextOffset := 0
       -- Vectors are read and written without alignment, as the scalar area is only 8-byte aligned.
+      if has32BScalar then
+        ⟨fields, nextOffset⟩ := adjustScalarsForSize fields 32 nextOffset
       if has16BScalar then
         ⟨fields, nextOffset⟩ := adjustScalarsForSize fields 16 nextOffset
       if has8BScalar then

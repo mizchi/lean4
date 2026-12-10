@@ -181,6 +181,7 @@ def scalarSize (type : Expr) : Nat :=
   | ImpureType.uint64 | ImpureType.usize | ImpureType.float => 8
   | ImpureType.float32 => 4
   | ImpureType.vec128 => 16
+  | ImpureType.vec256 => 32
   | _ => 0
 
 /--
@@ -207,7 +208,8 @@ def sumRetOfType? (type : Expr) (flatten : Bool) (avoid : Array Name) : CoreM (O
     let mut map := #[]
     for ty in tys do
       -- Unused scalar fields are set to zero, which needs a literal.
-      if ty == ImpureType.float || ty == ImpureType.float32 || ty == ImpureType.vec128 then
+      if ty == ImpureType.float || ty == ImpureType.float32 || ty == ImpureType.vec128 ||
+          ty == ImpureType.vec256 then
         return none
       let fits (j : Nat) := !used[j]! &&
         if ty.isScalar then slots[j]!.1 == ty else !slots[j]!.1.isScalar

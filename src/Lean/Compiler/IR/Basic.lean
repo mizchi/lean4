@@ -85,6 +85,8 @@ inductive IRType where
   | void
   /-- A 128-bit SIMD vector, which the interpreter does not support. -/
   | vec128
+  /-- A 256-bit SIMD vector, which the interpreter does not support. -/
+  | vec256
   deriving Inhabited, BEq, Repr
 
 namespace IRType
@@ -98,6 +100,7 @@ def isScalar : IRType → Bool
   | uint64   => true
   | usize    => true
   | vec128   => true
+  | vec256   => true
   | _        => false
 
 def isObj : IRType → Bool
@@ -124,7 +127,7 @@ def isVoid : IRType → Bool
   | _ => false
 
 def boxed : IRType → IRType
-  | object | float | float32 | vec128 => object
+  | object | float | float32 | vec128 | vec256 => object
   | void | tagged | uint8 | uint16 => tagged
   | _ => tobject
 
@@ -557,6 +560,7 @@ def getUnboxOpName (t : IRType) : String :=
   | IRType.float    => "lean_unbox_float"
   | IRType.float32  => "lean_unbox_float32"
   | IRType.vec128   => "lean_unbox_v128"
+  | IRType.vec256   => "lean_unbox_v256"
   | _               => "lean_unbox"
 
 end Lean.IR

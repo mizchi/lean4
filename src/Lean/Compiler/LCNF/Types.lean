@@ -396,6 +396,12 @@ def float32 : Expr := .const ``Float32 []
 def vec128 : Expr := .const `vec128 []
 
 /--
+`vec256` is a 256-bit SIMD vector, the representation of the types in `vec256Types`.
+-/
+@[inline, expose, match_pattern]
+def vec256 : Expr := .const `vec256 []
+
+/--
 `uint8` is an 8-bit unsigned integer.
 -/
 @[inline, expose, match_pattern]
@@ -484,6 +490,7 @@ def Lean.Expr.isScalar : Expr → Bool
   | ImpureType.float    => true
   | ImpureType.float32  => true
   | ImpureType.vec128   => true
+  | ImpureType.vec256   => true
   | ImpureType.uint8    => true
   | ImpureType.uint16   => true
   | ImpureType.uint32   => true
@@ -521,7 +528,7 @@ The boxed version of types.
 -/
 def Lean.Expr.boxed : Expr → Expr
   | ImpureType.object | ImpureType.float | ImpureType.float32 | ImpureType.uint64
-  | ImpureType.vec128 =>
+  | ImpureType.vec128 | ImpureType.vec256 =>
     ImpureType.object
   | ImpureType.void | ImpureType.tagged | ImpureType.uint8 | ImpureType.uint16 => ImpureType.tagged
   | type => if Lean.Expr.isStruct type then ImpureType.object else ImpureType.tobject

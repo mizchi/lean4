@@ -267,8 +267,8 @@ partial def casesFloat32ToMono (c : Cases .pure) (_ : c.typeName == ``Float32) :
   let k ← k.toMono
   return .let decl k
 
-/-- Eliminate `cases` for a type in `vec128Types` by reading its field with its projection. -/
-partial def casesVec128ToMono (c : Cases .pure) : ToMonoM (Code .pure) := do
+/-- Eliminate `cases` for a SIMD vector type by reading its field with its projection. -/
+partial def casesVectorToMono (c : Cases .pure) : ToMonoM (Code .pure) := do
   assert! c.alts.size == 1
   let .alt _ ps k := c.alts[0]! | unreachable!
   eraseParams ps
@@ -367,8 +367,8 @@ partial def Code.toMono (code : Code .pure) : ToMonoM (Code .pure) := do
       casesFloatToMono c h
     else if h : c.typeName == ``Float32 then
       casesFloat32ToMono c h
-    else if vec128Types.contains c.typeName then
-      casesVec128ToMono c
+    else if isVectorTypeName c.typeName then
+      casesVectorToMono c
     else if h : c.typeName == ``Thunk then
       casesThunkToMono c h
     else if h : c.typeName == ``Task then
