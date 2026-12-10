@@ -12,6 +12,7 @@ public import Lean.Compiler.NoncomputableAttr
 public import Lean.Compiler.LCNF.MonoTypes
 import Init.While
 import Lean.Structure
+import Lean.Compiler.SimdAttrs
 
 public section
 
@@ -367,7 +368,7 @@ partial def Code.toMono (code : Code .pure) : ToMonoM (Code .pure) := do
       casesFloatToMono c h
     else if h : c.typeName == ``Float32 then
       casesFloat32ToMono c h
-    else if isVectorTypeName c.typeName then
+    else if isSimdVectorType (← getEnv) c.typeName then
       casesVectorToMono c
     else if h : c.typeName == ``Thunk then
       casesThunkToMono c h

@@ -7,6 +7,7 @@ module
 
 prelude
 public import Lean.Compiler.LCNF.Irrelevant
+import Lean.Compiler.SimdAttrs
 import Lean.Compiler.LCNF.MonoTypes
 import Lean.Runtime
 import Init.Data.Format.Macro
@@ -75,10 +76,7 @@ def builtinImpureType? : Name → Option Expr
   -- but it has the same runtime representation as `Nat` and thus needs to be special-cased here.
   | ``Int => some ImpureType.tobject
   | ``lcVoid => some ImpureType.void
-  | name =>
-    if vec128Types.contains name then some ImpureType.vec128
-    else if vec256Types.contains name then some ImpureType.vec256
-    else none
+  | _ => none
 
 /--
 Computes the IR (impure) type of `name` from scratch by inspecting its constructors. For inductives
@@ -123,6 +121,9 @@ inductive type `name`.
 -/
 public def nameToImpureType (name : Name) : CoreM Expr := do
   if let some type := builtinImpureType? name then return type
+  -- `impureTypeExt` holds the representation computed before `simd_vector` was applied.
+  if let some width := getSimdVectorWidth? (← getEnv) name then
+    return if width == 128 then ImpureType.vec128 else ImpureType.vec256
   let some (.inductInfo _) := (← getEnv).find? name | return ImpureType.tobject
   let some type := impureTypeExt.find? (← getEnv) name
     | throwError "`{name}` was not compiled; `compileDecls` must run on inductive types first"

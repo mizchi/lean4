@@ -13,6 +13,7 @@ public import Lean.Compiler.LCNF.ToExpr
 import Lean.Compiler.LCNF.ElimDead
 import Lean.Compiler.LCNF.DependsOn
 import Lean.Compiler.LCNF.Util
+import Lean.Compiler.SimdAttrs
 meta import Init.Data.FloatArray.Basic
 
 public section
@@ -175,7 +176,8 @@ partial def visitCode (code : Code .pure) : M (Code .pure) := do
         let decl ← decl.updateValue (.const name [] #[])
         return code.updateLet! decl (← visitCode k)
       -- Vectors have no representation in a closed term's cell.
-      else if !isVectorType decl.type && (← shouldExtractLetValue true decl.value) then
+      else if !isSimdVectorTypeExpr (← getEnv) decl.type &&
+          (← shouldExtractLetValue true decl.value) then
         let name ← performExtraction decl
         let decl ← decl.updateValue (.const name [] #[])
         return code.updateLet! decl (← visitCode k)

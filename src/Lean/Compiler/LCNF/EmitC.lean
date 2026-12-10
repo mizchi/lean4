@@ -22,6 +22,7 @@ import Init.While
 import Lean.Compiler.LCNF.SimpCase
 import Lean.Compiler.LCNF.PrettyPrinter
 import Lean.Compiler.LCNF.Util
+import Lean.Compiler.SimdAttrs
 
 namespace Lean.Compiler.LCNF
 
@@ -314,51 +315,68 @@ partial def Code.bindsVector (code : Code .impure) : Bool :=
   | .return .. | .jmp .. | .unreach .. => false
 
 /--
-The attribute macros of the `cpuFeatureTokens` among the parameters of `name`. The variants
-`f._redArg`, `f._boxed`, `f._usize` and `f._nat` take the macros of `f`, whose token they may have
-dropped: only `f` and its callers, which hold the token, call them. Other auxiliary declarations,
-such as closed terms and lifted lambdas, take none: the compiler shares them between declarations,
-and closed terms may be initialized with the module.
+The processor features of the tokens among the parameters of `name`, see `target_feature`. The
+variants `f._redArg`, `f._boxed`, `f._usize` and `f._nat` take the features of `f`, whose token they
+may have dropped: only `f` and its callers, which hold the token, call them. Other auxiliary
+declarations, such as closed terms and lifted lambdas, take none: the compiler shares them between
+declarations, and closed terms may be initialized with the module.
 -/
-partial def targetMacros (env : Environment) (name : Name) : Array String :=
+partial def targetFeatures (env : Environment) (name : Name) : Array TargetFeature :=
   match env.find? name with
   | some info => go info.type #[]
   | none =>
     match name with
     | .str p s =>
       if #["_redArg", "_boxed", "_usize", "_usize_step1", "_nat"].contains s then
-        targetMacros env p
+        targetFeatures env p
       else #[]
     | _ => #[]
 where
-  go (type : Expr) (acc : Array String) : Array String :=
+  go (type : Expr) (acc : Array TargetFeature) : Array TargetFeature :=
     match type with
     | .forallE _ (.const token []) body _ =>
-      match cpuFeatureTokens.find? (·.1 == token) with
-      | some (_, m) => go body (if acc.contains m then acc else acc.push m)
+      match getTargetFeature? env token with
+      | some f => go body (if acc.contains f then acc else acc.push f)
       | none => go body acc
     | .forallE _ _ body _ => go body acc
     | _ => acc
+
+/--
+The C attributes of `lean/simd.h` that compile `name` for its `targetFeatures`, one for each
+architecture.
+-/
+def targetMacros (env : Environment) (name : Name) : Array String :=
+  let features := targetFeatures env name
+  #[(`x86, "LEAN_TARGET_X86"), (`aarch64, "LEAN_TARGET_AARCH64")].filterMap fun (arch, m) =>
+    match features.filter (·.arch == arch) with
+    | #[] => none
+    | fs => some s!"{m}(\"{",".intercalate (fs.map (·.features)).toList}\")"
 
 /-- Emits the attribute macros of `targetMacros`. -/
 def emitTargetMacros (name : Name) : EmitM Unit := do
   for m in targetMacros (← getEnv) name do
     emit m; emit " "
 
-/--
-Whether the module needs `lean/simd.h`, which defines the vector types, their operations and the
-attribute macros of `targetMacros`.
--/
+/-- Whether the module needs `lean/simd.h`, which defines the vector types and `targetMacros`. -/
 def usesSimd : EmitM Bool := do
   let env ← getEnv
   let sigUses (sig : Signature .impure) :=
     isVectorOrStruct sig.type || sig.params.any (isVectorOrStruct ·.type) ||
-      !(targetMacros env sig.name).isEmpty
+      !(targetFeatures env sig.name).isEmpty
   if (← getOtherModuleDecls).any sigUses then return true
   return (← getLocalDecls).any fun decl =>
     sigUses decl.toSignature || match decl.value with
       | .code code => code.bindsVector
       | .extern .. => false
+
+/-- The `extern_header`s of the functions that the module declares. -/
+def externHeaders : EmitM (Array String) := do
+  let env ← getEnv
+  let names := (← getOtherModuleDecls).map (·.name) ++ (← getLocalDecls).map (·.name)
+  return names.foldl (init := #[]) fun headers name =>
+    match getExternHeader? env name with
+    | some h => if headers.contains h then headers else headers.push h
+    | none => headers
 
 def emitFileHeader : EmitM Unit := do
   let env ← getEnv
@@ -371,6 +389,8 @@ def emitFileHeader : EmitM Unit := do
   emitLn "#include <lean/lean.h>"
   if ← usesSimd then
     emitLn "#include <lean/simd.h>"
+  for header in ← externHeaders do
+    emitLn s!"#include <{header}>"
   emitLns [
     "#if defined(__clang__)",
     "#pragma clang diagnostic ignored \"-Wunused-parameter\"",

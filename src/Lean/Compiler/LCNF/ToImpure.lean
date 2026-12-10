@@ -13,6 +13,7 @@ import Lean.Compiler.LCNF.PhaseExt
 import Lean.Compiler.LCNF.BaseTypes
 import Lean.Compiler.LCNF.MonoTypes
 import Lean.Compiler.LCNF.Util
+import Lean.Compiler.SimdAttrs
 import Init.Data.Format.Macro
 
 namespace Lean.Compiler.LCNF
@@ -71,7 +72,7 @@ def StructRet.ctorInfo (st : StructRet) : CtorInfo :=
 /-- The constructor and its parameter count and field types if `type` can be part of a `struct`. -/
 def structCtorOfType? (type : Expr) : CoreM (Option (Name × Nat × Array Expr)) := do
   let .const typeName _ := type.getAppFn | return none
-  if isRuntimeBuiltinType typeName then return none
+  if hasBuiltinRepr (← getEnv) typeName then return none
   let some (.inductInfo { ctors := [ctorName], numIndices := 0, isRec := false, numParams, .. }) :=
     (← getEnv).find? typeName | return none
   if (← hasTrivialImpureStructure? typeName).isSome then return none
@@ -155,7 +156,7 @@ values of `type` can be returned as a `struct` holding a tag and the fields of t
 -/
 def sumCtorsOfType? (type : Expr) : CoreM (Option (Name × Array (Name × Nat × Array Expr))) := do
   let .const typeName _ := type.getAppFn | return none
-  if isRuntimeBuiltinType typeName || typeName == ``EStateM.Result then
+  if hasBuiltinRepr (← getEnv) typeName || typeName == ``EStateM.Result then
     return none
   let some (.inductInfo { ctors, numIndices := 0, isRec := false, numParams, .. }) :=
     (← getEnv).find? typeName | return none
@@ -715,6 +716,9 @@ partial def lowerLet (decl : LetDecl .pure) (k : Code .pure) : ToImpureM (Code .
     let env ← Lean.getEnv
     match env.find? name with
     | some (.ctorInfo ctorVal) =>
+      if isSimdVectorType env ctorVal.induct then
+        throwError "The constructor `{.ofConstName name}` of the SIMD vector type \
+          `{.ofConstName ctorVal.induct}` must have `@[extern]`"
       if let some info ← hasTrivialImpureStructure? ctorVal.induct then
         let arg := args[info.numParams + info.fieldIdx]!
         LCNF.addSubst decl.fvarId arg

@@ -1,0 +1,20 @@
+import Lake
+open Lake DSL
+
+/-
+The modules that call the operations include `include/lean_simd.h`, so the C compiler needs this
+directory, and so do the C compilers of the packages that call the operations.
+-/
+package simd where
+  moreLeancArgs := #["-I", (__dir__ / "include").toString]
+
+@[default_target]
+lean_lib Simd
+
+lean_lib SimdTest
+
+lean_exe simd_test where
+  root := `Test
+
+lean_exe simd_bench where
+  root := `Bench

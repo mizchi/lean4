@@ -390,13 +390,13 @@ def float : Expr := .const ``Float []
 def float32 : Expr := .const ``Float32 []
 
 /--
-`vec128` is a 128-bit SIMD vector, the representation of the types in `vec128Types`.
+`vec128` is a 128-bit SIMD vector, the representation of the `simd_vector` types of 128 bits.
 -/
 @[inline, expose, match_pattern]
 def vec128 : Expr := .const `vec128 []
 
 /--
-`vec256` is a 256-bit SIMD vector, the representation of the types in `vec256Types`.
+`vec256` is a 256-bit SIMD vector, the representation of the `simd_vector` types of 256 bits.
 -/
 @[inline, expose, match_pattern]
 def vec256 : Expr := .const `vec256 []

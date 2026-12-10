@@ -10,6 +10,7 @@ public import Lean.Compiler.LCNF.Internalize
 public import Lean.Compiler.LCNF.MonoTypes
 import Lean.Compiler.BorrowedAnnotation
 import Lean.Compiler.ImplementedByAttr
+import Lean.Compiler.SimdAttrs
 
 public section
 
@@ -53,8 +54,8 @@ represents as ordinary constructor objects.
 -/
 def getStructCtor? (type : Expr) : CoreM (Option ConstructorVal) := do
   let .const typeName _ := type.getAppFn | return none
-  if isRuntimeBuiltinType typeName then return none
   let env ← getEnv
+  if hasBuiltinRepr env typeName then return none
   let some (.inductInfo info) := env.find? typeName | return none
   if info.isRec || info.isUnsafe || info.numIndices != 0 then return none
   let [ctorName] := info.ctors | return none

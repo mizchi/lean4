@@ -14,6 +14,7 @@ import Lean.Meta.CasesInfo
 import Lean.Meta.WHNF
 import Lean.Compiler.NoncomputableAttr
 import Lean.Compiler.LCNF.Util
+import Lean.Compiler.SimdAttrs
 import Lean.Compiler.LCNF.WithPtrEq
 import Init.Data.Format.Macro
 import Init.Omega
@@ -923,7 +924,11 @@ where
 
   visitProjFn (projInfo : ProjectionFunctionInfo) (e : Expr) : M (Arg .pure) := do
     let typeName := projInfo.ctorName.getPrefix
-    if isRuntimeBuiltinType typeName then
+    if hasBuiltinRepr (← getEnv) typeName then
+      if let .const declName _ := e.getAppFn then
+        if isSimdVectorType (← getEnv) typeName && !isExtern (← getEnv) declName then
+          throwError "The projection `{.ofConstName declName}` of the SIMD vector type \
+            `{.ofConstName typeName}` must have `@[extern]`"
       let numArgs := e.getAppNumArgs
       let arity := projInfo.numParams + 1
       if numArgs < arity then
@@ -1020,7 +1025,7 @@ where
     visit e
 
   visitProj (s : Name) (i : Nat) (e : Expr) : M (Arg .pure) := do
-    if isRuntimeBuiltinType s then
+    if hasBuiltinRepr (← getEnv) s then
       let structInfo := getStructureInfo (← getEnv) s
       let projExpr ← liftMetaM <| Meta.mkProjection e structInfo.fieldNames[i]!
       visitApp projExpr

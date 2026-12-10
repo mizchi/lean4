@@ -1,13 +1,14 @@
 import Lean
 
 /-!
-Tests that the compiler represents `Simd.U8x16` and `Simd.U8x32`, the types of the SIMD prototype in
-`tests/compile_bench/simd.lean`, as unboxed 128- and 256-bit vectors: as parameters, results and
-constructor fields, boxed only at the boundary, and never extracted as closed terms.
+Tests that the compiler represents the `simd_vector` types `Simd.U8x16` and `Simd.U8x32`, as in the
+`simd` package, as unboxed 128- and 256-bit vectors: as parameters, results and constructor fields,
+boxed only at the boundary, and never extracted as closed terms.
 -/
 
 namespace Simd
 
+@[simd_vector]
 structure U8x16 where
   ofVector :: toVector : Vector UInt8 16
 
@@ -185,6 +186,7 @@ trace: [Compiler.result] size: 3
 set_option trace.Compiler.result true in
 def flip (a : U8x16) : U8x16 := a.xor (U8x16.splat 0xFF)
 
+@[simd_vector]
 structure U8x32 where
   ofVector :: toVector : Vector UInt8 32
 

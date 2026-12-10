@@ -1,0 +1,1 @@
+TEST_LEANC_ARGS=(-I .)

@@ -10,6 +10,7 @@ public import Lean.EnvExtension
 public import Lean.Compiler.LCNF.CompilerM
 import Lean.Compiler.LCNF.BaseTypes
 import Lean.Compiler.LCNF.Util
+import Lean.Compiler.SimdAttrs
 
 namespace Lean.Compiler.LCNF
 
@@ -56,7 +57,7 @@ Computes `some fieldIdx` if `declName` is the name of an inductive datatype s.t.
 -/
 def Irrelevant.computeHasTrivialStructure?
     (trivialType : Expr → MetaM Bool) (declName : Name) : CoreM (Option TrivialStructureInfo) := do
-  if isRuntimeBuiltinType declName then return none
+  if hasBuiltinRepr (← getEnv) declName then return none
   let .inductInfo info ← getConstInfo declName | return none
   if info.isUnsafe || info.isRec then return none
   let [ctorName] := info.ctors | return none
@@ -83,7 +84,7 @@ have been run for inductive `declName`. -/
 public def Irrelevant.hasTrivialStructure?
     (infoExt : MapDeclarationExtension (Option TrivialStructureInfo))
     (declName : Name) : CoreM (Option TrivialStructureInfo) := do
-  if isRuntimeBuiltinType declName then return none
+  if hasBuiltinRepr (← getEnv) declName then return none
   let .inductInfo _ ← getConstInfo declName | return none
   let some info? := infoExt.find? (← getEnv) declName
     | throwError "`{declName}` was not compiled; `compileDecls` must run on inductive types first"

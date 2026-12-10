@@ -35,38 +35,6 @@ def getCtorArity? (declName : Name) : CoreM (Option Nat) := do
   return val.numParams + val.numFields
 
 /--
-The types represented by 128-bit SIMD vectors. They are defined, together with their operations,
-by the prototype in `tests/compile_bench/simd.lean`, as the core library is compiled by stage0,
-which does not know this representation. The C implementations of the operations are in
-`lean/simd.h`.
--/
-def vec128Types : Array Name := #[`Simd.U8x16]
-
-/-- The types represented by 256-bit SIMD vectors, see `vec128Types`. -/
-def vec256Types : Array Name := #[`Simd.U8x32]
-
-/-- Whether `name` is one of `vec128Types` or `vec256Types`. -/
-def isVectorTypeName (name : Name) : Bool :=
-  vec128Types.contains name || vec256Types.contains name
-
-/-- Whether `type` is one of `vec128Types` or `vec256Types`. -/
-def isVectorType (type : Expr) : Bool :=
-  match type with
-  | .const name [] => isVectorTypeName name
-  | _ => false
-
-/--
-The processor feature tokens of the SIMD prototype (see `vec128Types`), with the C attribute macro
-of `lean/simd.h` that compiles a function for the feature. A function that takes a token can only
-run where the feature is present, so the C backend compiles it, and the declarations derived from
-it, with the macro.
--/
-def cpuFeatureTokens : Array (Name × String) := #[
-  (`Simd.Shuffle, "LEAN_SIMD_TARGET_SSSE3"),
-  (`Simd.Avx2, "LEAN_SIMD_TARGET_AVX2")
-]
-
-/--
 List of types that have builtin runtime support
 -/
 def builtinRuntimeTypes : Array Name := #[
@@ -76,7 +44,7 @@ def builtinRuntimeTypes : Array Name := #[
   ``Thunk, ``Task,
   ``Array, ``ByteArray, ``FloatArray,
   ``Nat, ``Int
-] ++ vec128Types ++ vec256Types
+]
 
 private def builtinRuntimeTypeSet : Std.HashSet Name :=
   .ofList builtinRuntimeTypes.toList

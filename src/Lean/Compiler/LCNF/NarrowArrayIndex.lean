@@ -8,6 +8,7 @@ module
 prelude
 public import Lean.Compiler.LCNF.PassManager
 import Lean.Compiler.LCNF.InferType
+import Lean.Compiler.SimdAttrs
 
 public section
 
@@ -37,18 +38,19 @@ def accessors : List (Name × Name × Nat) := [
   (``ByteArray.get, ``ByteArray.uget, 1),
   (``ByteArray.set, ``ByteArray.uset, 1),
   (``Array.getInternal, ``Array.uget, 2),
-  (``Array.set, ``Array.uset, 2),
-  -- The vector loads of the SIMD prototype, see `vec128Types`.
-  (`Simd.U8x16.load, `Simd.U8x16.uload, 1),
-  (`Simd.U8x32.load, `Simd.U8x32.uload, 1)
+  (``Array.set, ``Array.uset, 2)
 ]
+
+/-- The `USize` variant of the access `fn` and the position of its index, see `usize_index`. -/
+def accessor? (env : Environment) (fn : Name) : Option (Name × Nat) :=
+  (accessors.find? (·.1 == fn)).map (·.2) <|> getUSizeIndexVariant? env fn
 
 def isNatArith (fn : Name) : Bool :=
   fn == ``Nat.add || fn == ``Nat.mul
 
 /-- How a variable is used. -/
 inductive Use where
-  /-- As the index of an access in `accessors`. -/
+  /-- As the index of an access of `accessor?`. -/
   | index
   /-- As an operand of the `Nat.add` or `Nat.mul` bound to the given variable. -/
   | operand (fvarId : FVarId)
@@ -68,7 +70,7 @@ def addArgUses (args : Array (Arg .pure)) (use : Nat → Use) : CollectM Unit :=
   for h : i in *...args.size do
     if let .fvar fvarId := args[i] then addUse fvarId (use i)
 
-partial def collectUses (code : Code .pure) : CollectM Unit := do
+partial def collectUses (env : Environment) (code : Code .pure) : CollectM Unit := do
   match code with
   | .let decl k =>
     match decl.value with
@@ -77,17 +79,17 @@ partial def collectUses (code : Code .pure) : CollectM Unit := do
         modify fun s => { s with arith := s.arith.push decl.fvarId }
         addArgUses args fun _ => .operand decl.fvarId
       else
-        let idxPos? := accessors.find? (·.1 == fn) |>.map (·.2.2)
+        let idxPos? := accessor? env fn |>.map (·.2)
         addArgUses args fun i => if idxPos? == some i then .index else .other
     | .fvar fvarId args => addUse fvarId .other; addArgUses args fun _ => .other
     | .proj _ _ fvarId => addUse fvarId .other
     | .lit .. | .erased => pure ()
-    collectUses k
-  | .fun decl k _ | .jp decl k => collectUses decl.value; collectUses k
+    collectUses env k
+  | .fun decl k _ | .jp decl k => collectUses env decl.value; collectUses env k
   | .jmp fvarId args => addUse fvarId .other; addArgUses args fun _ => .other
   | .return fvarId => addUse fvarId .other
   | .unreach .. => pure ()
-  | .cases c => addUse c.discr .other; c.alts.forM (collectUses ·.getCode)
+  | .cases c => addUse c.discr .other; c.alts.forM (collectUses env ·.getCode)
 
 /--
 The `Nat.add` and `Nat.mul` results whose `Nat` computation becomes dead when all accesses are
@@ -145,10 +147,10 @@ partial def isFromUSize (i : FVarId) : CompilerM Bool := do
 /-- The `USize` variant of the access `value`, if the access can be narrowed. -/
 def narrow? (value : LetValue .pure) : M (Option (LetValue .pure)) := do
   let .const fn _ args := value | return none
-  let some (_, uName, idxPos) := accessors.find? (·.1 == fn) | return none
+  let env ← getEnv
+  let some (uName, idxPos) := accessor? env fn | return none
   -- Early in `Init`, the `USize` operations may not be defined yet.
   let sizeName := if uName.getPrefix == `ByteArray then ``ByteArray.usize else ``Array.usize
-  let env ← getEnv
   unless [uName, sizeName, ``USize.ofNat, ``USize.add, ``USize.mul].all env.contains do return none
   let some (.fvar i) := args[idxPos]? | return none
   unless (← read).contains i || (← isFromUSize i) do return none
@@ -178,7 +180,7 @@ open NarrowArrayIndex
 
 def Decl.narrowArrayIndex (decl : Decl .pure) : CompilerM (Decl .pure) := do
   let .code code := decl.value | return decl
-  let (_, info) := collectUses code |>.run {}
+  let (_, info) := collectUses (← getEnv) code |>.run {}
   let code ← visitCode code |>.run (computeNarrowable info) |>.run' #[]
   return { decl with value := .code code }
 

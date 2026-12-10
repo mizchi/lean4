@@ -11,6 +11,7 @@ public import Lean.Compiler.Specialize
 public import Lean.Compiler.ClosedTermCache
 public import Lean.Compiler.ExternAttr
 public import Lean.Compiler.ImplementedByAttr
+public import Lean.Compiler.SimdAttrs
 public import Lean.Compiler.NeverExtractAttr
 public import Lean.Compiler.IR
 public import Lean.Compiler.CSimpAttr
