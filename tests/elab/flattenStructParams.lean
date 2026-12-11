@@ -295,3 +295,147 @@ def passAlong (p : UInt64 × UInt64) : Nat → UInt64 × UInt64
 /-- info: false -/
 #guard_msgs in
 #eval flattened `passAlong
+
+/-!
+Join points that only destruct a structure parameter are passed its fields if every jump passes a
+constructor application or the result of a call that can return the structure unboxed.
+-/
+
+open Lean Compiler LCNF in
+/-- The type constructors of the parameters of the join points in the mono code of `declName`. -/
+partial def jpParamTypes (declName : Name) : CoreM (Array Name) := do
+  let some decl ← getMonoDecl? declName | throwError "no mono declaration {declName}"
+  let .code code := decl.value | return #[]
+  return go code #[]
+where
+  go : Code .pure → Array Name → Array Name
+    | .jp decl k, acc =>
+      let acc := decl.params.foldl (init := acc) fun acc p =>
+        acc.push (p.type.getAppFn.constName?.getD .anonymous)
+      go k (go decl.value acc)
+    | .let _ k, acc => go k acc
+    | .fun decl k, acc => go k (go decl.value acc)
+    | .cases c, acc => c.alts.foldl (init := acc) fun acc alt => go alt.getCode acc
+    | _, acc => acc
+
+@[noinline] def mk1 (x : UInt64) : UInt64 × UInt32 := (x + 1, x.toUInt32)
+@[noinline] def mk2 (x : UInt64) : UInt64 × UInt32 := (x * 3, (x + 7).toUInt32)
+
+/--
+trace: [Compiler.result] size: 15
+    def viaCalls c x : UInt64 :=
+      jp _jp.1 fst snd : UInt64 :=
+        let _x.2 := UInt32.toUInt64 snd;
+        let _x.3 := UInt64.add fst _x.2;
+        return _x.3;
+      cases c : UInt64
+      | Bool.false =>
+        let _x.4 := mk2._unboxed x;
+        let _f := oproj[0] _x.4;
+        let _f := oproj[1] _x.4;
+        dec _x.4;
+        goto _jp.1 _f _f
+      | Bool.true =>
+        let _x.5 := mk1._unboxed x;
+        let _f := oproj[0] _x.5;
+        let _f := oproj[1] _x.5;
+        dec _x.5;
+        goto _jp.1 _f _f
+[Compiler.result] size: 5
+    def viaCalls._boxed c x : obj :=
+      let c.boxed := unbox c;
+      let x.boxed := unbox x;
+      dec[ref] x;
+      let res := viaCalls c.boxed x.boxed;
+      let r := box res;
+      return r
+-/
+#guard_msgs in
+set_option trace.Compiler.result true in
+def viaCalls (c : Bool) (x : UInt64) : UInt64 :=
+  let p := if c then mk1 x else mk2 x
+  p.1 + p.2.toUInt64
+
+/-! Nested structures are passed as their leaves. -/
+
+@[noinline] def nest1 (x : UInt64) : UInt64 × (UInt32 × Nat) := (x + 1, (x.toUInt32, x.toNat))
+@[noinline] def nest2 (x : UInt64) : UInt64 × (UInt32 × Nat) := (x * 3, (x.toUInt32 + 1, 2))
+
+def viaNested (c : Bool) (x : UInt64) : UInt64 :=
+  let (a, b, n) := if c then nest1 x else nest2 x
+  a + b.toUInt64 + n.toUInt64
+
+/-- info: #[`UInt64, `UInt32, `Nat] -/
+#guard_msgs in
+#eval jpParamTypes `viaNested
+
+/-!
+A jump passing a variable that is neither a constructor application nor a call result keeps the
+structure.
+-/
+
+def viaParam (c : Bool) (p : UInt64 × UInt32) (x : UInt64) : UInt64 :=
+  let q := if c then p else mk1 x
+  q.1 + q.2.toUInt64
+
+/-- info: #[`Prod] -/
+#guard_msgs in
+#eval jpParamTypes `viaParam
+
+/-! A structure parameter of a join point that escapes is kept. -/
+
+@[noinline] def consume (p : UInt64 × UInt32) : UInt64 := p.1 * 5
+
+def viaEscape (c : Bool) (x : UInt64) : UInt64 :=
+  let p := if c then mk1 x else mk2 x
+  consume p + p.2.toUInt64
+
+/-- info: #[`Prod] -/
+#guard_msgs in
+#eval jpParamTypes `viaEscape
+
+/-! A call to a function without a worker keeps the structure, which it returns boxed anyway. -/
+
+@[noinline] def noScalars (n : Nat) : Nat × Nat := (n, n + 1)
+
+def viaNoWorker (c : Bool) (n : Nat) : Nat :=
+  let p := if c then noScalars n else noScalars (n + 1)
+  p.1 + p.2
+
+/-- info: #[`Prod] -/
+#guard_msgs in
+#eval jpParamTypes `viaNoWorker
+
+/-! Branches that pass the result of the same call share that call. -/
+
+open Lean Compiler LCNF in
+/-- The number of calls to `callee` in the mono code of `declName`. -/
+partial def callCount (declName callee : Name) : CoreM Nat := do
+  let some decl ← getMonoDecl? declName | throwError "no mono declaration {declName}"
+  let .code code := decl.value | return 0
+  return go code
+where
+  go : Code .pure → Nat
+    | .let decl k =>
+      let n := match decl.value with
+        | .const fn .. => if fn == callee then 1 else 0
+        | _ => 0
+      n + go k
+    | .jp decl k | .fun decl k => go decl.value + go k
+    | .cases c => c.alts.foldl (init := 0) fun n alt => n + go alt.getCode
+    | _ => 0
+
+def viaShared (a b : Bool) (x : UInt64) : UInt64 :=
+  let p := if a then mk1 x else if b then mk1 x else mk2 x
+  p.1 + p.2.toUInt64
+
+/-- info: (#[`UInt64, `UInt32], 1, 1) -/
+#guard_msgs in
+#eval return (← jpParamTypes `viaShared, ← callCount `viaShared `mk1, ← callCount `viaShared `mk2)
+
+/-! The values are the same as without the pass. -/
+
+/-- info: (5, 15, 7, 11, 11, 5, 5, 15) -/
+#guard_msgs in
+#eval (viaCalls true 2, viaCalls false 2, viaNested true 2, viaNested false 2, viaEscape true 1,
+  viaShared true false 2, viaShared false true 2, viaShared false false 2)

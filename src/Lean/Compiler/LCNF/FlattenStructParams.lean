@@ -8,7 +8,9 @@ module
 prelude
 public import Lean.Compiler.LCNF.Internalize
 public import Lean.Compiler.LCNF.MonoTypes
+public import Lean.Compiler.LCNF.Simp
 import Lean.Compiler.BorrowedAnnotation
+import Lean.Compiler.LCNF.FVarUtil
 import Lean.Compiler.ImplementedByAttr
 import Lean.Compiler.SimdAttrs
 
@@ -230,9 +232,230 @@ where
     else
       k acc
 
+/-! ## Join points
+
+A join point that only destructs a structure parameter is passed the fields instead, if every jump
+passes a constructor application or the result of a call that can return the structure unboxed:
+```
+jp _jp.1 p := cases p | Prod.mk a b => ...
+cases c
+| true => let x := f y; jmp _jp.1 x
+| false => let x := g y; jmp _jp.1 x
+```
+becomes
+```
+jp _jp.1 a' b' := let p := Prod.mk ◾ ◾ a' b'; cases p | Prod.mk a b => ...
+cases c
+| true => let x := f y; cases x | Prod.mk a' b' => jmp _jp.1 a' b'
+| false => let x := g y; cases x | Prod.mk a' b' => jmp _jp.1 a' b'
+```
+The next `simp` cancels the `cases` on the rebuilt `p`, and `toImpure` lets `f` and `g` return the
+structure unboxed, since `x` is now only destructed. Branches that pass the results of the same call
+share it first (see `shareTails`).
+-/
+
+/-- The values of the variables that `code` binds with `let`. -/
+partial def collectLetValues (code : Code .pure) (acc : Std.HashMap FVarId (LetValue .pure) := {}) :
+    Std.HashMap FVarId (LetValue .pure) :=
+  match code with
+  | .let decl k => collectLetValues k (acc.insert decl.fvarId decl.value)
+  | .fun decl k | .jp decl k => collectLetValues k (collectLetValues decl.value acc)
+  | .cases c => c.alts.foldl (init := acc) fun acc alt => collectLetValues alt.getCode acc
+  | .jmp .. | .return .. | .unreach .. => acc
+
+/-- The arguments of the jumps to `jp` in `code`. -/
+partial def collectJmpArgs (jp : FVarId) (code : Code .pure)
+    (acc : Array (Array (Arg .pure)) := #[]) : Array (Array (Arg .pure)) :=
+  match code with
+  | .let _ k => collectJmpArgs jp k acc
+  | .fun decl k | .jp decl k => collectJmpArgs jp k (collectJmpArgs jp decl.value acc)
+  | .cases c => c.alts.foldl (init := acc) fun acc alt => collectJmpArgs jp alt.getCode acc
+  | .jmp fvarId args => if fvarId == jp then acc.push args else acc
+  | .return .. | .unreach .. => acc
+
+/--
+Whether passing the fields of `arg`, a value of `shape`, avoids allocating or boxing it: whether it
+is a constructor application or the result of a call to a declaration of `batch` or to one with a
+worker returning its result unboxed.
+-/
+def avoidsBoxing (values : Std.HashMap FVarId (LetValue .pure)) (batch : NameSet) (shape : Shape)
+    (arg : Arg .pure) : CoreM Bool := do
+  let .node ctorInfo .. := shape | return false
+  let .fvar x := arg | return false
+  let some (.const n _ _) := values[x]? | return false
+  return n == ctorInfo.name || batch.contains n ||
+    (← getImpureSignature? (.str n "_unboxed")).isSome
+
+/-- Replace the jumps to `jp` in `code` by code destructing their arguments of `shapes`. -/
+partial def flattenJmps (jp : FVarId) (shapes : Array Shape) (resultType : Expr) :
+    Code .pure → CompilerM (Code .pure)
+  | .jmp fvarId args => do
+    unless fvarId == jp do return .jmp fvarId args
+    let rec go (i : Nat) (acc : Array (Arg .pure)) : CompilerM (Code .pure) := do
+      if h : i < shapes.size then
+        match shapes[i] with
+        | .leaf .. => go (i + 1) (acc.push args[i]!)
+        | shape => destruct shape args[i]! resultType fun leaves => go (i + 1) (acc ++ leaves)
+      else
+        return .jmp jp acc
+    go 0 #[]
+  | .let decl k => return .let decl (← flattenJmps jp shapes resultType k)
+  | .fun decl k => return .fun decl (← flattenJmps jp shapes resultType k)
+  | .jp decl k => do
+    let decl ← decl.updateValue (← flattenJmps jp shapes resultType decl.value)
+    return .jp decl (← flattenJmps jp shapes resultType k)
+  | .cases c => do
+    let alts ← c.alts.mapM fun alt =>
+      return alt.updateCode (← flattenJmps jp shapes resultType alt.getCode)
+    return .cases (c.updateAlts alts)
+  | code@(.return ..) | code@(.unreach ..) => return code
+
+/-- A call `let x := v` whose result `k` passes to `jp` right away, as `v` and the jump's arguments
+with `x` replaced by `none`. -/
+def tailKey? (jp : FVarId) (decl : LetDecl .pure) (k : Code .pure) :
+    Option (LetValue .pure × Array (Option (Arg .pure))) :=
+  match decl.value, k with
+  | .const .., .jmp fvarId args =>
+    let x := Arg.fvar decl.fvarId
+    if fvarId != jp || !args.contains x then none
+    else some (decl.value, args.map fun a => if a == x then none else some a)
+  | _, _ => none
+
+abbrev TailCounts :=
+  Std.HashMap (LetValue .pure × Array (Option (Arg .pure))) (Nat × LetDecl .pure)
+
+/--
+Count the calls whose results the branches of `code` pass to `jp` right away, except those referring
+to variables that `code` binds, which a join point before `code` cannot see.
+-/
+partial def countTails (jp : FVarId) (code : Code .pure) (bound : FVarIdHashSet := {})
+    (acc : TailCounts := {}) : TailCounts :=
+  match code with
+  | .let decl k =>
+    if let some key := tailKey? jp decl k then
+      if anyFVar bound.contains key.1 || key.2.any (·.any (anyFVar bound.contains)) then acc
+      else acc.alter key fun
+        | some (n, d) => some (n + 1, d)
+        | none => some (1, decl)
+    else
+      countTails jp k (bound.insert decl.fvarId) acc
+  | .cases c => c.alts.foldl (init := acc) fun acc alt =>
+    countTails jp alt.getCode (alt.getParams.foldl (·.insert ·.fvarId) bound) acc
+  | _ => acc
+
+/-- Replace the calls of `key` whose results the branches of `code` pass to `jp` by jumps to
+`target`. -/
+partial def replaceTails (jp target : FVarId) (key : LetValue .pure × Array (Option (Arg .pure))) :
+    Code .pure → CompilerM (Code .pure)
+  | .let decl k => do
+    if tailKey? jp decl k == some key then
+      eraseLetDecl decl
+      return .jmp target #[]
+    return .let decl (← replaceTails jp target key k)
+  | .cases c => do
+    let alts ← c.alts.mapM fun alt =>
+      return alt.updateCode (← replaceTails jp target key alt.getCode)
+    return .cases (c.updateAlts alts)
+  | code => return code
+
+/--
+Let the branches of each `cases` in `code` that pass the results of the same call to `jp` share that
+call, as a join point. The C compiler loads the fields of a structure that several calls return in
+memory as vectors, which then wait for the callees' stores of the single fields.
+-/
+partial def shareTails (jp : FVarId) : Code .pure → CompilerM (Code .pure)
+  | .let decl k => return .let decl (← shareTails jp k)
+  | .fun decl k => do
+    let decl ← decl.updateValue (← shareTails jp decl.value)
+    return .fun decl (← shareTails jp k)
+  | .jp decl k => do
+    let decl ← decl.updateValue (← shareTails jp decl.value)
+    return .jp decl (← shareTails jp k)
+  | code@(.cases _) => do
+    let mut code := code
+    let mut shared := #[]
+    for (key, n, decl) in countTails jp code do
+      let .const fn .. := key.1 | continue
+      if n < 2 || (← getEnv).isConstructor fn then continue
+      let x ← mkLetDecl decl.binderName decl.type decl.value
+      let jpDecl ← mkAuxJpDecl #[] (.let x (.jmp jp (key.2.map (·.getD (.fvar x.fvarId)))))
+      code ← replaceTails jp jpDecl.fvarId key code
+      shared := shared.push jpDecl
+    let .cases c := code | unreachable!
+    let alts ← c.alts.mapM fun alt => return alt.updateCode (← shareTails jp alt.getCode)
+    return shared.foldr (init := .cases (c.updateAlts alts)) fun jpDecl k => .jp jpDecl k
+  | code => return code
+
+/-- Pass the structure parameters of the join point `decl`, whose jumps are in `k`, by fields. -/
+def flattenJp? (values : Std.HashMap FVarId (LetValue .pure)) (batch : NameSet)
+    (decl : FunDecl .pure) (k : Code .pure) : CompilerM (Option (FunDecl .pure × Code .pure)) := do
+  let jumps := collectJmpArgs decl.fvarId k
+  if jumps.isEmpty then return none
+  let (_, uses) := collectUses decl.value |>.run .anonymous |>.run {}
+  let mut shapes := #[]
+  let mut changed := false
+  for param in decl.params, i in *...decl.params.size do
+    let shape ← computeShape uses param.binderName param.type #[param.fvarId]
+    if let .node .. := shape then
+      if shape.numLeaves ≤ maxLeaves &&
+          (← jumps.allM fun args => avoidsBoxing values batch shape args[i]!) then
+        changed := true
+        shapes := shapes.push shape
+        continue
+    shapes := shapes.push (.leaf param.binderName param.type)
+  unless changed do return none
+  let resultType ← decl.value.inferType
+  let mut params := #[]
+  let mut prefixDecls := #[]
+  let mut rebuilds : Std.HashMap FVarId (Shape × Array (Param .pure)) := {}
+  for param in decl.params, shape in shapes do
+    match shape with
+    | .leaf .. => params := params.push param
+    | .node _ type _ =>
+      let start := params.size
+      let (value, ps, ds) ← (mkCtorValue shape).run (params, prefixDecls)
+      params := ps
+      rebuilds := rebuilds.insert param.fvarId (shape, params.extract start params.size)
+      modifyLCtx (·.eraseParam param)
+      let letDecl := { fvarId := param.fvarId, binderName := param.binderName, type, value }
+      modifyLCtx (·.addLetDecl letDecl)
+      prefixDecls := ds.push (.let letDecl)
+  let value := attachCodeDecls prefixDecls (← rebuildReturns rebuilds decl.value)
+  let decl ← decl.update (← mkForallParams params resultType) params value
+  return some (decl, ← flattenJmps decl.fvarId shapes resultType (← shareTails decl.fvarId k))
+
+/--
+Pass the structure parameters of the join points in `code` field by field where possible. The state
+records whether any join point changed.
+-/
+partial def flattenJps (values : Std.HashMap FVarId (LetValue .pure)) (batch : NameSet) :
+    Code .pure → StateT Bool CompilerM (Code .pure)
+  | .jp decl k => do
+    let decl ← decl.updateValue (← flattenJps values batch decl.value)
+    let k ← flattenJps values batch k
+    let some (decl, k) ← flattenJp? values batch decl k | return .jp decl k
+    set true
+    return .jp decl k
+  | .let decl k => return .let decl (← flattenJps values batch k)
+  | .fun decl k => do
+    let decl ← decl.updateValue (← flattenJps values batch decl.value)
+    return .fun decl (← flattenJps values batch k)
+  | .cases c => do
+    let alts ← c.alts.mapM fun alt =>
+      return alt.updateCode (← flattenJps values batch alt.getCode)
+    return .cases (c.updateAlts alts)
+  | code@(.jmp ..) | code@(.return ..) | code@(.unreach ..) => return code
+
 end FlattenStructParams
 
 open FlattenStructParams Internalize
+
+/-- `decl` with the structure parameters of its join points passed by fields, if any changed. -/
+def Decl.flattenJpParams? (decl : Decl .pure) (batch : NameSet) :
+    CompilerM (Option (Decl .pure)) := do
+  let .code code := decl.value | return none
+  let (code, changed) ← flattenJps (collectLetValues code) batch code |>.run false
+  return if changed then some { decl with value := .code code } else none
 
 def Decl.flattenStructParams (decl : Decl .pure) : CompilerM (Array (Decl .pure)) := do
   let .code code := decl.value | return #[decl]
@@ -308,6 +531,22 @@ def flattenStructParams : Pass where
   run := fun decls => do
     unless compiler.flattenStructParams.get (← getOptions) do return decls
     decls.foldlM (init := #[]) fun decls decl => return decls ++ (← decl.flattenStructParams)
+
+/--
+Pass the structure parameters of join points field by field, and simplify the declarations that
+change. It runs after the last `simp` that inlines, which merges the results of inlined code in join
+points.
+-/
+def flattenJpParams : Pass where
+  phase := .mono
+  phaseOut := .mono
+  name := `flattenJpParams
+  run := fun decls => do
+    unless compiler.flattenStructParams.get (← getOptions) do return decls
+    let batch := decls.foldl (init := {}) fun s decl => s.insert decl.name
+    decls.mapM fun decl => do
+      let some decl ← decl.flattenJpParams? batch | return decl
+      decl.simp {}
 
 builtin_initialize
   registerTraceClass `Compiler.flattenStructParams (inherited := true)
