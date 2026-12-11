@@ -54,5 +54,7 @@ package my_package where
   moreLeancArgs := #["-I", "<path of simd>/include"]
 ```
 
-The library sets `precompileModules := true`, so that the interpreter can call the native code of
-its operations, for instance in `#eval` and in the modules of other packages while they are built.
+The library sets `precompileModules := true`, so that the interpreter calls the native code of its
+operations, for instance in `#eval` and in the modules of other packages while they are built.
+Without that, the interpreter runs the definitions of the operations, which is slower, and cannot
+detect processor features, as the detection has no definition.

@@ -28,7 +28,9 @@ functions, which have a (relatively) homogeneous ABI that we can use without run
 variants from the IR, which call the native wrappers and convert the results.
 
 SIMD vectors, which do not fit into a `value`, are stored in a second stack whose slots correspond to those of the
-first one, and are boxed as in `lean/simd.h` for native code.
+first one, and are boxed as in `lean/simd.h` for native code. Where the native code of an `extern` function on vectors
+is not loaded, we run its `_viaDef` variant, which the compiler compiles from its Lean definition, and convert vectors
+from and to their lanes ourselves in the constructor and the projection of the vector type.
 
 */
 #include <string>
@@ -205,6 +207,20 @@ option_ref<decl> find_ir_decl_boxed(elab_environment const & env, name const & n
     return option_ref<decl>(lean_ir_find_env_decl_boxed(env.to_obj_arg(), n.to_obj_arg()));
 }
 
+extern "C" object * lean_ir_find_env_decl_via_def(object * env, object * n);
+option_ref<decl> find_ir_decl_via_def(elab_environment const & env, name const & n) {
+    return option_ref<decl>(lean_ir_find_env_decl_via_def(env.to_obj_arg(), n.to_obj_arg()));
+}
+
+extern "C" object * lean_ir_get_simd_vector_lane_type(object * env, object * n);
+/** \brief The IR type of the lanes of the SIMD vector type of which `n` is the constructor or the projection */
+optional<type> get_simd_vector_lane_type(elab_environment const & env, name const & n) {
+    option_ref<object_ref> r(lean_ir_get_simd_vector_lane_type(env.to_obj_arg(), n.to_obj_arg()));
+    if (!r)
+        return optional<type>();
+    return optional<type>(to_type(cnstr_get(r.raw(), 0)));
+}
+
 extern "C" double lean_float_of_nat(lean_obj_arg a);
 extern "C" float lean_float32_of_nat(lean_obj_arg a);
 
@@ -358,6 +374,54 @@ value unbox_t(object * o, type t) {
         throw exception("not implemented yet");
     }
     lean_unreachable();
+}
+
+static size_t lane_size(type t) {
+    switch (t) {
+    case type::UInt8:   return 1;
+    case type::UInt16:  return 2;
+    case type::UInt32:
+    case type::Float32: return 4;
+    case type::UInt64:
+    case type::Float:   return 8;
+    default: lean_unreachable();
+    }
+}
+
+template<typename T> static T load_lane(unsigned char const * p) {
+    T x;
+    memcpy(&x, p, sizeof(T));
+    return x;
+}
+
+template<typename T> static void store_lane(unsigned char * p, T x) {
+    memcpy(p, &x, sizeof(T));
+}
+
+/** \brief Read a lane of type `t` of a vector */
+static value read_lane(unsigned char const * p, type t) {
+    switch (t) {
+    case type::UInt8:   return static_cast<uint64>(load_lane<uint8>(p));
+    case type::UInt16:  return static_cast<uint64>(load_lane<uint16>(p));
+    case type::UInt32:  return static_cast<uint64>(load_lane<uint32>(p));
+    case type::UInt64:  return load_lane<uint64>(p);
+    case type::Float32: return value::from_float32(load_lane<float>(p));
+    case type::Float:   return value::from_float(load_lane<double>(p));
+    default: lean_unreachable();
+    }
+}
+
+/** \brief Write a lane of type `t` of a vector */
+static void write_lane(unsigned char * p, value v, type t) {
+    switch (t) {
+    case type::UInt8:   store_lane<uint8>(p, v.m_num); break;
+    case type::UInt16:  store_lane<uint16>(p, v.m_num); break;
+    case type::UInt32:  store_lane<uint32>(p, v.m_num); break;
+    case type::UInt64:  store_lane<uint64>(p, v.m_num); break;
+    case type::Float32: store_lane<float>(p, v.m_float32); break;
+    case type::Float:   store_lane<double>(p, v.m_float); break;
+    default: lean_unreachable();
+    }
 }
 
 /** \pre Very simple debug output of arbitrary values, should be extended. */
@@ -542,8 +606,11 @@ class interpreter {
         // be backtracked, this cache needs to be local as well.
         decl m_decl;
         native_symbol_cache_entry m_native;
-        // the `_viaWrapper` variant to run in place of the native code of a worker
+        // the `_viaWrapper` variant to run in place of the native code of a worker, or the `_viaDef` variant to run
+        // in place of the missing native code of an `extern` function
         optional<decl> m_via;
+        // the type of the lanes if this is the constructor or the projection of a SIMD vector type without native code
+        optional<type> m_lane;
     };
     // caches symbol lookup successes _and_ failures
     name_hash_map<symbol_cache_entry> m_symbol_cache;
@@ -1081,7 +1148,7 @@ private:
         if (ne != g_native_symbol_cache->end()) {
             return add_symbol_cache_entry(fn, get_decl(fn), ne->second);
         }
-        symbol_cache_entry e_new { get_decl(fn), {nullptr, false} };
+        symbol_cache_entry e_new { get_decl(fn), {nullptr, false}, optional<decl>(), optional<type>() };
         if (decl_tag(e_new.m_decl) == decl_kind::Extern)
             e_new.m_native.m_prim = find_prim(fn);
         bool is_extern = decl_tag(e_new.m_decl) == decl_kind::Extern;
@@ -1113,19 +1180,22 @@ private:
 
     symbol_cache_entry const & add_symbol_cache_entry(name const & fn, decl const & d,
                                                       native_symbol_cache_entry const & native) {
-        symbol_cache_entry e { d, native, optional<decl>() };
+        symbol_cache_entry e { d, native, optional<decl>(), optional<type>() };
         if (native.m_maybe_worker) {
-            e.m_via = find_via_wrapper_decl(fn, d);
+            e.m_via = find_via_decl(find_ir_decl(m_env, name(fn, "_viaWrapper")), d);
             if (e.m_via)
                 e.m_native.m_addr = nullptr;
+        } else if (!native.m_addr && native.m_prim == prim_kind::none && decl_tag(d) == decl_kind::Extern) {
+            e.m_via = find_via_decl(find_ir_decl_via_def(m_env, fn), d);
+            if (!e.m_via)
+                e.m_lane = get_simd_vector_lane_type(m_env, fn);
         }
         return m_symbol_cache.emplace(fn, std::move(e)).first->second;
     }
 
-    /** \brief The `_viaWrapper` variant of the worker `fn` (see `Lean.Compiler.LCNF.mkViaWrapperName`), if its IR is
-        available and has the signature of `d`, the IR of `fn`. */
-    optional<decl> find_via_wrapper_decl(name const & fn, decl const & d) {
-        option_ref<decl> v = find_ir_decl(m_env, name(fn, "_viaWrapper"));
+    /** \brief The IR `v` of a variant to run in place of the native code of `d` (see
+        `Lean.Compiler.LCNF.mkViaWrapperName` and `Lean.Compiler.LCNF.mkViaDefName`), if it has the signature of `d`. */
+    optional<decl> find_via_decl(option_ref<decl> const & v, decl const & d) {
         if (!v)
             return optional<decl>();
         decl dv = *v.get();
@@ -1278,12 +1348,35 @@ private:
         lean_unreachable();
     }
 
+    /** \brief Run `d`, the constructor or the projection of a SIMD vector type whose lanes have type `lane`, by
+        converting a vector from or to the array of its lanes */
+    value convert_lanes(decl const & d, type lane, array_ref<arg> const & args) {
+        size_t size = lane_size(lane);
+        type t = decl_type(d);
+        if (type_is_vec(t)) {
+            object * a = eval_arg(args[0]).m_obj;
+            for (size_t i = 0; i < vec_size(t) / size; i++)
+                write_lane(m_vec_ret.m_bytes + i * size, unbox_t(lean_array_get_core(a, i), lane), lane);
+            if (!param_borrow(decl_params(d)[0]))
+                dec(a);
+            return vec_value();
+        }
+        size_t n = vec_size(param_type(decl_params(d)[0])) / size;
+        unsigned char const * v = vvar(arg_var_id(args[0])).m_bytes;
+        object * a = lean_alloc_array(n, n);
+        for (size_t i = 0; i < n; i++)
+            lean_array_set_core(a, i, box_t(read_lane(v + i * size, lane), lane));
+        return a;
+    }
+
     value call(name const & fn, array_ref<arg> const & args) {
         size_t old_size = m_arg_stack.size();
         value r;
         const symbol_cache_entry& e = lookup_symbol(fn);
         if (e.m_native.m_prim != prim_kind::none)
             return eval_prim(e.m_native.m_prim, args);
+        if (e.m_lane)
+            return convert_lanes(e.m_decl, *e.m_lane, args);
         type t = decl_type(e.m_decl);
         if (e.m_native.m_addr) {
             object ** args2 = static_cast<object **>(LEAN_ALLOCA(args.size() * sizeof(object *))); // NOLINT
@@ -1316,8 +1409,9 @@ private:
                 r = o;
             }
         } else if (e.m_via) {
-            // Native code of `fn` returns a C struct; run its variant that calls the native wrapper instead. Borrow
-            // inference may have annotated the parameters of the variant differently.
+            // Native code of `fn` returns a C struct or is not loaded; run its variant that calls the native wrapper or
+            // runs the definition instead. Borrow inference may have annotated the parameters of the variant
+            // differently.
             decl const & d = *e.m_via;
             array_ref<param> const & ps = decl_params(e.m_decl);
             array_ref<param> const & vs = decl_params(d);

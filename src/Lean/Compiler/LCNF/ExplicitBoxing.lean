@@ -81,6 +81,8 @@ public def addBoxedVersions (decls : Array (Decl .impure)) : CompilerM (Array (D
   let boxedDecls ← decls.filterMapM fun decl => do
     -- Workers are only called saturated, and the interpreter runs their `_viaWrapper` variants.
     if decl.type.isStruct then return none
+    -- The interpreter only calls these saturated.
+    if isViaDefName decl.name then return none
     if ← requiresBoxedVersion decl.toSignature then
       let boxed ← mkBoxedVersion decl.toSignature
       return some boxed

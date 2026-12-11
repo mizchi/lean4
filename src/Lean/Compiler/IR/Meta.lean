@@ -39,11 +39,12 @@ private partial def setClosureMeta (decl : Decl) : CompilerM Unit := do
     trace[compiler.ir.inferMeta] m!"Marking {ref} as meta because it is in `meta` closure"
     modifyEnv (setDeclMeta · ref)
     setClosureMeta d
-    -- The interpreter calls a native worker through this variant, which calls the wrapper.
-    if let some d ← findLocalDecl (Compiler.LCNF.mkViaWrapperName ref) then
-      trace[compiler.ir.inferMeta] m!"Marking {d.name} as meta because its worker is"
-      modifyEnv (setDeclMeta · d.name)
-      setClosureMeta d
+    -- The interpreter may run these variants in place of the native code of `ref`.
+    for via in [Compiler.LCNF.mkViaWrapperName ref, Compiler.LCNF.mkViaDefName ref] do
+      if let some d ← findLocalDecl via then
+        trace[compiler.ir.inferMeta] m!"Marking {d.name} as meta because {ref} is"
+        modifyEnv (setDeclMeta · d.name)
+        setClosureMeta d
 
 partial def inferMeta (decls : Array Decl) : CompilerM Unit := do
   if !(← getEnv).header.isModule then

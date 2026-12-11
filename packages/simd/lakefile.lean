@@ -8,7 +8,8 @@ directory, and so do the C compilers of the packages that call the operations.
 package simd where
   moreLeancArgs := #["-I", (__dir__ / "include").toString]
 
--- Lets the interpreter call the operations, for instance in `#eval`.
+-- Lets the interpreter call the native code of the operations, for instance in `#eval`, rather
+-- than run their definitions, and detect processor features.
 @[default_target]
 lean_lib Simd where
   precompileModules := true

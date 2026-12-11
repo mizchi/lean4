@@ -183,6 +183,12 @@ partial def run (declNames : Array Name) (baseOpts : Options) : CompilerM Unit :
       trace[Compiler] "postponing compilation of {decls.map (·.name)}"
       return
 
+  let decls ← decls.flatMapM fun decl => do
+    if decl.value matches .extern .. && (← needsViaDef decl.name) then
+      -- A function whose definition the code generator does not support only lacks the variant.
+      try return #[decl, ← toDecl decl.name (viaDef := true)] catch _ => pure ()
+    return #[decl]
+
   -- Compile any postponed dependencies first.
   -- In leanir, we visit declarations in the original order, but this can still be necessary for
   -- compiling non-meta defs on demand at `#eval` etc.

@@ -38,8 +38,9 @@ public def isDeclPublic (env : Environment) (declName : Name) : Bool := Id.run d
   -- use same visibility as base decl.
   let inferFor := match declName with
     | .str n "_boxed"      => n
-    -- The interpreter calls this variant in place of the worker.
+    -- The interpreter calls these variants in place of the worker and of the `extern` function.
     | .str n "_viaWrapper" => n
+    | .str n "_viaDef"     => n
     | n                    => n
   -- Likewise for the worker returning an unboxed structure.
   let inferFor := match inferFor with

@@ -13,6 +13,7 @@ import Lean.Compiler.InitAttr
 import all Lean.Compiler.ModPkgExt
 import Init.Data.Format.Macro
 import Lean.Compiler.LCNF.Basic
+import Lean.Compiler.SimdAttrs
 
 public section
 
@@ -100,8 +101,9 @@ builtin_initialize declMapExt : SimplePersistentEnvExtension Decl DeclMap ←
           -- postponed like anyone else.
           if Compiler.LCNF.isBoxedName d.name && isExtern env d.name.getPrefix then
             return d
-          -- The interpreter runs this body in place of the native worker, which it cannot call.
-          if Compiler.LCNF.isViaWrapperName d.name then
+          -- The interpreter runs these bodies in place of native code that it cannot call or that
+          -- may not be loaded.
+          if Compiler.LCNF.isViaWrapperName d.name || Compiler.LCNF.isViaDefName d.name then
             return d
           -- Bodies of imported IR decls are not relevant for codegen, only interpretation
           match d with
@@ -190,21 +192,56 @@ private def findInterpDecl (env : Environment) (declName : Name) : Option Decl :
     findAtSorted? (declMapExt.getModuleEntries env modIdx) declName
   | none => declMapExt.getState env |>.find? declName
 
-/-- Like ``findInterpDecl env (declName ++ `_boxed)`` but with optimized negative lookup. -/
-@[export lean_ir_find_env_decl_boxed]
-private def findInterpDeclBoxed (env : Environment) (declName : Name) : Option Decl :=
-  let boxed := Compiler.LCNF.mkBoxedName declName
-  -- Important: get module index of base name, not boxed version. Usually the interpreter never
-  -- does negative lookups except in the case of `call_boxed` which must check whether a boxed
-  -- version exists. If `declName` exists as an imported declaration but `declName'` doesn't, the
-  -- latter's module index would be `none` and we may do an expensive blocking wait on the
-  -- environment extension state even if in this situation we definitely know that `declName'` is
-  -- not a local declaration.
+/-- Like `findInterpDecl env variant` for a variant of `declName`, with optimized negative lookup. -/
+private def findInterpDeclVariant (env : Environment) (declName variant : Name) : Option Decl :=
+  -- Important: get module index of base name, not of the variant. If `declName` exists as an
+  -- imported declaration but `variant` doesn't, the latter's module index would be `none` and we
+  -- may do an expensive blocking wait on the environment extension state even if in this situation
+  -- we definitely know that `variant` is not a local declaration.
   match env.getModuleIdxFor? declName with
   | some modIdx =>
-    findAtSorted? (declMapExt.getModuleIREntries env modIdx) boxed <|>
-    findAtSorted? (declMapExt.getModuleEntries env modIdx) boxed
-  | none => declMapExt.getState env |>.find? boxed
+    findAtSorted? (declMapExt.getModuleIREntries env modIdx) variant <|>
+    findAtSorted? (declMapExt.getModuleEntries env modIdx) variant
+  | none => declMapExt.getState env |>.find? variant
+
+/--
+Like ``findInterpDecl env (declName ++ `_boxed)`` but with optimized negative lookup: usually the
+interpreter never does negative lookups except in the case of `call_boxed` which must check whether
+a boxed version exists.
+-/
+@[export lean_ir_find_env_decl_boxed]
+private def findInterpDeclBoxed (env : Environment) (declName : Name) : Option Decl :=
+  findInterpDeclVariant env declName (Compiler.LCNF.mkBoxedName declName)
+
+/--
+Like ``findInterpDecl env (declName ++ `_viaDef)`` but with optimized negative lookup: the
+interpreter looks up this variant of every `extern` function whose native code is missing.
+-/
+@[export lean_ir_find_env_decl_via_def]
+private def findInterpDeclViaDef (env : Environment) (declName : Name) : Option Decl :=
+  findInterpDeclVariant env declName (Compiler.LCNF.mkViaDefName declName)
+
+/--
+The IR type of the lanes of the `simd_vector` type of which `declName` is the constructor or the
+projection: the interpreter converts the vectors from or to their lanes itself where it does not have
+the native code of these functions.
+-/
+@[export lean_ir_get_simd_vector_lane_type]
+private def getSimdVectorLaneType? (env : Environment) (declName : Name) : Option IRType := do
+  let ctorName ← match env.find? declName with
+    | some (.ctorInfo _) => some declName
+    | _ => env.getProjectionFnInfo? declName |>.map (·.ctorName)
+  let some (.ctorInfo ctor) := env.find? ctorName | none
+  guard <| Compiler.isSimdVectorType env ctor.induct
+  let .forallE _ (.app (.app (.const ``Vector _) (.const lane [])) _) _ _ := ctor.type | none
+  match lane with
+  | ``UInt8 | ``Int8 => some .uint8
+  | ``UInt16 | ``Int16 => some .uint16
+  | ``UInt32 | ``Int32 => some .uint32
+  | ``UInt64 | ``Int64 => some .uint64
+  | ``Float32 => some .float32
+  | ``Float => some .float
+  | _ => none
 
 @[export lean_has_compile_error]
 private def hasCompileError (env : Environment) (constName : Name) : Bool :=

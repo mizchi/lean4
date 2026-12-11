@@ -370,6 +370,16 @@ def mkViaWrapperName (workerName : Name) : Name :=
 def isViaWrapperName (name : Name) : Bool :=
   name matches .str _ "_viaWrapper"
 
+/--
+The name of the interpreter-only variant of the `extern` function `declName` that runs its Lean
+definition, so that the interpreter can run a function whose native code it does not have.
+-/
+def mkViaDefName (declName : Name) : Name :=
+  Name.mkStr declName "_viaDef"
+
+def isViaDefName (name : Name) : Bool :=
+  name matches .str _ "_viaDef"
+
 namespace ImpureType
 
 /-!

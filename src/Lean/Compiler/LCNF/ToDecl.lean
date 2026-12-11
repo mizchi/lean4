@@ -12,6 +12,7 @@ import Lean.Meta.Transform
 import Lean.Meta.Match.MatcherInfo
 import Init.While
 import Lean.Compiler.ExportAttr
+import Lean.Compiler.SimdAttrs
 
 public section
 
@@ -46,8 +47,11 @@ The steps for this are roughly:
 - if the declaration has an unsafe-rec version, use it.
 - expand declarations tagged with the `[macro_inline]` attribute
 - turn the resulting term into LCNF declaration
+
+With `viaDef`, converts the definition of the `extern` function `declName` into its `_viaDef`
+variant (see `mkViaDefName`).
 -/
-def toDecl (declName : Name) : CompilerM (Decl .pure) := do
+def toDecl (declName : Name) (viaDef := false) : CompilerM (Decl .pure) := do
   let declName := if let some name := isUnsafeRecName? declName then name else declName
   let some info ← getDeclInfo? declName | throwError "declaration `{.ofConstName declName}` not found"
   let safe ← declIsNotUnsafe declName
@@ -65,7 +69,8 @@ def toDecl (declName : Name) : CompilerM (Decl .pure) := do
         currentExpr := body
       | _ => break
     return params
-  if let some externAttrData := getExternAttrData? env declName then
+  let externAttrData? := if viaDef then none else getExternAttrData? env declName
+  if let some externAttrData := externAttrData? then
     let type ← Meta.MetaM.run' (toLCNFType info.type)
     let params ← paramsFromTypeBinders type
     return { name := declName, params, type, value := .extern externAttrData, levelParams := info.levelParams, safe, inlineAttr? }
@@ -89,8 +94,21 @@ def toDecl (declName : Name) : CompilerM (Decl .pure) := do
     decl ← decl.etaExpand
     if compiler.ignoreBorrowAnnotation.get (← getOptions) then
       decl := { decl with params := ← decl.params.mapM (·.updateBorrow false) }
+    if viaDef then
+      return { decl with name := mkViaDefName declName, inlineAttr? := none }
     if isExport env decl.name && decl.params.any (·.borrow) then
       throwError m!" Declaration {decl.name} is marked as `export` but some of its parameters have borrow annotations.\n Consider using `set_option compiler.ignoreBorrowAnnotation true in` to suppress the borrow annotations in its type.\n If the declaration is part of an `export`/`extern` pair make sure to also suppress the annotations at the `extern` declaration."
     return decl
+
+/--
+Whether the compiler also compiles the definition of the `extern` function `declName` into its
+`_viaDef` variant: if its type mentions a `simd_vector` type, for whose functions the definitions are
+specifications and the native code is often in C headers, which the interpreter cannot call.
+-/
+def needsViaDef (declName : Name) : CoreM Bool := do
+  let env ← getEnv
+  let some (.defnInfo info) := env.find? declName | return false
+  return isExtern env declName && !env.isProjectionFn declName &&
+    (info.type.find? fun | .const n _ => isSimdVectorType env n | _ => false).isSome
 
 end Lean.Compiler.LCNF
