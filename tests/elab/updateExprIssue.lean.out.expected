@@ -1,22 +1,23 @@
-[Compiler.saveMono] size: 17
+[Compiler.saveMono] size: 18
     def sefFn e f : Expr :=
       cases e : Expr
       | Lean.Expr.app._impl data fn.1 arg.2 =>
         let _x.3 := ptrAddrUnsafe ◾ fn.1;
         let _x.4 := ptrAddrUnsafe ◾ f;
         let _x.5 := USize.decEq _x.3 _x.4;
+        jp _jp.6 : Expr :=
+          let _x.7 := Expr.app._override f arg.2;
+          return _x.7;
         cases _x.5 : Expr
         | Bool.false =>
-          let _x.6 := Expr.app._override f arg.2;
-          return _x.6
+          goto _jp.6
         | Bool.true =>
-          let _x.7 := ptrAddrUnsafe ◾ arg.2;
           let _x.8 := ptrAddrUnsafe ◾ arg.2;
-          let _x.9 := USize.decEq _x.7 _x.8;
-          cases _x.9 : Expr
+          let _x.9 := ptrAddrUnsafe ◾ arg.2;
+          let _x.10 := USize.decEq _x.8 _x.9;
+          cases _x.10 : Expr
           | Bool.false =>
-            let _x.10 := Expr.app._override f arg.2;
-            return _x.10
+            goto _jp.6
           | Bool.true =>
             return e
       | _ =>

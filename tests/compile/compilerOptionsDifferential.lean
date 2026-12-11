@@ -3,7 +3,8 @@ import Lean
 /-!
 Differential test of the code generation options `compiler.flattenStructParams`,
 `compiler.narrowLoopCounters`, `compiler.narrowArrayIndex`, `compiler.coalesceBoundsChecks`,
-`compiler.unboxStructs`, `compiler.unboxSums` and `compiler.unboxEST`. The same kernels are compiled
+`compiler.unboxStructs`, `compiler.unboxSums`, `compiler.unboxEST` and `compiler.shareTails`. The
+same kernels are compiled
 with all options on, with all of them off, and with each one off, and must compute the same results
 on pseudo-random inputs. The inputs include ones on which the checks fail, the loop counters are big
 numbers or close to the largest scalar, and the actions throw.
@@ -15,7 +16,7 @@ open Lean Elab Command
 def configurations : List (Name × List Name) :=
   let options := [`compiler.flattenStructParams, `compiler.narrowLoopCounters,
     `compiler.narrowArrayIndex, `compiler.coalesceBoundsChecks, `compiler.unboxStructs,
-    `compiler.unboxSums, `compiler.unboxEST]
+    `compiler.unboxSums, `compiler.unboxEST, `compiler.shareTails]
   [(`AllOn, []), (`AllOff, options)] ++
     options.map fun o => (.mkSimple s!"No_{o.getString!}", [o])
 
@@ -137,6 +138,17 @@ def sumAction (d : ByteArray) (limit : Nat) : EIO String Nat := do
     if s > limit then throw s!"over {limit}"
   return s
 
+/-! `shareTails`: branches that return or join the results of the same calls. -/
+
+@[noinline] def mix (d : ByteArray) (i : Nat) : UInt64 × Nat :=
+  ((d[i % (d.size + 1)]?.getD 5).toUInt64 * 0x9E3779B97F4A7C15, i + 1)
+
+def branches (d : ByteArray) (off : Nat) : UInt64 × Nat :=
+  let r := if off % 3 == 0 then mix d off else if off % 5 == 1 then mix d off else (0, off)
+  let s := if off % 2 == 0 then mix d (off + 1) else if off % 7 == 3 then (1, 2) else
+    mix d (off + 1)
+  (r.1 + s.1 * 3, r.2 + s.2)
+
 /-! The results of all kernels on one input. -/
 
 def results (d : ByteArray) (off : Nat) (big : Nat) : IO (Array String) := do
@@ -154,7 +166,7 @@ def results (d : ByteArray) (off : Nat) (big : Nat) : IO (Array String) := do
     toString (skipBy (off * 3) (off % 4 + 1) 0), toString (skipBy big (big - off % 3) 0),
     toString (divBySub (off * 11) (off % 7 + 1) 0), toString (divBySub big (big / 3 + 1) 0),
     toString (stats d), toString (repr (fold d (off % 4) ⟨1, false, 0⟩).a),
-    toString (findByte d (off % 256).toUInt8 0),
+    toString (findByte d (off % 256).toUInt8 0), toString (branches d off),
     match decodeVarint d off 0 0 with | .ok (v, i) => s!"ok {v} {i}" | .error e => e]
   let e ← (sumAction d (off * 40)).toBaseIO
   return r.push (match e with | .ok n => s!"ok {n}" | .error msg => msg)
@@ -187,7 +199,8 @@ def main : IO Unit := do
         ("No_coalesceBoundsChecks", ← No_coalesceBoundsChecks.results d off big),
         ("No_unboxStructs", ← No_unboxStructs.results d off big),
         ("No_unboxSums", ← No_unboxSums.results d off big),
-        ("No_unboxEST", ← No_unboxEST.results d off big)] do
+        ("No_unboxEST", ← No_unboxEST.results d off big),
+        ("No_shareTails", ← No_shareTails.results d off big)] do
       cases := cases + 1
       if r != base then
         mismatches := mismatches + 1

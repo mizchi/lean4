@@ -147,19 +147,20 @@ trace: [Compiler.result] size: 20
           let _x.7 := USize.add z _x.5;
           let _x.8 := fill._flat._usize._unboxed x y _x.7 _x.6;
           return _x.8
-[Compiler.result] size: 15
+[Compiler.result] size: 16
     def fill._flat._unboxed x y z x.1 : struct UInt32 UInt8 tobj :=
       let _x.2 := isScalarObj ◾ z;
+      jp _jp.3 : struct UInt32 UInt8 tobj :=
+        let _x.4 := fill._flat._nat._unboxed x y z x.1;
+        return _x.4;
       cases _x.2 : struct UInt32 UInt8 tobj
       | Bool.false =>
-        let _x.3 := fill._flat._nat._unboxed x y z x.1;
-        return _x.3
+        goto _jp.3
       | Bool.true =>
-        let _x.4 := isScalarObj ◾ x.1;
-        cases _x.4 : struct UInt32 UInt8 tobj
+        let _x.5 := isScalarObj ◾ x.1;
+        cases _x.5 : struct UInt32 UInt8 tobj
         | Bool.false =>
-          let _x.5 := fill._flat._nat._unboxed x y z x.1;
-          return _x.5
+          goto _jp.3
         | Bool.true =>
           let _x.6 := USize.ofNat z;
           dec z;
@@ -248,9 +249,9 @@ trace: [Compiler.result] size: 20
       let y.boxed := unbox y;
       let z.boxed := unbox z;
       dec z;
-      let x.105.boxed := unbox x.1;
+      let x.106.boxed := unbox x.1;
       dec x.1;
-      let res := fill._flat._usize x.boxed y.boxed z.boxed x.105.boxed;
+      let res := fill._flat._usize x.boxed y.boxed z.boxed x.106.boxed;
       return res
 [Compiler.result] size: 6
     def fill s x.1 : obj :=

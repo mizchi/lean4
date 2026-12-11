@@ -10,7 +10,7 @@ public import Lean.Compiler.LCNF.Internalize
 public import Lean.Compiler.LCNF.MonoTypes
 public import Lean.Compiler.LCNF.Simp
 import Lean.Compiler.BorrowedAnnotation
-import Lean.Compiler.LCNF.FVarUtil
+import Lean.Compiler.LCNF.ShareTails
 import Lean.Compiler.ImplementedByAttr
 import Lean.Compiler.SimdAttrs
 
@@ -251,7 +251,7 @@ cases c
 ```
 The next `simp` cancels the `cases` on the rebuilt `p`, and `toImpure` lets `f` and `g` return the
 structure unboxed, since `x` is now only destructed. Branches that pass the results of the same call
-share it first (see `shareTails`).
+share it first (see `ShareTails`).
 -/
 
 /-- The values of the variables that `code` binds with `let`. -/
@@ -310,82 +310,6 @@ partial def flattenJmps (jp : FVarId) (shapes : Array Shape) (resultType : Expr)
     return .cases (c.updateAlts alts)
   | code@(.return ..) | code@(.unreach ..) => return code
 
-/-- A call `let x := v` whose result `k` passes to `jp` right away, as `v` and the jump's arguments
-with `x` replaced by `none`. -/
-def tailKey? (jp : FVarId) (decl : LetDecl .pure) (k : Code .pure) :
-    Option (LetValue .pure × Array (Option (Arg .pure))) :=
-  match decl.value, k with
-  | .const .., .jmp fvarId args =>
-    let x := Arg.fvar decl.fvarId
-    if fvarId != jp || !args.contains x then none
-    else some (decl.value, args.map fun a => if a == x then none else some a)
-  | _, _ => none
-
-abbrev TailCounts :=
-  Std.HashMap (LetValue .pure × Array (Option (Arg .pure))) (Nat × LetDecl .pure)
-
-/--
-Count the calls whose results the branches of `code` pass to `jp` right away, except those referring
-to variables that `code` binds, which a join point before `code` cannot see.
--/
-partial def countTails (jp : FVarId) (code : Code .pure) (bound : FVarIdHashSet := {})
-    (acc : TailCounts := {}) : TailCounts :=
-  match code with
-  | .let decl k =>
-    if let some key := tailKey? jp decl k then
-      if anyFVar bound.contains key.1 || key.2.any (·.any (anyFVar bound.contains)) then acc
-      else acc.alter key fun
-        | some (n, d) => some (n + 1, d)
-        | none => some (1, decl)
-    else
-      countTails jp k (bound.insert decl.fvarId) acc
-  | .cases c => c.alts.foldl (init := acc) fun acc alt =>
-    countTails jp alt.getCode (alt.getParams.foldl (·.insert ·.fvarId) bound) acc
-  | _ => acc
-
-/-- Replace the calls of `key` whose results the branches of `code` pass to `jp` by jumps to
-`target`. -/
-partial def replaceTails (jp target : FVarId) (key : LetValue .pure × Array (Option (Arg .pure))) :
-    Code .pure → CompilerM (Code .pure)
-  | .let decl k => do
-    if tailKey? jp decl k == some key then
-      eraseLetDecl decl
-      return .jmp target #[]
-    return .let decl (← replaceTails jp target key k)
-  | .cases c => do
-    let alts ← c.alts.mapM fun alt =>
-      return alt.updateCode (← replaceTails jp target key alt.getCode)
-    return .cases (c.updateAlts alts)
-  | code => return code
-
-/--
-Let the branches of each `cases` in `code` that pass the results of the same call to `jp` share that
-call, as a join point. The C compiler loads the fields of a structure that several calls return in
-memory as vectors, which then wait for the callees' stores of the single fields.
--/
-partial def shareTails (jp : FVarId) : Code .pure → CompilerM (Code .pure)
-  | .let decl k => return .let decl (← shareTails jp k)
-  | .fun decl k => do
-    let decl ← decl.updateValue (← shareTails jp decl.value)
-    return .fun decl (← shareTails jp k)
-  | .jp decl k => do
-    let decl ← decl.updateValue (← shareTails jp decl.value)
-    return .jp decl (← shareTails jp k)
-  | code@(.cases _) => do
-    let mut code := code
-    let mut shared := #[]
-    for (key, n, decl) in countTails jp code do
-      let .const fn .. := key.1 | continue
-      if n < 2 || (← getEnv).isConstructor fn then continue
-      let x ← mkLetDecl decl.binderName decl.type decl.value
-      let jpDecl ← mkAuxJpDecl #[] (.let x (.jmp jp (key.2.map (·.getD (.fvar x.fvarId)))))
-      code ← replaceTails jp jpDecl.fvarId key code
-      shared := shared.push jpDecl
-    let .cases c := code | unreachable!
-    let alts ← c.alts.mapM fun alt => return alt.updateCode (← shareTails jp alt.getCode)
-    return shared.foldr (init := .cases (c.updateAlts alts)) fun jpDecl k => .jp jpDecl k
-  | code => return code
-
 /-- Pass the structure parameters of the join point `decl`, whose jumps are in `k`, by fields. -/
 def flattenJp? (values : Std.HashMap FVarId (LetValue .pure)) (batch : NameSet)
     (decl : FunDecl .pure) (k : Code .pure) : CompilerM (Option (FunDecl .pure × Code .pure)) := do
@@ -422,7 +346,10 @@ def flattenJp? (values : Std.HashMap FVarId (LetValue .pure)) (batch : NameSet)
       prefixDecls := ds.push (.let letDecl)
   let value := attachCodeDecls prefixDecls (← rebuildReturns rebuilds decl.value)
   let decl ← decl.update (← mkForallParams params resultType) params value
-  return some (decl, ← flattenJmps decl.fvarId shapes resultType (← shareTails decl.fvarId k))
+  -- When several calls return a structure in memory to the join point, the C compiler loads its
+  -- fields as vectors, which then wait for the callees' stores of the single fields.
+  let k ← ShareTails.shareTails (·.target == some decl.fvarId) k
+  return some (decl, ← flattenJmps decl.fvarId shapes resultType k)
 
 /--
 Pass the structure parameters of the join points in `code` field by field where possible. The state
