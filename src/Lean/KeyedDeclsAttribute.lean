@@ -81,8 +81,11 @@ end KeyedDeclsAttribute
 
 structure KeyedDeclsAttribute (γ : Type) where
   defn : KeyedDeclsAttribute.Def γ
-  -- imported/builtin instances
-  tableRef : IO.Ref (KeyedDeclsAttribute.Table γ)
+  /--
+  Builtin instances, most recent first. They are collected into a table only by `mkInitial`: a value
+  in a global reference is marked as shared between threads, so every update of it copies it.
+  -/
+  builtinsRef : IO.Ref (List (KeyedDeclsAttribute.AttributeEntry γ))
   -- instances from current module
   ext : KeyedDeclsAttribute.Extension γ
   deriving Nonempty
@@ -102,7 +105,7 @@ def ExtensionState.insert (s : ExtensionState γ) (v : AttributeEntry γ) :  Ext
 }
 
 def addBuiltin (attr : KeyedDeclsAttribute γ) (key : Key) (declName : Name) (value : γ) : IO Unit :=
-  attr.tableRef.modify fun m => m.insert { key, declName, value, isBuiltin := true }
+  attr.builtinsRef.modify ({ key, declName, value, isBuiltin := true } :: ·)
 
 def mkStateOfTable (table : Table γ) : ExtensionState γ := {
   table
@@ -116,10 +119,10 @@ def ExtensionState.erase (s : ExtensionState γ) (attrName : Name) (declName : N
 
 /-- safety: requires that `mkConst df.valueTypeName _` and `γ` are definitionally equal. -/
 protected unsafe def init {γ} (df : Def γ) (attrDeclName : Name := by exact decl_name%) : IO (KeyedDeclsAttribute γ) := do
-  let tableRef ← IO.mkRef ({} : Table γ)
+  let builtinsRef ← IO.mkRef ([] : List (AttributeEntry γ))
   let ext : Extension γ ← registerScopedEnvExtension {
     name         := attrDeclName
-    mkInitial    := return mkStateOfTable (← tableRef.get)
+    mkInitial    := return mkStateOfTable <| (← builtinsRef.get).foldr (init := {}) fun e t => t.insert e
     ofOLeanEntry := fun _ entry => do
       let ctx ← read
       match ctx.env.evalConstCheck γ ctx.opts df.valueTypeName entry.declName with
@@ -171,7 +174,7 @@ protected unsafe def init {γ} (df : Def γ) (attrDeclName : Name := by exact de
         pure ()
     applicationTime := AttributeApplicationTime.afterCompilation
   }
-  pure { defn := df, tableRef := tableRef, ext := ext }
+  pure { defn := df, builtinsRef, ext }
 
 /-- Retrieve entries tagged with `[attr key]` or `[builtinAttr key]`. -/
 def getEntries {γ} (attr : KeyedDeclsAttribute γ) (env : Environment) (key : Name) : List (AttributeEntry γ) :=
