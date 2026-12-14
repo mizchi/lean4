@@ -36,7 +36,7 @@ class event_loop_guard;
 //   `m_cond` only between iterations, at depth 1, where waiting fully releases the mutex.
 //
 // - Outside Windows, the thread that calls `exit` takes the mutex and never releases it, so no
-//   callback runs while the process exits.
+//   callback runs while the process exits. It waits at most a second for a running callback.
 //
 class event_loop {
 public:
@@ -61,6 +61,9 @@ private:
     void lock();
     void unlock();
     void run();
+#if !defined(LEAN_WINDOWS)
+    void lock_at_exit();
+#endif
 
     friend class event_loop_guard;
 };
