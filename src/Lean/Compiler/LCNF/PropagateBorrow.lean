@@ -124,6 +124,10 @@ where
       if let .fvar parent := args[1]! then
         let parentVal ← getOwnedness parent
         join z parentVal
+    | .fap ``Task.get args =>
+      if let .fvar parent := args[1]! then
+        let parentVal ← getOwnedness parent
+        join z parentVal
     | .fap _ args =>
       let value := if args.isEmpty then .borrow else .own
       join z value
