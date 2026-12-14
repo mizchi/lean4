@@ -40,10 +40,10 @@ trace: [Compiler.result] size: 17
       cases isZero : obj
       | Bool.true =>
         dec x.1;
-        let s := ctor_0.0.5[S.mk] z;
-        sset s[1, 0] := x;
-        sset s[1, 4] := y;
-        return s
+        let _s := ctor_0.0.5[S.mk] z;
+        sset _s[1, 0] := x;
+        sset _s[1, 4] := y;
+        return _s
       | Bool.false =>
         let one := 1;
         let n.2 := Nat.sub x.1 one;
@@ -76,6 +76,61 @@ set_option trace.Compiler.result true in
 def countdown (s : S) : Nat → S
   | 0 => s
   | n + 1 => countdown { s with x := s.x + 1, z := s.z + 1 } n
+
+/-! A structure returned from several branches is rebuilt in each of them, not on every call. -/
+
+/--
+trace: [Compiler.result] size: 24
+    def fill._flat x y z x.1 : obj :=
+      let zero := 0;
+      let isZero := Nat.decEq x.1 zero;
+      cases isZero : obj
+      | Bool.true =>
+        dec x.1;
+        let _s := ctor_0.0.5[S.mk] z;
+        sset _s[1, 0] := x;
+        sset _s[1, 4] := y;
+        return _s
+      | Bool.false =>
+        let _x.2 := 8;
+        let _x.3 := Nat.decLt z _x.2;
+        cases _x.3 : obj
+        | Bool.false =>
+          dec x.1;
+          let _s := ctor_0.0.5[S.mk] z;
+          sset _s[1, 0] := x;
+          sset _s[1, 4] := y;
+          return _s
+        | Bool.true =>
+          let one := 1;
+          let n.4 := Nat.sub x.1 one;
+          dec x.1;
+          let _x.5 := Nat.add z one;
+          dec z;
+          let _x.6 := fill._flat x y _x.5 n.4;
+          return _x.6
+[Compiler.result] size: 4
+    def fill._flat._boxed x y z x.1 : obj :=
+      let x.boxed := unbox x;
+      dec x;
+      let y.boxed := unbox y;
+      let res := fill._flat x.boxed y.boxed z x.1;
+      return res
+[Compiler.result] size: 6
+    def fill s x.1 : obj :=
+      let _f := sproj[1, 0] s;
+      let _f := sproj[1, 4] s;
+      let _f := oproj[0] s;
+      inc _f;
+      dec[ref] s;
+      let _x.2 := fill._flat _f _f _f x.1;
+      return _x.2
+-/
+#guard_msgs in
+set_option trace.Compiler.result true in
+def fill (s : S) : Nat → S
+  | 0 => s
+  | n + 1 => if s.z < 8 then fill { s with z := s.z + 1 } n else s
 
 /-! Parameters that escape are not flattened. -/
 
