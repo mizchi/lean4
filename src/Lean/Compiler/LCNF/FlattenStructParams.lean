@@ -295,11 +295,17 @@ def Decl.flattenStructParams (decl : Decl .pure) : CompilerM (Array (Decl .pure)
   wrapper.saveMono
   return #[worker, wrapper]
 
+register_builtin_option compiler.flattenStructParams : Bool := {
+  defValue := true
+  descr    := "(compiler) pass structure parameters of recursive functions field by field"
+}
+
 def flattenStructParams : Pass where
   phase := .mono
   phaseOut := .mono
   name := `flattenStructParams
   run := fun decls => do
+    unless compiler.flattenStructParams.get (← getOptions) do return decls
     decls.foldlM (init := #[]) fun decls decl => return decls ++ (← decl.flattenStructParams)
 
 builtin_initialize
