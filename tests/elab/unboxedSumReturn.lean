@@ -501,3 +501,199 @@ trace: [Compiler.result] size: 15
 set_option trace.Compiler.result true in
 @[noinline] def findLocal (keys : Array String) (i : Nat) : Found :=
   if h : i < keys.size then .hit { key := keys[i], size := 3 } i.toUInt32 else .miss
+
+/-! The result of an `EIO` action that returns a value is returned unboxed. -/
+
+/--
+trace: [Compiler.result] size: 1
+    def step._closed_0 : obj :=
+      let _x.1 := "too large: ";
+      return _x.1
+[Compiler.result] size: 17
+    def step._unboxed n a.1 : struct tobj UInt8 :=
+      let _x.2 := 100;
+      let _x.3 := Nat.decLt _x.2 n;
+      cases _x.3 : struct tobj UInt8
+      | Bool.false =>
+        let _x.4 := 1;
+        let _x.5 := Nat.add n _x.4;
+        dec n;
+        let _t := 0;
+        let _s := ctor_0[EST.Out] _x.5 _t;
+        return _s
+      | Bool.true =>
+        let _x.6 := step._closed_0;
+        let _x.7 := Nat.reprFast n;
+        inc[persistent][ref] _x.6;
+        let _x.8 := String.append _x.6 _x.7;
+        dec[ref] _x.7;
+        let _t := 1;
+        let _s := ctor_0[EST.Out] _x.8 _t;
+        return _s
+[Compiler.result] size: 9
+    def step n a.1 : obj :=
+      let _r := step._unboxed n ◾;
+      let _tag := oproj[1] _r;
+      cases _tag : obj
+      | EST.Out.ok =>
+        let _f := oproj[0] _r;
+        let _y := ctor_0[EST.Out.ok] _f;
+        return _y
+      | EST.Out.error =>
+        let _f := oproj[0] _r;
+        let _y := ctor_1[EST.Out.error] _f;
+        return _y
+[Compiler.result] size: 2
+    def step._unboxed._boxed n a.1 : obj :=
+      let res := step._unboxed n a.1;
+      let r := box res;
+      return r
+[Compiler.result] size: 1
+    def step._boxed n a.1 : obj :=
+      let res := step n a.1;
+      return res
+-/
+#guard_msgs in
+set_option trace.Compiler.result true in
+@[noinline] def step (n : Nat) : EIO String Nat := do
+  if n > 100 then throw s!"too large: {n}"
+  return n + 1
+
+/-! A caller binding the result reads it directly. -/
+
+/--
+trace: [Compiler.result] size: 19
+    def twoSteps._unboxed n a.1 : struct tobj UInt8 :=
+      let _x.2 := step._unboxed n ◾;
+      let _tag := oproj[1] _x.2;
+      cases _tag : struct tobj UInt8
+      | EST.Out.ok =>
+        let a.3 := oproj[0] _x.2;
+        inc a.3;
+        let _x.4 := step._unboxed a.3 ◾;
+        let _tag := oproj[1] _x.4;
+        cases _tag : struct tobj UInt8
+        | EST.Out.ok =>
+          let a.5 := oproj[0] _x.4;
+          let _x.6 := Nat.add a.3 a.5;
+          dec a.5;
+          dec a.3;
+          let _t := 0;
+          let _s := ctor_0[EST.Out] _x.6 _t;
+          return _s
+        | EST.Out.error =>
+          dec a.3;
+          return _x.4
+      | EST.Out.error =>
+        return _x.2
+[Compiler.result] size: 9
+    def twoSteps n a.1 : obj :=
+      let _r := twoSteps._unboxed n ◾;
+      let _tag := oproj[1] _r;
+      cases _tag : obj
+      | EST.Out.ok =>
+        let _f := oproj[0] _r;
+        let _y := ctor_0[EST.Out.ok] _f;
+        return _y
+      | EST.Out.error =>
+        let _f := oproj[0] _r;
+        let _y := ctor_1[EST.Out.error] _f;
+        return _y
+[Compiler.result] size: 2
+    def twoSteps._unboxed._boxed n a.1 : obj :=
+      let res := twoSteps._unboxed n a.1;
+      let r := box res;
+      return r
+[Compiler.result] size: 1
+    def twoSteps._boxed n a.1 : obj :=
+      let res := twoSteps n a.1;
+      return res
+-/
+#guard_msgs in
+set_option trace.Compiler.result true in
+@[noinline] def twoSteps (n : Nat) : EIO String Nat := do
+  let a ← step n
+  let b ← step a
+  return a + b
+
+/-! So is the result of one returning `Unit`, which would otherwise be allocated as well. -/
+
+/--
+trace: [Compiler.result] size: 12
+    def checkSmall._unboxed @&n a.1 : struct tobj UInt8 :=
+      let _x.2 := 100;
+      let _x.3 := Nat.decLt _x.2 n;
+      cases _x.3 : struct tobj UInt8
+      | Bool.false =>
+        let _x.4 := ctor_0[PUnit.unit];
+        let _t := 0;
+        let _s := ctor_0[EST.Out] _x.4 _t;
+        return _s
+      | Bool.true =>
+        let _x.5 := check._closed_0;
+        let _t := 1;
+        inc[persistent][ref] _x.5;
+        let _s := ctor_0[EST.Out] _x.5 _t;
+        return _s
+[Compiler.result] size: 9
+    def checkSmall @&n a.1 : obj :=
+      let _r := checkSmall._unboxed n ◾;
+      let _tag := oproj[1] _r;
+      cases _tag : obj
+      | EST.Out.ok =>
+        let _f := oproj[0] _r;
+        let _y := ctor_0[EST.Out.ok] _f;
+        return _y
+      | EST.Out.error =>
+        let _f := oproj[0] _r;
+        let _y := ctor_1[EST.Out.error] _f;
+        return _y
+[Compiler.result] size: 3
+    def checkSmall._unboxed._boxed n a.1 : obj :=
+      let res := checkSmall._unboxed n a.1;
+      dec n;
+      let r := box res;
+      return r
+[Compiler.result] size: 2
+    def checkSmall._boxed n a.1 : obj :=
+      let res := checkSmall n a.1;
+      dec n;
+      return res
+-/
+#guard_msgs in
+set_option trace.Compiler.result true in
+@[noinline] def checkSmall (n : Nat) : EIO String Unit := do
+  if n > 100 then throw "too large"
+
+/-! An exported function keeps its owned parameters, so it gets no worker. -/
+
+/--
+trace: [Compiler.result] size: 15
+    def exportedStep n a.1 : obj :=
+      let _x.2 := 100;
+      let _x.3 := Nat.decLt _x.2 n;
+      cases _x.3 : obj
+      | Bool.false =>
+        let _x.4 := 1;
+        let _x.5 := Nat.add n _x.4;
+        dec n;
+        let _x.6 := ctor_0[EST.Out.ok] _x.5;
+        return _x.6
+      | Bool.true =>
+        let _x.7 := step._closed_0;
+        let _x.8 := Nat.reprFast n;
+        inc[persistent][ref] _x.7;
+        let _x.9 := String.append _x.7 _x.8;
+        dec[ref] _x.8;
+        let _x.10 := ctor_1[EST.Out.error] _x.9;
+        return _x.10
+[Compiler.result] size: 1
+    def exportedStep._boxed n a.1 : obj :=
+      let res := exportedStep n a.1;
+      return res
+-/
+#guard_msgs in
+set_option trace.Compiler.result true in
+@[export test_exported_step] def exportedStep (n : Nat) : EIO String Nat := do
+  if n > 100 then throw s!"too large: {n}"
+  return n + 1
