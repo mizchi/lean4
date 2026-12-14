@@ -9,6 +9,8 @@ prelude
 public import Lean.Compiler.LCNF.FVarUtil
 public import Lean.Compiler.LCNF.PassManager
 import Lean.Compiler.LCNF.PhaseExt
+import Lean.Compiler.LCNF.ToImpureType
+import Lean.Compiler.LCNF.Types
 
 public section
 
@@ -167,9 +169,14 @@ where
   visitArg (var : Arg .pure) (borrowed : Bool) : StateRefT (Std.HashSet FVarId) CompilerM Bool := do
     let .fvar v := var | return false
     let res := (← get).contains v
-    unless borrowed do
+    -- Scalars have no reference count, so moving a use past an owned use costs nothing.
+    unless borrowed || (← isScalarType (← getType v)) do
       modify (·.insert v)
     return res
+
+  isScalarType (type : Expr) : CoreM Bool := do
+    let .const name [] := type | return false
+    try return ImpureType.Lean.Expr.isScalar (← nameToImpureType name) catch _ => return false
 
   goFVar (plannedDecision : Decision) (var : FVarId) : StateRefT (Std.HashMap FVarId Decision) BaseFloatM Unit := do
     if let some decision := (← get)[var]? then
