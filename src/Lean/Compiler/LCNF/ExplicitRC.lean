@@ -238,7 +238,7 @@ def withParams (ps : Array (Param .impure)) (x : RcM α) : RcM α := do
 def withLetDecl (decl : LetDecl .impure) (x : RcM α) : RcM α := do
   let ctorInfo :=
     match decl.value with
-    | .ctor ctorInfo .. => some ctorInfo
+    | .ctor ctorInfo .. => if decl.type.isStruct then none else some ctorInfo
     | _ => none
   let update := fun ctx =>
     let varInfo := {
@@ -547,7 +547,8 @@ def LetDecl.explicitRc (code : Code .impure) (decl : LetDecl .impure) (k : Code 
       addIncBeforeConsumeAll args (code.updateLet! decl k)
     | .oproj (var := fvarId) .. =>
       let k ← addDecIfNeeded fvarId k
-      let k ← if ← isBorrowed decl.fvarId then pure k else addInc decl.fvarId k
+      -- A field of a `struct` can be a scalar.
+      let k ← if !decl.type.isPossibleRef || (← isBorrowed decl.fvarId) then pure k else addInc decl.fvarId k
       pure <| code.updateLet! decl k
     | .uproj (var := fvarId) .. | .sproj (var := fvarId) .. | .unbox (fvarId := fvarId) .. =>
       let k ← addDecIfNeeded fvarId k
@@ -570,7 +571,13 @@ def LetDecl.explicitRc (code : Code .impure) (decl : LetDecl .impure) (k : Code 
     | .fvar fvarId args =>
       let allArgs := args.push <| .fvar fvarId
       addIncBeforeConsumeAll allArgs (code.updateLet! decl k)
-    | .lit .. | .box .. | .reset .. | .erased .. =>
+    | .box ty fvarId _ =>
+      -- Boxing a `struct` moves its fields into the new object.
+      if ty.isStruct then
+        addIncBeforeConsumeAll #[.fvar fvarId] (code.updateLet! decl k)
+      else
+        pure <| code.updateLet! decl k
+    | .lit .. | .reset .. | .erased .. =>
       pure <| code.updateLet! decl k
     | .isShared .. => unreachable!
   useLetValue decl.value
@@ -654,10 +661,127 @@ partial def Code.explicitRc (code : Code .impure) : RcM (Code .impure) := do
     return code
   | .inc .. | .dec .. | .setTag .. | .del .. | .oset .. => unreachable!
 
+/--
+Cancels `inc x` against a later `dec s` in the same block when `x` is a field of the `struct` `s`
+and only projections lie in between: the reference held by `s` is handed over to `x`, and the other
+object fields of `s` are released individually.
+-/
+partial def Code.elimStructRc (code : Code .impure) (fields : Std.HashMap FVarId (FVarId × Nat) := {}) :
+    CompilerM (Code .impure) := do
+  match code with
+  | .inc .. =>
+    let (items, rest) := collect code #[]
+    let fields ← items.foldlM (init := fields) fun fields item => do
+      let .let decl := item | return fields
+      let .oproj i s := decl.value | return fields
+      return if (← getType s).isStruct then fields.insert decl.fvarId (s, i) else fields
+    let .dec s 1 _ false none k := rest | return attachCodeDecls items (← rest.elimStructRc fields)
+    let type ← getType s
+    unless type.isStruct do return attachCodeDecls items (← rest.elimStructRc fields)
+    let mut items := items
+    let mut handedOver : Std.HashSet Nat := {}
+    for idx in 0...items.size do
+      let .inc x n check persistent := items[idx]! | continue
+      if let some (s', i) := fields[x]? then
+        if s' == s && !handedOver.contains i && !persistent then
+          handedOver := handedOver.insert i
+          items := items.set! idx (.inc x (n - 1) check persistent)
+    items := items.filter fun | .inc _ 0 .. => false | _ => true
+    if handedOver.isEmpty then return attachCodeDecls items (← rest.elimStructRc fields)
+    let mut k ← k.elimStructRc fields
+    for ty in type.structFields.reverse, i in (List.range type.structFields.size).reverse do
+      if ty.isPossibleRef && !handedOver.contains i then
+        let decl ← mkLetDecl `_f ty (.oproj i s)
+        k := .let decl (.dec decl.fvarId 1 (ty != ImpureType.object) false none k)
+    return attachCodeDecls items k
+  | .let decl k =>
+    let fields ← match decl.value with
+      | .oproj i s => do
+        if (← getType s).isStruct then pure (fields.insert decl.fvarId (s, i)) else pure fields
+      | _ => pure fields
+    return code.updateCont! (← k.elimStructRc fields)
+  | .jp decl k =>
+    let decl ← decl.updateValue (← decl.value.elimStructRc fields)
+    return code.updateFun! decl (← k.elimStructRc fields)
+  | .cases c =>
+    return code.updateAlts! (← c.alts.mapMonoM (·.mapCodeM (·.elimStructRc fields)))
+  | .dec (k := k) .. | .del (k := k) .. | .setTag (k := k) .. | .oset (k := k) .. | .uset (k := k) ..
+  | .sset (k := k) .. =>
+    return code.updateCont! (← k.elimStructRc fields)
+  | .return .. | .jmp .. | .unreach .. => return code
+where
+  /-- Collects the `inc`s and the projections that follow `code`. -/
+  collect (code : Code .impure) (items : Array (CodeDecl .impure)) :
+      Array (CodeDecl .impure) × Code .impure :=
+    match code with
+    | .inc x n check persistent k => collect k (items.push (.inc x n check persistent))
+    | .let decl k =>
+      match decl.value with
+      | .oproj .. | .sproj .. | .uproj .. | .lit .. | .erased => collect k (items.push (.let decl))
+      | _ => (items, code)
+    | _ => (items, code)
+
+/-- Removes the projections `y := oproj[i] s` from `code`, returning them in order of appearance. -/
+partial def Code.removeProjs (s : FVarId) (code : Code .impure) :
+    StateRefT (Array (LetDecl .impure)) CompilerM (Code .impure) := do
+  match code with
+  | .let decl k =>
+    if let .oproj _ s' := decl.value then
+      if s' == s then
+        modify (·.push decl)
+        return (← k.removeProjs s)
+    return code.updateCont! (← k.removeProjs s)
+  | .jp decl k =>
+    let decl ← decl.updateValue (← decl.value.removeProjs s)
+    return code.updateFun! decl (← k.removeProjs s)
+  | .cases c => return code.updateAlts! (← c.alts.mapMonoM (·.mapCodeM (·.removeProjs s)))
+  | .inc (k := k) .. | .dec (k := k) .. | .del (k := k) .. | .setTag (k := k) .. | .oset (k := k) ..
+  | .uset (k := k) .. | .sset (k := k) .. =>
+    return code.updateCont! (← k.removeProjs s)
+  | .return .. | .jmp .. | .unreach .. => return code
+
+/--
+Moves the projections of a `struct` that is used only by projections to right after its
+definition, one per field. Otherwise the `struct` would stay live until its last projection and keep
+holding references to its object fields, so that e.g. an array field passed on in between is shared
+and copied on update.
+-/
+partial def Code.hoistStructProjs (code : Code .impure) : CompilerM (Code .impure) := do
+  match code with
+  | .let decl k =>
+    unless decl.type.isStruct do return code.updateCont! (← k.hoistStructProjs)
+    let (k', projs) ← k.removeProjs decl.fvarId |>.run #[]
+    if projs.isEmpty || k'.collectUsed.contains decl.fvarId then
+      return code.updateCont! (← k.hoistStructProjs)
+    let mut canon : Array (Option (LetDecl .impure)) := .replicate decl.type.structFields.size none
+    let mut subst : FVarSubst .impure := {}
+    for proj in projs do
+      let .oproj i _ := proj.value | unreachable!
+      if let some c := canon[i]?.join then
+        subst := subst.insert proj.fvarId (.fvar c.fvarId)
+        eraseLetDecl proj
+      else
+        canon := canon.set! i proj
+    let mut k ← if subst.isEmpty then pure k' else replaceFVars k' subst false
+    for proj? in canon.reverse do
+      if let some proj := proj? then
+        k := .let proj k
+    return code.updateCont! (← k.hoistStructProjs)
+  | .jp decl k =>
+    let decl ← decl.updateValue (← decl.value.hoistStructProjs)
+    return code.updateFun! decl (← k.hoistStructProjs)
+  | .cases c => return code.updateAlts! (← c.alts.mapMonoM (·.mapCodeM (·.hoistStructProjs)))
+  | .inc (k := k) .. | .dec (k := k) .. | .del (k := k) .. | .setTag (k := k) .. | .oset (k := k) ..
+  | .uset (k := k) .. | .sset (k := k) .. =>
+    return code.updateCont! (← k.hoistStructProjs)
+  | .return .. | .jmp .. | .unreach .. => return code
+
 def Decl.explicitRc (decl : Decl .impure) :
     CompilerM (Decl .impure) := do
   let value ← decl.value.mapCodeM fun code => do
-    go code |>.run { resetTargets := collectResetTargets code } |>.run' {}
+    let code ← code.hoistStructProjs
+    let code ← go code |>.run { resetTargets := collectResetTargets code } |>.run' {}
+    code.elimStructRc
   return { decl with value }
 where
   go (code : Code .impure) : RcM (Code .impure) := do
