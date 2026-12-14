@@ -564,6 +564,7 @@ itself a `USize` or a literal, so that the `Nat` addition may become dead.
 -/
 def Folder.usizeOfNatAdd (args : Array (Arg .pure)) : FolderM (Option (LetValue .pure)) := do
   let #[.fvar fvarId] := args | return none
+  unless (← getEnv).contains ``USize.add do return none
   let some (.const ``Nat.add _ #[.fvar a, .fvar b]) ← findLetValue? (pu := .pure) fvarId | return none
   -- The `USize` value of `x` if it is available without conversion.
   let cheap? (x : FVarId) : FolderM (Option FVarId) := do
