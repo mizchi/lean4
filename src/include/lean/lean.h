@@ -1233,7 +1233,19 @@ static inline lean_object * lean_array_swap(lean_obj_arg a, b_lean_obj_arg i, b_
     return lean_array_uswap(a, ui, uj);
 }
 
-LEAN_EXPORT lean_object * lean_array_push(lean_obj_arg a, lean_obj_arg v);
+LEAN_EXPORT lean_object * lean_array_push_cold(lean_obj_arg a, lean_obj_arg v);
+
+static inline lean_object * lean_array_push(lean_obj_arg a, lean_obj_arg v) {
+    if (LEAN_LIKELY(lean_is_exclusive(a))) {
+        lean_array_object * o = lean_to_array(a);
+        if (LEAN_LIKELY(o->m_size < o->m_capacity)) {
+            o->m_data[o->m_size++] = v;
+            return a;
+        }
+    }
+    return lean_array_push_cold(a, v);
+}
+
 LEAN_EXPORT lean_object * lean_mk_array(lean_obj_arg n, lean_obj_arg v);
 
 /* Array of scalars */
@@ -1352,7 +1364,19 @@ static inline uint8_t lean_byte_array_fget(b_lean_obj_arg a, b_lean_obj_arg i) {
     return lean_byte_array_uget(a, lean_unbox(i));
 }
 
-LEAN_EXPORT lean_obj_res lean_byte_array_push(lean_obj_arg a, uint8_t b);
+LEAN_EXPORT lean_obj_res lean_byte_array_push_cold(lean_obj_arg a, uint8_t b);
+
+static inline lean_obj_res lean_byte_array_push(lean_obj_arg a, uint8_t b) {
+    if (LEAN_LIKELY(lean_is_exclusive(a))) {
+        lean_sarray_object * o = lean_to_sarray(a);
+        if (LEAN_LIKELY(o->m_size < o->m_capacity)) {
+            o->m_data[o->m_size++] = b;
+            return a;
+        }
+    }
+    return lean_byte_array_push_cold(a, b);
+}
+
 LEAN_EXPORT lean_obj_res lean_byte_array_replicate(b_lean_obj_arg n, uint8_t v);
 
 static inline lean_obj_res lean_byte_array_shrink(lean_obj_arg a, b_lean_obj_arg n) {
