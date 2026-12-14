@@ -250,6 +250,7 @@ trace: [Compiler.explicitRc] size: 15
         return _x.3
 -/
 #guard_msgs in
+set_option compiler.narrowLoopCounters false in
 set_option trace.Compiler.explicitRc true in
 def preserveTailCall (x : @&Prod Nat Nat) (a : Nat) : Nat :=
   match a with

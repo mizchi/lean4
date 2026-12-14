@@ -30,10 +30,12 @@ def loop._usize (d : ByteArray) (pos' endPos' : USize) ... :=
   let pos := USize.toNat pos'
   let endPos := USize.toNat endPos'
   if pos' + 8 ≤ endPos' then ... loop._usize d (pos' + 8) endPos' ... else ...
+def loop._nat (d : ByteArray) (pos endPos : Nat) ... := <original body calling loop._nat>
 def loop (d : ByteArray) (pos endPos : Nat) ... :=
   if isScalarObj pos && isScalarObj endPos then loop._usize d (USize.ofNat pos) (USize.ofNat endPos) ...
-  else <original body>
+  else loop._nat d pos endPos ...
 ```
+
 Soundness rests on the invariant that, in the worker, every narrowed parameter is less than
 `2^(w-1)` where `w` is the word size, i.e. that it is a scalar `Nat`. The entry check establishes it,
 and a recursive call passes either a narrowed parameter, a literal less than `2^31`, or
@@ -41,6 +43,11 @@ and a recursive call passes either a narrowed parameter, a literal less than `2^
 some `b` that is a narrowed parameter, a small literal or the size of an array (sizes are scalars,
 see the runtime facts in `ValidateClaims`). If `b` is a literal, it suffices that a dominating
 comparison `x + c' ≤ b` with `b + c - c' < 2^31` exists.
+
+A recursive call may also pass `x - y` for a narrowed parameter `x`, which is at most `x`, so that
+counters that a loop decreases, such as the `k` of a `match n with | 0 => ... | k + 1 => ...`, are
+narrowed as well. The worker computes such a subtraction with `USize.sub` if a dominating comparison
+shows that it is not truncated, for example `n ≠ 0` for `n - 1`.
 
 Loops over a `Std.Legacy.Range` such as `for i in [0:n]` step by the range's `step`, which is a
 parameter that, like the bound, every recursive call passes unchanged. A recursive call may hence
@@ -190,6 +197,8 @@ def validity (narrowed invariant : FVarIdHashSet) (facts : List Fact) (arg : Arg
   if narrowed.contains x then return .valid
   let value? ← findLetValue? (pu := .pure) x
   if let some (.lit (.nat n)) := value? then return if n < maxOffset then .valid else .invalid
+  if let some (.const ``Nat.sub _ #[.fvar a, _]) := value? then
+    if narrowed.contains a then return .valid
   let (base, offset) ← decompose x
   if narrowed.contains base && offset < maxOffset then
     let valid ← facts.anyM fun f => do
@@ -214,8 +223,12 @@ def validity (narrowed invariant : FVarIdHashSet) (facts : List Fact) (arg : Arg
   let some f := facts.find? fun f => f.base == base && isInvariant f.bound | return .invalid
   return .ifScalarSum f.bound step
 
-/-- Whether `x` can be computed exactly on `USize` in the worker. -/
-def isExact (narrowed : FVarIdHashSet) (x : FVarId) : CompilerM Bool := do
+/--
+Whether `x` can be computed exactly on `USize` in the worker, where the subtractions `subs` are
+computed with `USize.sub`.
+-/
+def isExact (narrowed subs : FVarIdHashSet) (x : FVarId) : CompilerM Bool := do
+  if subs.contains x then return true
   if ← isBound narrowed x then return true
   let (base, offset) ← decompose x
   if narrowed.contains base && offset < maxOffset then return true
@@ -223,25 +236,56 @@ def isExact (narrowed : FVarIdHashSet) (x : FVarId) : CompilerM Bool := do
   let some (.const ``Nat.add _ #[.fvar a, .fvar b]) ← findLetValue? (pu := .pure) x | return false
   isBound narrowed a <&&> isBound narrowed b
 
+/-- The `USize` variant of the comparison `fn`. -/
+def usizeComparison? (fn : Name) : Option Name :=
+  if fn == ``Nat.decLe then some ``USize.decLe
+  else if fn == ``Nat.decLt then some ``USize.decLt
+  else if fn == ``Nat.decEq then some ``USize.decEq
+  else none
+
 /--
 The comparisons in `code`, other than `hoisted`, that can be computed exactly on `USize` in the
 worker.
 -/
-partial def exactComparisons (narrowed : FVarIdHashSet)
+partial def exactComparisons (narrowed subs : FVarIdHashSet)
     (hoisted : Std.HashMap FVarId (LetValue .pure)) (code : Code .pure)
     (acc : FVarIdHashSet := {}) : CompilerM FVarIdHashSet := do
   match code with
   | .let decl k =>
     let mut acc := acc
     if let .const fn _ #[.fvar a, .fvar b] := decl.value then
-      if (fn == ``Nat.decLe || fn == ``Nat.decLt) && !hoisted.contains decl.fvarId then
-        if (← isExact narrowed a) && (← isExact narrowed b) then acc := acc.insert decl.fvarId
-    exactComparisons narrowed hoisted k acc
+      if (usizeComparison? fn).isSome && !hoisted.contains decl.fvarId then
+        if (← isExact narrowed subs a) && (← isExact narrowed subs b) then
+          acc := acc.insert decl.fvarId
+    exactComparisons narrowed subs hoisted k acc
   | .fun decl k _ | .jp decl k =>
-    exactComparisons narrowed hoisted k (← exactComparisons narrowed hoisted decl.value acc)
+    let acc ← exactComparisons narrowed subs hoisted decl.value acc
+    exactComparisons narrowed subs hoisted k acc
   | .cases c =>
-    c.alts.foldlM (init := acc) fun acc alt => exactComparisons narrowed hoisted alt.getCode acc
+    c.alts.foldlM (init := acc) fun acc alt =>
+      exactComparisons narrowed subs hoisted alt.getCode acc
   | .jmp .. | .return .. | .unreach .. => return acc
+
+/-- The subtractions in `code` whose operands can be computed exactly on `USize` in the worker. -/
+partial def subCandidates (narrowed : FVarIdHashSet) (code : Code .pure)
+    (acc : FVarIdHashSet := {}) : CompilerM FVarIdHashSet := do
+  match code with
+  | .let decl k =>
+    let mut acc := acc
+    if let .const ``Nat.sub _ #[.fvar a, .fvar b] := decl.value then
+      if (← isExact narrowed acc a) && (← isExact narrowed acc b) then
+        acc := acc.insert decl.fvarId
+    subCandidates narrowed k acc
+  | .fun decl k _ | .jp decl k =>
+    subCandidates narrowed k (← subCandidates narrowed decl.value acc)
+  | .cases c => c.alts.foldlM (init := acc) fun acc alt => subCandidates narrowed alt.getCode acc
+  | .jmp .. | .return .. | .unreach .. => return acc
+
+/-- What computing the subtraction `value`, `a - b`, with `USize.sub` relies on: `b ≤ a < 2^w`. -/
+private def subClaims (value : LetValue .pure) : CompilerM (Array ValidateClaims.Ineq) := do
+  let .const ``Nat.sub _ #[.fvar a, .fvar b] := value | return #[.never]
+  let a ← ValidateClaims.linearize a
+  return #[.lt a ValidateClaims.usizeBound, .le (← ValidateClaims.linearize b) a]
 
 open ValidateClaims in
 /--
@@ -299,9 +343,7 @@ partial def rewrite (declName workerName : Name) (narrowedIdx : Array Nat) (exac
             args := args.set! i (.fvar (← NarrowArrayIndex.mkUSizeOfNat x))
           pure (some (.const workerName [] args))
         else if let #[.fvar a, .fvar b] := args then
-          let uFn? := if fn == ``Nat.decLe then some ``USize.decLe
-            else if fn == ``Nat.decLt then some ``USize.decLt else none
-          if let some uFn := uFn? then
+          if let some uFn := usizeComparison? fn then
             if exact.contains decl.fvarId then
               let a ← NarrowArrayIndex.mkUSizeOfNat a
               let b ← NarrowArrayIndex.mkUSizeOfNat b
@@ -320,6 +362,29 @@ partial def rewrite (declName workerName : Name) (narrowedIdx : Array Nat) (exac
   | .cases c =>
     let alts ← c.alts.mapMonoM fun (alt : Alt .pure) =>
       return alt.updateCode (← rewrite declName workerName narrowedIdx exact hoisted alt.getCode)
+    return code.updateAlts! alts
+  | .jmp .. | .return .. | .unreach .. => return code
+
+/-- Compute the subtractions `subs` with `USize.sub`, converting the results back to `Nat`. -/
+partial def rewriteSubs (subs : FVarIdHashSet) (code : Code .pure) : M (Code .pure) := do
+  match code with
+  | .let decl k =>
+    let k ← rewriteSubs subs k
+    if let .const ``Nat.sub _ #[.fvar a, .fvar b] := decl.value then
+      if subs.contains decl.fvarId then
+        set (#[] : Array (CodeDecl .pure))
+        let a ← NarrowArrayIndex.mkUSizeOfNat a
+        let b ← NarrowArrayIndex.mkUSizeOfNat b
+        let u ← NarrowArrayIndex.emit (.const ``USize.sub [] #[.fvar a, .fvar b])
+        let decl ← decl.updateValue (.const ``USize.toNat [] #[.fvar u])
+        return attachCodeDecls (← get) (.let decl k)
+    return code.updateLet! decl k
+  | .fun decl k _ | .jp decl k =>
+    let decl ← decl.update' decl.type (← rewriteSubs subs decl.value)
+    return code.updateFun! decl (← rewriteSubs subs k)
+  | .cases c =>
+    let alts ← c.alts.mapMonoM fun (alt : Alt .pure) =>
+      return alt.updateCode (← rewriteSubs subs alt.getCode)
     return code.updateAlts! alts
   | .jmp .. | .return .. | .unreach .. => return code
 
@@ -363,7 +428,8 @@ def Decl.narrowLoopCounters (decl : Decl .pure) : CompilerM (Array (Decl .pure))
   if decl.inlineAttr?.isSome || !code.sizeLe maxDeclSize then return #[decl]
   -- Early in `Init`, the `USize` operations may not be defined yet.
   let env ← getEnv
-  unless [``USize.ofNat, ``USize.toNat, ``USize.decLe, ``USize.decLt].all env.contains do
+  unless [``USize.ofNat, ``USize.toNat, ``USize.decLe, ``USize.decLt, ``USize.decEq].all
+      env.contains do
     return #[decl]
   let natIdx := (Array.range decl.params.size).filter fun i =>
     decl.params[i]!.type == .const ``Nat []
@@ -409,10 +475,20 @@ def Decl.narrowLoopCounters (decl : Decl .pure) : CompilerM (Array (Decl .pure))
     let some b := decl.params.findIdx? (·.fvarId == f.bound) | unreachable!
     hoisted := hoisted.insert check.fvarId fast
     unless sizeChecks.contains (b, a, key.kind) do sizeChecks := sizeChecks.push (b, a, key.kind)
-  let exact ← exactComparisons narrowed hoisted code
   let pre := precondition narrowedIdx scalarSums sizeChecks
+  let entry ← pre (decl.params.map (.fvar ·.fvarId))
+  -- Subtractions that are not shown to be untruncated stay on `Nat`.
+  let candidates ← if env.contains ``USize.sub then subCandidates narrowed code else pure {}
+  let subs ← if candidates.isEmpty then pure candidates else
+    let claims ← ValidateClaims.collect (code := code) fun letDecl =>
+      if candidates.contains letDecl.fvarId then subClaims letDecl.value else pure #[]
+    let failed ← ValidateClaims.check code claims entry
+    pure (failed.fold (init := candidates) (·.erase ·))
+  let exact ← exactComparisons narrowed subs hoisted code
   let claims ← ValidateClaims.collect (code := code) fun letDecl => do
     let mut cs : Array ValidateClaims.Ineq := #[]
+    if subs.contains letDecl.fvarId then
+      cs := cs ++ (← subClaims letDecl.value)
     if let some fast := hoisted[letDecl.fvarId]? then
       cs := cs.push ((← ValidateClaims.sameIfInBounds? letDecl.value fast).getD .never)
     if exact.contains letDecl.fvarId then
@@ -422,13 +498,14 @@ def Decl.narrowLoopCounters (decl : Decl .pure) : CompilerM (Array (Decl .pure))
     if let .const fn _ args := letDecl.value then
       if fn == decl.name then cs := cs ++ (← pre args)
     return cs
-  let failed ← ValidateClaims.check code claims (← pre (decl.params.map (.fvar ·.fvarId)))
+  let failed ← ValidateClaims.check code claims entry
   ValidateClaims.report `narrowLoopCounters decl.name claims.size failed
   unless failed.isEmpty do return #[decl]
   let workerName := decl.name ++ `_usize
   let resultType ← code.inferType
-  -- Slow path for the dispatcher, made before the worker reuses the original variables.
+  -- The dispatcher and its slow path, made before the worker reuses the original variables.
   let slowDecl ← decl.internalize
+  let natDecl ← decl.internalize
   -- Worker: bind each narrowed parameter to the `Nat` value of a new `USize` parameter.
   let mut params := #[]
   let mut prefixDecls : Array (CodeDecl .pure) := #[]
@@ -443,7 +520,9 @@ def Decl.narrowLoopCounters (decl : Decl .pure) : CompilerM (Array (Decl .pure))
       prefixDecls := prefixDecls.push (.let letDecl)
     else
       params := params.push param
-  let body ← rewrite decl.name workerName narrowedIdx exact hoisted code |>.run {} |>.run' #[]
+  let rewriteBody : M (Code .pure) := do
+    rewrite decl.name workerName narrowedIdx exact hoisted (← rewriteSubs subs code)
+  let body ← rewriteBody.run {} |>.run' #[]
   let workerType ← mkForallParams params resultType
   let worker := { decl with name := workerName, levelParams := [], type := workerType, params,
                             value := .code (attachCodeDecls prefixDecls body) }
@@ -460,8 +539,15 @@ def Decl.narrowLoopCounters (decl : Decl .pure) : CompilerM (Array (Decl .pure))
       unitWorker.saveMono
       pure (some unitWorker)
   -- Dispatcher: enter the worker if all narrowed arguments are scalars.
-  let .code slow := slowDecl.value | unreachable!
-  let slowJp ← mkAuxJpDecl #[] slow
+  -- The slow path is a separate declaration that calls itself, so that the dispatcher is a short
+  -- sequence of checks before a tail call.
+  let natName := decl.name ++ `_nat
+  let .code natBody := natDecl.value | unreachable!
+  let natBody ← renameCalls decl.name natName natBody
+  let natDecl := { natDecl with name := natName, value := .code natBody }
+  let slowCall ← mkLetDecl (← mkFreshBinderName `_x) resultType
+    (.const natDecl.name (decl.levelParams.map .param) (slowDecl.params.map (.fvar ·.fvarId)))
+  let slowJp ← mkAuxJpDecl #[] (.let slowCall (.return slowCall.fvarId))
   let mut args : Array (Arg .pure) := slowDecl.params.map (.fvar ·.fvarId)
   let mut convDecls : Array (CodeDecl .pure) := #[]
   for i in narrowedIdx do
@@ -516,12 +602,16 @@ def Decl.narrowLoopCounters (decl : Decl .pure) : CompilerM (Array (Decl .pure))
   ValidateClaims.report `narrowLoopCounters slowDecl.name claims.size failed
   -- The worker already uses the original variables.
   unless failed.isEmpty do return #[slowDecl]
-  let dispatcher := { slowDecl with value := .code dispatcherBody }
+  natDecl.saveMono
+  -- Inlining the dispatcher would make callers merge the results of the worker and the slow path in
+  -- a join point, which keeps them from returning structures unboxed.
+  let dispatcher := { slowDecl with
+    value := .code dispatcherBody, recursive := false, inlineAttr? := some .noinline }
   dispatcher.saveMono
   trace[Compiler.narrowLoopCounters.narrowed] "{decl.name}: narrowed {narrowedIdx.map (decl.params[·]!.binderName)}"
   unless hoisted.isEmpty do
     trace[Compiler.narrowLoopCounters.hoisted] "{decl.name}: hoisted {hoisted.size} bounds checks"
-  return #[worker] ++ unitWorker?.toArray ++ #[dispatcher]
+  return #[worker] ++ unitWorker?.toArray ++ #[natDecl, dispatcher]
 
 register_builtin_option compiler.narrowLoopCounters : Bool := {
   defValue := true
