@@ -15,6 +15,7 @@ public import Lean.Compiler.LCNF.LambdaLifting
 public import Lean.Compiler.LCNF.FloatLetIn
 public import Lean.Compiler.LCNF.ReduceArity
 public import Lean.Compiler.LCNF.FlattenStructParams
+public import Lean.Compiler.LCNF.ShareTails
 public import Lean.Compiler.LCNF.NarrowArrayIndex
 public import Lean.Compiler.LCNF.NarrowLoopCounters
 public import Lean.Compiler.LCNF.CoalesceBoundsChecks
@@ -143,6 +144,7 @@ def builtinPassManager : PassManager := {
     narrowArrayIndex,
     simp (occurrence := 5) (phase := .mono),
     flattenJpParams,
+    shareTails,
     floatLetIn (phase := .mono) (occurrence := 3),
     elimDeadBranches,
     cse (occurrence := 2) (phase := .mono),
