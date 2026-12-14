@@ -15,6 +15,7 @@ public import Lean.Compiler.LCNF.LambdaLifting
 public import Lean.Compiler.LCNF.FloatLetIn
 public import Lean.Compiler.LCNF.ReduceArity
 public import Lean.Compiler.LCNF.FlattenStructParams
+public import Lean.Compiler.LCNF.NarrowArrayIndex
 public import Lean.Compiler.LCNF.ElimDeadBranches
 public import Lean.Compiler.LCNF.StructProjCases
 public import Lean.Compiler.LCNF.ExtractClosed
@@ -135,7 +136,9 @@ def builtinPassManager : PassManager := {
   ]
   monoPassesNoLambda := #[
     extendJoinPointContext (phase := .mono) (occurrence := 1),
+    narrowArrayIndex,
     simp (occurrence := 5) (phase := .mono),
+    floatLetIn (phase := .mono) (occurrence := 3),
     elimDeadBranches,
     cse (occurrence := 2) (phase := .mono),
     saveMono,  -- End of mono phase
