@@ -1,0 +1,445 @@
+/-
+Copyright (c) 2026 mizchi. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: mizchi
+-/
+module
+
+prelude
+public import Lean.Compiler.LCNF.NarrowArrayIndex
+import Lean.Compiler.LCNF.Internalize
+import Lean.Compiler.LCNF.CoalesceBoundsChecks
+
+public section
+
+namespace Lean.Compiler.LCNF
+/-!
+# Narrowing `Nat` loop counters to `USize`
+
+A loop over a byte buffer usually keeps its position in a `Nat` parameter:
+```
+def loop (d : ByteArray) (pos endPos : Nat) ... :=
+  if pos + 8 ≤ endPos then ... loop d (pos + 8) endPos ... else ...
+```
+Every iteration then performs `Nat` additions and comparisons, which check for big numbers.
+This pass finds `Nat` parameters of a recursive function whose new values at every recursive call
+are bounded by a comparison dominating the call, and creates a worker in which they are `USize`s:
+```
+def loop._usize (d : ByteArray) (pos' endPos' : USize) ... :=
+  let pos := USize.toNat pos'
+  let endPos := USize.toNat endPos'
+  if pos' + 8 ≤ endPos' then ... loop._usize d (pos' + 8) endPos' ... else ...
+def loop (d : ByteArray) (pos endPos : Nat) ... :=
+  if isScalarObj pos && isScalarObj endPos then loop._usize d (USize.ofNat pos) (USize.ofNat endPos) ...
+  else <original body>
+```
+Soundness rests on the invariant that, in the worker, every narrowed parameter is less than
+`2^(w-1)` where `w` is the word size, i.e. that it is a scalar `Nat`. The entry check establishes it,
+and a recursive call passes either a narrowed parameter, a literal less than `2^31`, or
+`x + c` with `x` narrowed and `c < 2^31` such that a dominating comparison shows `x + c ≤ b` for
+some `b` that is a narrowed parameter, a small literal or the size of an array (the runtime
+represents sizes as scalars). If `b` is a literal, it suffices that a dominating comparison
+`x + c' ≤ b` with `b + c - c' < 2^31` exists.
+
+Loops over a `Std.Legacy.Range` such as `for i in [0:n]` step by the range's `step`, which is a
+parameter that, like the bound, every recursive call passes unchanged. A recursive call may hence
+also pass `x + s` for an invariant narrowed parameter `s` if a dominating comparison
+`x + c' ≤ b` or `x + c' < b` exists for an invariant narrowed parameter `b`: the dispatcher then
+also checks that `b + s` is a scalar, which bounds `x + s` for all iterations. Since such steps are
+usually `1`, a small worker gets a copy `f._usize_step1` in which they are the literal `1`, which the
+dispatcher calls if they are; this lets the C compiler vectorize loops such as
+`for i in [0:n] do s := s + d[i]!.toUInt64`.
+
+Comparisons between such terms, and between sums of two of them, can be computed on `USize`
+without overflow.
+
+The worker also omits bounds checks that follow from the comparisons dominating them: an access
+`a[x + k]!` with `x + k < b` for an invariant parameter `b`, where `a` is an invariant parameter as
+well, is in bounds if `b ≤ a.size`, which the dispatcher checks once. This removes the check of
+`d[pos]!` from
+```
+def rem1 (h : UInt64) (d : ByteArray) (pos endPos : Nat) : UInt64 :=
+  if pos < endPos then rem1 (h ^^^ d[pos]!.toUInt64) d (pos + 1) endPos else h
+```
+Only checks whose failure panics are omitted: a loop that stops early when `x + k < a.size` fails
+may well have `b > a.size`, and would then never enter the worker.
+-/
+namespace NarrowLoopCounters
+
+/-- Constant offsets must be smaller than this, so that adding them to a scalar cannot overflow. -/
+def maxOffset : Nat := 2^31
+
+/-- Declarations larger than this are skipped, as the pass duplicates their body. -/
+def maxDeclSize : Nat := 1024
+
+/-- Upper bound on the size of a worker that gets a copy in which its steps are `1`. -/
+def maxUnitStepSize : Nat := 64
+
+/-- Decompose `x` into `base + offset` for a literal `offset`. -/
+partial def decompose (x : FVarId) (offset : Nat := 0) : CompilerM (FVarId × Nat) := do
+  if let some (.const ``Nat.add _ #[.fvar b, .fvar l]) ← findLetValue? (pu := .pure) x then
+    if let some (.lit (.nat n)) ← findLetValue? (pu := .pure) l then
+      return ← decompose b (offset + n)
+  return (x, offset)
+
+/-- `base + offset ≤ bound`, or `<` if `strict`. -/
+structure Fact where
+  base : FVarId
+  offset : Nat
+  bound : FVarId
+  strict : Bool
+  deriving BEq
+
+def isSize (value : LetValue .pure) : Bool :=
+  match value with
+  | .const ``ByteArray.size _ #[_] | .const ``Array.size _ #[_, _] => true
+  | _ => false
+
+structure State where
+  /-- Arguments of the recursive calls, with the facts known at the call. -/
+  calls : Array (Array (Arg .pure) × List Fact) := #[]
+  /-- Facts known at each jump to a join point. -/
+  jumps : Std.HashMap FVarId (Array (List Fact)) := {}
+  /-- Bounds checks and checked accesses, with the facts known where they are computed. -/
+  checks : Array (LetDecl .pure × List Fact) := #[]
+  /-- Variables whose `false` case panics where they are the discriminant of a `cases`. -/
+  panicking : FVarIdHashSet := {}
+
+abbrev AnalyzeM := ReaderT Name (StateRefT State CompilerM)
+
+def factOf? (discr : FVarId) : CompilerM (Option Fact) := do
+  let some (.const fn _ #[.fvar a, .fvar b]) ← findLetValue? (pu := .pure) discr | return none
+  let strict ← match fn with
+    | ``Nat.decLe => pure false
+    | ``Nat.decLt => pure true
+    | _ => return none
+  let (base, offset) ← decompose a
+  return some { base, offset, bound := b, strict }
+
+/-- Whether `code` panics, as the failure cases of checked array accesses do. -/
+partial def panics (code : Code .pure) : Bool :=
+  match code with
+  | .let decl k =>
+    match decl.value with
+    | .const fn .. => isPanic fn || panics k
+    | _ => panics k
+  | .unreach .. => true
+  | _ => false
+where
+  isPanic (fn : Name) : Bool :=
+    let fn := if fn matches .str _ "_redArg" then fn.getPrefix else fn
+    fn == ``outOfBounds || fn == ``panicCore || fn matches .str _ "_cold"
+
+def intersect (factss : Array (List Fact)) : List Fact :=
+  match factss[0]? with
+  | none => []
+  | some facts => facts.filter fun f => factss.all (·.contains f)
+
+partial def analyze (code : Code .pure) (facts : List Fact) : AnalyzeM Unit := do
+  match code with
+  | .let decl k =>
+    if let .const fn _ args := decl.value then
+      if fn == (← read) then
+        modify fun s => { s with calls := s.calls.push (args, facts) }
+    if (← CoalesceBoundsChecks.classify? decl.value).isSome then
+      modify fun s => { s with checks := s.checks.push (decl, facts) }
+    analyze k facts
+  | .fun decl k _ => analyze decl.value []; analyze k facts
+  | .jp decl k =>
+    analyze k facts
+    analyze decl.value (intersect ((← get).jumps.getD decl.fvarId #[]))
+  | .jmp fvarId _ =>
+    modify fun s => { s with jumps := s.jumps.alter fvarId fun fs? => some ((fs?.getD #[]).push facts) }
+  | .cases c =>
+    let fact? ← factOf? c.discr
+    if c.alts.any (fun | .alt ``Bool.false _ k => panics k | _ => false) then
+      modify fun s => { s with panicking := s.panicking.insert c.discr }
+    for alt in c.alts do
+      match alt, fact? with
+      | .alt ``Bool.true _ k, some fact => analyze k (fact :: facts)
+      | _, _ => analyze alt.getCode facts
+  | .return .. | .unreach .. => pure ()
+
+/-- Whether `x` is known to be a scalar in the worker, given the narrowed parameters `narrowed`. -/
+def isBound (narrowed : FVarIdHashSet) (x : FVarId) : CompilerM Bool := do
+  if narrowed.contains x then return true
+  match ← findLetValue? (pu := .pure) x with
+  | some (.lit (.nat n)) => return n < maxOffset
+  | some value => return isSize value
+  | none => return false
+
+inductive Validity where
+  | invalid
+  | valid
+  /-- Valid if the dispatcher checks that `bound + step` is a scalar. -/
+  | ifScalarSum (bound step : FVarId)
+
+/--
+Whether passing `arg` for a narrowed parameter maintains the invariant, where `invariant` are the
+parameters that every recursive call passes unchanged.
+-/
+def validity (narrowed invariant : FVarIdHashSet) (facts : List Fact) (arg : Arg .pure) :
+    CompilerM Validity := do
+  let .fvar x := arg | return .invalid
+  if narrowed.contains x then return .valid
+  let value? ← findLetValue? (pu := .pure) x
+  if let some (.lit (.nat n)) := value? then return if n < maxOffset then .valid else .invalid
+  let (base, offset) ← decompose x
+  if narrowed.contains base && offset < maxOffset then
+    let valid ← facts.anyM fun f => do
+      unless f.base == base && f.offset < maxOffset do return false
+      let slack := if f.strict then 1 else 0
+      if offset ≤ f.offset + slack then
+        isBound narrowed f.bound
+      else if let some (.lit (.nat n)) ← findLetValue? (pu := .pure) f.bound then
+        -- `base + offset ≤ n - f.offset - slack + offset`
+        return n + offset < maxOffset + f.offset + slack
+      else
+        return false
+    if valid then return .valid
+  let isInvariant (y : FVarId) := narrowed.contains y && invariant.contains y
+  let some (.const ``Nat.add _ #[.fvar a, .fvar b]) := value? | return .invalid
+  let some (base, step) :=
+    if narrowed.contains a && isInvariant b then some (a, b)
+    else if narrowed.contains b && isInvariant a then some (b, a)
+    else none
+    | return .invalid
+  -- `base + step ≤ bound + step` follows from `base + f.offset ≤ bound`.
+  let some f := facts.find? fun f => f.base == base && isInvariant f.bound | return .invalid
+  return .ifScalarSum f.bound step
+
+/-- Whether `x` can be computed exactly on `USize` in the worker. -/
+def isExact (narrowed : FVarIdHashSet) (x : FVarId) : CompilerM Bool := do
+  if ← isBound narrowed x then return true
+  let (base, offset) ← decompose x
+  if narrowed.contains base && offset < maxOffset then return true
+  -- The sum of two scalars does not overflow.
+  let some (.const ``Nat.add _ #[.fvar a, .fvar b]) ← findLetValue? (pu := .pure) x | return false
+  isBound narrowed a <&&> isBound narrowed b
+
+abbrev M := NarrowArrayIndex.M
+
+/--
+Rewrite the worker's body: recursive calls go to the worker, comparisons use `USize`, and the
+checks in `hoisted` are replaced by their in-bounds variants.
+-/
+partial def rewrite (declName workerName : Name) (narrowedIdx : Array Nat) (narrowed : FVarIdHashSet)
+    (hoisted : Std.HashMap FVarId (LetValue .pure)) (code : Code .pure) : M (Code .pure) := do
+  match code with
+  | .let decl k =>
+    let k ← rewrite declName workerName narrowedIdx narrowed hoisted k
+    set (#[] : Array (CodeDecl .pure))
+    let value? : Option (LetValue .pure) ← if let some value := hoisted[decl.fvarId]? then
+      pure (some value) else match decl.value with
+      | .const fn _ args =>
+        if fn == declName then
+          let mut args := args
+          for i in narrowedIdx do
+            let .fvar x := args[i]! | unreachable!
+            args := args.set! i (.fvar (← NarrowArrayIndex.mkUSizeOfNat x))
+          pure (some (.const workerName [] args))
+        else if let #[.fvar a, .fvar b] := args then
+          let uFn? := if fn == ``Nat.decLe then some ``USize.decLe
+            else if fn == ``Nat.decLt then some ``USize.decLt else none
+          if let some uFn := uFn? then
+            if (← isExact narrowed a) && (← isExact narrowed b) then
+              let a ← NarrowArrayIndex.mkUSizeOfNat a
+              let b ← NarrowArrayIndex.mkUSizeOfNat b
+              pure (some (.const uFn [] #[.fvar a, .fvar b]))
+            else pure none
+          else pure none
+        else pure none
+      | _ => pure none
+    if let some value := value? then
+      return attachCodeDecls (← get) (.let (← decl.updateValue value) k)
+    return code.updateLet! decl k
+  | .fun decl k _ | .jp decl k =>
+    let value ← rewrite declName workerName narrowedIdx narrowed hoisted decl.value
+    let decl ← decl.update' decl.type value
+    return code.updateFun! decl (← rewrite declName workerName narrowedIdx narrowed hoisted k)
+  | .cases c =>
+    let alts ← c.alts.mapMonoM fun (alt : Alt .pure) =>
+      return alt.updateCode (← rewrite declName workerName narrowedIdx narrowed hoisted alt.getCode)
+    return code.updateAlts! alts
+  | .jmp .. | .return .. | .unreach .. => return code
+
+/-- Replace the calls to `fn` in `code` by calls to `fn'`. -/
+partial def renameCalls (fn fn' : Name) (code : Code .pure) : CompilerM (Code .pure) := do
+  match code with
+  | .let decl k =>
+    let k ← renameCalls fn fn' k
+    if let .const f us args := decl.value then
+      if f == fn then return code.updateLet! (← decl.updateValue (.const fn' us args)) k
+    return code.updateLet! decl k
+  | .fun decl k _ | .jp decl k =>
+    let decl ← decl.update' decl.type (← renameCalls fn fn' decl.value)
+    return code.updateFun! decl (← renameCalls fn fn' k)
+  | .cases c =>
+    let alts ← c.alts.mapMonoM fun (alt : Alt .pure) =>
+      return alt.updateCode (← renameCalls fn fn' alt.getCode)
+    return code.updateAlts! alts
+  | .jmp .. | .return .. | .unreach .. => return code
+
+/-- A copy of `worker`, named `name`, in which the parameters at `steps` are replaced by `1`. -/
+def mkUnitStepWorker (worker : Decl .pure) (name : Name) (steps : Array Nat) :
+    CompilerM (Decl .pure) := do
+  let copy ← worker.internalize
+  let .code body := copy.value | unreachable!
+  let mut subst : FVarSubst .pure := {}
+  let mut ones : Array (CodeDecl .pure) := #[]
+  for j in steps do
+    let one ← mkAuxLetDecl (.lit (.usize 1))
+    ones := ones.push (.let one)
+    subst := subst.insert copy.params[j]!.fvarId (.fvar one.fvarId)
+  let body ← renameCalls worker.name name (← replaceFVars body subst false)
+  return { copy with name, value := .code (attachCodeDecls ones body) }
+
+end NarrowLoopCounters
+
+open NarrowLoopCounters
+
+def Decl.narrowLoopCounters (decl : Decl .pure) : CompilerM (Array (Decl .pure)) := do
+  let .code code := decl.value | return #[decl]
+  if decl.inlineAttr?.isSome || !code.sizeLe maxDeclSize then return #[decl]
+  -- Early in `Init`, the `USize` operations may not be defined yet.
+  let env ← getEnv
+  unless [``USize.ofNat, ``USize.toNat, ``USize.decLe, ``USize.decLt].all env.contains do
+    return #[decl]
+  let natIdx := (Array.range decl.params.size).filter fun i =>
+    decl.params[i]!.type == .const ``Nat []
+  if natIdx.isEmpty then return #[decl]
+  let (_, s) ← analyze code [] |>.run decl.name |>.run {}
+  if s.calls.isEmpty then return #[decl]
+  unless s.calls.all (·.1.size == decl.params.size) do return #[decl]
+  let isUnchanged (i : Nat) := s.calls.all fun (args, _) => args[i]! == .fvar decl.params[i]!.fvarId
+  let invariant : FVarIdHashSet :=
+    natIdx.foldl (init := {}) fun s i => if isUnchanged i then s.insert decl.params[i]!.fvarId else s
+  -- Greatest set of parameters for which all recursive calls maintain the invariant.
+  let mut narrowedIdx := natIdx
+  for _ in *...natIdx.size do
+    let narrowed : FVarIdHashSet := narrowedIdx.foldl (·.insert decl.params[·]!.fvarId) {}
+    let next ← narrowedIdx.filterM fun i =>
+      s.calls.allM fun (args, facts) => do
+        return !((← validity narrowed invariant facts args[i]!) matches .invalid)
+    if next.size == narrowedIdx.size then break
+    narrowedIdx := next
+  -- Only worthwhile if some narrowed parameter changes from one iteration to the next.
+  unless narrowedIdx.any (!isUnchanged ·) do return #[decl]
+  let narrowed : FVarIdHashSet := narrowedIdx.foldl (·.insert decl.params[·]!.fvarId) {}
+  -- Sums of parameter indices that the dispatcher checks to be scalars.
+  let mut scalarSums : Array (Nat × Nat) := #[]
+  for i in narrowedIdx do
+    for (args, facts) in s.calls do
+      if let .ifScalarSum bound step ← validity narrowed invariant facts args[i]! then
+        let some b := decl.params.findIdx? (·.fvarId == bound) | unreachable!
+        let some st := decl.params.findIdx? (·.fvarId == step) | unreachable!
+        unless scalarSums.contains (b, st) do scalarSums := scalarSums.push (b, st)
+  -- Checks that follow from the facts if `bound ≤ arr.size`, as pairs of parameter indices.
+  let mut hoisted : Std.HashMap FVarId (LetValue .pure) := {}
+  let mut sizeChecks : Array (Nat × Nat × CoalesceBoundsChecks.Kind) := #[]
+  for (check, facts) in s.checks do
+    let some (key, offset, fast) ← CoalesceBoundsChecks.classify? check.value | unreachable!
+    if fast matches .const ``Bool.true .. && !s.panicking.contains check.fvarId then continue
+    let some a := decl.params.findIdx? (·.fvarId == key.arr) | continue
+    unless isUnchanged a do continue
+    let some f := facts.find? fun f =>
+      f.base == key.base && offset < f.offset + (if f.strict then 1 else 0) &&
+        (decl.params.findIdx? (·.fvarId == f.bound)).any isUnchanged
+      | continue
+    let some b := decl.params.findIdx? (·.fvarId == f.bound) | unreachable!
+    hoisted := hoisted.insert check.fvarId fast
+    unless sizeChecks.contains (b, a, key.kind) do sizeChecks := sizeChecks.push (b, a, key.kind)
+  let workerName := decl.name ++ `_usize
+  let resultType ← code.inferType
+  -- Slow path for the dispatcher, made before the worker reuses the original variables.
+  let slowDecl ← decl.internalize
+  -- Worker: bind each narrowed parameter to the `Nat` value of a new `USize` parameter.
+  let mut params := #[]
+  let mut prefixDecls : Array (CodeDecl .pure) := #[]
+  for param in decl.params, i in *...decl.params.size do
+    if narrowedIdx.contains i then
+      let uParam ← mkParam param.binderName (.const ``USize []) false
+      params := params.push uParam
+      modifyLCtx (·.eraseParam param)
+      let letDecl := { fvarId := param.fvarId, binderName := param.binderName, type := param.type,
+                       value := .const ``USize.toNat [] #[.fvar uParam.fvarId] }
+      modifyLCtx (·.addLetDecl letDecl)
+      prefixDecls := prefixDecls.push (.let letDecl)
+    else
+      params := params.push param
+  let body ← rewrite decl.name workerName narrowedIdx narrowed hoisted code |>.run {} |>.run' #[]
+  let workerType ← mkForallParams params resultType
+  let worker := { decl with name := workerName, levelParams := [], type := workerType, params,
+                            value := .code (attachCodeDecls prefixDecls body) }
+  worker.saveMono
+  let steps := scalarSums.foldl (init := #[]) fun steps (_, st) =>
+    if steps.contains st then steps else steps.push st
+  let small := match worker.value with
+    | .code c => c.sizeLe maxUnitStepSize
+    | _ => false
+  let unitWorker? ← if steps.isEmpty || !small then
+      pure none
+    else
+      let unitWorker ← mkUnitStepWorker worker (decl.name ++ `_usize_step1) steps
+      unitWorker.saveMono
+      pure (some unitWorker)
+  -- Dispatcher: enter the worker if all narrowed arguments are scalars.
+  let .code slow := slowDecl.value | unreachable!
+  let slowJp ← mkAuxJpDecl #[] slow
+  let mut args : Array (Arg .pure) := slowDecl.params.map (.fvar ·.fvarId)
+  let mut convDecls : Array (CodeDecl .pure) := #[]
+  for i in narrowedIdx do
+    let u ← mkAuxLetDecl (.const ``USize.ofNat [] #[.fvar slowDecl.params[i]!.fvarId])
+    convDecls := convDecls.push (.let u)
+    args := args.set! i (.fvar u.fvarId)
+  let call ← mkAuxLetDecl (.const workerName [] args)
+  let mut enter : Code .pure := .let call (.return call.fvarId)
+  if let some unitWorker := unitWorker? then
+    let unitCall ← mkAuxLetDecl (.const unitWorker.name [] args)
+    let mut enterUnit : Code .pure := .let unitCall (.return unitCall.fvarId)
+    for st in steps.reverse do
+      let one ← mkAuxLetDecl (.lit (.usize 1))
+      let .fvar u := args[st]! | unreachable!
+      let isOne ← mkAuxLetDecl (.const ``USize.decEq [] #[.fvar u, .fvar one.fvarId])
+      enterUnit := .let one <| .let isOne (.cases ⟨``Bool, resultType, isOne.fvarId,
+        #[.alt ``Bool.false #[] (← enter.internalize), .alt ``Bool.true #[] enterUnit]⟩)
+    enter := enterUnit
+  let mut fast := attachCodeDecls convDecls enter
+  for (b, a, kind) in sizeChecks.reverse do
+    let arr := Arg.fvar slowDecl.params[a]!.fvarId
+    let size ← mkAuxLetDecl <| match kind with
+      | .byteArray => .const ``ByteArray.size [] #[arr]
+      | .array => .const ``Array.size [] #[.erased, arr]
+    let le ← mkAuxLetDecl (.const ``Nat.decLe [] #[.fvar slowDecl.params[b]!.fvarId, .fvar size.fvarId])
+    fast := .let size <| .let le (.cases ⟨``Bool, resultType, le.fvarId,
+      #[.alt ``Bool.false #[] (.jmp slowJp.fvarId #[]), .alt ``Bool.true #[] fast]⟩)
+  for (b, st) in scalarSums.reverse do
+    let sum ← mkAuxLetDecl (.const ``Nat.add []
+      #[.fvar slowDecl.params[b]!.fvarId, .fvar slowDecl.params[st]!.fvarId])
+    let isScalar ← mkAuxLetDecl (.const ``isScalarObj [.zero] #[.erased, .fvar sum.fvarId])
+    fast := .let sum <| .let isScalar (.cases ⟨``Bool, resultType, isScalar.fvarId,
+      #[.alt ``Bool.false #[] (.jmp slowJp.fvarId #[]), .alt ``Bool.true #[] fast]⟩)
+  for i in narrowedIdx.reverse do
+    let isScalar ← mkAuxLetDecl (.const ``isScalarObj [.zero] #[.erased, .fvar slowDecl.params[i]!.fvarId])
+    fast := .let isScalar (.cases ⟨``Bool, resultType, isScalar.fvarId,
+      #[.alt ``Bool.false #[] (.jmp slowJp.fvarId #[]), .alt ``Bool.true #[] fast]⟩)
+  let dispatcher := { slowDecl with value := .code (.jp slowJp fast) }
+  dispatcher.saveMono
+  trace[Compiler.narrowLoopCounters.narrowed] "{decl.name}: narrowed {narrowedIdx.map (decl.params[·]!.binderName)}"
+  unless hoisted.isEmpty do
+    trace[Compiler.narrowLoopCounters.hoisted] "{decl.name}: hoisted {hoisted.size} bounds checks"
+  return #[worker] ++ unitWorker?.toArray ++ #[dispatcher]
+
+def narrowLoopCounters : Pass where
+  phase := .mono
+  phaseOut := .mono
+  name := `narrowLoopCounters
+  run := fun decls => do
+    decls.foldlM (init := #[]) fun decls decl => return decls ++ (← decl.narrowLoopCounters)
+
+builtin_initialize
+  registerTraceClass `Compiler.narrowLoopCounters (inherited := true)
+  registerTraceClass `Compiler.narrowLoopCounters.narrowed
+  registerTraceClass `Compiler.narrowLoopCounters.hoisted
+
+end Lean.Compiler.LCNF

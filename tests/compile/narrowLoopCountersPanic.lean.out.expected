@@ -1,0 +1,23 @@
+xorRest up to the size
+31
+xorRest past the size
+PANIC at outOfBounds Init.GetElem:18:2: index out of bounds
+PANIC at outOfBounds Init.GetElem:18:2: index out of bounds
+28
+sumArray up to the size
+6
+sumArray past the size
+Error: index out of bounds
+Error: index out of bounds
+6
+sumBytesBy up to the size
+31
+21
+sumBytesBy past the size
+PANIC at outOfBounds Init.GetElem:18:2: index out of bounds
+PANIC at outOfBounds Init.GetElem:18:2: index out of bounds
+PANIC at outOfBounds Init.GetElem:18:2: index out of bounds
+PANIC at outOfBounds Init.GetElem:18:2: index out of bounds
+31
+PANIC at outOfBounds Init.GetElem:18:2: index out of bounds
+9

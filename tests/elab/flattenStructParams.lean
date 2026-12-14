@@ -80,8 +80,9 @@ def countdown (s : S) : Nat → S
 /-! A structure returned from several branches is rebuilt in each of them, not on every call. -/
 
 /--
-trace: [Compiler.result] size: 24
-    def fill._flat x y z x.1 : obj :=
+trace: [Compiler.result] size: 26
+    def fill._flat._usize x y z x.1 : obj :=
+      let z := USize.toNat z;
       let zero := 0;
       let isZero := Nat.decEq x.1 zero;
       cases isZero : obj
@@ -93,7 +94,7 @@ trace: [Compiler.result] size: 24
         return _s
       | Bool.false =>
         let _x.2 := 8;
-        let _x.3 := Nat.decLt z _x.2;
+        let _x.3 := USize.decLt z _x.2;
         cases _x.3 : obj
         | Bool.false =>
           dec x.1;
@@ -102,13 +103,60 @@ trace: [Compiler.result] size: 24
           sset _s[1, 4] := y;
           return _s
         | Bool.true =>
+          dec z;
           let one := 1;
           let n.4 := Nat.sub x.1 one;
           dec x.1;
-          let _x.5 := Nat.add z one;
-          dec z;
-          let _x.6 := fill._flat x y _x.5 n.4;
-          return _x.6
+          let _x.5 := 1;
+          let _x.6 := USize.add z _x.5;
+          let _x.7 := fill._flat._usize x y _x.6 n.4;
+          return _x.7
+[Compiler.result] size: 31
+    def fill._flat x y z x.1 : obj :=
+      let _x.2 := isScalarObj ◾ z;
+      cases _x.2 : obj
+      | Bool.false =>
+        let zero := 0;
+        let isZero := Nat.decEq x.1 zero;
+        cases isZero : obj
+        | Bool.true =>
+          dec x.1;
+          let _s := ctor_0.0.5[S.mk] z;
+          sset _s[1, 0] := x;
+          sset _s[1, 4] := y;
+          return _s
+        | Bool.false =>
+          let _x.3 := 8;
+          let _x.4 := Nat.decLt z _x.3;
+          cases _x.4 : obj
+          | Bool.false =>
+            dec x.1;
+            let _s := ctor_0.0.5[S.mk] z;
+            sset _s[1, 0] := x;
+            sset _s[1, 4] := y;
+            return _s
+          | Bool.true =>
+            let one := 1;
+            let n.5 := Nat.sub x.1 one;
+            dec x.1;
+            let _x.6 := Nat.add z one;
+            dec z;
+            let _x.7 := fill._flat x y _x.6 n.5;
+            return _x.7
+      | Bool.true =>
+        let _x.8 := USize.ofNat z;
+        dec z;
+        let _x.9 := fill._flat._usize x y _x.8 x.1;
+        return _x.9
+[Compiler.result] size: 6
+    def fill._flat._usize._boxed x y z x.1 : obj :=
+      let x.boxed := unbox x;
+      dec x;
+      let y.boxed := unbox y;
+      let z.boxed := unbox z;
+      dec z;
+      let res := fill._flat._usize x.boxed y.boxed z.boxed x.1;
+      return res
 [Compiler.result] size: 4
     def fill._flat._boxed x y z x.1 : obj :=
       let x.boxed := unbox x;
