@@ -104,7 +104,7 @@ private abbrev sortEntries (entries : Array SpecEntry) : Array SpecEntry :=
   entries.qsort declLt
 
 private abbrev findAtSorted? (entries : Array SpecEntry) (declName : Name) : Option SpecEntry :=
-  entries.binSearch { declName, paramsInfo := #[], alreadySpecialized := false } declLt
+  findSortedByKey? entries (·.declName) declName
 
 /--
 Extension for storing `SpecParamInfo` for declarations being compiled.

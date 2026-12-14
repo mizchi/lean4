@@ -282,7 +282,7 @@ private abbrev decLt (a b : Name × Value) : Bool :=
   Name.quickLt a.fst b.fst
 
 private abbrev findAtSorted? (entries : Array (Name × Value)) (fid : Name) : Option Value :=
-  entries.binSearch (fid, default) decLt |>.map Prod.snd
+  findSortedByKey? entries (·.1) fid |>.map Prod.snd
 
 /--
 Storing `FunctionSummaries` for all functions in a `.olean`.

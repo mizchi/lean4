@@ -72,9 +72,7 @@ private abbrev declLt (a b : Decl pu) :=
   Name.quickLt a.name b.name
 
 private abbrev findDeclAtSorted? (decls : Array (Decl pu)) (declName : Name) : Option (Decl pu) :=
-  let tmpDecl : Decl pu := default
-  let tmpDecl := { tmpDecl with name := declName }
-  decls.binSearch tmpDecl declLt
+  findSortedByKey? decls (·.name) declName
 
 @[expose] def DeclExt (pu : Purity) :=
    PersistentEnvExtension (Decl pu) (Decl pu) (DeclExtState pu)
@@ -122,9 +120,7 @@ private abbrev sigLt (a b : Signature pu) :=
   Name.quickLt a.name b.name
 
 private abbrev findSigAtSorted? (sigs : Array (Signature pu)) (declName : Name) : Option (Signature pu) :=
-  let tmpSig : Signature pu := default
-  let tmpSig := { tmpSig with name := declName }
-  sigs.binSearch tmpSig sigLt
+  findSortedByKey? sigs (·.name) declName
 
 def mkSigDeclExt (phase : Phase) (name : Name := by exact decl_name%) :
     IO (SigExt phase.toPurity) :=
@@ -201,10 +197,28 @@ def getDeclAt? (declName : Name) (phase : Phase) : CoreM (Option (Decl phase.toP
   | .mono => getMonoDecl? declName
   | .impure => throwError "Internal compiler error: getDecl? on impure is unsupported for now"
 
-@[inline]
+/--
+`getDeclAt?` for the current phase. Passes such as `simp` look up the same declarations repeatedly,
+so the ones of imported modules, which never change, are cached in the `CompilerM` state.
+-/
 def getDecl? (declName : Name) : CompilerM (Option ((pu : Purity) × Decl pu)) := do
-  let some decl ← getDeclAt? declName (← getPhase) | return none
-  return some ⟨_, decl⟩
+  let s ← get
+  let (ext, cached?) ← match (← getPhase) with
+    | .base => pure (baseExt, s.importedBaseDecls[declName]?)
+    | .mono => pure (monoExt, s.importedMonoDecls[declName]?)
+    | .impure => throwError "Internal compiler error: getDecl? on impure is unsupported for now"
+  let env ← getEnv
+  let imported? ← match cached? with
+    | some imported? => pure imported?
+    | none =>
+      let imported? := findImportedExtEntry? env ext declName findDeclAtSorted?
+      match (← getPhase) with
+      | .base => modify fun s => { s with importedBaseDecls := s.importedBaseDecls.insert declName imported? }
+      | _ => modify fun s => { s with importedMonoDecls := s.importedMonoDecls.insert declName imported? }
+      pure imported?
+  if let some decl := imported? then
+    return some ⟨_, decl⟩
+  return (ext.getState env).find? declName |>.map (⟨_, ·⟩)
 
 def getLocalDeclAt? (declName : Name) (phase : Phase) : CompilerM (Option (Decl phase.toPurity)) :=
   match phase with
