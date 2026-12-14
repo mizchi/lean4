@@ -32,7 +32,12 @@ open Lean Meta DiscrTree
 namespace DiscrTreeMergeSpec
 
 deriving instance ReflBEq, LawfulBEq for Lean.Literal
-deriving instance ReflBEq, LawfulBEq for Lean.FVarId
+-- `FVarId` has a hand-written `BEq` instance, for which `LawfulBEq` cannot be derived.
+instance : LawfulBEq Lean.FVarId where
+  eq_of_beq {a b} h := by
+    cases a; cases b
+    exact congrArg _ (eq_of_beq (α := Name) h)
+  rfl {a} := by cases a; exact beq_self_eq_true (α := Name) _
 deriving instance ReflBEq, LawfulBEq for Key
 
 theorem Name.quickCmpAux_swap : ∀ {n n' : Name}, n.quickCmpAux n' = (n'.quickCmpAux n).swap
