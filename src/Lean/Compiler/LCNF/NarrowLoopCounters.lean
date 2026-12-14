@@ -603,8 +603,8 @@ def Decl.narrowLoopCounters (decl : Decl .pure) : CompilerM (Array (Decl .pure))
   -- The worker already uses the original variables.
   unless failed.isEmpty do return #[slowDecl]
   natDecl.saveMono
-  -- Inlining the dispatcher would make callers merge the results of the worker and the slow path in
-  -- a join point, which keeps them from returning structures unboxed.
+  -- Inlining the dispatcher copies its checks and calls into every caller, which grows the code
+  -- more than it speeds it up.
   let dispatcher := { slowDecl with
     value := .code dispatcherBody, recursive := false, inlineAttr? := some .noinline }
   dispatcher.saveMono
