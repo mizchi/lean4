@@ -203,7 +203,7 @@ trace: [Compiler.saveMono] size: 18
                 let _x.22 := USize.ofNat n;
                 let _x.23 := USize.ofNat step;
                 let _x.24 := 1;
-                let _x.25 := USize.decEq _x.23 _x.24;
+                let _x.25 := Nat.decEq step _x.24;
                 cases _x.25 : ByteArray
                 | Bool.false =>
                   let _x.26 := copyFrom._usize out _x.20 _x.21 _x.22 _x.23;

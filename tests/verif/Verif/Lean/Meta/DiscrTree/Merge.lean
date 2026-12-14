@@ -9,6 +9,7 @@ import Init.Data.Vector.Perm
 import Init.Data.Array.Perm
 import Std.Data.HashMap.Lemmas
 import Verif.Init.Data.Array.QSort.Basic
+import Verif.Lean.FVarId
 meta import Lean.Meta.DiscrTree.Basic
 
 /-!
@@ -32,7 +33,6 @@ open Lean Meta DiscrTree
 namespace DiscrTreeMergeSpec
 
 deriving instance ReflBEq, LawfulBEq for Lean.Literal
-deriving instance ReflBEq, LawfulBEq for Lean.FVarId
 deriving instance ReflBEq, LawfulBEq for Key
 
 theorem Name.quickCmpAux_swap : ∀ {n n' : Name}, n.quickCmpAux n' = (n'.quickCmpAux n).swap

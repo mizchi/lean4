@@ -43,6 +43,8 @@ public import Lean.Compiler.LCNF.Closure
 public import Lean.Compiler.LCNF.LambdaLifting
 public import Lean.Compiler.LCNF.ReduceArity
 public import Lean.Compiler.LCNF.FlattenStructParams
+public import Lean.Compiler.LCNF.LinearArith
+public import Lean.Compiler.LCNF.ValidateClaims
 public import Lean.Compiler.LCNF.NarrowArrayIndex
 public import Lean.Compiler.LCNF.NarrowLoopCounters
 public import Lean.Compiler.LCNF.CoalesceBoundsChecks
