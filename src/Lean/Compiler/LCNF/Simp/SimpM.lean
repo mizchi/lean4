@@ -45,7 +45,7 @@ structure State where
   /--
   Track used local declarations to be able to eliminate dead variables.
   -/
-  used : UsedLocalDecls := {}
+  used : FVarIdHashSet := {}
   /--
   Mapping containing free variables ids that need to be renamed (i.e., the `binderName`).
   We use this map to preserve user provide names.
