@@ -44,6 +44,7 @@ public import Lean.Compiler.LCNF.LambdaLifting
 public import Lean.Compiler.LCNF.ReduceArity
 public import Lean.Compiler.LCNF.FlattenStructParams
 public import Lean.Compiler.LCNF.NarrowArrayIndex
+public import Lean.Compiler.LCNF.CoalesceBoundsChecks
 public import Lean.Compiler.LCNF.Probing
 public import Lean.Compiler.LCNF.Irrelevant
 public import Lean.Compiler.LCNF.SplitSCC
