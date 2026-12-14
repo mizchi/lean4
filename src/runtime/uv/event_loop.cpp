@@ -6,6 +6,7 @@ Author: Sofia Rodrigues, Henrik Böving
 */
 #include "runtime/uv/event_loop.h"
 #include "runtime/thread.h"
+#include <cstdlib>
 
 namespace lean {
 #ifndef LEAN_EMSCRIPTEN
@@ -30,6 +31,14 @@ void event_loop::start() {
     m_waiters = 0;
 
     lthread([this]() { run(); });
+
+#if !defined(LEAN_WINDOWS)
+    // `exit` runs libuv's `uv_library_shutdown` destructor, which closes the pipe that
+    // `uv_signal_stop` locks with; a callback calling it from then on aborts, as closing the handle
+    // of a dropped child once it is reaped does. Exit handlers registered from `main`, as this one
+    // is, run before that destructor; it keeps the lock so that no callback runs.
+    lean_always_assert(atexit([]() { global_ev.lock(); }) == 0);
+#endif
 }
 
 void event_loop::lock() {
