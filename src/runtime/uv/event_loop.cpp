@@ -6,6 +6,9 @@ Author: Sofia Rodrigues, Henrik Böving
 */
 #include "runtime/uv/event_loop.h"
 #include "runtime/thread.h"
+#include <chrono>
+#include <cstdlib>
+#include <thread>
 
 namespace lean {
 #ifndef LEAN_EMSCRIPTEN
@@ -30,7 +33,33 @@ void event_loop::start() {
     m_waiters = 0;
 
     lthread([this]() { run(); });
+
+#if !defined(LEAN_WINDOWS)
+    // `exit` runs libuv's `uv_library_shutdown` destructor, which closes the pipe that
+    // `uv_signal_stop` locks with; a callback calling it from then on aborts, as closing the handle
+    // of a dropped child once it is reaped does. Exit handlers registered from `main`, as this one
+    // is, run before that destructor.
+    lean_always_assert(atexit([]() { global_ev.lock_at_exit(); }) == 0);
+#endif
 }
+
+#if !defined(LEAN_WINDOWS)
+// Like `lock`, but gives up after a second, since the exiting thread may hold a lock that the
+// running callback waits for, such as the task manager's when a panic exits. A callback that
+// outlasts the wait and then starts or stops a signal handler can still abort.
+void event_loop::lock_at_exit() {
+    if (uv_mutex_trylock(&m_mutex) == 0) return;
+    m_waiters++;
+    int result = uv_async_send(&m_async);
+    (void)result;
+    lean_assert(result == 0);
+    auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(1);
+    while (uv_mutex_trylock(&m_mutex) != 0 && std::chrono::steady_clock::now() < deadline) {
+        std::this_thread::sleep_for(std::chrono::microseconds(100));
+    }
+    m_waiters--;
+}
+#endif
 
 void event_loop::lock() {
     if (uv_mutex_trylock(&m_mutex) != 0) {

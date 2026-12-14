@@ -35,6 +35,9 @@ class event_loop_guard;
 // - The mutex is recursive, since callbacks call back into the bindings. The loop thread waits on
 //   `m_cond` only between iterations, at depth 1, where waiting fully releases the mutex.
 //
+// - Outside Windows, the thread that calls `exit` takes the mutex and never releases it, so no
+//   callback runs while the process exits. It waits at most a second for a running callback.
+//
 class event_loop {
 public:
     uv_loop_t * m_loop;
@@ -58,6 +61,9 @@ private:
     void lock();
     void unlock();
     void run();
+#if !defined(LEAN_WINDOWS)
+    void lock_at_exit();
+#endif
 
     friend class event_loop_guard;
 };
