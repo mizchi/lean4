@@ -51,14 +51,24 @@ trace: [Compiler.result] size: 23
         let _x.1 := box _f;
         let _y := ctor_1[Option.some] _x.1;
         return _y
-[Compiler.result] size: 5
-    def first?._unboxed._boxed a x i : obj :=
-      let x.boxed := unbox x;
-      dec x;
-      let res := first?._unboxed a x.boxed i;
-      dec[ref] a;
-      let r := box res;
-      return r
+[Compiler.result] size: 14
+    def first?._unboxed._viaWrapper @&a x i : struct UInt32 UInt8 :=
+      let _r := first? a x i;
+      cases _r : struct UInt32 UInt8
+      | Option.none =>
+        let _t := 0;
+        let _z := 0;
+        let _s := ctor_0[Option] _z _t;
+        return _s
+      | Option.some =>
+        let _f := oproj[0] _r;
+        inc _f;
+        dec[ref][1 objs] _r;
+        let _t := 1;
+        let _x.1 := unbox _f;
+        dec _f;
+        let _s := ctor_0[Option] _x.1 _t;
+        return _s
 [Compiler.result] size: 4
     def first?._boxed a x i : tobj :=
       let x.boxed := unbox x;
@@ -130,14 +140,24 @@ trace: [Compiler.result] size: 2
         let _x.1 := box _f;
         let _y := ctor_1[Option.some] _x.1;
         return _y
-[Compiler.result] size: 5
-    def firstFrom._unboxed._boxed a x : obj :=
-      let x.boxed := unbox x;
-      dec x;
-      let res := firstFrom._unboxed a x.boxed;
-      dec[ref] a;
-      let r := box res;
-      return r
+[Compiler.result] size: 14
+    def firstFrom._unboxed._viaWrapper @&a x : struct UInt32 UInt8 :=
+      let _r := firstFrom a x;
+      cases _r : struct UInt32 UInt8
+      | Option.none =>
+        let _t := 0;
+        let _z := 0;
+        let _s := ctor_0[Option] _z _t;
+        return _s
+      | Option.some =>
+        let _f := oproj[0] _r;
+        inc _f;
+        dec[ref][1 objs] _r;
+        let _t := 1;
+        let _x.1 := unbox _f;
+        dec _f;
+        let _s := ctor_0[Option] _x.1 _t;
+        return _s
 [Compiler.result] size: 4
     def firstFrom._boxed a x : tobj :=
       let x.boxed := unbox x;
@@ -208,11 +228,32 @@ trace: [Compiler.result] size: 1
         let _y := ctor_0[Prod.mk] _x.1 _f;
         let _y := ctor_1[Except.ok] _y;
         return _y
-[Compiler.result] size: 2
-    def parse._unboxed._boxed s i : obj :=
-      let res := parse._unboxed s i;
-      let r := box res;
-      return r
+[Compiler.result] size: 22
+    def parse._unboxed._viaWrapper s i : struct tobj UInt32 UInt8 :=
+      let _r := parse s i;
+      cases _r : struct tobj UInt32 UInt8
+      | Except.error =>
+        let _f := oproj[0] _r;
+        inc _f;
+        dec[ref][1 objs] _r;
+        let _t := 0;
+        let _z := 0;
+        let _s := ctor_0[Except] _f _z _t;
+        return _s
+      | Except.ok =>
+        let _f := oproj[0] _r;
+        inc _f;
+        dec[ref][1 objs] _r;
+        let _f := oproj[0] _f;
+        inc _f;
+        let _f := oproj[1] _f;
+        inc _f;
+        dec _f;
+        let _t := 1;
+        let _x.1 := unbox _f;
+        dec _f;
+        let _s := ctor_0[Except] _f _x.1 _t;
+        return _s
 -/
 #guard_msgs in
 set_option trace.Compiler.result true in
@@ -267,13 +308,27 @@ trace: [Compiler.result] size: 1
         let _x.1 := box _f;
         let _y := ctor_1[Except.ok] _x.1;
         return _y
-[Compiler.result] size: 4
-    def check._unboxed._boxed x : obj :=
-      let x.boxed := unbox x;
-      dec x;
-      let res := check._unboxed x.boxed;
-      let r := box res;
-      return r
+[Compiler.result] size: 17
+    def check._unboxed._viaWrapper x : struct tobj UInt32 UInt8 :=
+      let _r := check x;
+      cases _r : struct tobj UInt32 UInt8
+      | Except.error =>
+        let _f := oproj[0] _r;
+        inc _f;
+        dec[ref][1 objs] _r;
+        let _t := 0;
+        let _z := 0;
+        let _s := ctor_0[Except] _f _z _t;
+        return _s
+      | Except.ok =>
+        let _f := oproj[0] _r;
+        inc _f;
+        dec[ref][1 objs] _r;
+        let _t := 1;
+        let _x.1 := unbox _f;
+        dec _f;
+        let _s := ctor_0[Except] ◾ _x.1 _t;
+        return _s
 [Compiler.result] size: 3
     def check._boxed x : obj :=
       let x.boxed := unbox x;
@@ -383,13 +438,23 @@ trace: [Compiler.result] size: 14
         dec _f;
         let _y := ctor_1[Found.miss];
         return _y
-[Compiler.result] size: 4
-    def find._unboxed._boxed keys i : obj :=
-      let res := find._unboxed keys i;
-      dec i;
-      dec[ref] keys;
-      let r := box res;
-      return r
+[Compiler.result] size: 13
+    def find._unboxed._viaWrapper @&keys @&i : struct tobj UInt32 UInt8 :=
+      let _r := find keys i;
+      cases _r : struct tobj UInt32 UInt8
+      | Found.hit =>
+        let _f := oproj[0] _r;
+        inc[ref] _f;
+        let _f := sproj[1, 0] _r;
+        dec[ref][1 objs] _r;
+        let _t := 0;
+        let _s := ctor_0[Found] _f _f _t;
+        return _s
+      | Found.miss =>
+        let _t := 1;
+        let _z := 0;
+        let _s := ctor_0[Found] ◾ _z _t;
+        return _s
 [Compiler.result] size: 3
     def find._boxed keys i : tobj :=
       let res := find keys i;
@@ -426,12 +491,23 @@ trace: [Compiler.result] size: 2
         dec _f;
         let _y := ctor_1[Found.miss];
         return _y
-[Compiler.result] size: 3
-    def findFirst._unboxed._boxed keys : obj :=
-      let res := findFirst._unboxed keys;
-      dec[ref] keys;
-      let r := box res;
-      return r
+[Compiler.result] size: 13
+    def findFirst._unboxed._viaWrapper @&keys : struct tobj UInt32 UInt8 :=
+      let _r := findFirst keys;
+      cases _r : struct tobj UInt32 UInt8
+      | Found.hit =>
+        let _f := oproj[0] _r;
+        inc[ref] _f;
+        let _f := sproj[1, 0] _r;
+        dec[ref][1 objs] _r;
+        let _t := 0;
+        let _s := ctor_0[Found] _f _f _t;
+        return _s
+      | Found.miss =>
+        let _t := 1;
+        let _z := 0;
+        let _s := ctor_0[Found] ◾ _z _t;
+        return _s
 [Compiler.result] size: 2
     def findFirst._boxed keys : tobj :=
       let res := findFirst keys;
@@ -483,13 +559,28 @@ trace: [Compiler.result] size: 15
         dec _f;
         let _y := ctor_1[Found.miss];
         return _y
-[Compiler.result] size: 4
-    def findLocal._unboxed._boxed keys i : obj :=
-      let res := findLocal._unboxed keys i;
-      dec i;
-      dec[ref] keys;
-      let r := box res;
-      return r
+[Compiler.result] size: 18
+    def findLocal._unboxed._viaWrapper @&keys @&i : struct tobj UInt32 UInt32 UInt8 :=
+      let _r := findLocal keys i;
+      cases _r : struct tobj UInt32 UInt32 UInt8
+      | Found.hit =>
+        let _f := oproj[0] _r;
+        inc[ref] _f;
+        let _f := sproj[1, 0] _r;
+        dec[ref][1 objs] _r;
+        let _f := oproj[0] _f;
+        inc[ref] _f;
+        let _f := sproj[1, 0] _f;
+        dec[ref] _f;
+        let _t := 0;
+        let _s := ctor_0[Found] _f _f _f _t;
+        return _s
+      | Found.miss =>
+        let _t := 1;
+        let _z := 0;
+        let _z := 0;
+        let _s := ctor_0[Found] ◾ _z _z _t;
+        return _s
 [Compiler.result] size: 3
     def findLocal._boxed keys i : tobj :=
       let res := findLocal keys i;
@@ -543,11 +634,24 @@ trace: [Compiler.result] size: 1
         let _f := oproj[0] _r;
         let _y := ctor_1[EST.Out.error] _f;
         return _y
-[Compiler.result] size: 2
-    def step._unboxed._boxed n a.1 : obj :=
-      let res := step._unboxed n a.1;
-      let r := box res;
-      return r
+[Compiler.result] size: 14
+    def step._unboxed._viaWrapper n a.1 : struct tobj UInt8 :=
+      let _r := step n ◾;
+      cases _r : struct tobj UInt8
+      | EST.Out.ok =>
+        let _f := oproj[0] _r;
+        inc _f;
+        dec[ref][1 objs] _r;
+        let _t := 0;
+        let _s := ctor_0[EST.Out] _f _t;
+        return _s
+      | EST.Out.error =>
+        let _f := oproj[0] _r;
+        inc _f;
+        dec[ref][1 objs] _r;
+        let _t := 1;
+        let _s := ctor_0[EST.Out] _f _t;
+        return _s
 [Compiler.result] size: 1
     def step._boxed n a.1 : obj :=
       let res := step n a.1;
@@ -599,11 +703,24 @@ trace: [Compiler.result] size: 19
         let _f := oproj[0] _r;
         let _y := ctor_1[EST.Out.error] _f;
         return _y
-[Compiler.result] size: 2
-    def twoSteps._unboxed._boxed n a.1 : obj :=
-      let res := twoSteps._unboxed n a.1;
-      let r := box res;
-      return r
+[Compiler.result] size: 14
+    def twoSteps._unboxed._viaWrapper n a.1 : struct tobj UInt8 :=
+      let _r := twoSteps n ◾;
+      cases _r : struct tobj UInt8
+      | EST.Out.ok =>
+        let _f := oproj[0] _r;
+        inc _f;
+        dec[ref][1 objs] _r;
+        let _t := 0;
+        let _s := ctor_0[EST.Out] _f _t;
+        return _s
+      | EST.Out.error =>
+        let _f := oproj[0] _r;
+        inc _f;
+        dec[ref][1 objs] _r;
+        let _t := 1;
+        let _s := ctor_0[EST.Out] _f _t;
+        return _s
 [Compiler.result] size: 1
     def twoSteps._boxed n a.1 : obj :=
       let res := twoSteps n a.1;
@@ -648,12 +765,24 @@ trace: [Compiler.result] size: 12
         let _f := oproj[0] _r;
         let _y := ctor_1[EST.Out.error] _f;
         return _y
-[Compiler.result] size: 3
-    def checkSmall._unboxed._boxed n a.1 : obj :=
-      let res := checkSmall._unboxed n a.1;
-      dec n;
-      let r := box res;
-      return r
+[Compiler.result] size: 14
+    def checkSmall._unboxed._viaWrapper @&n a.1 : struct tobj UInt8 :=
+      let _r := checkSmall n ◾;
+      cases _r : struct tobj UInt8
+      | EST.Out.ok =>
+        let _f := oproj[0] _r;
+        inc _f;
+        dec[ref][1 objs] _r;
+        let _t := 0;
+        let _s := ctor_0[EST.Out] _f _t;
+        return _s
+      | EST.Out.error =>
+        let _f := oproj[0] _r;
+        inc _f;
+        dec[ref][1 objs] _r;
+        let _t := 1;
+        let _s := ctor_0[EST.Out] _f _t;
+        return _s
 [Compiler.result] size: 2
     def checkSmall._boxed n a.1 : obj :=
       let res := checkSmall n a.1;

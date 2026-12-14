@@ -1261,6 +1261,6 @@ public def emitCForDecls (modName : Name) (decls : Array Name) : CoreM String :=
   return buf
 
 public def emitC (modName : Name) : CoreM String := do
-  emitCForDecls modName (← getLocalImpureDecls)
+  emitCForDecls modName ((← getLocalImpureDecls).filter (!isViaWrapperName ·))
 
 end Lean.Compiler.LCNF

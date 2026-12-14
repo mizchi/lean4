@@ -1,0 +1,6 @@
+name = "unboxed_interp"
+defaultTargets = ["UnboxedInterp"]
+precompileModules = true
+
+[[lean_lib]]
+name = "UnboxedInterp"
