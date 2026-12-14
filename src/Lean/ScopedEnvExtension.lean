@@ -295,7 +295,7 @@ def ScopedEnvExtension.add [Monad m] [MonadResolveName m] [MonadEnv m] (ext : Sc
   modifyEnv (ext.addCore · b kind ns)
 
 /-- Returns the state in effect. For `genRecorded`, see `EnvExtension.getState`. -/
-def ScopedEnvExtension.getState [Inhabited σ] (ext : ScopedEnvExtension α β σ)
+@[inline] def ScopedEnvExtension.getState [Inhabited σ] (ext : ScopedEnvExtension α β σ)
     (env : Environment) (asyncMode := ext.ext.toEnvExtension.asyncMode)
     (genRecorded := false) : σ :=
   match ext.ext.getState (asyncMode := asyncMode) (genRecorded := genRecorded) env |>.stateStack with
