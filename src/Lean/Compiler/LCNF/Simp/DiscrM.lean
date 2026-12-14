@@ -77,8 +77,9 @@ def getIndInfo? (type : Expr) (ind : Name) : CoreM (Option (List Level × Array 
   let .const declName us := type.getAppFn | return none
   unless declName == ind do return none
   let .inductInfo info ← getConstInfo declName | return none
-  unless type.getAppNumArgs >= info.numParams do return none
-  let args := type.getAppArgs[*...info.numParams].toArray.map fun
+  let numArgs := type.getAppNumArgs
+  unless numArgs >= info.numParams do return none
+  let args := (type.stripArgsN (numArgs - info.numParams)).getAppArgs.map fun
     | .fvar fvarId => .fvar fvarId
     | e => if e.isErased then .erased else .type e
   return some (us, args)

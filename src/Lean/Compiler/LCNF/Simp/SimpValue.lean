@@ -48,6 +48,10 @@ def simpAppApp? (e : LetValue .pure) : OptionT SimpM (LetValue .pure) := do
 
 def simpCtorDiscr? (e : LetValue .pure) : OptionT SimpM (LetValue .pure) := do
   let .const declName _ _ := e | failure
+  -- `simpCtorDiscrCore?` fails if `ctorDiscrMap` is empty, which is cheaper to check than looking up
+  -- `declName`. `discrCtorMap` has an entry for each one of `ctorDiscrMap` and is cheaper still.
+  let ctx ← readThe DiscrM.Context
+  guard (!ctx.discrCtorMap.isEmpty && !ctx.ctorDiscrMap.isEmpty)
   let some (.ctorInfo _) := (← getEnv).find? declName | failure
   let some fvarId ← simpCtorDiscrCore? e.toExpr | failure
   return .fvar fvarId #[]
